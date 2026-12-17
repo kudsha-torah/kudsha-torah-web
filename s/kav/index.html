@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קו הישועות</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&family=Heebo:wght@400;500;700&display=swap">
+<style>
+/* VOICE: grateful, warm, a quiet place to say thank you in public.
+   IDEA: a wall of thanksgiving notes, like the publicized miracle (פרסום הנס) told before the community.
+   PICTURE: a row of lit lamps over the wall; each story is a framed card of parchment light.
+   COLOUR and TYPE: Kudsha night navy and gold; Frank Ruhl Libre for titles, Heebo for text.
+   LAYOUT: one 560px column: header, two tabs (stories, requests), the form, then the wall. */
+:root{color-scheme:dark;--bg:#0C1626;--card:#13233B;--card2:#0E1B30;--line:#2A3D5C;--ink:#F1EADB;--mut:#C9D3E3;--gold:#E3BC6A;--t1:#1B3156;--t2:#0E1B30}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Frank Ruhl Libre",serif;margin:0;text-wrap:balance}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 60px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hero{margin:0 -16px;padding:26px 20px 24px;text-align:center;background:radial-gradient(ellipse at 50% 10%,rgba(227,188,106,.28),transparent 60%),linear-gradient(var(--t1),var(--t2));border-bottom:2px solid var(--gold)}
+.brand{font:700 15px "Frank Ruhl Libre",serif;letter-spacing:.18em;color:var(--gold)}
+.hero h1{font-size:clamp(34px,8vw,46px);font-weight:900;line-height:1.05;color:#FFF6DC;margin-top:6px;text-shadow:0 2px 3px rgba(0,0,0,.5)}
+.hero p{margin:8px auto 0;max-width:36ch;color:var(--mut)}
+.lamps{display:block;width:220px;height:46px;margin:12px auto 0}
+.src{display:block;font-size:.82rem;color:var(--gold);margin-top:6px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 0}
+.tabs button{font:700 .98rem Heebo,Arial,sans-serif;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:linear-gradient(var(--t1),var(--t2));color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:linear-gradient(#F8E2A6,#D7AA4C);color:#1A1206;border-color:#FBEBC0}
+.card{background:linear-gradient(var(--t1),var(--t2));border:1.5px solid var(--gold);border-radius:18px;padding:18px 16px;margin-top:14px;box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 5px rgba(227,188,106,.45),0 10px 24px rgba(0,0,0,.45)}
+.card h2{font-size:1.35rem;color:#FFF3D2;text-align:center}
+.note{font-size:.88rem;color:var(--mut);text-align:center;margin:6px 0 0}
+form{display:grid;gap:10px;margin-top:12px}
+label{display:grid;gap:4px;font-size:.9rem;font-weight:500}
+input,select,textarea{font:16px Heebo,Arial,sans-serif;color:var(--ink);background:rgba(0,0,0,.28);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none}
+.vow{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;background:rgba(227,188,106,.10);border:1px solid rgba(227,188,106,.45);border-radius:12px;padding:10px 12px}
+.vow input{width:22px;height:22px;min-height:0;margin-top:2px;accent-color:var(--gold)}
+.btn{font:700 1.02rem Heebo,Arial,sans-serif;min-height:52px;border-radius:14px;border:1.5px solid #FBEBC0;background:linear-gradient(#F8E2A6,#D7AA4C);color:#1A1206;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 4px 0 #7A5C18}
+.btn:disabled{opacity:.5;cursor:default}
+.msg{min-height:1.4em;font-size:.9rem;text-align:center;color:var(--gold)}
+.filters{display:flex;gap:6px;overflow-x:auto;margin:18px -16px 0;padding:0 16px 4px}
+.filters button{flex:none;font:700 .86rem Heebo,Arial,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{border-color:var(--gold);background:rgba(227,188,106,.18);color:#FFF3D2}
+.list{display:grid;gap:12px;margin-top:12px}
+.item{background:#FBF5E6;color:#1F1B16;border-radius:14px;padding:16px 16px 12px;border:1px solid #D8C595;box-shadow:0 0 0 3px #13233B,0 0 0 4px rgba(227,188,106,.5),0 8px 18px rgba(0,0,0,.35)}
+.item .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.item .who{font:900 1.12rem "Frank Ruhl Libre",serif}
+.item .meta{font-size:.78rem;color:#6B6256}
+.tag{display:inline-block;font-size:.74rem;font-weight:700;border-radius:999px;padding:1px 9px;background:#EFE2BF;color:#5A4E3A;margin-inline-end:6px}
+.tag.ok{background:#E5F0E3;color:#2F6B3B}
+.item .q{margin:10px 0 0;font-size:.92rem;color:#5A4E3A;border-inline-start:3px solid #A67A1E;padding-inline-start:10px}
+.item .q b{display:block;font-size:.76rem;color:#8A6414}
+.item p.t{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.acts button{font:700 .86rem Heebo,Arial,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid #A67A1E;background:#FFFDF8;color:#5A3F08;cursor:pointer}
+.acts button[aria-pressed=true]{background:linear-gradient(#F8E2A6,#D7AA4C);border-color:#7A5C18}
+.acts .del{border-color:#B2442E;color:#8A2A18;margin-inline-start:auto}
+.acts .came{border-color:#2F6B3B;color:#2F6B3B}
+.empty{text-align:center;color:var(--mut);padding:26px 10px;border:1px dashed var(--line);border-radius:14px;margin-top:12px}
+.lim{font-size:.84rem;color:var(--mut);border-top:1px solid var(--line);margin-top:28px;padding-top:12px}
+.lim p{margin:6px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="hero">
+  <a href="https://kudsha-torah.github.io/kudsha-torah-web/?a=Ds6ZdimvQZassDh65wyACY" target="_top" onclick="try{if(parent!==window){parent.postMessage('kd-home','*');return false}}catch(e){}" style="position:absolute;top:10px;inset-inline-start:12px;font:500 .85rem Heebo,Arial,sans-serif;color:#E3BC6A;text-decoration:none">⌂ Home</a>
+  <div class="brand">קודשא</div>
+  <h1>קו הישועות</h1>
+  <p>מי שזכה לישועה, מספר כאן מה ביקש ומה קרה, כמו שקיבל על עצמו לפרסם.</p>
+  <svg class="lamps" viewBox="0 0 220 46" aria-hidden="true">
+    <defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".7"/><stop offset="1" stop-color="#E3BC6A" stop-opacity="0"/></radialGradient></defs>
+    <g id="lamp"><circle cx="20" cy="14" r="13" fill="url(#g)"/><path d="M20 6c3 5 4 8 4 10a4 4 0 0 1-8 0c0-2 1-5 4-10z" fill="#FFD77A"/><path d="M6 30c0-4 7-7 15-7s13 2 14 4l-4 1c-2 4-6 7-11 7-9 0-14-2-14-5z" fill="#B8783F"/></g>
+    <use href="#lamp" x="60"/><use href="#lamp" x="120"/><use href="#lamp" x="180"/>
+  </svg>
+  <span class="src">״יודו לה׳ חסדו ונפלאותיו לבני אדם״ (תהלים קז, ח)</span>
+</header>
+<main class="wrap">
+  <div class="tabs" role="tablist" aria-label="מדורים">
+    <button type="button" role="tab" id="t-story" aria-selected="true" aria-controls="p-story">סיפורי ישועה</button>
+    <button type="button" role="tab" id="t-req" aria-selected="false" aria-controls="p-req">בקשה עם קבלה לפרסם</button>
+  </div>
+
+  <section id="p-story" role="tabpanel" aria-labelledby="t-story">
+    <div class="card">
+      <h2>לפרסם את הישועה</h2>
+      <p class="note">חז״ל מנו ארבעה שצריכים להודות: מי שחזר מן הים, מן המדבר, מי שחלה ונתרפא, ומי שיצא מבית האסורים (ברכות נד ע״ב).</p>
+      <form id="f-story" class="wf">
+        <label>השם שלך, או ראשי תיבות (לא חובה)<input name="name" maxlength="40" autocomplete="off" placeholder="למשל: ר׳ מ׳ מירושלים"></label>
+        <label>על מה הייתה הישועה<select name="cat"></select></label>
+        <label>מה ביקשת באותו רגע<textarea name="asked" maxlength="600" required placeholder="מה היה המצב, ומה ביקשת מה׳"></textarea></label>
+        <label>מה קרה<textarea name="text" maxlength="1500" required placeholder="איך הגיעה הישועה"></textarea></label>
+        <div class="vow"><input type="checkbox" name="vow" id="vow1" required><label for="vow1" style="display:block">אני מפרסם את הסיפור כדי להודות לה׳, ומה שכתבתי כאן הוא אמת כפי שקרה לי.</label></div>
+        <button class="btn" type="submit">לפרסם את הישועה</button>
+        <div class="msg" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="p-req" role="tabpanel" aria-labelledby="t-req" hidden>
+    <div class="card">
+      <h2>בקשה, וקבלה לפרסם</h2>
+      <p class="note">״כל המבקש רחמים על חברו והוא צריך לאותו דבר, הוא נענה תחילה״ (בבא קמא צב ע״א). מי שקורא כאן בקשה, יכול להתפלל עליה.</p>
+      <form id="f-req" class="wf">
+        <label>השם שלך, או ראשי תיבות (לא חובה)<input name="name" maxlength="40" autocomplete="off" placeholder="למשל: ש׳ ב׳"></label>
+        <label>על מה הבקשה<select name="cat"></select></label>
+        <label>הבקשה<textarea name="asked" maxlength="600" required placeholder="על מה לבקש רחמים"></textarea></label>
+        <div class="vow"><input type="checkbox" name="vow" id="vow2" required><label for="vow2" style="display:block">אני מקבל על עצמי לפרסם כאן את הישועה כשתגיע, בעזרת ה׳.</label></div>
+        <button class="btn" type="submit">לפרסם את הבקשה</button>
+        <div class="msg" aria-live="polite"></div>
+      </form>
+      <p class="note">כשהישועה מגיעה, לוחצים על ״הישועה הגיעה״ בבקשה שלך, מספרים מה קרה, והיא עוברת לסיפורי הישועה.</p>
+    </div>
+  </section>
+
+  <div class="filters" id="filters" role="group" aria-label="סינון לפי נושא"></div>
+  <div id="status" class="note" aria-live="polite"></div>
+  <div class="list" id="list"></div>
+
+  <div class="lim"><p>כל מה שנכתב כאן נשמר כרגע במכשיר הזה בלבד. בהמשך יתווסף קיר משותף. אל תכתבו פרטים מזהים שאינכם רוצים לפרסם.</p></div>
+</main>
+<script>
+/* local store: replaces the shared database for now (stories stay on this device). A sync adapter can replace this later. */
+(function(){var K='kav:wall',subs=[];function ld(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}}function sv(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){throw {code:'quota_exceeded'}}}
+function snap(){var o=ld();return {docs:Object.keys(o).map(function(id){return {id:id,exists:true,data:function(){return o[id]}}}),metadata:{fromCache:false}}}
+function push(){var s=snap();subs.forEach(function(f){try{f(s)}catch(e){}})}
+var db={doc:function(p){var id=p.split('/')[1];return {set:function(d){var o=ld();o[id]=d;sv(o);setTimeout(push,0);return Promise.resolve()}}},collection:function(){return {onSnapshot:function(f){subs.push(f);setTimeout(function(){f(snap())},0)}}}};
+var user={id:function(){return Promise.resolve('local')},isOwner:function(){return Promise.resolve(true)},can:function(){return Promise.resolve(true)}};
+window.claude={use:function(k){return Promise.resolve(k==='db'?db:user)}}})();
+</script>
+<script>
+/* languages: Hebrew / English / Spanish */
+(function(){var D={"קודשא": ["Kudsha", "Kudsha"], "קו הישועות": ["Line of Salvation", "Línea de Salvaciones"], "מי שזכה לישועה, מספר כאן מה ביקש ומה קרה, כמו שקיבל על עצמו לפרסם.": ["Whoever was saved tells here what they asked for and what happened, as they undertook to publicize.", "Quien fue salvado cuenta aquí qué pidió y qué sucedió, tal como se comprometió a publicar."], "״יודו לה׳ חסדו ונפלאותיו לבני אדם״ (תהלים קז, ח)": ["\"Let them thank Hashem for His kindness and His wonders to the children of men\" (Psalms 107:8)", "«Alaben a Hashem por Su bondad y Sus maravillas para con los hijos de los hombres» (Salmos 107:8)"], "מדורים": ["Sections", "Secciones"], "סיפורי ישועה": ["Stories of salvation", "Historias de salvación"], "בקשה עם קבלה לפרסם": ["A request, with a pledge to publicize", "Una petición, con compromiso de publicar"], "לפרסם את הישועה": ["Publicize the salvation", "Publicar la salvación"], "חז״ל מנו ארבעה שצריכים להודות: מי שחזר מן הים, מן המדבר, מי שחלה ונתרפא, ומי שיצא מבית האסורים (ברכות נד ע״ב).": ["Our sages listed four who must give thanks: one who returned from the sea, from the desert, one who was ill and healed, and one who left prison (Berachot 54b).", "Nuestros sabios enumeraron cuatro que deben dar gracias: quien volvió del mar, del desierto, quien enfermó y se curó, y quien salió de la cárcel (Berajot 54b)."], "השם שלך, או ראשי תיבות (לא חובה)": ["Your name, or initials (optional)", "Su nombre o iniciales (opcional)"], "למשל: ר׳ מ׳ מירושלים": ["For example: R. M. from Jerusalem", "Por ejemplo: R. M. de Jerusalén"], "למשל: ש׳ ב׳": ["For example: S. B.", "Por ejemplo: S. B."], "על מה הייתה הישועה": ["What the salvation was about", "Sobre qué fue la salvación"], "מה ביקשת באותו רגע": ["What you asked for at that moment", "Qué pidió en ese momento"], "מה היה המצב, ומה ביקשת מה׳": ["What the situation was, and what you asked of Hashem", "Cuál era la situación y qué pidió a Hashem"], "מה קרה": ["What happened", "Qué sucedió"], "איך הגיעה הישועה": ["How the salvation came", "Cómo llegó la salvación"], "אני מפרסם את הסיפור כדי להודות לה׳, ומה שכתבתי כאן הוא אמת כפי שקרה לי.": ["I am publishing this story to thank Hashem, and what I wrote is true as it happened to me.", "Publico esta historia para agradecer a Hashem, y lo que escribí es verdad tal como me sucedió."], "בקשה, וקבלה לפרסם": ["A request, and a pledge to publicize", "Una petición y el compromiso de publicar"], "״כל המבקש רחמים על חברו והוא צריך לאותו דבר, הוא נענה תחילה״ (בבא קמא צב ע״א). מי שקורא כאן בקשה, יכול להתפלל עליה.": ["\"Whoever prays for mercy for another, when they need the same, is answered first\" (Bava Kamma 92a). Whoever reads a request here can pray for it.", "«Quien pide misericordia por su prójimo y necesita lo mismo, es atendido primero» (Bava Kamá 92a). Quien lea aquí una petición puede rezar por ella."], "על מה הבקשה": ["What the request is about", "Sobre qué es la petición"], "הבקשה": ["The request", "La petición"], "על מה לבקש רחמים": ["What to ask mercy for", "Por qué pedir misericordia"], "אני מקבל על עצמי לפרסם כאן את הישועה כשתגיע, בעזרת ה׳.": ["I undertake to publicize the salvation here when it comes, with Hashem's help.", "Me comprometo a publicar aquí la salvación cuando llegue, con la ayuda de Hashem."], "לפרסם את הבקשה": ["Publish the request", "Publicar la petición"], "כשהישועה מגיעה, לוחצים על ״הישועה הגיעה״ בבקשה שלך, מספרים מה קרה, והיא עוברת לסיפורי הישועה.": ["When the salvation comes, press \"The salvation came\" on your request, tell what happened, and it moves to the stories of salvation.", "Cuando llega la salvación, presione «Llegó la salvación» en su petición, cuente lo sucedido y pasa a las historias de salvación."], "סינון לפי נושא": ["Filter by topic", "Filtrar por tema"], "הכול": ["All", "Todo"], "רפואה": ["Healing", "Salud"], "פרנסה": ["Livelihood", "Sustento"], "זיווג": ["Finding a match", "Pareja"], "ילדים": ["Children", "Hijos"], "שלום בית": ["Peace at home", "Paz en el hogar"], "הצלה מסכנה": ["Rescue from danger", "Rescate de un peligro"], "אחר": ["Other", "Otro"], "אנונימי": ["Anonymous", "Anónimo"], "מה ביקש": ["What they asked", "Qué pidió"], "בקשה שנענתה": ["An answered request", "Petición respondida"], "הישועה הגיעה": ["The salvation came", "Llegó la salvación"], "הסרה": ["Remove", "Eliminar"], "להסיר? לחצו שוב": ["Remove? Press again", "¿Eliminar? Presione otra vez"], "שמחתי איתך": ["I rejoiced with you", "Me alegré con usted"], "התפללתי · אמן": ["I prayed · Amen", "Recé · Amén"], "לפרסם כסיפור ישועה": ["Publish as a story of salvation", "Publicar como historia de salvación"], "מה קרה? ספר איך הגיעה הישועה": ["What happened? Tell how the salvation came", "¿Qué sucedió? Cuente cómo llegó la salvación"], "עוד אין כאן סיפורי ישועה. מי שזכה, מוזמן להיות הראשון לפרסם.": ["There are no stories of salvation here yet. Whoever was saved is invited to be the first to publish.", "Aún no hay historias de salvación aquí. Quien fue salvado puede ser el primero en publicar."], "עוד אין כאן סיפורי ישועה בנושא הזה. מי שזכה, מוזמן להיות הראשון לפרסם.": ["There are no stories of salvation on this topic yet. Whoever was saved is invited to be the first to publish.", "Aún no hay historias de salvación sobre este tema. Quien fue salvado puede ser el primero en publicar."], "אין כרגע בקשות פתוחות.": ["There are no open requests right now.", "No hay peticiones abiertas por ahora."], "אין כרגע בקשות פתוחות בנושא הזה.": ["There are no open requests on this topic right now.", "No hay peticiones abiertas sobre este tema por ahora."], "תודה! הסיפור פורסם.": ["Thank you! The story was published.", "¡Gracias! La historia fue publicada."], "הבקשה פורסמה. בעזרת ה׳ תבוא הישועה.": ["The request was published. With Hashem's help the salvation will come.", "La petición fue publicada. Con la ayuda de Hashem llegará la salvación."], "ברוך ה׳! הישועה פורסמה.": ["Baruch Hashem! The salvation was published.", "¡Baruj Hashem! La salvación fue publicada."], "אפשר לפרסם עד 20 רשומות. הסירו רשומה ישנה כדי להוסיף חדשה.": ["You can publish up to 20 entries. Remove an old entry to add a new one.", "Puede publicar hasta 20 entradas. Elimine una antigua para agregar otra."], "השמירה לא הצליחה כרגע. נסו שוב בעוד רגע.": ["Saving failed right now. Try again in a moment.", "No se pudo guardar ahora. Inténtelo de nuevo en un momento."], "ההסרה לא הצליחה": ["Removal failed", "No se pudo eliminar"], "טוען את הקיר…": ["Loading the wall…", "Cargando el muro…"], "כל מה שנכתב כאן נשמר כרגע במכשיר הזה בלבד. בהמשך יתווסף קיר משותף. אל תכתבו פרטים מזהים שאינכם רוצים לפרסם.": ["Everything written here is currently saved on this device only. A shared wall will be added later. Do not write identifying details you do not want to publish.", "Todo lo escrito aquí se guarda por ahora solo en este dispositivo. Más adelante se añadirá un muro compartido. No escriba datos identificables que no quiera publicar."], " בנושא הזה": [" on this topic", " sobre este tema"]},L='he';try{L=localStorage.getItem('lang')||'he'}catch(e){}
+var key=L==='en'?0:1;
+function tx(s){var m=D[s.trim()];if(m)return s.replace(s.trim(),m[key]);var r=/^(\d+)(שמחו|התפללו)$/.exec(s.trim());if(r)return r[1]+(r[2]==='שמחו'?(L==='en'?' rejoiced':' se alegraron'):(L==='en'?' prayed':' rezaron'));var q=/^(.*?)( · \d+)$/.exec(s.trim());if(q&&D[q[1]])return D[q[1]][key]+q[2];return s}
+var busy=false;
+function walk(n){if(n.nodeType===3){var v=n.nodeValue;if(v&&/[א-ת]/.test(v)){var w=tx(v);if(w!==v)n.nodeValue=w}}else if(n.nodeType===1){if(n.tagName==='SCRIPT'||n.tagName==='STYLE')return;['placeholder','aria-label'].forEach(function(a){var v=n.getAttribute&&n.getAttribute(a);if(v&&/[א-ת]/.test(v)){var w=tx(v);if(w!==v)n.setAttribute(a,w)}});for(var c=n.firstChild;c;c=c.nextSibling)walk(c)}}
+function run(){if(L==='he'||busy)return;busy=true;try{walk(document.body)}finally{busy=false}}
+function apply(){document.documentElement.lang=L;document.documentElement.dir=L==='he'?'rtl':'ltr';document.title=L==='he'?'קו הישועות':L==='es'?'Línea de Salvaciones':'Line of Salvation'}
+document.addEventListener('DOMContentLoaded',function(){apply();var b=document.createElement('button');b.type='button';b.textContent={he:'EN',en:'ES',es:'עב'}[L];b.style.cssText='position:fixed;top:10px;inset-inline-end:10px;z-index:9;font:700 .8rem Heebo,Arial,sans-serif;background:rgba(0,0,0,.35);color:#E3BC6A;border:1px solid #E3BC6A;border-radius:8px;padding:4px 10px;min-height:32px;cursor:pointer';b.onclick=function(){var n={he:'en',en:'es',es:'he'}[L];try{localStorage.setItem('lang',n)}catch(e){}location.reload()};document.body.appendChild(b);run();new MutationObserver(function(){run()}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label']})});
+})();
+</script>
+<script>
+{
+const CATS=['רפואה','פרנסה','זיווג','ילדים','שלום בית','הצלה מסכנה','אחר'];
+const $=s=>document.querySelector(s);
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let TAB='story',F='all',DOCS={},UID=null,OWNER=false,CANW=null,db=null,RO=false,DONEFOR=null;
+document.querySelectorAll('select[name=cat]').forEach(s=>s.innerHTML=CATS.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join(''));
+function setTab(t){TAB=t;$('#t-story').setAttribute('aria-selected',t==='story');$('#t-req').setAttribute('aria-selected',t==='req');$('#p-story').hidden=t!=='story';$('#p-req').hidden=t!=='req';render()}
+$('#t-story').onclick=()=>setTab('story');$('#t-req').onclick=()=>setTab('req');
+function setStatus(t){$('#status').textContent=t||''}
+function lockForms(why){RO=true;document.querySelectorAll('.wf').forEach(f=>{f.querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=true);f.querySelector('.msg').textContent=why})}
+function myDoc(){return DOCS[UID]||{items:[],joys:{}}}
+async function writeMine(d){if(!db||!UID)throw {code:'not_granted'};await db.doc('wall/'+UID).set(d)}
+function joyCount(key){let n=0;for(const id in DOCS){const j=DOCS[id].joys||{};if(j[key])n++}return n}
+function fmt(ts){try{return new Intl.DateTimeFormat((localStorage.getItem('lang')==='en'?'en-US':localStorage.getItem('lang')==='es'?'es':'he-IL'),{day:'numeric',month:'long',year:'numeric'}).format(new Date(ts))}catch(e){return ''}}
+function all(){const a=[];for(const id in DOCS){(DOCS[id].items||[]).forEach(it=>{if(it&&typeof it==='object')a.push(Object.assign({uid:id},it))})}return a.sort((x,y)=>(y.ts||0)-(x.ts||0))}
+function render(){
+  const kind=TAB==='story'?'story':'request';
+  const items=all().filter(it=>(kind==='story'?it.kind==='story':it.kind==='request'&&!it.done)&&(F==='all'||it.cat===F));
+  $('#filters').innerHTML=['all'].concat(CATS).map(c=>'<button type="button" data-f="'+esc(c)+'" aria-pressed="'+(c===F)+'">'+(c==='all'?'הכול':esc(c))+'</button>').join('');
+  const L=$('#list');
+  if(!items.length){L.innerHTML='<div class="empty">'+(kind==='story'?'עוד אין כאן סיפורי ישועה'+(F==='all'?'':' בנושא הזה')+'. מי שזכה, מוזמן להיות הראשון לפרסם.':'אין כרגע בקשות פתוחות'+(F==='all'?'':' בנושא הזה')+'.')+'</div>';return}
+  L.innerHTML=items.map(it=>{const key=it.uid+':'+it.k,mine=it.uid===UID,joyed=!!(myDoc().joys||{})[key],n=joyCount(key);
+    let h='<article class="item"><div class="top"><span class="who">'+esc(it.name||'אנונימי')+'</span><span class="meta">'+esc(fmt(it.ts))+'</span></div><div style="margin-top:6px"><span class="tag">'+esc(it.cat||'אחר')+'</span>'+(it.kind==='story'&&it.fromReq?'<span class="tag ok">בקשה שנענתה</span>':'')+'</div>';
+    if(it.asked)h+='<div class="q"><b>'+(it.kind==='story'?'מה ביקש':'הבקשה')+'</b>'+esc(it.asked)+'</div>';
+    if(it.kind==='story'&&it.text)h+='<p class="t">'+esc(it.text)+'</p>';
+    h+='<div class="acts">'+(UID?'<button type="button" data-joy="'+esc(key)+'" aria-pressed="'+joyed+'">'+(it.kind==='story'?'שמחתי איתך':'התפללתי · אמן')+(n?' · '+n:'')+'</button>':(n?'<span class="meta">'+n+(it.kind==='story'?' שמחו':' התפללו')+'</span>':''));
+    if(mine&&it.kind==='request'&&!RO)h+='<button type="button" class="came" data-came="'+esc(it.k)+'">הישועה הגיעה</button>';
+    if((mine&&!RO)||OWNER)h+='<button type="button" class="del" data-del="'+esc(key)+'">הסרה</button>';
+    h+='</div>';
+    if(DONEFOR===it.k&&mine)h+='<form class="wf" data-done="'+esc(it.k)+'" style="margin-top:10px"><label>מה קרה? ספר איך הגיעה הישועה<textarea name="text" maxlength="1500" required></textarea></label><button class="btn" type="submit">לפרסם כסיפור ישועה</button><div class="msg" aria-live="polite"></div></form>';
+    return h+'</article>'}).join('');
+}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){F=b.dataset.f;render()}});
+async function save(d,msgEl,ok){try{await writeMine(d);if(msgEl)msgEl.textContent=ok||'';return true}catch(e){const c=e&&e.code;
+  if(c==='invalid_argument'||c==='not_granted'||c==='capability_disabled'||c==='revoked'){lockForms('אין לך הרשאה לכתוב בדף הזה. אפשר לקרוא ולשמוח עם הסיפורים.');}
+  else if(c==='quota_exceeded'){if(msgEl)msgEl.textContent='המקום בדף התמלא. בעל הדף צריך לפנות רשומות ישנות.'}
+  else if(msgEl)msgEl.textContent='השמירה לא הצליחה כרגע. נסו שוב בעוד רגע.';return false}}
+function newItem(kind,fd){return {k:Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind,cat:CATS.indexOf(fd.get('cat'))>=0?fd.get('cat'):'אחר',name:String(fd.get('name')||'').trim().slice(0,40),asked:String(fd.get('asked')||'').trim().slice(0,600),text:String(fd.get('text')||'').trim().slice(0,1500),ts:Date.now(),done:false}}
+function addFrom(form,kind){form.addEventListener('submit',async e=>{e.preventDefault();const m=form.querySelector('.msg');if(!UID){m.textContent='צריך להיות מחובר כדי לפרסם.';return}
+  const d=JSON.parse(JSON.stringify(myDoc()));d.items=d.items||[];d.joys=d.joys||{};if(d.items.length>=20){m.textContent='אפשר לפרסם עד 20 רשומות. הסירו רשומה ישנה כדי להוסיף חדשה.';return}
+  d.items.push(newItem(kind,new FormData(form)));const b=form.querySelector('button[type=submit]');b.disabled=true;
+  if(await save(d,m,kind==='story'?'תודה! הסיפור פורסם.':'הבקשה פורסמה. בעזרת ה׳ תבוא הישועה.'))form.reset();b.disabled=RO})}
+addFrom($('#f-story'),'story');addFrom($('#f-req'),'request');
+$('#list').addEventListener('click',async e=>{
+  const j=e.target.closest('[data-joy]'),c=e.target.closest('[data-came]'),x=e.target.closest('[data-del]');
+  if(j){const d=JSON.parse(JSON.stringify(myDoc()));d.items=d.items||[];d.joys=d.joys||{};const k=j.dataset.joy;if(d.joys[k])delete d.joys[k];else d.joys[k]=1;j.disabled=true;await save(d,null);j.disabled=false;return}
+  if(c){DONEFOR=DONEFOR===c.dataset.came?null:c.dataset.came;render();return}
+  if(x){const [uid,k]=x.dataset.del.split(':');if(x.dataset.sure!=='1'){x.dataset.sure='1';x.textContent='להסיר? לחצו שוב';return}
+    const src=DOCS[uid];if(!src)return;const d=JSON.parse(JSON.stringify(src));d.items=(d.items||[]).filter(i=>i.k!==k);d.joys=d.joys||{};
+    try{await db.doc('wall/'+uid).set(d)}catch(err){x.textContent='ההסרה לא הצליחה'}}
+});
+$('#list').addEventListener('submit',async e=>{const f=e.target.closest('[data-done]');if(!f)return;e.preventDefault();const k=f.dataset.done,m=f.querySelector('.msg');
+  const d=JSON.parse(JSON.stringify(myDoc()));const it=(d.items||[]).find(i=>i.k===k);if(!it)return;
+  it.kind='story';it.fromReq=true;it.done=true;it.text=String(new FormData(f).get('text')||'').trim().slice(0,1500);it.ts=Date.now();
+  if(await save(d,m,'ברוך ה׳! הישועה פורסמה.')){DONEFOR=null;setTab('story')}});
+render();setStatus('טוען את הקיר…');
+(async()=>{
+  const [dbx,user]=await Promise.all([claude.use('db'),claude.use('user')]);db=dbx;
+  if(user){try{UID=await user.id()}catch(e){}try{OWNER=!!(await user.isOwner())}catch(e){}try{CANW=await user.can('data.write')}catch(e){CANW=null}}
+  if(!db){setStatus('אי אפשר לטעון את הקיר בתצוגה הזו. נסו לפתוח את הדף מחדש, מחובר לחשבון.');lockForms('הכתיבה אינה זמינה בתצוגה הזו.');return}
+  if(!UID)lockForms('צריך להיות מחובר כדי לפרסם.');
+  else if(CANW===false&&!OWNER)lockForms('לכתוב כאן יכולים בעל הדף ומי שהוסיף אותו כשותף. אפשר לקרוא ולשמוח עם הסיפורים.');
+  const timer=setTimeout(()=>setStatus('הקיר עוד לא נטען. ייתכן שהחיבור איטי.'),10000);
+  db.collection('wall').onSnapshot(snap=>{const n={};snap.docs.forEach(d=>{if(d.exists){const v=d.data();if(v&&typeof v==='object')n[d.id]={items:Array.isArray(v.items)?v.items:[],joys:v.joys&&typeof v.joys==='object'?v.joys:{}}}});DOCS=n;
+    if(!snap.metadata.fromCache){clearTimeout(timer);setStatus('')}render()},
+    err=>{clearTimeout(timer);setStatus('לא הצלחנו לטעון את הקיר כרגע.')});
+})();
+}
+</script>
+</body>
+</html>

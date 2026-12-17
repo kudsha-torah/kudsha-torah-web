@@ -1,0 +1,262 @@
+<title>המשנה</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@400;500;700&display=swap">
+<style>.wv{font-size:1.12em;line-height:1.95;margin:.3em 0 .8em}.wv b{font-weight:800;color:var(--ink,#1B2A4A)}.wv .we{font-size:.93em;color:#4A4A4A}.wvl{font-size:.75rem;color:var(--gold,#B8860B);font-weight:700;margin:.2em 0 .3em}
+
+:root{
+  --stone:#ECE6DA;--paper:#FFFDF8;--ink:#1F1B16;--muted:#6B6256;--rule:#D9CCB0;
+  --gold:#A67A1E;--tek:#1B4A7A;--tek-ink:#FFFDF8;--wash:#F4EEE1;--ok:#2F6B3B;--ok-bg:#E5F0E3;
+  --f-d:"Frank Ruhl Libre","Times New Roman",serif;--f-u:"Heebo","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --stone:#15130F;--paper:#1F1C17;--ink:#F1EADB;--muted:#B3A894;--rule:#3B352B;
+  --gold:#D4A94A;--tek:#8DB8E6;--tek-ink:#10202F;--wash:#28241D;--ok:#8FCB9B;--ok-bg:#1F3324;
+}}
+:root[data-theme="dark"]{
+  --stone:#15130F;--paper:#1F1C17;--ink:#F1EADB;--muted:#B3A894;--rule:#3B352B;
+  --gold:#D4A94A;--tek:#8DB8E6;--tek-ink:#10202F;--wash:#28241D;--ok:#8FCB9B;--ok-bg:#1F3324;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--stone);color:var(--ink);font-family:var(--f-u);line-height:1.6}
+.app{max-width:860px;margin:0 auto;padding:14px 16px 60px}
+a.home{display:inline-block;font-weight:500;font-size:.85rem;color:var(--tek);text-decoration:none;margin-bottom:8px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:10px}
+header h1{font-family:var(--f-d);font-size:1.5rem;margin:0;color:var(--tek)}
+.pill{min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:20px;background:var(--paper);color:var(--ink);font:500 .9rem var(--f-u);cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--tek);color:var(--tek-ink);border-color:var(--tek)}
+.hero{background:var(--tek);color:var(--tek-ink);border-radius:14px;padding:18px;margin:14px 0;display:flex;gap:14px;align-items:center;border-bottom:5px solid var(--gold)}
+.hero svg{width:76px;height:76px;flex:none}
+.hero b{font-family:var(--f-d);font-size:1.25rem;display:block}
+.hero span{font-size:.88rem;opacity:.9}
+.hero button{margin-top:8px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--gold);background:var(--gold);color:#fff;font:700 .88rem var(--f-u);cursor:pointer}
+.sed{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px}
+.sed .pill{flex:none}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tr{position:relative;text-align:start;background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:12px 12px 12px 12px;cursor:pointer;color:var(--ink);font-family:var(--f-u);min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tr b{font-family:var(--f-d);font-size:1.15rem;display:block}
+.tr small{color:var(--muted);font-size:.76rem}
+.tr svg{width:38px;height:38px;flex:none}
+.note{font-size:.82rem;color:var(--muted);margin:14px 0}
+.back{margin:12px 0 6px}
+h2{font-family:var(--f-d);font-size:1.6rem;margin:6px 0 2px;color:var(--tek)}
+.chs{display:flex;gap:6px;overflow-x:auto;padding:8px 0;position:sticky;top:0;background:var(--stone);z-index:2}
+.chs button{flex:none;min-width:44px;min-height:44px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);color:var(--ink);font:700 1rem var(--f-d);cursor:pointer}
+.chs button[aria-pressed="true"]{background:var(--tek);color:var(--tek-ink);border-color:var(--tek)}
+.chs button.dn{border-color:var(--ok);box-shadow:inset 0 -4px 0 var(--ok)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 10px;font-size:.8rem;color:var(--muted)}
+.mi{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:16px;margin:12px 0;position:relative}
+.mi .n{position:absolute;top:-12px;inset-inline-start:14px;background:var(--gold);color:#fff;font:700 .8rem var(--f-u);border-radius:12px;padding:1px 12px}
+.mi p.t{font-family:var(--f-d);font-size:calc(1.3rem*var(--z,1));line-height:1.9;margin:6px 0 0;text-align:justify}
+.px{margin-top:12px;background:var(--wash);border-inline-start:3px solid var(--tek);border-radius:2px;padding:10px 12px}
+.px b{font:700 .8rem var(--f-u);color:var(--tek)}
+.px p{font-family:var(--f-u);font-size:calc(1rem*var(--z,1));line-height:1.75;margin:4px 0 0}
+.mi details{margin-top:12px;border-top:1px solid var(--rule);padding-top:6px}
+.mi summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:700;color:var(--tek);font-size:.92rem}
+.mi details p{font-family:var(--f-d);font-size:calc(1.05rem*var(--z,1));line-height:1.8;margin:0 0 8px;color:var(--ink)}
+.mi details p b{color:var(--tek)}
+.mi details p.no{font-family:var(--f-u);font-size:.85rem;color:var(--muted)}
+body.plain .nk{display:none}
+.done{text-align:center;margin:22px 0}
+.done button{min-height:48px;padding:0 26px;border-radius:24px;border:2px solid var(--gold);background:var(--gold);color:#fff;font:700 1rem var(--f-u);cursor:pointer}
+.done button[aria-pressed="true"]{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.load{padding:30px;text-align:center;color:var(--muted)}
+.khero{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;color:#FFF8E7;background:linear-gradient(to bottom,rgba(12,22,38,.05),rgba(12,22,38,.30) 45%,rgba(14,32,60,.94)),url(pic/beit.jpg) center/cover}
+.khero h1{font-family:var(--f-d);font-weight:900;line-height:1.15;margin:0;color:#FFF8E7;border:0;padding:0}
+.khero p{line-height:1.5;max-width:46ch}
+.khero .top{position:absolute;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.khero .top a,.khero .top button{display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.orn{display:flex;align-items:center;gap:10px;color:var(--gold)}.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(to var(--od,left),var(--gold),transparent)}.orn::after{--od:right}.orn i{width:9px;height:9px;transform:rotate(45deg);border:1.5px solid var(--gold);display:block}
+
+/* royal kit v2 */
+:root{--tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='none' stroke-width='1'%3E%3Cg stroke='rgba%28120%2C92%2C36%2C.36%29' transform='translate%28.7 .7%29'%3E%3Cpath d='M24 0 48 24 24 48 0 24z'/%3E%3Ccircle cx='24' cy='24' r='3.2'/%3E%3Cpath d='M24 14v-5M24 34v5M14 24H9M34 24h5'/%3E%3Ccircle cx='0' cy='0' r='2.4'/%3E%3Ccircle cx='48' cy='0' r='2.4'/%3E%3Ccircle cx='0' cy='48' r='2.4'/%3E%3Ccircle cx='48' cy='48' r='2.4'/%3E%3C/g%3E%3Cg stroke='rgba%28255%2C255%2C255%2C.75%29' transform='translate%28-.5 -.5%29'%3E%3Cpath d='M24 0 48 24 24 48 0 24z'/%3E%3Ccircle cx='24' cy='24' r='3.2'/%3E%3Cpath d='M24 14v-5M24 34v5M14 24H9M34 24h5'/%3E%3Ccircle cx='0' cy='0' r='2.4'/%3E%3Ccircle cx='48' cy='0' r='2.4'/%3E%3Ccircle cx='0' cy='48' r='2.4'/%3E%3Ccircle cx='48' cy='48' r='2.4'/%3E%3C/g%3E%3C/svg%3E");--b1:#FFFEF9;--b2:#F1E6CB;--edge:#A67A1E;--gold2:#E3C57A;--kshadow:rgba(70,48,10,.20);--frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23A67A1E' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform=''%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23A67A1E'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23A67A1E'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23A67A1E'/%3E%3C/g%3E%3C/svg%3E") top left/56px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23A67A1E' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%2860 0%29 scale%28-1 1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23A67A1E'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23A67A1E'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23A67A1E'/%3E%3C/g%3E%3C/svg%3E") top right/56px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23A67A1E' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%280 60%29 scale%281 -1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23A67A1E'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23A67A1E'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23A67A1E'/%3E%3C/g%3E%3C/svg%3E") bottom left/56px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23A67A1E' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%2860 60%29 scale%28-1 -1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23A67A1E'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23A67A1E'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23A67A1E'/%3E%3C/g%3E%3C/svg%3E") bottom right/56px no-repeat;--pA:rgba(255,253,248,.88);--p1:#2A6AA8;--p2:#12365C;--pink:#FFF8E7}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='none' stroke-width='1'%3E%3Cg stroke='rgba%280%2C0%2C0%2C.45%29' transform='translate%28.7 .7%29'%3E%3Cpath d='M24 0 48 24 24 48 0 24z'/%3E%3Ccircle cx='24' cy='24' r='3.2'/%3E%3Cpath d='M24 14v-5M24 34v5M14 24H9M34 24h5'/%3E%3Ccircle cx='0' cy='0' r='2.4'/%3E%3Ccircle cx='48' cy='0' r='2.4'/%3E%3Ccircle cx='0' cy='48' r='2.4'/%3E%3Ccircle cx='48' cy='48' r='2.4'/%3E%3C/g%3E%3Cg stroke='rgba%28255%2C255%2C255%2C.045%29' transform='translate%28-.5 -.5%29'%3E%3Cpath d='M24 0 48 24 24 48 0 24z'/%3E%3Ccircle cx='24' cy='24' r='3.2'/%3E%3Cpath d='M24 14v-5M24 34v5M14 24H9M34 24h5'/%3E%3Ccircle cx='0' cy='0' r='2.4'/%3E%3Ccircle cx='48' cy='0' r='2.4'/%3E%3Ccircle cx='0' cy='48' r='2.4'/%3E%3Ccircle cx='48' cy='48' r='2.4'/%3E%3C/g%3E%3C/svg%3E");--b1:#2E281F;--b2:#1D1913;--edge:#B8923A;--gold2:#7A6230;--kshadow:rgba(0,0,0,.5);--frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23B8923A' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform=''%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23B8923A'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23B8923A'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23B8923A'/%3E%3C/g%3E%3C/svg%3E") top left/56px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23B8923A' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%2860 0%29 scale%28-1 1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23B8923A'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23B8923A'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23B8923A'/%3E%3C/g%3E%3C/svg%3E") top right/56px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23B8923A' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%280 60%29 scale%281 -1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23B8923A'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23B8923A'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23B8923A'/%3E%3C/g%3E%3C/svg%3E") bottom left/56px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23B8923A' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%2860 60%29 scale%28-1 -1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23B8923A'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23B8923A'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23B8923A'/%3E%3C/g%3E%3C/svg%3E") bottom right/56px no-repeat;--pA:rgba(31,28,23,.9);--p1:#2F6FAE;--p2:#143A63;--pink:#FFF8E7}}
+:root[data-theme="dark"]{--tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='none' stroke-width='1'%3E%3Cg stroke='rgba%280%2C0%2C0%2C.45%29' transform='translate%28.7 .7%29'%3E%3Cpath d='M24 0 48 24 24 48 0 24z'/%3E%3Ccircle cx='24' cy='24' r='3.2'/%3E%3Cpath d='M24 14v-5M24 34v5M14 24H9M34 24h5'/%3E%3Ccircle cx='0' cy='0' r='2.4'/%3E%3Ccircle cx='48' cy='0' r='2.4'/%3E%3Ccircle cx='0' cy='48' r='2.4'/%3E%3Ccircle cx='48' cy='48' r='2.4'/%3E%3C/g%3E%3Cg stroke='rgba%28255%2C255%2C255%2C.045%29' transform='translate%28-.5 -.5%29'%3E%3Cpath d='M24 0 48 24 24 48 0 24z'/%3E%3Ccircle cx='24' cy='24' r='3.2'/%3E%3Cpath d='M24 14v-5M24 34v5M14 24H9M34 24h5'/%3E%3Ccircle cx='0' cy='0' r='2.4'/%3E%3Ccircle cx='48' cy='0' r='2.4'/%3E%3Ccircle cx='0' cy='48' r='2.4'/%3E%3Ccircle cx='48' cy='48' r='2.4'/%3E%3C/g%3E%3C/svg%3E");--b1:#2E281F;--b2:#1D1913;--edge:#B8923A;--gold2:#7A6230;--kshadow:rgba(0,0,0,.5);--frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23B8923A' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform=''%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23B8923A'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23B8923A'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23B8923A'/%3E%3C/g%3E%3C/svg%3E") top left/56px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23B8923A' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%2860 0%29 scale%28-1 1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23B8923A'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23B8923A'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23B8923A'/%3E%3C/g%3E%3C/svg%3E") top right/56px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23B8923A' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%280 60%29 scale%281 -1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23B8923A'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23B8923A'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23B8923A'/%3E%3C/g%3E%3C/svg%3E") bottom left/56px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23B8923A' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%2860 60%29 scale%28-1 -1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23B8923A'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23B8923A'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23B8923A'/%3E%3C/g%3E%3C/svg%3E") bottom right/56px no-repeat;--pA:rgba(31,28,23,.9);--p1:#2F6FAE;--p2:#143A63;--pink:#FFF8E7}
+body{background:var(--stone) var(--tex);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.35),transparent 60%),radial-gradient(ellipse at 50% 100%,var(--kshadow),transparent 70%);opacity:.5;z-index:0}
+.app{position:relative;z-index:1;max-width:min(860px,calc(100% - 16px));margin:10px auto 26px;padding:16px 14px 46px;background:var(--frame),linear-gradient(var(--pA),var(--pA));border:1.5px solid var(--edge);border-radius:20px;box-shadow:inset 0 0 0 4px var(--stone),inset 0 0 0 5px var(--gold2),0 2px 0 rgba(255,255,255,.5) inset,0 14px 40px var(--kshadow)}
+.khero{min-height:270px;align-items:center;text-align:center;padding:74px 22px 30px;border-radius:14px;border:1.5px solid #D9B45C;box-shadow:inset 0 0 0 3px rgba(0,0,0,.35),0 8px 22px var(--kshadow)}
+.khero::after{content:"";position:absolute;inset:8px;border:1px solid rgba(241,213,142,.8);border-radius:9px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23F1D58E' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform=''%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23F1D58E'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23F1D58E'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23F1D58E'/%3E%3C/g%3E%3C/svg%3E") top left/44px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23F1D58E' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%2860 0%29 scale%28-1 1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23F1D58E'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23F1D58E'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23F1D58E'/%3E%3C/g%3E%3C/svg%3E") top right/44px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23F1D58E' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%280 60%29 scale%281 -1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23F1D58E'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23F1D58E'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23F1D58E'/%3E%3C/g%3E%3C/svg%3E") bottom left/44px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23F1D58E' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%2860 60%29 scale%28-1 -1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23F1D58E'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23F1D58E'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23F1D58E'/%3E%3C/g%3E%3C/svg%3E") bottom right/44px no-repeat}
+.khero h1{font-size:clamp(2.2rem,9vw,3rem);letter-spacing:.01em;text-shadow:0 1px 0 rgba(255,255,255,.25),0 2px 2px rgba(0,0,0,.55),0 4px 18px rgba(0,0,0,.6)}
+.khero h1::before{content:"";display:block;width:54px;height:38px;margin:0 auto 6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 34' fill='%23F1D58E'%3E%3Cpath d='M6 28 3 9l10 8L24 3l11 14 10-8-3 19z'/%3E%3Crect x='6' y='29.5' width='36' height='3' rx='1.5'/%3E%3Ccircle cx='3' cy='7' r='2.4'/%3E%3Ccircle cx='45' cy='7' r='2.4'/%3E%3Ccircle cx='24' cy='2.6' r='2.6'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.khero h1::after{content:"";display:block;width:min(220px,70%);height:16px;margin:10px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' fill='none' stroke='%23F1D58E' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M4 8H74M126 8H196'/%3E%3Cpath d='M74 8q6-7 12 0t-12 0M126 8q-6-7-12 0t12 0'/%3E%3Cpath d='M100 2 106 8 100 14 94 8z' fill='%23F1D58E'/%3E%3Ccircle cx='4' cy='8' r='1.6' fill='%23F1D58E'/%3E%3Ccircle cx='196' cy='8' r='1.6' fill='%23F1D58E'/%3E%3C/svg%3E") center/contain no-repeat}
+.khero p{margin:8px auto 0;font-size:1rem;color:#FBF1D8;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.khero .top{top:18px;inset-inline:20px;z-index:2}
+.khero .top a,.khero .top button{min-height:48px;padding:0 18px;border-radius:24px;border:1.5px solid #F1D58E;background:linear-gradient(#FFF6DC,#E9CF8E);color:#3A2A08;font:700 .95rem var(--f-u);box-shadow:inset 0 1px 0 #fff,0 3px 0 #8E6C1C,0 8px 14px rgba(0,0,0,.4);backdrop-filter:none;-webkit-backdrop-filter:none;gap:8px}
+.khero .top a:active,.khero .top button:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #fff,0 1px 0 #8E6C1C}
+.orn{margin:18px 10px 10px}.orn::before,.orn::after{height:2px}.orn i{width:12px;height:12px;border-width:2px;box-shadow:0 0 0 4px var(--pA),0 0 0 5px var(--gold)}
+.pill,.btn,.kbtn,.dbtn{min-height:54px;padding:0 20px;border-radius:16px;border:1.5px solid var(--edge);background:linear-gradient(var(--b1),var(--b2));color:var(--ink);font:700 1rem var(--f-u);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 0 var(--edge),0 8px 16px var(--kshadow);transition:transform .08s,box-shadow .08s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.pill:active,.btn:active,.kbtn:active,.dbtn:active,.tile:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 var(--edge)}
+.pill[aria-pressed="true"],.kbtn.pri,a.go{background:linear-gradient(var(--p1),var(--p2));color:var(--pink);border-color:var(--gold2);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 2px rgba(0,0,0,.18),0 3px 0 var(--edge),0 8px 16px var(--kshadow)}
+a.go{min-height:58px;line-height:1.3;display:flex;align-items:center;justify-content:center;padding:8px 18px;border-radius:16px;border:1.5px solid var(--gold2);font-size:1.02rem;margin:22px 0 6px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:14px 0}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-height:158px;padding:16px 10px 14px;border-radius:18px;border:1.5px solid var(--edge);background:linear-gradient(var(--b1),var(--b2));color:var(--ink);cursor:pointer;text-align:center;font-family:var(--f-u);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 0 0 4px var(--b1),inset 0 0 0 5px var(--gold2),0 4px 0 var(--edge),0 12px 22px var(--kshadow);transition:transform .08s,box-shadow .08s}
+.tile .med{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;flex:none;color:#FFF3D2;background:radial-gradient(circle at 35% 28%,var(--p1),var(--p2));border:2px solid var(--gold2);box-shadow:0 0 0 3px var(--b1),0 0 0 4.5px var(--edge),0 5px 10px var(--kshadow),inset 0 2px 3px rgba(255,255,255,.35)}
+.tile .med svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-family:var(--f-d);font-size:1.12rem;line-height:1.25;font-weight:700}.tile small{font-size:.78rem;color:var(--muted);line-height:1.3}
+.tile[aria-pressed="true"]{background:linear-gradient(var(--p1),var(--p2));color:var(--pink);box-shadow:inset 0 0 0 4px rgba(0,0,0,.15),inset 0 0 0 5px var(--gold2),0 4px 0 var(--edge),0 12px 22px var(--kshadow)}
+.tile[aria-pressed="true"] .med{background:linear-gradient(#FFF6DC,#E9CF8E);color:var(--p2)}.tile[aria-pressed="true"] small{color:inherit;opacity:.85}
+.tile .n{position:absolute;top:8px;inset-inline-start:10px;font:700 .8rem var(--f-d);color:var(--gold)}
+.knav{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.knav .kbtn{flex:1 1 140px}.kbtn.back{width:100%;margin:6px 0 4px}
+.era{text-align:center;border-radius:16px;padding:18px 16px 16px;border:1.5px solid var(--gold2);border-bottom-width:1.5px;background:linear-gradient(135deg,var(--p1),var(--p2));color:var(--pink);box-shadow:inset 0 0 0 4px rgba(0,0,0,.2),inset 0 0 0 5px rgba(241,213,142,.55),0 4px 0 var(--edge),0 12px 22px var(--kshadow)}
+.era b{font-size:1.5rem;text-shadow:0 2px 3px rgba(0,0,0,.45)}.era b::after{content:"";display:block;width:150px;height:12px;margin:6px auto 4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' fill='none' stroke='%23F1D58E' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M4 8H74M126 8H196'/%3E%3Cpath d='M74 8q6-7 12 0t-12 0M126 8q-6-7-12 0t12 0'/%3E%3Cpath d='M100 2 106 8 100 14 94 8z' fill='%23F1D58E'/%3E%3Ccircle cx='4' cy='8' r='1.6' fill='%23F1D58E'/%3E%3Ccircle cx='196' cy='8' r='1.6' fill='%23F1D58E'/%3E%3C/svg%3E") center/contain no-repeat}
+.it,.card{border:1px solid var(--edge);border-radius:14px;background:linear-gradient(var(--b1),var(--paper));box-shadow:inset 0 0 0 3px var(--b1),inset 0 0 0 4px var(--gold2),0 6px 14px var(--kshadow)}
+.it{padding:14px 16px}.card{padding:20px 18px}
+.card h2{text-align:center;font-size:1.4rem}.card h2::after{content:"";display:block;width:150px;height:12px;margin:6px auto 8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' fill='none' stroke='%23A67A1E' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M4 8H74M126 8H196'/%3E%3Cpath d='M74 8q6-7 12 0t-12 0M126 8q-6-7-12 0t12 0'/%3E%3Cpath d='M100 2 106 8 100 14 94 8z' fill='%23A67A1E'/%3E%3Ccircle cx='4' cy='8' r='1.6' fill='%23A67A1E'/%3E%3Ccircle cx='196' cy='8' r='1.6' fill='%23A67A1E'/%3E%3C/svg%3E") center/contain no-repeat}
+.lead{text-align:center;font-size:1rem;max-width:56ch;margin:10px auto}
+@media (prefers-reduced-motion:reduce){.tile,.pill,.btn,.kbtn{transition:none}}
+.hero{border-radius:16px;border:1.5px solid var(--gold2);border-bottom:1.5px solid var(--gold2);background:linear-gradient(135deg,var(--p1),var(--p2));color:var(--pink);box-shadow:inset 0 0 0 4px rgba(0,0,0,.2),inset 0 0 0 5px rgba(241,213,142,.55),0 4px 0 var(--edge),0 12px 22px var(--kshadow);padding:20px 18px}
+.hero b{font-size:1.4rem}.hero button,.done button{min-height:54px;padding:0 24px;border-radius:16px;border:1.5px solid #FBEBC0;background:linear-gradient(#F8E2A6,#D7AA4C);color:#1A1206;font:700 1rem var(--f-u);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 4px 0 #7A5C18,0 10px 18px var(--kshadow);cursor:pointer}
+.done button{min-height:60px;font-size:1.1rem;padding:0 34px}.done button[aria-pressed="true"]{background:var(--ok-bg);color:var(--ok);border-color:var(--ok);box-shadow:inset 0 2px 4px rgba(0,0,0,.15)}
+.hero button:active,.done button:active,.tr:active,.chs button:active{transform:translateY(3px);box-shadow:none}
+.tl{gap:14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.tr{min-height:92px;border-radius:16px;border:1.5px solid var(--edge);background:linear-gradient(var(--b1),var(--b2));padding:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 0 0 4px var(--b1),inset 0 0 0 5px var(--gold2),0 4px 0 var(--edge),0 10px 18px var(--kshadow);transition:transform .08s,box-shadow .08s}
+.tr b{font-size:1.3rem;font-weight:700}.tr small{font-size:.8rem}
+.sed{gap:10px;padding:6px 2px 16px}.chs{gap:8px;padding:10px 2px 12px;background:none;position:static;flex-wrap:wrap;overflow:visible}
+.chs button{min-width:54px;min-height:54px;border-radius:14px;border:1.5px solid var(--edge);background:linear-gradient(var(--b1),var(--b2));font-size:1.15rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 0 var(--edge),0 6px 12px var(--kshadow)}
+.chs button[aria-pressed="true"]{background:linear-gradient(var(--p1),var(--p2));color:var(--pink);border-color:var(--gold2)}
+.mi{border:1px solid var(--edge);border-radius:14px;background:linear-gradient(var(--b1),var(--paper));box-shadow:inset 0 0 0 3px var(--b1),inset 0 0 0 4px var(--gold2),0 6px 14px var(--kshadow);padding:20px 18px;margin:20px 0}
+.mi .n{background:linear-gradient(#F8E2A6,#D7AA4C);color:#1A1206;border:1px solid var(--edge);padding:2px 14px;font-size:.88rem;top:-14px}
+h2{text-align:center;font-size:1.9rem}.back{width:100%}.nav2 .pill{flex:1}
+.px{border-radius:10px;border-inline-start-width:4px;padding:12px 14px}
+/* kd-desktop */@media (min-width:1000px){
+.app{max-width:min(1120px,calc(100% - 24px))}
+.khero{min-height:0;padding-top:84px}
+.app:has(.mi) .khero{padding:70px 22px 16px}
+.app:has(.mi) .khero p{display:none}
+.tl{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mi:has(>details[open]){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:30px;align-items:start;padding:20px 22px}
+.mi:has(>details[open])>*{grid-column:1;min-width:0}
+.mi>details[open]{grid-column:2;grid-row:1/span 6;margin-top:0;border-top:0;border-inline-start:1px solid var(--gold2);padding:0;padding-inline-start:24px}
+}
+</style>
+<div class="app">
+  <div class="khero"><div class="top"><a href="https://kudsha-torah.github.io/kudsha-torah-web/?a=Ds6ZdimvQZassDh65wyACY" target="_top" onclick="try{if(parent!==window){parent.postMessage('kd-home','*');return false}}catch(e){}">⌂ דף הבית</a><button id="lang">EN</button></div><h1 id="ttl">המשנה</h1><p id="sub">שישה סדרי משנה עם פירוש רבי עובדיה מברטנורא</p></div><div class="orn"><i></i></div>
+  <main id="v"><p class="load">טוען…</p></main>
+</div>
+
+<script>/*kd-pack shim v2*/(function(){try{
+var of=window.fetch;if(!of)return;
+var base=new URL('./',document.baseURI),root=base.pathname,IDX=null,BP={};
+/*gzip inflate (pure JS fallback), puff-style*/
+var LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],
+LE=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],
+DB=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],
+DE=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13],
+CO=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+function huff(l,n){var c=new Uint16Array(16),s=new Uint16Array(n),o=new Uint16Array(16),i;
+for(i=0;i<n;i++)c[l[i]]++;c[0]=0;for(i=1;i<15;i++)o[i+1]=o[i]+c[i];
+for(i=0;i<n;i++)if(l[i])s[o[l[i]]++]=i;return{c:c,s:s}}
+function inflate(u8){var p=10,f=u8[3],out=new Uint8Array(1<<21),q=0,bb=0,bc=0,i,fl,fd;
+if(u8[0]!==31||u8[1]!==139)throw new Error('not gzip');
+if(f&4)p+=2+(u8[p]|u8[p+1]<<8);
+if(f&8){while(u8[p++]);}if(f&16){while(u8[p++]);}if(f&2)p+=2;
+function bits(n){while(bc<n){bb|=u8[p++]<<bc;bc+=8}var v=bb&((1<<n)-1);bb>>>=n;bc-=n;return v}
+function dec(h){var code=0,first=0,idx=0,len,cnt;for(len=1;len<16;len++){code|=bits(1);cnt=h.c[len];
+if(code-cnt<first)return h.s[idx+(code-first)];idx+=cnt;first=(first+cnt)<<1;code<<=1}throw new Error('bad code')}
+function grow(n){if(q+n>out.length){var t=new Uint8Array(Math.max(out.length*2,q+n));t.set(out);out=t}}
+function codes(lh,dh){for(;;){var s=dec(lh);if(s<256){grow(1);out[q++]=s}else if(s===256)return;else{
+s-=257;if(s>28)throw new Error('bad len');var len=LB[s]+bits(LE[s]),d=dec(dh);if(d>29)throw new Error('bad dist');
+var dist=DB[d]+bits(DE[d]);if(dist>q)throw new Error('far');grow(len);while(len--){out[q]=out[q-dist];q++}}}}
+for(var last=0;!last;){last=bits(1);var t=bits(2);
+if(t===0){bb=0;bc=0;var n=u8[p]|u8[p+1]<<8;p+=4;grow(n);out.set(u8.subarray(p,p+n),q);q+=n;p+=n}
+else if(t===1){if(!fl){var l=new Uint8Array(288);for(i=0;i<288;i++)l[i]=i<144?8:i<256?9:i<280?7:8;fl=huff(l,288);
+var d5=new Uint8Array(30).fill(5);fd=huff(d5,30)}codes(fl,fd)}
+else if(t===2){var nl=bits(5)+257,nd=bits(5)+1,nc=bits(4)+4,ls=new Uint8Array(320);
+for(i=0;i<nc;i++)ls[CO[i]]=bits(3);var ch=huff(ls.subarray(0,19),19),k=0;ls=new Uint8Array(320);
+while(k<nl+nd){var sy=dec(ch),v,r;if(sy<16)ls[k++]=sy;else{v=0;if(sy===16){v=ls[k-1];r=3+bits(2)}else if(sy===17)r=3+bits(3);else r=11+bits(7);
+while(r--)ls[k++]=v}}
+codes(huff(ls.subarray(0,nl),nl),huff(ls.subarray(nl,nl+nd),nd))}
+else throw new Error('bad block')}
+return out.subarray(0,q)}
+function utf8(b){if(window.TextDecoder)return new TextDecoder('utf-8').decode(b);
+var s='',i=0,c;for(;i<b.length;){c=b[i++];if(c<128)s+=String.fromCharCode(c);else if(c<224)s+=String.fromCharCode((c&31)<<6|b[i++]&63);
+else if(c<240)s+=String.fromCharCode((c&15)<<12|(b[i++]&63)<<6|b[i++]&63);
+else{c=((c&7)<<18|(b[i++]&63)<<12|(b[i++]&63)<<6|b[i++]&63)-65536;s+=String.fromCharCode(55296+(c>>10),56320+(c&1023))}}return s}
+function gjs(ab){return new Promise(function(ok){ok(utf8(inflate(new Uint8Array(ab))))})}
+function gnat(ab){return new Response(new Blob([ab]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
+function gunz(ab){if(window.DecompressionStream&&window.Blob&&window.Response){try{return gnat(ab).catch(function(){return gjs(ab)})}catch(e){}}return gjs(ab)}
+window.__kdgz={native:gnat,js:gjs};
+function rel(u){try{var x=new URL(u,document.baseURI);if(x.origin!==base.origin||x.pathname.indexOf(root)!==0)return null;
+return decodeURIComponent(x.pathname.slice(root.length))}catch(e){return null}}
+function idx(){if(!IDX){IDX=of.call(window,new URL('b/index.json',base).href).then(function(r){if(!r.ok)throw new Error('idx '+r.status);return r.json()}).catch(function(e){IDX=null;throw e})}return IDX}
+function bun(v){var u=typeof v==='number'?new URL('b/'+v+'.wasm',base).href:new URL(v,base).href;
+if(!BP[u]){BP[u]=of.call(window,u).then(function(r){if(!r.ok)throw new Error('bundle '+r.status);return r.arrayBuffer()}).then(gunz).then(function(t){return JSON.parse(t)}).catch(function(e){delete BP[u];throw e})}return BP[u]}
+function mt(p){return /\.json$/i.test(p)?'application/json':/\.html?$/i.test(p)?'text/html':'text/plain'}
+window.fetch=function(input,init){var a=arguments,self=this;
+try{var m=((init&&init.method)||(input&&input.method)||'GET').toUpperCase();
+var u=typeof input==='string'?input:(input&&input.url!==undefined?input.url:String(input));
+var p=m==='GET'?rel(u):null;
+if(p!==null&&p.indexOf('b/')!==0){
+return idx().then(function(ix){if(!Object.prototype.hasOwnProperty.call(ix,p))return of.apply(window,a);
+return bun(ix[p]).then(function(b){return new Response(b[p],{status:200,headers:{'Content-Type':mt(p)}})})},
+function(){return of.apply(window,a)})}}catch(e){}
+return of.apply(window,a)}
+}catch(e){}})();</script>
+<script>
+var XI={},XC={},EN={},WV={};
+var L='he',TOC=null,CACHE={},st={done:{},last:null,z:1,nk:1,open:1},view={n:'home',s:null};
+try{L=localStorage.getItem('lang')||'he'}catch(e){}
+try{var s0=JSON.parse(localStorage.getItem('mish1'));if(s0)for(var k in s0)st[k]=s0[k]}catch(e){}
+function save(){try{localStorage.setItem('mish1',JSON.stringify(st))}catch(e){}}
+var ES={"Bartenura open": "Bartenura abierto", "Chapters": "Capítulos", "Commentary of Bartenura": "Comentario de Bartenura", "Continue: ": "Continuar: ", "I finished this chapter": "Terminé este capítulo", "Larger": "Más grande", "Loading failed. Try again.": "No se pudo cargar. Inténtalo de nuevo.", "Loading…": "Cargando…", "Mishnah ": "Mishná ", "Next chapter →": "Capítulo siguiente →", "Next tractate: ": "Tratado siguiente: ", "No Bartenura commentary on this mishnah in the edition we have.": "No hay comentario de Bartenura sobre esta mishná en la edición que tenemos.", "Plain explanation (in Hebrew)": "Explicación sencilla (en hebreo)", "Six orders of Mishnah with the Bartenura": "Los seis órdenes de la Mishná con Bartenura", "Smaller": "Más pequeño", "The Mishnah": "La Mishná", "The six orders of the Mishnah": "Los seis órdenes de la Mishná", "Tractate ": "Tratado ", "View": "Vista", "Vowels": "Vocales", "ch. ": "cap. ", "chapters": "capítulos", "mishnayot": "mishnayot", "← All tractates": "← Todos los tratados", "← Previous chapter": "← Capítulo anterior", "✓ Chapter learned": "✓ Capítulo aprendido", "The whole Mishnah, 63 tractates and 4,192 mishnayot, with the commentary of Rabbi Ovadiah of Bartenura on each mishnah. Text and commentary are from the editions in the Sefaria library. A plain explanation in modern Hebrew already covers the orders of Zeraim, Moed and Nashim in full, and is being added order by order.": "Toda la Mishná, 63 tratados y 4.192 mishnayot, con el comentario de Rabí Ovadia de Bartenura sobre cada mishná. El texto y el comentario provienen de las ediciones de la biblioteca Sefaria. La explicación sencilla en hebreo actual ya cubre por completo los órdenes Zeraím, Moed y Nashim, y se agrega orden por orden."};
+function T(a,b,c){return L==='he'?a:L==='es'?(c!=null?c:(ES[b]!=null?ES[b]:b)):b}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var SEDE={'זרעים':'Zeraim','מועד':'Moed','נשים':'Nashim','נזיקין':'Nezikin','קדשים':'Kodashim','טהרות':'Tahorot'};
+var HN=['','א','ב','ג','ד','ה','ו','ז','ח','ט','י','יא','יב','יג','יד','טו','טז','יז','יח','יט','כ','כא','כב','כג','כד','כה','כו','כז','כח','כט','ל'];
+function hn(n){return L==='he'?(HN[n]||n):n}
+function ring(p,light){var c=2*Math.PI*17;return '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="'+(light?'rgba(255,255,255,.25)':'var(--rule)')+'" stroke-width="4"/><circle cx="20" cy="20" r="17" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+(c*p/100)+' '+c+'" transform="rotate(-90 20 20)"/><text x="20" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">'+p+'%</text></svg>'}
+function tdone(i){var n=0;TOC[i][3].forEach(function(_,c){if(st.done[i+':'+c])n++});return n}
+function tpct(i){return Math.round(100*tdone(i)/TOC[i][3].length)}
+function allpct(){var a=0,b=0;TOC.forEach(function(t,i){a+=tdone(i);b+=t[3].length});return [a,b,Math.round(100*a/b)]}
+function stripNk(s){return s.replace(/[֑-ׇ]/g,'')}
+function tx(s){return st.nk?s:stripNk(s)}
+function home(){
+  var a=allpct(),seds=['זרעים','מועד','נשים','נזיקין','קדשים','טהרות'];if(!view.s)view.s=(st.last?TOC[st.last[0]][0]:'זרעים');
+  var h='<div class="hero">'+ring(a[2],1)+'<div><b>'+T('שישה סדרי משנה','The six orders of the Mishnah')+'</b><span>'+T('למדת '+a[0]+' מתוך '+a[1]+' פרקים','You have learned '+a[0]+' of '+a[1]+' chapters','Has aprendido '+a[0]+' de '+a[1]+' capítulos')+'</span>';
+  if(st.last){var t=TOC[st.last[0]];h+='<br><button data-go="'+st.last[0]+'" data-c="'+st.last[1]+'">'+T('להמשיך: ','Continue: ')+esc(T(t[1],t[2]))+' '+T('פרק ','ch. ')+hn(st.last[1]+1)+'</button>'}
+  h+='</div></div><div class="sed">'+seds.map(function(s){return '<button class="pill" data-sed="'+s+'" aria-pressed="'+(view.s===s)+'">'+T('סדר '+s,'Seder '+SEDE[s],'Orden '+SEDE[s])+'</button>'}).join('')+'</div><div class="tl">';
+  TOC.forEach(function(t,i){if(t[0]!==view.s)return;var mm=t[3].reduce(function(x,y){return x+y},0);h+='<button class="tr" data-go="'+i+'"><span><b>'+esc(T(t[1],t[2]))+'</b><small>'+t[3].length+' '+T('פרקים','chapters')+' · '+mm+' '+T('משניות','mishnayot')+'</small></span>'+ring(tpct(i))+'</button>'});
+  h+='</div><p class="note">'+T('כל המשנה, 63 מסכתות ו-4,192 משניות, עם פירוש רבנו עובדיה מברטנורא על כל משנה. הנוסח והפירוש מן המהדורות שבספריית ספריא. הסבר פשוט בלשון ימינו, על פי הברטנורא, נוסף בהדרגה: עד עכשיו סדר זרעים, סדר מועד וסדר נשים בשלמותם.','The whole Mishnah, 63 tractates and 4,192 mishnayot, with the commentary of Rabbi Ovadiah of Bartenura on each mishnah. Text and commentary are from the editions in the Sefaria library. A plain explanation in modern Hebrew already covers the orders of Zeraim, Moed and Nashim in full, and is being added order by order.')+'</p>';
+  document.getElementById('v').innerHTML=h;
+}
+function wvOn(){return st.wv!==0}
+function wvLg(){return L==='he'?'he':L==='es'?'es':'en'}
+function wvHas(i,c){var w=WV[i];return !!(w&&w[wvLg()]&&w[wvLg()][c+':0'])}
+function wvh(i,c,k,m){var w=WV[i],g=wvLg(),key=c+':'+k;if(!w||!w[g]||!w[g][key])return '';var s=g==='he'?m[0]:g==='es'?((w.esrc&&w.esrc[key])||''):((EN[i]&&EN[i].t[c]&&EN[i].t[c][k])||'');var he=g==='he';
+  return '<div class="wvl">'+(g==='es'?'Explicación entrelazada · explicación sencilla según los comentaristas. El texto en negrita es una traducción al español del original.':T('ביאור משולב · ביאור פשוט לפי דברי המפרשים','Woven explanation · a plain explanation following the commentators'))+'</div><p class="wv" lang="'+g+'" dir="'+(he?'rtl':'ltr')+'" style="'+(he?'':'direction:ltr;text-align:left')+'">'+w[g][key].map(function(x){return Array.isArray(x)?'<b>'+esc(he?tx(s.slice(x[0],x[1])).trim():s.slice(x[0],x[1]).trim())+'</b>':'<span class="we">'+esc(x)+'</span>'}).join(' ')+'</p>'}
+function load(i,cb){if(CACHE[i])return cb(CACHE[i]);var px=XI[i]?fetch('x/'+i+'.json').then(function(r){return r.json()}).catch(function(){return {}}):Promise.resolve({});var pe=fetch('en/'+i+'.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null});var pw=fetch('w/'+i+'.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null});Promise.all([fetch('d/'+i+'.json').then(function(r){return r.json()}),px,pe,pw]).then(function(a){CACHE[i]=a[0];XC[i]=a[1];EN[i]=a[2];WV[i]=a[3];cb(a[0])}).catch(function(){document.getElementById('v').innerHTML='<p class="load">'+T('הטעינה נכשלה. נסה שוב.','Loading failed. Try again.')+'</p>'})}
+function trac(i,c){
+  var t=TOC[i];c=Math.max(0,Math.min(c||0,t[3].length-1));view={n:'t',i:i,c:c,s:t[0]};st.last=[i,c];save();
+  document.getElementById('v').innerHTML='<p class="load">'+T('טוען…','Loading…')+'</p>';
+  load(i,function(d){
+    if(view.n!=='t'||view.i!==i||view.c!==c)return;
+    var h='<button class="pill back" data-home>'+T('→ כל המסכתות','← All tractates')+'</button><h2>'+T('מסכת ','Tractate ')+esc(T(t[1],t[2]))+'</h2><div class="chs" role="tablist" aria-label="'+T('פרקים','Chapters')+'">';
+    t[3].forEach(function(_,k){h+='<button data-c="'+k+'" data-go="'+i+'" class="'+(st.done[i+':'+k]?'dn':'')+'" aria-pressed="'+(k===c)+'">'+hn(k+1)+'</button>'});
+    h+='</div><div class="tools"><span>'+T('תצוגה','View')+'</span><button class="pill" data-nk aria-pressed="'+!!st.nk+'">'+T('ניקוד','Vowels')+'</button>'+(wvHas(i,c)?'<button class="pill" id="wvB" data-wv data-m="woven" aria-pressed="'+wvOn()+'">'+T('ביאור משולב','Woven explanation','Explicación entrelazada')+'</button>':'')+'<button class="pill" data-op aria-pressed="'+!!st.open+'">'+T('ברטנורא פתוח','Bartenura open')+'</button><button class="pill" data-z="-1" aria-label="'+T('להקטין','Smaller')+'">א-</button><button class="pill" data-z="1" aria-label="'+T('להגדיל','Larger')+'">א+</button></div>';
+    d[c].forEach(function(m,k){
+      var wb=wvOn()?wvh(i,c,k,m):'';h+='<article class="mi" lang="he" dir="rtl"><span class="n">'+T('משנה ','Mishnah ')+hn(k+1)+'</span>'+(wb?wb:'<p class="t">'+esc(tx(m[0]))+'</p>'+(L!=='he'&&EN[i]&&EN[i].t[c]&&EN[i].t[c][k]?'<p class="en" lang="en" dir="ltr" style="direction:ltr;text-align:left;margin:.4em 0 .8em;font-size:.95em;opacity:.9">'+esc(EN[i].t[c][k])+'</p>':'')+(XC[i]&&XC[i][c+':'+k]?'<div class="px"><b>'+T('הסבר פשוט','Plain explanation (in Hebrew)')+'</b><p>'+esc(XC[i][c+':'+k])+'</p></div>':''))+'<details'+(st.open?' open':'')+'><summary>'+T('פירוש רבנו עובדיה מברטנורא','Commentary of Bartenura')+'</summary>';
+      if(m[1].length)m[1].forEach(function(b){h+='<p>'+tx(b)+'</p>'});else h+='<p class="no">'+T('אין פירוש ברטנורא על משנה זו במהדורה שבידינו.','No Bartenura commentary on this mishnah in the edition we have.')+'</p>';
+      h+='</details></article>'});
+    var dn=!!st.done[i+':'+c];
+    h+='<div class="done"><button data-done aria-pressed="'+dn+'">'+(dn?T('✓ למדתי את הפרק','✓ Chapter learned'):T('השלמתי את הפרק','I finished this chapter'))+'</button></div><div class="nav2">'+(c>0?'<button class="pill" data-go="'+i+'" data-c="'+(c-1)+'">'+T('→ הפרק הקודם','← Previous chapter')+'</button>':'<span></span>')+(c<t[3].length-1?'<button class="pill" data-go="'+i+'" data-c="'+(c+1)+'">'+T('הפרק הבא ←','Next chapter →')+'</button>':(i<TOC.length-1?'<button class="pill" data-go="'+(i+1)+'" data-c="0">'+T('המסכת הבאה: ','Next tractate: ')+esc(T(TOC[i+1][1],TOC[i+1][2]))+' ←</button>':''))+'</div>';
+    if(L!=='he'&&EN[i])h+='<p class="note" lang="en" dir="ltr">English: '+esc(EN[i].v)+' ('+esc(EN[i].l)+'), via Sefaria.</p>';document.getElementById('v').innerHTML=h;document.documentElement.style.setProperty('--z',st.z);
+    var cur=document.querySelector('.chs [aria-pressed="true"]');if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:'nearest',inline:'center'});
+  });
+}
+function render(){document.documentElement.lang=L;document.documentElement.dir=L==='he'?'rtl':'ltr';document.getElementById('ttl').textContent=T('המשנה','The Mishnah');document.getElementById('lang').textContent=L==='he'?'EN':L==='en'?'ES':'עב';document.getElementById('sub').textContent=T('שישה סדרי משנה עם פירוש רבי עובדיה מברטנורא','Six orders of Mishnah with the Bartenura');if(!TOC)return;if(view.n==='t')trac(view.i,view.c);else home()}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+  if(b.id==='lang'){L=L==='he'?'en':L==='en'?'es':'he';try{localStorage.setItem('lang',L)}catch(x){}render();return}
+  if('sed' in d){view.s=d.sed;home();return}
+  if('home' in d){view={n:'home',s:view.s};home();window.scrollTo(0,0);return}
+  if('done' in d){var k=view.i+':'+view.c;if(st.done[k])delete st.done[k];else st.done[k]=1;save();var y=window.scrollY;trac(view.i,view.c);setTimeout(function(){window.scrollTo(0,y)},0);return}
+  if('wv' in d){st.wv=wvOn()?0:1;save();trac(view.i,view.c);return}
+  if('nk' in d){st.nk=st.nk?0:1;save();trac(view.i,view.c);return}
+  if('op' in d){st.open=st.open?0:1;save();trac(view.i,view.c);return}
+  if('z' in d){st.z=Math.max(.85,Math.min(1.5,+(st.z+ +d.z*.1).toFixed(2)));save();document.documentElement.style.setProperty('--z',st.z);return}
+  if('go' in d){trac(+d.go,+(d.c||0));window.scrollTo(0,0);return}
+});
+render();
+fetch('x/index.json').then(function(r){return r.json()}).catch(function(){return {}}).then(function(x){XI=x||{};return fetch('toc.json')}).then(function(r){return r.json()}).then(function(t){TOC=t;render()}).catch(function(){document.getElementById('v').innerHTML='<p class="load">הטעינה נכשלה.</p>'});
+</script>

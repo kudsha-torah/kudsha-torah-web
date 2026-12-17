@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>תזונה לפי התורה</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&family=Heebo:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#F5F0E4;--paper:#FFFCF4;--ink:#231C10;--mut:#6B5E45;--acc:#7A5A1A;--acc2:#C9A24A;--edge:#D6C08A;--p1:#4A3510;--p2:#6E5220;--gold:#F3D98E;
+ --f-d:"Frank Ruhl Libre","Times New Roman",serif;--f-u:"Heebo","Segoe UI",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#17140E;--paper:#221D14;--ink:#EEE6D3;--mut:#B9AB8D;--acc:#E3C277;--edge:#5A4826;--p1:#2E220C;--p2:#4A3818}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--f-u)}
+.app{max-width:860px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 70px max(16px,env(safe-area-inset-left))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.top a{color:var(--acc);text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.langs{display:flex;gap:6px}
+.langs button{min-width:48px;min-height:44px;border-radius:10px;border:1.5px solid var(--edge);background:var(--paper);color:var(--ink);font:700 .9rem var(--f-u);cursor:pointer}
+.langs button[aria-pressed=true]{background:linear-gradient(var(--p1),var(--p2));color:var(--gold)}
+.hero{border-radius:18px;border:1.5px solid var(--acc2);background:linear-gradient(135deg,var(--p1),var(--p2));color:#F6EBD0;padding:24px 18px;text-align:center}
+.hero h1{font:900 2.1rem/1.2 var(--f-d);margin:0;color:var(--gold)}
+.hero p{margin:6px 0 0}.hero .pas{font:1.15rem var(--f-d);margin-top:10px}
+.warn{background:var(--paper);border:1.5px dashed var(--acc);border-radius:12px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:16px 0}
+.tabs button{min-height:56px;border-radius:14px;border:1.5px solid var(--edge);background:var(--paper);color:var(--ink);font:700 1rem var(--f-u);cursor:pointer;padding:8px}
+.tabs button[aria-pressed=true]{background:linear-gradient(var(--p1),var(--p2));color:var(--gold)}
+.card{background:var(--paper);border:1px solid var(--edge);border-radius:14px;padding:14px 16px;margin:10px 0}
+.card h3{font:700 1.15rem var(--f-d);margin:0 0 6px;color:var(--acc)}
+.q{font-family:var(--f-d);font-size:1.08rem;border-inline-start:4px solid var(--acc2);padding-inline-start:12px;margin:8px 0}
+.src{color:var(--mut);font-size:.85rem}
+.chk{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:4px;accent-color:var(--acc);flex:none}
+.score{font:700 1.1rem var(--f-u);text-align:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:.98rem}
+td,th{border-bottom:1px solid var(--edge);padding:8px 6px;text-align:start;vertical-align:top}
+th{color:var(--acc);font-weight:700}
+.n{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top"><a id="home" href="https://kudsha-torah.github.io/kudsha-torah-web/?a=682c47d0-0e5b-4413-a3ae-1b6d23251cc1" target="_top" onclick="try{if(parent!==window){parent.postMessage('kd-home','*');return false}}catch(e){}"></a>
+  <div class="langs"><button type="button" data-l="he">עב</button><button type="button" data-l="en">EN</button><button type="button" data-l="es">ES</button></div></div>
+ <div class="hero"><h1 id="h1"></h1><p id="lead"></p><div class="pas" id="pas"></div></div>
+ <div class="warn" id="warn"></div>
+ <div class="tabs" id="tabs"></div>
+ <div id="pane"></div>
+</div>
+<script>
+const U={
+he:{dir:'rtl',home:'⌂ דף הבית',h1:'תזונה לפי התורה',lead:'הנהגות האכילה של הרמב״ם, דברי חז״ל על המאכל, ופיטום הקטורת.',pas:'״וְאָכַלְתָּ וְשָׂבָעְתָּ וּבֵרַכְתָּ״ (דברים ח, י)',
+ warn:'הרמב״ם כתב לפי הרפואה של זמנו. היום שואלים רופא או דיאטן בכל שינוי בתזונה, ובוודאי במחלה. כאן לומדים את הדרך וההנהגה. ביאור פשוט לפי דברי המפרשים, לבדיקה.',
+ tabs:['הנהגות הרמב״ם','בדיקה יומית','חז״ל על המאכל','פיטום הקטורת'],chkT:'סמן מה הצלחת היום. הרשימה מתאפסת כל בוקר.',of:'מתוך',
+ kt:['סממן','כמות','זיהוי מקובל'],ktIntro:'אחד עשר סממני הקטורת, כמו שנשנו בברייתא (כריתות ו ע״א) ונאמרים בכל יום בתפילה. הזיהוי לפי המקובל, ויש בכמה מהם מחלוקת.',ktSeg:'הסגולה',
+ ktSegT:'הזוהר (פרשת ויקהל) מלמד שאמירת פיטום הקטורת בכוונה מבטלת מגפה ודין, כמו שעצר אהרן את המגפה במחתת הקטורת (במדבר יז, יא-יג). לכן נוהגים לאומרה בשחרית ובמנחה.',ktMore:'חומרים נוספים',ktMoreT:'בורית כרשינה תשעה קבין, יין קפריסין שלוש סאין ושלושה קבין, מלח סדומית רובע, ומעלה עשן כל שהוא. רבי נתן הבבלי אומר: אף כיפת הירדן כל שהוא.'},
+en:{dir:'ltr',home:'⌂ Home',h1:'Nutrition by the Torah',lead:'The Rambam\'s eating habits, the Sages on food, and the incense (Pitum HaKetoret).',pas:'“You shall eat and be satisfied, and bless” (Deuteronomy 8:10)',
+ warn:'The Rambam wrote according to the medicine of his time. Today, ask a doctor or dietitian before any change in diet, and certainly in illness. Here we learn the path and the conduct. Plain explanation based on the commentators, for review.',
+ tabs:['The Rambam\'s habits','Daily check','The Sages on food','The incense'],chkT:'Check off what you managed today. The list resets every morning.',of:'of',
+ kt:['Spice','Amount','Common identification'],ktIntro:'The eleven spices of the incense, as taught in the baraita (Keritot 6a) and recited daily in prayer. The identification follows the common view; several are disputed.',ktSeg:'The segulah',
+ ktSegT:'The Zohar (Parashat Vayakhel) teaches that reciting Pitum HaKetoret with intent nullifies plague and judgment, just as Aaron stopped the plague with the incense pan (Numbers 17:11-13). So it is customary to say it at Shacharit and Minchah.',ktMore:'Other materials',ktMoreT:'Karshina lye, nine kav; Cyprus wine, three se\'ah and three kav; Sodom salt, a quarter kav; and a smoke-raising herb, a tiny amount. Rabbi Natan the Babylonian says: also a tiny amount of Jordan amber.'},
+es:{dir:'ltr',home:'⌂ Inicio',h1:'Nutrición según la Torá',lead:'Los hábitos de alimentación del Rambam, los Sabios sobre la comida, y el incienso (Pitum HaKetoret).',pas:'«Comerás, te saciarás y bendecirás» (Deuteronomio 8:10)',
+ warn:'El Rambam escribió según la medicina de su época. Hoy, consulte a un médico o nutricionista antes de cualquier cambio en la dieta, y con más razón en caso de enfermedad. Aquí aprendemos el camino y la conducta. Explicación sencilla según los comentaristas, para revisión.',
+ tabs:['Hábitos del Rambam','Control diario','Los Sabios sobre la comida','El incienso'],chkT:'Marca lo que lograste hoy. La lista se reinicia cada mañana.',of:'de',
+ kt:['Especia','Cantidad','Identificación común'],ktIntro:'Las once especias del incienso, como se enseñan en la baraita (Keritot 6a) y se recitan cada día en la oración. La identificación sigue la opinión común; varias son discutidas.',ktSeg:'La segulá',
+ ktSegT:'El Zóhar (Parashat Vayakhel) enseña que recitar Pitum HaKetoret con intención anula la plaga y el juicio, así como Aharón detuvo la plaga con el incensario (Números 17:11-13). Por eso se acostumbra decirlo en Shajarit y Minjá.',ktMore:'Otros materiales',ktMoreT:'Lejía de karshiná, nueve kav; vino de Chipre, tres seá y tres kav; sal de Sodoma, un cuarto de kav; y una hierba que eleva el humo, una pequeña cantidad. Rabí Natán el Babilonio dice: también una pequeña cantidad de ámbar del Jordán.'}};
+/* Rambam, Hilchot De'ot ch. 4: [title he,en,es],[text he,en,es],source, daily-check he,en,es */
+const R=[
+[['לאכול כשרעבים','Eat when hungry','Comer cuando hay hambre'],['לא יאכל אדם אלא כשהוא רעב, ולא ישתה אלא כשהוא צמא.','A person should eat only when hungry and drink only when thirsty.','La persona debe comer solo cuando tiene hambre y beber solo cuando tiene sed.'],'ד, א',['אכלתי רק כשהייתי רעב','I ate only when I was hungry','Comí solo cuando tenía hambre']],
+[['לא עד השובע','Not until full','No hasta llenarse'],['לא יאכל עד שתתמלא כריסו, אלא יפחות כמו רביע משביעתו.','He should not eat until his stomach is full, but stop at about a quarter less than satiety.','No debe comer hasta llenar el estómago, sino detenerse como un cuarto antes de saciarse.'],'ד, ב',['עצרתי לפני השובע המלא','I stopped before being completely full','Me detuve antes de estar completamente lleno']],
+[['תנועה לפני האכילה','Movement before eating','Movimiento antes de comer'],['לא יאכל עד שילך קודם אכילה עד שיתחיל גופו לחם, או יעשה מלאכה או ייגע בדרך אחרת.','He should not eat before walking or working until his body begins to warm.','No debe comer antes de caminar o trabajar hasta que el cuerpo comience a calentarse.'],'ד, ב',['הלכתי או התאמצתי לפני הארוחה','I walked or exerted myself before the meal','Caminé o me esforcé antes de la comida']],
+[['לאכול בישיבה ובנחת','Eat seated and calmly','Comer sentado y con calma'],['לעולם יאכל אדם כשהוא יושב במקומו, ולא כשהוא מהלך או רוכב, ולא כשהוא יגע.','A person should always eat seated in his place, not while walking or riding, and not while exhausted.','La persona siempre debe comer sentada en su lugar, no caminando ni montando, y no estando agotada.'],'ד, ג',['אכלתי בישיבה, לא בהליכה','I ate seated, not on the move','Comí sentado, no en movimiento']],
+[['לא להתאמץ אחרי האוכל','No exertion after eating','No esforzarse después de comer'],['לא יטייל ולא ייגע אחר אכילתו מיד, אלא ינוח מעט.','He should not walk about or exert himself right after eating, but rest a little.','No debe pasear ni esforzarse justo después de comer, sino descansar un poco.'],'ד, ג',['נחתי מעט אחרי הארוחה','I rested a little after the meal','Descansé un poco después de la comida']],
+[['שינה בזמנה','Sleep in its time','Dormir a su hora'],['היום והלילה עשרים וארבע שעות, די לאדם לישון שליש מהן, והוא שמונה שעות, ויהיו בסוף הלילה.','A day and night are twenty-four hours; it is enough for a person to sleep a third of them, eight hours, at the end of the night.','El día y la noche son veinticuatro horas; basta que la persona duerma un tercio de ellas, ocho horas, al final de la noche.'],'ד, ד',['ישנתי בלילה כשמונה שעות','I slept about eight hours at night','Dormí unas ocho horas por la noche']],
+[['לא לעצור את הגוף','Do not hold back the body','No retener el cuerpo'],['לעולם לא ישהה אדם את עצמו כשהוא צריך לנקביו, אלא יעמוד מיד.','A person should never delay when he needs to relieve himself, but go at once.','La persona nunca debe demorarse cuando necesita hacer sus necesidades, sino ir de inmediato.'],'ד, א',['לא דחיתי את צרכי הגוף','I did not delay the body\'s needs','No demoré las necesidades del cuerpo']],
+[['פירות במידה','Fruit in measure','Fruta con medida'],['לעולם ימנע אדם עצמו מפירות האילנות, ולא ירבה מהן, ואפילו יבשים. אבל רטובים לגמרי לא יאכל מהם (כדרך הרפואה של זמנו).','A person should restrain himself from tree fruits and not eat much of them, even dried (according to the medicine of his time).','La persona debe moderarse con las frutas de los árboles y no comer mucho de ellas, aun secas (según la medicina de su época).'],'ד, יא',['לא הגזמתי בפירות ובמתוקים','I did not overdo fruit and sweets','No me excedí con frutas y dulces']],
+[['תלוי בגיל ובעונה','By age and season','Según la edad y la estación'],['בימות החמה יאכל מאכלים קרים ולא ירבה בתבלין, ובימות הגשמים מאכלים חמים וירבה בתבלין. ודבש ויין רע לקטנים וטוב לזקנים.','In summer eat cool foods with little spice, and in winter warm foods with more spice. Honey and wine are bad for the young and good for the old.','En verano, comidas frescas con poca especia; en invierno, comidas calientes con más especia. La miel y el vino son malos para los jóvenes y buenos para los ancianos.'],'ד, ח; ד, יב',['אכלתי לפי העונה','I ate according to the season','Comí según la estación']],
+[['להתעמל','Exercise','Hacer ejercicio'],['כל זמן שאדם מתעמל ויגע הרבה, ואינו שבע, ומעיו רכין, אין חולי בא עליו וכוחו מתחזק. וכל היושב לבטלה ואינו מתעמל, כל ימיו בכאבים וכוחו תשוש.','As long as a person exercises and exerts himself, does not overeat, and his bowels are soft, illness does not come upon him. But whoever sits idle and does not exercise, all his days are in pain.','Mientras la persona hace ejercicio y se esfuerza, no come en exceso y su digestión es buena, la enfermedad no viene sobre ella. Pero quien se sienta ocioso y no hace ejercicio, todos sus días están con dolores.'],'ד, יד-טו',['עשיתי היום התעמלות','I exercised today','Hice ejercicio hoy']],
+[['המטרה: לעבוד את ה׳','The aim: to serve God','El objetivo: servir a Dios'],['ישים אדם על לבו שיהיה גופו שלם וחזק, כדי שתהיה נפשו ישרה לדעת את ה׳. ואפילו בשעה שהוא ישן, אם ישן לדעת כדי שינוח גופו ויעבוד את ה׳, נמצאת שינה שלו עבודה.','A person should set his heart on keeping his body whole and strong, so that his soul is upright to know God. Even his sleep, if he sleeps so that his body rests in order to serve God, becomes service of God.','La persona debe proponerse que su cuerpo esté sano y fuerte, para que su alma esté recta para conocer a Dios. Incluso su sueño, si duerme para que el cuerpo descanse y así servir a Dios, se convierte en servicio a Dios.'],'ג, ג',['אכלתי היום לשם שמים','I ate today for the sake of Heaven','Comí hoy por el Cielo']],
+[['הערבות של הרמב״ם','The Rambam\'s guarantee','La garantía del Rambam'],['כל מי שינהג בדרכים אלו שהורינו, אני ערב לו שאינו בא לידי חולי כל ימיו עד שיזקין הרבה, ואינו צריך לרופא, ויהיה גופו שלם ועומד על בוריו כל ימיו.','Whoever conducts himself in the ways we taught, I guarantee that he will not fall ill all his days until he grows very old, and he will not need a doctor.','Quien se conduzca por los caminos que enseñamos, le garantizo que no enfermará en todos sus días hasta envejecer mucho, y no necesitará médico.'],'ד, כ',null]];
+const CHZ=[
+[['פת שחרית','Morning bread','El pan de la mañana'],'״שלשה עשר דברים נאמרו בפת שחרית: מצלת מן החמה ומן הצינה, ומן הזיקין ומן המזיקין, ומחכימת פתי...״',['ארוחת בוקר קטנה (פת במלח וכד מים) שומרת את הגוף ומחכימה. ״ועבדתם את ה׳ אלקיכם וברך את לחמך ואת מימיך״.','A small breakfast (bread with salt and a jug of water) protects the body and makes one wise. “You shall serve the Lord your God, and He will bless your bread and your water.”','Un desayuno pequeño (pan con sal y una jarra de agua) protege el cuerpo y da sabiduría. «Servirán al Eterno su Dios, y Él bendecirá tu pan y tu agua».'],['בבא מציעא קז ע״ב','Bava Metzia 107b','Babá Metziá 107b']],
+[['מאכל אסור מטמטם','Forbidden food dulls','La comida prohibida embota'],'״ונטמתם בם: אל תקרי ונטמאתם אלא ונטמטמתם״',['מאכלות אסורות מטמטמים את הלב ומקשים על ההבנה והרגש. הכשרות היא גם תזונה של הנפש.','Forbidden foods dull the heart and make understanding and feeling hard. Kashrut is also nourishment for the soul.','Los alimentos prohibidos embotan el corazón y dificultan el entendimiento y el sentimiento. El kashrut es también alimento para el alma.'],['יומא לט ע״א','Yoma 39a','Yomá 39a']],
+[['שבעת המינים','The seven species','Las siete especies'],'״אֶרֶץ חִטָּה וּשְׂעֹרָה וְגֶפֶן וּתְאֵנָה וְרִמּוֹן, אֶרֶץ זֵית שֶׁמֶן וּדְבָשׁ״',['שבעת המינים שנשתבחה בהם ארץ ישראל. עליהם מברכים ברכה אחרונה מיוחדת, ומקדימים אותם בברכה לפי סדרם בפסוק.','The seven species for which the Land of Israel is praised. They have a special after-blessing, and are given precedence in blessings by their order in the verse.','Las siete especies con las que se alaba la Tierra de Israel. Tienen una bendición final especial, y tienen prioridad en las bendiciones según su orden en el versículo.'],['דברים ח, ח','Deuteronomy 8:8','Deuteronomio 8:8']],
+[['השולחן כמזבח','The table as an altar','La mesa como altar'],'״עכשיו שאין בית המקדש קיים, שולחנו של אדם מכפר עליו״',['השולחן שבבית מכפר כמו המזבח: באכילה בקדושה, בדברי תורה עליו ובהכנסת אורחים ועניים.','The table at home atones like the altar: through eating in holiness, words of Torah over it, and hosting guests and the poor.','La mesa de la casa expía como el altar: comiendo con santidad, con palabras de Torá sobre ella y recibiendo invitados y pobres.'],['ברכות נה ע״א','Berakhot 55a','Berajot 55a']]];
+const KT=[['הַצֳּרִי','70 מנה','שרף עץ הקטף (אפרסמון)','Tzori','70 maneh','Resin of the balsam tree','Tzorí','70 maná','Resina del árbol de bálsamo'],
+['וְהַצִּפֹּרֶן','70 מנה','שנויה במחלוקת: צדפה ריחנית, או ציפורן','Tziporen','70 maneh','Disputed: a fragrant shell, or clove','Tziporen','70 maná','Discutida: una concha aromática, o clavo'],
+['הַחֶלְבְּנָה','70 מנה','שרף הגלבנום, וריחו רע','Chelbenah','70 maneh','Galbanum resin, foul-smelling','Jelbená','70 maná','Resina de gálbano, de olor desagradable'],
+['וְהַלְּבוֹנָה','70 מנה','שרף הלבונה (בוסווליה)','Levonah','70 maneh','Frankincense (Boswellia resin)','Levoná','70 maná','Incienso (resina de Boswellia)'],
+['מֹר','16 מנה','שנוי במחלוקת: מור (שרף), או מושק לדעת הרמב״ם','Mor','16 maneh','Disputed: myrrh resin, or musk per the Rambam','Mor','16 maná','Discutido: mirra, o almizcle según el Rambam'],
+['וּקְצִיעָה','16 מנה','קסיה, קליפה ריחנית','Ketzi\'ah','16 maneh','Cassia, a fragrant bark','Ketziá','16 maná','Casia, una corteza aromática'],
+['שִׁבֹּלֶת נֵרְדְּ','16 מנה','נרד שבולת (שורש ריחני)','Shibolet nerd','16 maneh','Spikenard, a fragrant root','Shibólet nerd','16 maná','Nardo, una raíz aromática'],
+['וְכַרְכֹּם','16 מנה','כרכום (זעפרן)','Karkom','16 maneh','Saffron','Karkom','16 maná','Azafrán'],
+['קֹשְׁטְ','12 מנה','קושט, שורש ריחני','Kosht','12 maneh','Costus, a fragrant root','Kosht','12 maná','Costo, una raíz aromática'],
+['קִלּוּפָה','3 מנה','קליפת עץ ריחנית','Kilufah','3 maneh','An aromatic tree bark','Kilufá','3 maná','Una corteza aromática'],
+['קִנָּמוֹן','9 מנה','קינמון','Kinamon','9 maneh','Cinnamon','Kinamón','9 maná','Canela']];
+const $=s=>document.querySelector(s);
+function ld(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+let L=ld('lang','he');if(!U[L])L='he';let TAB=+ld('nut-tab','0')||0;const I={he:0,en:1,es:2}[L]??0;
+const li=()=>({he:0,en:1,es:2})[L];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function chrome(){const u=U[L];document.documentElement.lang=L;document.documentElement.dir=u.dir;document.title=u.h1;
+ $('#home').textContent=u.home;$('#h1').textContent=u.h1;$('#lead').textContent=u.lead;$('#pas').textContent=u.pas;$('#warn').textContent=u.warn;
+ document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+ $('#tabs').innerHTML=u.tabs.map((t,i)=>`<button type="button" data-tab="${i}" aria-pressed="${i===TAB}">${t}</button>`).join('')}
+const rsrc=s=>(L==='he'?'רמב״ם, הלכות דעות ':L==='es'?'Rambam, Hiljot Deot ':'Rambam, Hilchot De\'ot ')+(L==='he'?s:s.replace(/[א-ת״]+/g,heNum));
+function heNum(t){const v={א:1,ב:2,ג:3,ד:4,ה:5,ו:6,ז:7,ח:8,ט:9,י:10,כ:20};let n=0;for(const c of t.replace('״',''))n+=v[c]||0;return n}
+function pane(){const u=U[L],i=li();let h='';
+ if(TAB===0)h=R.map(r=>`<div class="card"><h3>${r[0][i]}</h3><p class="q"${L==='he'?'':''}>${r[1][i]}</p><p class="src">${rsrc(r[2]).replace(/(\d+), (\d+)/g,'$1:$2')}</p></div>`).join('');
+ else if(TAB===1){let st={};try{st=JSON.parse(ld('nut-chk','{}'))}catch(e){}if(st.d!==today())st={d:today(),c:{}};
+  const items=R.filter(r=>r[3]);const n=items.filter((r,k)=>st.c[k]).length;
+  h=`<div class="card"><p>${u.chkT}</p><div class="score">${n} ${u.of} ${items.length}</div>${items.map((r,k)=>`<label class="chk card" style="margin:8px 0"><input type="checkbox" data-c="${k}"${st.c[k]?' checked':''}><span>${r[3][i]}</span></label>`).join('')}</div>`}
+ else if(TAB===2)h=CHZ.map(c=>`<div class="card"><h3>${c[0][i]}</h3><div class="q" lang="he" dir="rtl">${c[1]}</div><p class="src">${c[3][i]}</p><p>${c[2][i]}</p></div>`).join('');
+ else h=`<div class="card"><p>${u.ktIntro}</p><table><tr>${u.kt.map(x=>`<th>${x}</th>`).join('')}</tr>${KT.map(k=>`<tr><td lang="he" dir="rtl" style="font-family:var(--f-d);font-size:1.1rem">${k[0]}${L==='he'?'':'<br><span class="src">'+k[3+i*3-3]+'</span>'}</td><td class="n">${k[1+i*3]}</td><td>${k[2+i*3]}</td></tr>`).join('')}</table></div>
+  <div class="card"><h3>${u.ktMore}</h3><p>${u.ktMoreT}</p></div><div class="card"><h3>${u.ktSeg}</h3><p>${u.ktSegT}</p></div>`;
+ $('#pane').innerHTML=h}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.l){L=b.dataset.l;sv('lang',L);chrome();pane();return}
+ if(b.dataset.tab){TAB=+b.dataset.tab;sv('nut-tab',TAB);chrome();pane()}});
+document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.c;if(c==null)return;let st={};try{st=JSON.parse(ld('nut-chk','{}'))}catch(x){}if(st.d!==today())st={d:today(),c:{}};st.c[c]=e.target.checked?1:0;sv('nut-chk',JSON.stringify(st));pane()});
+chrome();pane();
+</script>
+</body>
+</html>

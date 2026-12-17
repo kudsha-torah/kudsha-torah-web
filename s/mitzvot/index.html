@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מצוות היום</title>
+<style>
+:root{--n:#0b1a33;--n2:#14305A;--n3:#1d3d6e;--g:#E3BC6A;--g2:#D2A244;--c:#FBEBC0;--t:#f1eadb;--m:rgba(241,234,219,.62);--ok:#7fd4a8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:radial-gradient(120% 80% at 50% 0,#163663 0,#0b1a33 55%,#07111f 100%) fixed;color:var(--t);font:400 16px/1.5 Heebo,Arial,sans-serif;min-height:100%}
+body{padding:14px 14px calc(30px + env(safe-area-inset-bottom,0px));max-width:720px;margin:0 auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1{font:900 1.55rem Heebo,Arial,sans-serif;color:var(--c);letter-spacing:.01em}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:4px 2px 14px}
+.top small{display:block;color:var(--m);font-size:.9rem}
+.lng{border:1px solid rgba(227,188,106,.5);border-radius:99px;padding:5px 12px;font-size:.85rem;color:var(--c)}
+/* hero */
+.hero{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:stretch;background:linear-gradient(160deg,rgba(29,61,110,.75),rgba(11,26,51,.85));border:1px solid rgba(227,188,106,.35);border-radius:22px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}
+.tube{position:relative;height:250px;border-radius:46px;background:#081325;border:2px solid rgba(227,188,106,.55);padding:7px;display:flex;flex-direction:column-reverse;gap:4px;box-shadow:inset 0 0 18px rgba(0,0,0,.6),0 0 22px rgba(227,188,106,.12)}
+.seg{flex:1;border-radius:9px;background:rgba(241,234,219,.07);transition:background .5s,box-shadow .5s,transform .5s}
+.seg.on{background:linear-gradient(90deg,#f6d98d,#E3BC6A 55%,#b8862f);box-shadow:0 0 10px rgba(246,217,141,.75)}
+.seg.on.top1{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 18px rgba(255,230,160,1);transform:scaleX(1.04)}}
+.tube .cap{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--n);border:1px solid var(--g2);border-radius:99px;padding:1px 8px;font:800 .72rem Heebo;color:var(--g);white-space:nowrap}
+.hr{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.pct{font:900 3.4rem/1 Heebo;color:var(--c);text-shadow:0 0 22px rgba(227,188,106,.45)}
+.pct small{font-size:1.2rem;color:var(--g)}
+.cnt{color:var(--m);margin-top:2px}
+.msg{font:700 1.05rem/1.45 Heebo;color:var(--c);margin:10px 0}
+.msg small{display:block;font-weight:400;color:var(--m);font-size:.85rem;margin-top:3px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:rgba(227,188,106,.12);border:1px solid rgba(227,188,106,.35);border-radius:12px;padding:6px 10px;font-size:.85rem}
+.chip b{color:var(--g);font-size:1.05rem}
+/* week */
+.card{margin-top:14px;background:rgba(14,32,60,.72);border:1px solid rgba(227,188,106,.22);border-radius:18px;padding:14px}
+.card h2{font:800 1.05rem Heebo;color:var(--c);margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline}
+.card h2 small{font:400 .82rem Heebo;color:var(--m)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:132px}
+.wd{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.wb{width:100%;max-width:34px;height:100px;border-radius:12px;background:rgba(241,234,219,.07);position:relative;overflow:hidden}
+.wb i{position:absolute;inset:auto 0 0 0;border-radius:12px;background:linear-gradient(0deg,#b8862f,#E3BC6A 60%,#fbe3a6);box-shadow:0 0 12px rgba(227,188,106,.55);transition:height .9s cubic-bezier(.2,.9,.2,1)}
+.wd span{font:700 .8rem Heebo;color:var(--m)}
+.wd.today span{color:var(--g)}.wd.today .wb{outline:2px solid rgba(227,188,106,.7);outline-offset:2px}
+/* groups */
+.grp{margin-top:16px}
+.grp h3{font:800 .95rem Heebo;color:var(--g);letter-spacing:.03em;margin:0 4px 8px;display:flex;gap:8px;align-items:center}
+.grp h3 .gb{flex:1;height:6px;border-radius:9px;background:rgba(241,234,219,.08);overflow:hidden}
+.grp h3 .gb i{display:block;height:100%;background:linear-gradient(90deg,#E3BC6A,#f6d98d);border-radius:9px;transition:width .6s}
+.it{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:rgba(20,48,90,.55);border:1px solid rgba(241,234,219,.08);border-radius:16px;padding:10px 12px;margin-bottom:8px;transition:background .3s,border-color .3s}
+.it.done{background:linear-gradient(90deg,rgba(227,188,106,.16),rgba(20,48,90,.55));border-color:rgba(227,188,106,.45)}
+.ck{width:44px;height:44px;border-radius:14px;border:2px solid rgba(227,188,106,.6);display:grid;place-items:center;transition:transform .2s,background .3s}
+.ck svg{width:24px;height:24px;stroke:var(--n);stroke-width:3;fill:none;opacity:0;transition:opacity .2s}
+.it.done .ck{background:linear-gradient(160deg,#f6d98d,#D2A244);border-color:transparent;box-shadow:0 0 14px rgba(227,188,106,.6)}
+.it.done .ck svg{opacity:1}
+.ck:active{transform:scale(.9)}
+.nm b{display:block;font-weight:700;font-size:1rem;color:var(--t)}
+.nm span{display:block;color:var(--m);font-size:.84rem;line-height:1.35}
+.vb{width:10px;height:40px;border-radius:9px;background:rgba(241,234,219,.08);position:relative;overflow:hidden;align-self:center}
+.vb i{position:absolute;inset:auto 0 0 0;background:linear-gradient(0deg,#b8862f,#f6d98d);border-radius:9px}
+.inf{grid-column:2/4;font-size:.86rem;color:var(--t);background:rgba(8,19,37,.6);border-radius:12px;padding:9px 11px;display:none;line-height:1.55}
+.it.open .inf{display:block}
+.inf .src{display:block;color:var(--g);font-size:.8rem;margin-top:5px}
+.inf .w{display:block;color:#f3c9a8;margin-top:5px}
+.nm .opt{display:inline-block;font:700 .7rem Heebo;color:var(--n);background:var(--m);border-radius:6px;padding:1px 6px;margin-inline-start:6px;vertical-align:2px}
+/* profile */
+.pf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.pf button{border:1px solid rgba(227,188,106,.45);border-radius:99px;padding:7px 14px;font-size:.9rem;color:var(--c)}
+.pf button[aria-pressed=true]{background:var(--g2);color:var(--n);font-weight:700}
+.note{color:var(--m);font-size:.8rem;margin-top:14px;line-height:1.55}
+.burst{position:fixed;pointer-events:none;width:10px;height:10px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g);animation:fly 1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(30px);opacity:0;background:var(--n2);border:1px solid var(--g2);color:var(--c);border-radius:14px;padding:10px 16px;font-weight:700;transition:.35s;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.toast.on{transform:translateX(-50%);opacity:1}
+@media (max-width:380px){.hero{grid-template-columns:76px 1fr}.tube{height:220px}.pct{font-size:2.8rem}}
+.hero{grid-template-columns:1fr}
+.lay{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:stretch;margin-top:8px}
+.lay .tube{height:auto;min-height:320px;border-radius:0;border:0;box-shadow:none;padding:14px 0 6px;gap:0;background:radial-gradient(ellipse at 50% 0,rgba(246,217,141,.42),transparent 62%)}
+.lay .tube::before,.lay .tube::after{content:"";position:absolute;top:8px;bottom:0;width:6px;border-radius:4px;background:linear-gradient(#f6d98d,#8a6414);box-shadow:0 0 8px rgba(227,188,106,.5)}
+.lay .tube::before{left:14px}.lay .tube::after{right:14px}
+.lay .seg{flex:1;min-height:26px;border-radius:0;background:none;box-shadow:none;position:relative}
+.lay .seg.on{background:none;box-shadow:none}
+.lay .seg::before{content:"";position:absolute;left:14px;right:14px;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:rgba(241,234,219,.2)}
+.lay .seg.on::before{background:linear-gradient(90deg,#f6d98d,#E3BC6A,#b8862f);box-shadow:0 0 10px rgba(246,217,141,.85)}
+.lay .tube .cap{top:-6px}
+.lay #groups{min-width:0}
+html.emb body{padding:6px 4px 8px;background:none}html.emb,html.emb body{background:transparent}
+html.emb .top,html.emb .card,html.emb .note,html.emb .hero .chips,html.emb .msg small,html.emb .vb{display:none!important}
+html.emb .hero{padding:10px 12px;border-radius:16px}html.emb .pct{font-size:2.2rem}html.emb .msg{margin:4px 0 0;font-size:.95rem}
+html.emb .lay{margin-top:8px}
+html.emb .grp{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}html.emb .grp h3{grid-column:1/-1;margin:0 2px 0}
+html.emb .it{grid-template-columns:auto 1fr;gap:8px;padding:6px 8px;margin:0;border-radius:12px}
+html.emb .ck{width:32px;height:32px;border-radius:10px}html.emb .ck svg{width:18px;height:18px}
+html.emb .nm b{font-size:.86rem;line-height:1.25}html.emb .nm span{display:none}html.emb .inf{grid-column:1/-1}
+@media (min-width:900px){html.emb body{max-width:none;padding:8px 10px 10px}html.emb .grp{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}html.emb .it:hover{border-color:#E3BC6A}html.emb .lay .tube{min-height:0}html.emb .lay .seg{min-height:8px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div><h1 id="ttl">מצוות היום</h1><small id="dt"></small></div><button class="lng" id="lng" type="button">English</button></div>
+<section class="hero" aria-live="polite">
+  <div class="tube" id="tube" role="img"><span class="cap" id="cap"></span></div>
+  <div class="hr">
+    <div><div class="pct" id="pct">0<small>%</small></div><div class="cnt" id="cnt"></div></div>
+    <div class="msg" id="msg"></div>
+    <div class="chips"><div class="chip"><b id="stk">0</b> <span id="stkL"></span></div><div class="chip"><b id="tot">0</b> <span id="totL"></span></div></div>
+  </div>
+</section>
+<section class="card"><h2><span id="wkT"></span><small id="wkS"></small></h2><div class="week" id="week"></div></section>
+<div id="groups"></div>
+<section class="card"><h2><span id="pfT"></span></h2><div id="pfQ" style="color:var(--m);font-size:.88rem"></div><div class="pf" id="pf"></div><div class="pf" id="pf2"></div>
+<p class="note" id="note"></p></section>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+'use strict';
+/* ---------- storage: shared with the home page (same origin) ---------- */
+function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var L='he';try{L=localStorage.getItem('lang')||'he'}catch(e){}
+var HOME=ld('home:p',{seen:{},days:[]});var ME=HOME.me||{};
+var M=ld('mitzvot:p',{d:{},il:false});if(!M.d)M.d={};
+function T(h,e,s){return L==='en'?e:(L==='es'?(s||ESD[e]||e):h)}
+var ESD={"Modeh Ani and washing hands": "Modé Aní y lavado de manos", "Thank Hashem on waking, and wash the hands three times, alternating.": "Dar gracias a Hashem al despertar y lavarse las manos tres veces, alternando.", "Morning blessings": "Bendiciones de la mañana", "The blessings for Hashem's daily kindness.": "Las bendiciones por la bondad diaria de Hashem.", "Blessings over the Torah": "Bendiciones de la Torá", "Said before the day's Torah study. Women say them too.": "Se dicen antes del estudio de Torá del día. Las mujeres también las dicen.", "Tzitzit": "Tzitzit", "Wear a four-cornered garment with tzitzit.": "Vestir una prenda de cuatro esquinas con tzitzit.", "Tefillin": "Tefilín", "Put on the arm and head tefillin. Not on Shabbat or Yom Tov; on Chol HaMoed follow your custom.": "Colocarse los tefilín del brazo y de la cabeza. No en Shabat ni en Yom Tov; en Jol HaMoed, según la costumbre.", "The morning Shema": "El Shemá de la mañana", "Say the Shema in its time; it includes remembering the Exodus.": "Decir el Shemá en su tiempo; incluye recordar la salida de Egipto.", "Shema Yisrael – at least the first verse": "Shemá Israel: al menos el primer versículo", "Women are exempt from time-bound mitzvot; it is right to accept the yoke of Heaven with the first verse (Mishnah Berurah 70:2).": "Las mujeres están exentas de las mitzvot sujetas a un tiempo; es correcto aceptar el yugo del Reino de los Cielos con el primer versículo (Mishná Berurá 70:2).", "Accept the yoke of Heaven in the morning.": "Aceptar el yugo del Reino de los Cielos por la mañana.", "Shacharit": "Shajarit", "Morning prayer, with a minyan if possible.": "Oración de la mañana, con minián si es posible.", "Prayer (at least once a day)": "Oración (al menos una vez al día)", "Most poskim: a woman prays at least once a day, Shacharit or Mincha (Mishnah Berurah 106:4).": "Según la mayoría de los poskim, la mujer reza al menos una vez al día, Shajarit o Minjá (Mishná Berurá 106:4).", "Shacharit or Mincha, with intent, in a quiet place.": "Shajarit o Minjá, con intención y en un lugar tranquilo.", "Tzedakah": "Tzedaká", "Give something to tzedakah, even a little. Good to give before praying.": "Dar algo de tzedaká, aunque sea poco. Es bueno darla antes de rezar.", "Set time for Torah": "Fijar un tiempo para la Torá", "A fixed time for Torah study, day and night.": "Un tiempo fijo para estudiar Torá, de día y de noche.", "Learning the halachot I need": "Estudiar las halajot que necesito", "A woman learns the halachot that apply to her, and mussar and emunah (Rema YD 246:6).": "La mujer estudia las halajot que le corresponden, además de musar y emuná (Rema YD 246:6).", "A few minutes of halacha, mussar or emunah.": "Unos minutos de halajá, musar o emuná.", "Blessings before and after food": "Bendiciones antes y después de comer", "Bless before and after eating and drinking.": "Bendecir antes y después de comer y beber.", "Washing before bread": "Lavado de manos antes del pan", "Wash the hands before eating bread.": "Lavarse las manos antes de comer pan.", "Birkat HaMazon": "Birkat HaMazón", "Bless after a meal with bread.": "Bendecir después de una comida con pan.", "An act of kindness": "Un acto de bondad", "Do a kindness for someone: help, visit, cheer up.": "Hacer un favor a alguien: ayudar, visitar, alegrar.", "Honouring parents": "Honrar a los padres", "Honour your parents: a call, a hand, a kind word.": "Honrar a los padres: una llamada, una ayuda, una palabra amable.", "Guarding my speech": "Cuidar mi forma de hablar", "A day without lashon hara or gossip.": "Un día sin lashón hará ni chismes.", "The six constant mitzvot": "Las seis mitzvot constantes", "Emunah, no other power, His oneness, love of Hashem, awe of Hashem, and not straying after heart and eyes. Think of them for a moment.": "Emuná, que no hay otro poder, Su unicidad, el amor a Hashem, el temor a Hashem y no desviarse tras el corazón y los ojos. Pensar en ellas un momento.", "Mincha": "Minjá", "The afternoon prayer.": "La oración de la tarde.", "For women: according to custom.": "Para las mujeres: según la costumbre.", "The afternoon prayer, by custom.": "La oración de la tarde, según la costumbre.", "Maariv and the evening Shema": "Maariv y el Shemá de la noche", "The evening prayer and the night Shema.": "La oración de la noche y el Shemá nocturno.", "Shema before sleep": "Shemá antes de dormir", "Before sleep: Shema Yisrael and the Hamapil blessing.": "Antes de dormir: Shemá Israel y la bendición de Hamapil.", "A short self-review": "Un breve examen personal", "A good custom: review the day and choose one thing for tomorrow.": "Una buena costumbre: repasar el día y elegir una cosa para mañana.", "Lighting Shabbat candles": "Encendido de las velas de Shabat", "Light before sunset, at candle-lighting time.": "Encender antes de la puesta del sol, a la hora del encendido de las velas.", "Candles (if no woman is home)": "Velas (si no hay una mujer en casa)", "The mitzvah rests on the woman; the man prepares and helps, and lights if no woman is home.": "La mitzvá recae sobre la mujer; el hombre prepara y ayuda, y enciende si no hay una mujer en casa.", "Help prepare; light only if no woman is home.": "Ayudar a preparar; encender solo si no hay una mujer en casa.", "Shnayim Mikra": "Shnayim Mikrá", "Finish the parasha twice and once with Targum, before Shabbat.": "Terminar la parashá dos veces y una vez con Targum, antes de Shabat.", "Kiddush": "Kidush", "Kiddush over wine, at night and in the day.": "Kidush sobre el vino, de noche y de día.", "The Shabbat meals": "Las comidas de Shabat", "Meals with two loaves; on Shabbat, three meals.": "Comidas con dos panes; en Shabat, tres comidas.", "Delighting in Shabbat": "Deleitarse en Shabat", "Keep Shabbat and delight in it: rest, learning, family time.": "Guardar el Shabat y deleitarse en él: descanso, estudio, tiempo en familia.", "Asher Yatzar": "Asher Yatzar", "Bless after using the bathroom.": "Bendecir después de usar el baño.", "One hundred blessings": "Cien bendiciones", "Aim to say one hundred blessings a day.": "Procurar decir cien bendiciones al día.", "Love your neighbor": "Amar al prójimo", "Love every Jew and treat each with respect.": "Amar a cada judío y tratarlo con respeto.", "Walking in His ways": "Andar en Sus caminos", "Imitate His ways: merciful, gracious, and balanced.": "Imitar Sus caminos: compasivo, benévolo y equilibrado.", "Hospitality": "Hospitalidad", "Host or help a guest, gladly.": "Recibir o ayudar a un invitado, con alegría.", "Visiting the sick": "Visitar a los enfermos", "Visit or call someone sick, and pray for them.": "Visitar o llamar a un enfermo y rezar por él.", "Teaching children Torah": "Enseñar Torá a los niños", "Teach children Torah and mitzvot as fits their age.": "Enseñar a los niños Torá y mitzvot según su edad.", "Honest dealing": "Trato honesto", "Be honest in business and work: no deceit or theft.": "Ser honesto en los negocios y en el trabajo: sin engaño ni robo.", "Morning": "Mañana", "During the day": "Durante el día", "Evening": "Noche", "Before Shabbat": "Antes de Shabat", "Shabbat and Yom Tov": "Shabat y Yom Tov", "Today's Mitzvot": "Mitzvot de hoy", " · Shabbat / Yom Tov": " · Shabat / Yom Tov", "TODAY": "HOY", "Today's progress ": "Progreso de hoy ", "days in a row": "días seguidos", "mitzvot marked": "mitzvot marcadas", "My week": "Mi semana", "How full each day was": "Cuánto se completó cada día", "Mark": "Marcar", "optional": "opcional", "Last 7 days": "Últimos 7 días", "Source: ": "Fuente: ", "My settings": "Mis ajustes", "Choose to get the list that fits you:": "Elija para recibir la lista que le corresponde:", "A man": "Un hombre", "A woman": "Una mujer", "I am in Israel (one day of Yom Tov)": "Estoy en Israel (un día de Yom Tov)", "The man / woman choice is shared with the whole app. Your marks stay on this device only. The list covers mitzvot anyone can do today; for any halachic question, ask a rabbi.": "La elección hombre / mujer se comparte con toda la aplicación. Sus marcas se guardan solo en este dispositivo. La lista incluye mitzvot que cualquiera puede cumplir hoy; ante cualquier duda halájica, consulte a un rabino.", "A day full of mitzvot!": "¡Un día lleno de mitzvot!", "Every mitzvah is a whole world. Begin with Modeh Ani.": "Cada mitzvá es un mundo entero. Comience con Modé Aní.", "A good start! Each mitzvah draws the next.": "¡Buen comienzo! Cada mitzvá atrae a la siguiente.", "Keep going! The day is filling with light.": "¡Siga adelante! El día se llena de luz.", "Almost full! A little more and the day is complete.": "¡Casi completo! Un poco más y el día queda completo.", "A day full of mitzvot! Fortunate are you.": "¡Un día lleno de mitzvot! Dichoso usted.", "\"One mitzvah brings another\" (Avot 4:2)": "«Una mitzvá lleva a otra» (Avot 4:2)", "\"A mitzvah is a lamp and Torah is light\" (Proverbs 6:23)": "«La mitzvá es una lámpara y la Torá es luz» (Proverbios 6:23)", "\"According to the effort is the reward\" (Avot 5:23)": "«Según el esfuerzo es la recompensa» (Avot 5:23)", "\"Fortunate are those whole in their way\" (Psalms 119:1)": "«Dichosos los íntegros en su camino» (Salmos 119:1)", "Beautiful!": "¡Hermoso!", "Fortunate are you!": "¡Dichoso usted!", "Another mitzvah!": "¡Otra mitzvá!", "Well done!": "¡Bien hecho!"};
+
+/* Spanish source references: es falls back to a rule-based transliteration of the English reference */
+var SRCES=[[/\bOC\b/g,'OJ'],[/\bCM\b/g,'JM'],[/Numbers/g,'Números'],[/Exodus/g,'Éxodo'],[/Joshua/g,'Josué'],[/Isaiah/g,'Isaías'],[/Chafetz Chaim/g,'Jafetz Jaím'],[/Biur Halacha/g,'Biur Halajá'],[/Mesillat Yesharim/g,'Mesilat Yesharim'],[/Menachot/g,'Menajot'],[/Mishnah Berurah/g,'Mishná Berurá'],[/for rabbi review/g,'para revisión del rabino']];
+function SRC(e){return SRCES.reduce(function(a,r){return a.replace(r[0],r[1])},e)}
+function dk(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+/* ---------- calendar ---------- */
+function hparts(d){try{var f=new Intl.DateTimeFormat('en-u-ca-hebrew',{day:'numeric',month:'long'}).formatToParts(d),o={};f.forEach(function(p){o[p.type]=p.value});return{day:+o.day,month:o.month}}catch(e){return{day:0,month:''}}}
+function yomTov(d){var h=hparts(d),m=h.month,x=h.day,il=!!M.il;
+ if(m==='Tishri')return x===1||x===2||x===10||x===15||x===22||(!il&&(x===16||x===23));
+ if(m==='Nisan')return x===15||x===21||(!il&&(x===16||x===22));
+ if(m==='Sivan')return x===6||(!il&&x===7);return false}
+function kind(d){var w=d.getDay();if(w===6||yomTov(d))return 'rest';if(w===5)return 'fri';return 'week'}
+/* ---------- the mitzvot ----------
+ who: b both | m men | f women only. fw: shown to women as optional (o) or with a different name (n). days: week|fri|rest|all (rest = Shabbat / Yom Tov) */
+var X=[
+ ['modeh','am','b','all','מודה אני ונטילת ידיים','Modeh Ani and washing hands','מודים כשמתעוררים, ונוטלים ידיים שלוש פעמים לסירוגין.','Thank Hashem on waking, and wash the hands three times, alternating.','שו״ע או״ח א; ד, א','SA OC 1; 4:1'],
+ ['bsh','am','b','all','ברכות השחר','Morning blessings','הברכות על חסדי ה׳ בכל בוקר.','The blessings for Hashem\'s daily kindness.','שו״ע או״ח מו','SA OC 46'],
+ ['btor','am','b','all','ברכות התורה','Blessings over the Torah','מברכים לפני לימוד התורה של היום. גם נשים מברכות.','Said before the day\'s Torah study. Women say them too.','שו״ע או״ח מז, יד','SA OC 47:14'],
+ ['tzitzit','am','m','all','ציצית','Tzitzit','ללבוש בגד ארבע כנפות עם ציצית.','Wear a four-cornered garment with tzitzit.','במדבר טו, לח; שו״ע או״ח ח','Numbers 15:38; SA OC 8'],
+ ['tefillin','am','m','notrest','תפילין','Tefillin','מניחים תפילין של יד ושל ראש. לא בשבת וביום טוב. בחול המועד לפי המנהג.','Put on the arm and head tefillin. Not on Shabbat or Yom Tov; on Chol HaMoed follow your custom.','דברים ו, ח; שו״ע או״ח כה; לא','Deut. 6:8; SA OC 25; 31'],
+ ['shema','am','m','all','קריאת שמע של שחרית','The morning Shema','קוראים שמע בזמנה, ובה זוכרים את יציאת מצרים.','Say the Shema in its time; it includes remembering the Exodus.','דברים ו, ז; שו״ע או״ח נח','Deut. 6:7; SA OC 58',{f:['o','שמע ישראל – לפחות הפסוק הראשון','Shema Yisrael – at least the first verse','נשים פטורות ממצוות עשה שהזמן גרמא, ונכון שיקבלו עול מלכות שמים בפסוק הראשון (משנה ברורה ע, ב).','Women are exempt from time-bound mitzvot; it is right to accept the yoke of Heaven with the first verse (Mishnah Berurah 70:2).','לקבל עול מלכות שמים בבוקר.','Accept the yoke of Heaven in the morning.']}],
+ ['shach','am','m','all','תפילת שחרית','Shacharit','תפילה בבוקר, ואם אפשר במניין.','Morning prayer, with a minyan if possible.','שו״ע או״ח פט','SA OC 89',{f:['n','תפילה (לפחות פעם ביום)','Prayer (at least once a day)','לפי רוב הפוסקים אישה מתפללת לפחות תפילה אחת ביום, שחרית או מנחה (משנה ברורה קו, ד). אפשר לסמן אחרי כל תפילה.','Most poskim: a woman prays at least once a day, Shacharit or Mincha (Mishnah Berurah 106:4).','שחרית או מנחה, בכוונה ובמקום שקט.','Shacharit or Mincha, with intent, in a quiet place.']}],
+ ['tz','dy','b','notrest','צדקה','Tzedakah','לתת משהו לצדקה, ואפילו מעט. טוב לתת לפני התפילה.','Give something to tzedakah, even a little. Good to give before praying.','שו״ע יו״ד רמז; או״ח צב, י','SA YD 247; OC 92:10'],
+ ['torah','dy','m','all','קביעת עתים לתורה','Set time for Torah','זמן קבוע ללימוד תורה, ביום ובלילה.','A fixed time for Torah study, day and night.','יהושע א, ח; שו״ע יו״ד רמו, א','Joshua 1:8; SA YD 246:1',{f:['n','לימוד ההלכות שלי','Learning the halachot I need','אישה לומדת את ההלכות הנוגעות לה, ומוסר ואמונה (רמ״א יו״ד רמו, ו).','A woman learns the halachot that apply to her, and mussar and emunah (Rema YD 246:6).','כמה דקות של לימוד הלכה, מוסר או אמונה.','A few minutes of halacha, mussar or emunah.']}],
+ ['brach','dy','b','all','ברכה לפני האוכל ואחריו','Blessings before and after food','מברכים לפני כל אכילה ושתייה, ואחריהן.','Bless before and after eating and drinking.','שו״ע או״ח רב–רח','SA OC 202–208'],
+ ['netila','dy','b','all','נטילת ידיים לסעודה','Washing before bread','נוטלים ידיים לפני אכילת לחם.','Wash the hands before eating bread.','שו״ע או״ח קנח','SA OC 158'],
+ ['bhm','dy','b','all','ברכת המזון','Birkat HaMazon','מברכים אחרי סעודה עם לחם.','Bless after a meal with bread.','דברים ח, י; שו״ע או״ח קפו, א','Deut. 8:10; SA OC 186:1'],
+ ['chesed','dy','b','all','גמילות חסדים','An act of kindness','לעשות טובה לאדם אחר: לעזור, לבקר, לשמח.','Do a kindness for someone: help, visit, cheer up.','ויקרא יט, יח; רמב״ם אבל יד, א','Lev. 19:18; Rambam Avel 14:1'],
+ ['kibud','dy','b','all','כבוד אב ואם','Honouring parents','לכבד את ההורים: שיחה, עזרה, מילה טובה.','Honour your parents: a call, a hand, a kind word.','שמות כ, יב; שו״ע יו״ד רמ','Exodus 20:12; SA YD 240'],
+ ['lashon','dy','b','all','שמירת הלשון','Guarding my speech','יום בלי לשון הרע ובלי רכילות.','A day without lashon hara or gossip.','ויקרא יט, טז; חפץ חיים','Lev. 19:16; Chafetz Chaim'],
+ ['six','dy','b','all','שש המצוות התמידיות','The six constant mitzvot','אמונה, אין עוד מלבדו, ייחוד, אהבת ה׳, יראת ה׳, ולא לתור אחרי הלב והעיניים. לחשוב עליהן לרגע.','Emunah, no other power, His oneness, love of Hashem, awe of Hashem, and not straying after heart and eyes. Think of them for a moment.','ביאור הלכה סימן א','Biur Halacha 1'],
+ ['mincha','ev','m','all','תפילת מנחה','Mincha','תפילה אחר הצהריים.','The afternoon prayer.','שו״ע או״ח רלג','SA OC 233',{f:['o','מנחה','Mincha','לנשים: לפי המנהג.','For women: according to custom.','תפילה אחר הצהריים, לפי המנהג.','The afternoon prayer, by custom.']}],
+ ['maariv','ev','m','all','ערבית וקריאת שמע','Maariv and the evening Shema','תפילת ערבית וקריאת שמע של לילה.','The evening prayer and the night Shema.','שו״ע או״ח רלה; רלז','SA OC 235; 237'],
+ ['hamita','ev','b','all','קריאת שמע שעל המיטה','Shema before sleep','לפני השינה: שמע ישראל וברכת המפיל.','Before sleep: Shema Yisrael and the Hamapil blessing.','שו״ע או״ח רלט','SA OC 239'],
+ ['heshbon','ev','b','all','חשבון נפש קצר','A short self-review','מנהג טוב: לסכם את היום ולהחליט על דבר אחד למחר.','A good custom: review the day and choose one thing for tomorrow.','מסילת ישרים פרק ג','Mesillat Yesharim 3',{o:1}],
+ ['nerot','fr','f','fri','הדלקת נרות שבת','Lighting Shabbat candles','מדליקים לפני השקיעה, בזמן הדלקת הנרות.','Light before sunset, at candle-lighting time.','שו״ע או״ח רסג','SA OC 263',{m:['o','הדלקת נרות (אם אין אישה בבית)','Candles (if no woman is home)','המצווה מוטלת על האישה; האיש מכין ועוזר, ומדליק אם אין אישה בבית.','The mitzvah rests on the woman; the man prepares and helps, and lights if no woman is home.','לעזור בהכנה, ולהדליק רק אם אין אישה בבית.','Help prepare; light only if no woman is home.']}],
+ ['shnayim','fr','m','fri','שניים מקרא ואחד תרגום','Shnayim Mikra','לסיים את הפרשה פעמיים ותרגום אחד, עד השבת.','Finish the parasha twice and once with Targum, before Shabbat.','שו״ע או״ח רפה','SA OC 285'],
+ ['kiddush','sh','b','rest','קידוש','Kiddush','מקדשים על היין בלילה ובבוקר.','Kiddush over wine, at night and in the day.','שמות כ, ח; שו״ע או״ח רעא','Exodus 20:8; SA OC 271'],
+ ['seudot','sh','b','rest','סעודות שבת ויום טוב','The Shabbat meals','סעודות עם לחם משנה, ובשבת שלוש סעודות.','Meals with two loaves; on Shabbat, three meals.','שו״ע או״ח רעד; רצא','SA OC 274; 291'],
+ ['oneg','sh','b','rest','עונג ושמירת שבת','Delighting in Shabbat','לשמור את השבת ולענג אותה: מנוחה, לימוד, זמן עם המשפחה.','Keep Shabbat and delight in it: rest, learning, family time.','ישעיהו נח, יג','Isaiah 58:13'],
+ ['asher','am','b','all','אשר יצר','Asher Yatzar','מברכים אחרי עשיית צרכים.','Bless after using the bathroom.','שו״ע או״ח ו, א · לבדיקת הרב','SA OC 6:1 · for rabbi review'],
+ ['meah','dy','b','all','מאה ברכות','One hundred blessings','להשתדל לברך מאה ברכות ביום.','Aim to say one hundred blessings a day.','מנחות מג ע״ב; שו״ע או״ח מו, ג · לבדיקת הרב','Menachot 43b; SA OC 46:3 · for rabbi review'],
+ ['ahava','dy','b','all','ואהבת לרעך כמוך','Love your neighbor','לאהוב כל יהודי ולהתייחס אליו יפה.','Love every Jew and treat each with respect.','ויקרא יט, יח; רמב״ם דעות ו, ג · לבדיקת הרב','Lev. 19:18; Rambam Deot 6:3 · for rabbi review'],
+ ['halich','dy','b','all','והלכת בדרכיו','Walking in His ways','להידמות למידות ה׳: רחום וחנון, ולהתנהג במידה הבינונית.','Imitate His ways: merciful, gracious, and balanced.','דברים כח, ט; רמב״ם דעות א, ה–ו · לבדיקת הרב','Deut. 28:9; Rambam Deot 1:5-6 · for rabbi review'],
+ ['hach','dy','b','all','הכנסת אורחים','Hospitality','לארח אדם או לעזור לאורח, בשמחה.','Host or help a guest, gladly.','רמב״ם אבל יד, א–ב · לבדיקת הרב','Rambam Avel 14:1-2 · for rabbi review'],
+ ['bikur','dy','b','all','ביקור חולים','Visiting the sick','לבקר או להתקשר לחולה, ולהתפלל עליו.','Visit or call someone sick, and pray for them.','שו״ע יו״ד שלה, א · לבדיקת הרב','SA YD 335:1 · for rabbi review'],
+ ['banim','dy','b','all','ללמד את הבנים תורה','Teaching children Torah','ללמד את הילדים תורה ומצוות לפי גילם.','Teach children Torah and mitzvot as fits their age.','דברים ו, ז; שו״ע יו״ד רמה, א · לבדיקת הרב','Deut. 6:7; SA YD 245:1 · for rabbi review'],
+ ['ona','dy','b','all','לעשות עסקים ביושר','Honest dealing','לנהוג ביושר במסחר ובעבודה: בלי הונאה ובלי גזל.','Be honest in business and work: no deceit or theft.','ויקרא יט, יא; שו״ע חו״מ רכז · לבדיקת הרב','Lev. 19:11; SA CM 227 · for rabbi review']
+];
+var GR=[['am','בבוקר','Morning'],['dy','במשך היום','During the day'],['ev','בערב','Evening'],['fr','לקראת שבת','Before Shabbat'],['sh','שבת ויום טוב','Shabbat and Yom Tov']];
+var CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+function g(){return ME.g==='f'?'f':(ME.g==='m'?'m':'')}
+function list(d){var k=kind(d),sex=g()||'m',out=[];
+ X.forEach(function(x){var ex=x[10]||{},who=x[2],days=x[3],v={id:x[0],grp:x[1],he:x[4],en:x[5],hh:x[6],he2:x[7],sh:x[8],se:x[9],opt:!!ex.o,w:''};
+  if(days==='notrest'&&k==='rest')return;if(days==='fri'&&k!=='fri')return;if(days==='rest'&&k!=='rest')return;
+  var alt=ex[sex];
+  if(who!=='b'&&who!==sex){if(!alt)return}
+  if(alt){if(alt[0]==='o')v.opt=true;v.he=alt[1];v.en=alt[2];v.w=T(alt[3],alt[4]);if(alt[5]){v.hh=alt[5];v.he2=alt[6]}}
+  out.push(v)});return out}
+/* ---------- state ---------- */
+if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('emb');
+(function(){var lay=document.createElement('div');lay.className='lay';var g=document.getElementById('groups');g.parentNode.insertBefore(lay,g);lay.appendChild(document.getElementById('tube'));lay.appendChild(g)})();
+var TODAY=new Date(),TK=dk(TODAY);
+function doneOn(key){return M.d[key]||[]}
+function pctOn(d){var l=list(d).filter(function(v){return !v.opt}),dn=doneOn(dk(d));if(!l.length)return 0;return Math.round(100*l.filter(function(v){return dn.indexOf(v.id)>=0}).length/l.length)}
+function streak(){var n=0,d=new Date();for(var i=0;i<400;i++){if((M.d[dk(d)]||[]).length)n++;else if(i>0)break;d.setDate(d.getDate()-1)}return n}
+function total(){var n=0;for(var k in M.d)n+=M.d[k].length;return n}
+function save(){sv('mitzvot:p',M);
+ try{var H=ld('home:p',{seen:{},days:[]});if(!H.log)H.log={};var lg=H.log.mitzvot||(H.log.mitzvot=[]);if(lg.indexOf(TK)<0){lg.push(TK);if(lg.length>40)lg.shift()}
+  if(!H.days)H.days=[];if(H.days.indexOf(TK)<0)H.days.push(TK);H.seen=H.seen||{};H.seen.mitzvot=(H.seen.mitzvot||0)+1;sv('home:p',H)}catch(e){}}
+/* ---------- render ---------- */
+var MSG=[[0,'כל מצווה היא עולם שלם. מתחילים במודה אני.','Every mitzvah is a whole world. Begin with Modeh Ani.','״מצווה גוררת מצווה״ (אבות ד, ב)','"One mitzvah brings another" (Avot 4:2)'],
+ [1,'התחלה טובה! כל מצווה מושכת את הבאה.','A good start! Each mitzvah draws the next.','״מצווה גוררת מצווה״ (אבות ד, ב)','"One mitzvah brings another" (Avot 4:2)'],
+ [35,'ממשיכים! היום מתמלא באור.','Keep going! The day is filling with light.','״נר מצווה ותורה אור״ (משלי ו, כג)','"A mitzvah is a lamp and Torah is light" (Proverbs 6:23)'],
+ [70,'כמעט מלא! עוד קצת והיום שלם.','Almost full! A little more and the day is complete.','״לפום צערא אגרא״ (אבות ה, כג)','"According to the effort is the reward" (Avot 5:23)'],
+ [100,'יום מלא במצוות! אשריך.','A day full of mitzvot! Fortunate are you.','״אשרי תמימי דרך״ (תהלים קיט, א)','"Fortunate are those whole in their way" (Psalms 119:1)']];
+function hebDate(d){try{return new Intl.DateTimeFormat((L==='he'?'he':(L==='es'?'es':'en'))+'-u-ca-hebrew',{weekday:'long',day:'numeric',month:'long'}).format(d)}catch(e){return ''}}
+function render(prev){
+ document.documentElement.lang=L;document.documentElement.dir=L==='he'?'rtl':'ltr';
+ document.getElementById('ttl').textContent=T('מצוות היום','Today\'s Mitzvot');
+ document.getElementById('dt').textContent=hebDate(TODAY)+(kind(TODAY)==='rest'?T(' · שבת / יום טוב',' · Shabbat / Yom Tov'):'');
+ document.getElementById('lng').textContent=L==='he'?'English':(L==='en'?'Español':'עברית');
+ var l=list(TODAY),dn=doneOn(TK),req=l.filter(function(v){return !v.opt}),nd=req.filter(function(v){return dn.indexOf(v.id)>=0}).length,p=req.length?Math.round(100*nd/req.length):0;
+ /* tube: 20 segments */
+ var tb=document.getElementById('tube'),on=nd,NN=Math.max(req.length,1),h='<span class="cap">'+T('היום','TODAY')+'</span>';
+ for(var i=0;i<NN;i++)h+='<div class="seg'+(i<on?' on':'')+(i===on-1&&p<100?' top1':'')+'"></div>';
+ tb.innerHTML=h;tb.setAttribute('aria-label',T('התקדמות היום ','Today\'s progress ')+p+'%');
+ try{localStorage.setItem('mitzvot:today',JSON.stringify({k:TK,p:p,nd:nd,req:req.length}))}catch(e){}
+ document.getElementById('pct').innerHTML=p+'<small>%</small>';
+ document.getElementById('cnt').textContent=T(nd+' מתוך '+req.length+' מצוות',nd+' of '+req.length+' mitzvot',nd+' de '+req.length+' mitzvot');
+ var m=MSG[0];MSG.forEach(function(x){if(p>=x[0]&&(nd>0||x[0]===0))m=x});
+ document.getElementById('msg').innerHTML=T(m[1],m[2])+'<small>'+T(m[3],m[4])+'</small>';
+ document.getElementById('stk').textContent=streak();document.getElementById('stkL').textContent=T('ימים ברצף','days in a row');
+ document.getElementById('tot').textContent=total();document.getElementById('totL').textContent=T('מצוות שסימנת','mitzvot marked');
+ /* week */
+ document.getElementById('wkT').textContent=T('השבוע שלי','My week');document.getElementById('wkS').textContent=T('כמה מהמצוות של כל יום','How full each day was');
+ var wk='',sun=new Date(TODAY);sun.setDate(TODAY.getDate()-TODAY.getDay());var DN=L==='he'?['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳']:(L==='es'?['D','L','M','X','J','V','S']:['S','M','T','W','T','F','S']);
+ for(var j=0;j<7;j++){var d=new Date(sun);d.setDate(sun.getDate()+j);var pp=d>TODAY&&dk(d)!==TK?0:pctOn(d);wk+='<div class="wd'+(dk(d)===TK?' today':'')+'"><div class="wb"><i style="height:'+pp+'%"></i></div><span>'+DN[j]+'</span></div>'}
+ document.getElementById('week').innerHTML=wk;
+ /* groups */
+ var out='';GR.forEach(function(gr){var it=l.filter(function(v){return v.grp===gr[0]});if(!it.length)return;
+  var r=it.filter(function(v){return !v.opt}),rd=r.filter(function(v){return dn.indexOf(v.id)>=0}).length,gp=r.length?Math.round(100*rd/r.length):(it.some(function(v){return dn.indexOf(v.id)>=0})?100:0);
+  out+='<section class="grp"><h3>'+T(gr[1],gr[2])+'<span class="gb"><i style="width:'+gp+'%"></i></span></h3>';
+  it.forEach(function(v){var d0=dn.indexOf(v.id)>=0,c=0;for(var q=0;q<7;q++){var dd=new Date(TODAY);dd.setDate(TODAY.getDate()-q);if((M.d[dk(dd)]||[]).indexOf(v.id)>=0)c++}
+   out+='<div class="it'+(d0?' done':'')+'" data-id="'+v.id+'"><button class="ck" type="button" aria-pressed="'+d0+'" aria-label="'+T('סמן','Mark')+'">'+CHECK+'</button><div class="nm" data-inf><b>'+T(v.he,v.en)+(v.opt?'<span class="opt">'+T('רשות','optional')+'</span>':'')+'</b><span>'+T(v.hh,v.he2)+'</span></div><div class="vb" title="'+T('ב־7 הימים האחרונים','Last 7 days')+'"><i style="height:'+Math.round(100*c/7)+'%"></i></div><div class="inf">'+(v.w?'<span class="w">'+v.w+'</span>':'')+'<span class="src">'+T('מקור: ','Source: ')+T(v.sh,v.se,SRC(v.se))+'</span></div></div>'});
+  out+='</section>'});
+ document.getElementById('groups').innerHTML=out;
+ /* profile */
+ document.getElementById('pfT').textContent=T('ההגדרות שלי','My settings');
+ document.getElementById('pfQ').textContent=g()?'':T('בחרו כדי לקבל את רשימת המצוות המתאימה לכם:','Choose to get the list that fits you:');
+ document.getElementById('pf').innerHTML=[['m','איש','A man'],['f','אישה','A woman']].map(function(o){return '<button type="button" data-g="'+o[0]+'" aria-pressed="'+(g()===o[0])+'">'+T(o[1],o[2])+'</button>'}).join('');
+ document.getElementById('pf2').innerHTML='<button type="button" data-il aria-pressed="'+(!!M.il)+'">'+T('אני בארץ ישראל (יום טוב אחד)','I am in Israel (one day of Yom Tov)')+'</button>';
+ document.getElementById('note').textContent=T('הבחירה ״איש / אישה״ משותפת לכל האפליקציה. הסימונים נשמרים במכשיר הזה בלבד. הרשימה כוללת מצוות שכל אחד יכול לקיים היום; בכל שאלה הלכתית יש לשאול רב.','The man / woman choice is shared with the whole app. Your marks stay on this device only. The list covers mitzvot anyone can do today; for any halachic question, ask a rabbi.');
+ if(prev!==undefined&&p===100&&prev<100)celebrate();
+ try{parent.postMessage({kdh:document.documentElement.scrollHeight},'*')}catch(e){}
+}
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},1900)}
+function burst(x,y,n){for(var i=0;i<(n||12);i++){var b=document.createElement('div');b.className='burst';var a=Math.random()*6.28,r=40+Math.random()*90;b.style.left=x+'px';b.style.top=y+'px';b.style.setProperty('--x',Math.cos(a)*r+'px');b.style.setProperty('--y',Math.sin(a)*r+'px');document.body.appendChild(b);setTimeout(function(bb){return function(){bb.remove()}}(b),1000)}}
+function celebrate(){var t=document.getElementById('tube').getBoundingClientRect();burst(t.left+t.width/2,t.top+20,30);toast(T('יום מלא במצוות!','A day full of mitzvot!'))}
+var PRAISE=[['יפה מאוד!','Beautiful!'],['אשריך!','Fortunate are you!'],['עוד מצווה!','Another mitzvah!'],['כל הכבוד!','Well done!']];
+document.addEventListener('click',function(e){
+ var b=e.target.closest('.ck');
+ if(b){var it=b.closest('.it'),id=it.dataset.id,a=M.d[TK]||(M.d[TK]=[]),ix=a.indexOf(id),before=pctOn(TODAY);
+  if(ix>=0)a.splice(ix,1);else{a.push(id);var r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);var pz=PRAISE[Math.floor(Math.random()*PRAISE.length)];toast(T(pz[0],pz[1]))}
+  save();render(before);return}
+ if(e.target.closest('[data-inf]')){e.target.closest('.it').classList.toggle('open');return}
+ var gg=e.target.closest('[data-g]');if(gg){ME.g=gg.dataset.g;try{var H=ld('home:p',{seen:{},days:[]});H.me=H.me||{};H.me.g=ME.g;sv('home:p',H)}catch(x){}render();return}
+ if(e.target.closest('[data-il]')){M.il=!M.il;sv('mitzvot:p',M);render();return}
+ if(e.target.closest('#lng')){L=L==='he'?'en':(L==='en'?'es':'he');try{localStorage.setItem('lang',L)}catch(x){}render();return}
+});
+window.addEventListener('storage',function(e){if(e.key==='home:p'){HOME=ld('home:p',HOME);ME=HOME.me||{};render()}if(e.key==='lang'){try{L=localStorage.getItem('lang')||'he'}catch(x){}render()}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){var n=new Date();if(dk(n)!==TK){TODAY=n;TK=dk(n)}render()}});
+render();
+})();
+</script>
+</body>
+</html>

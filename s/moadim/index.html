@@ -1,0 +1,3588 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מועדים · הלכות החגים</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Noto+Rashi+Hebrew:wght@400;600&family=Heebo:wght@400;500;700&display=swap">
+<style>
+/* Layout: a printed siddur page. A techelet ark-arch crowns the prayer title, each passage sits on paper inside a double gold rule, and the explanations open beneath like the commentary of a sefer, sources set in Rashi script. */
+:root{
+  --stone:#ECE6DA;      /* Jerusalem-stone ground */
+  --paper:#FFFDF8;      /* page */
+  --ink:#1F1B16;        /* print black */
+  --muted:#6B6256;
+  --rule:#D9CCB0;
+  --gold:#A67A1E;       /* gilt edge */
+  --techelet:#1B4A7A;   /* tzitzit blue */
+  --techelet-ink:#FFFDF8;
+  --accent:#1B4A7A;     /* link and label text */
+  --wash:#F4EEE1;
+  --ok:#2F6B3B; --ok-bg:#E5F0E3; --ask:#8A4B0F; --ask-bg:#FBEBD6;
+  --f-display:"Frank Ruhl Libre","Times New Roman",serif;
+  --f-prayer:"Frank Ruhl Libre","Times New Roman",serif;
+  --f-rashi:"Noto Rashi Hebrew","Frank Ruhl Libre",serif;
+  --f-ui:"Heebo","Segoe UI",Arial,sans-serif;
+  --prayer-size:1.7rem;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --stone:#0D1522; --paper:#141E2E; --ink:#EDE6D6; --muted:#A9A08F; --rule:#3A4458;
+  --gold:#D9AE55; --techelet:#24578C; --techelet-ink:#F3ECDD; --accent:#D9AE55; --wash:#1A2638;
+  --ok:#9CCF9F; --ok-bg:#1C2E22; --ask:#F0B46B; --ask-bg:#33240F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --stone:#0D1522; --paper:#141E2E; --ink:#EDE6D6; --muted:#A9A08F; --rule:#3A4458;
+  --gold:#D9AE55; --techelet:#24578C; --techelet-ink:#F3ECDD; --accent:#D9AE55; --wash:#1A2638;
+  --ok:#9CCF9F; --ok-bg:#1C2E22; --ask:#F0B46B; --ask-bg:#33240F; color-scheme:dark}
+body{background:var(--stone);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.65}
+.app{max-width:560px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--stone);padding-block:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule)}
+.brand{font-family:var(--f-display);font-weight:900;font-size:1.25rem;color:var(--accent);display:flex;align-items:center;gap:8px}
+.brand svg{width:20px;height:20px;flex:none}
+.controls{display:flex;gap:6px;flex-wrap:wrap}
+button,select{font:inherit;color:var(--ink)}
+.pill{border:1px solid var(--rule);background:var(--paper);border-radius:8px;padding:3px 10px;font-size:.88rem;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--techelet);border-color:var(--techelet);color:var(--techelet-ink)}
+.pill:focus-visible,.chip:focus-visible,.seg-head:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ark arch */
+.ark{position:relative;margin-top:20px;background:var(--techelet);color:var(--techelet-ink);border-radius:999px 999px 0 0/180px 180px 0 0;padding:44px 24px 22px;text-align:center;overflow:hidden}
+.ark::before{content:"";position:absolute;inset:8px 8px 0;border:1.5px solid var(--gold);border-bottom:0;border-radius:999px 999px 0 0/172px 172px 0 0;pointer-events:none}
+.ark .crumbs{font-size:.8rem;letter-spacing:.12em;color:var(--gold);font-weight:500}
+.ark h1{font-family:var(--f-display);font-weight:900;font-size:2.6rem;line-height:1.1;margin:6px 0 8px;text-wrap:balance}
+.ark .lead{margin:0 auto;max-width:34ch;font-size:.95rem;opacity:.9}
+.sill{height:10px;background:var(--gold);border-radius:0 0 4px 4px;margin-bottom:18px}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.82rem;color:var(--muted);margin-bottom:16px}
+.status{display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:1px 8px;font-size:.76rem;font-weight:700}
+.status.ok{background:var(--ok-bg);color:var(--ok)}
+.status.ask{background:var(--ask-bg);color:var(--ask)}
+
+.segs{display:flex;flex-direction:column;gap:16px}
+.seg{background:var(--paper);padding:6px;border-radius:4px;box-shadow:0 1px 0 var(--rule)}
+.frame{border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-5px;border-radius:2px}
+.seg-head{display:block;width:100%;text-align:start;background:none;border:0;padding:18px 18px 12px;cursor:pointer}
+.seg-label{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:.95rem;color:var(--gold);font-weight:700}
+.seg-label::before,.seg-label::after{content:"";height:1px;background:var(--rule);flex:1}
+.prayer{font-family:var(--f-prayer);font-size:var(--prayer-size);line-height:1.8;margin:8px 0 0;direction:rtl;text-align:justify;text-align-last:center}
+.big{font-size:1.4em;color:var(--gold);font-weight:900}
+.trans{color:var(--muted);font-size:.95rem;margin-top:8px;direction:ltr;text-align:center;font-style:italic}
+.summary{color:var(--muted);font-size:.95rem;margin-top:8px;text-align:center}
+.hint{display:flex;justify-content:center;align-items:center;gap:6px;color:var(--accent);font-size:.85rem;font-weight:500;margin-top:10px}
+.arrow{transition:transform .2s;display:inline-block}
+.seg.open .arrow{transform:rotate(180deg)}
+
+.layers{border-top:1px solid var(--rule);margin:0 12px;padding:12px 6px 16px}
+.chips{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.chip{flex:0 0 auto;border:0;background:none;padding:6px 10px;font-size:.9rem;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-7px}
+.chip[aria-selected="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--gold)}
+.panel{margin-top:14px}
+.panel h3{font-family:var(--f-display);font-size:1.05rem;margin:16px 0 4px;color:var(--ink)}
+.panel h3:first-child{margin-top:0}
+.panel p{margin:0 0 8px}
+.panel ul,.panel ol{margin:0 0 8px;padding-inline-start:20px;display:flex;flex-direction:column;gap:10px}
+.item-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.quote{font-family:var(--f-rashi);font-size:.92rem;line-height:1.7;color:var(--muted);background:var(--wash);border-inline-start:3px solid var(--gold);padding:6px 10px;margin-top:6px;border-radius:2px}
+.quote cite{display:block;font-family:var(--f-ui);font-style:normal;font-size:.78rem;margin-top:2px}
+.src{color:var(--muted);font-size:.82rem}
+.placeholder{border:1.5px dashed var(--rule);border-radius:4px;padding:10px 12px;color:var(--muted)}
+.linkcard{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--rule);background:var(--wash);border-radius:4px;padding:10px 12px;font-weight:500;margin-top:12px}
+.soon{font-size:.8rem;color:var(--muted)}
+footer{color:var(--muted);font-size:.82rem;margin-top:32px;text-align:center;font-family:var(--f-display)}
+@media (prefers-reduced-motion: reduce){.arrow{transition:none}}
+
+/* moadim additions */
+html{font-size:calc(16px*var(--fs,1))}
+.hol-nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 52px);z-index:4;background:var(--stone);padding-block:8px 2px;margin-bottom:12px;border-bottom:1px solid var(--rule)}
+.hol-nav .chips{border-bottom:0;padding-bottom:0}
+.hol-nav .chip{font-family:var(--f-display);font-size:1rem;margin-bottom:0;padding-block:6px 8px}
+.hol-intro{color:var(--muted);text-align:center;margin:0 0 14px;font-size:.95rem}
+.n{display:inline-flex;align-items:center;justify-content:center;min-width:1.7em;height:1.7em;border-radius:50%;background:var(--techelet);color:var(--techelet-ink);font-size:.8rem;font-weight:700}
+.card-title{font-family:var(--f-display);font-weight:700;font-size:1.2rem;line-height:1.4;margin:8px 0 0;color:var(--ink)}
+.line{margin-top:10px;padding:8px 10px;border-radius:4px;background:var(--wash);border-inline-start:3px solid var(--gold)}
+.line.ash{border-inline-start-color:var(--techelet)}
+.line .who{font-weight:700;font-size:.82rem;color:var(--accent);margin-bottom:2px}
+.line .txt{font-size:1rem}
+.more{margin-top:10px}
+.more h3{font-family:var(--f-display);font-size:.95rem;margin:12px 0 4px;color:var(--ink)}
+.item{margin-bottom:10px}
+.item .txt{margin:0}
+.note{color:var(--ask);font-size:.82rem;margin-top:2px}
+.quote cite{display:block;font-family:var(--f-ui);font-style:normal;font-size:.76rem;margin-top:2px;direction:ltr;text-align:start;unicode-bidi:plaintext}
+.refline{direction:ltr;unicode-bidi:plaintext}
+.toggle{display:flex;justify-content:center;align-items:center;gap:6px;color:var(--accent);font-size:.85rem;font-weight:500;margin-top:12px;cursor:pointer;background:none;border:0;width:100%;padding:4px}
+.toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.card.open .arrow{transform:rotate(180deg)}
+.card .det[hidden]{display:none}
+.nolib{border:1.5px dashed var(--rule);border-radius:4px;padding:8px 10px;color:var(--muted);margin-top:10px;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V10a8 8 0 0 1 16 0v12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v16" stroke="currentColor" stroke-width="1.5"/></svg><span id="brand"></span></div>
+    <div class="controls">
+      <button class="pill" id="theme" aria-label="theme">◐</button>
+      <button class="pill" id="fontDown" aria-label="-">א-</button>
+      <button class="pill" id="fontUp" aria-label="+">א+</button>
+      <button class="pill" id="langHe" aria-pressed="true">עב</button>
+      <button class="pill" id="langEn" aria-pressed="false">EN</button>
+      <button class="pill" id="langEs" aria-pressed="false">ES</button>
+    </div>
+  </header>
+  <section class="ark">
+    <div class="crumbs" id="crumbs"></div>
+    <h1 id="title"></h1>
+    <p class="lead" id="lead"></p>
+  </section>
+  <div class="sill"></div>
+  <div class="legend" id="legend"></div>
+  <nav class="hol-nav"><div class="chips" role="tablist" id="nav"></div></nav>
+  <p class="hol-intro" id="intro"></p>
+  <div class="segs" id="cards"></div>
+  <footer id="foot"></footer>
+</div>
+<script>
+const DATA = {
+ "meta": {
+  "title": {
+   "he": "מועדים",
+   "en": "Moadim: the Jewish holidays"
+  },
+  "note": {
+   "he": "אב טיפוס. כל הלכה מסומנת: נבדק מול המקור, או לבדיקת הרב.",
+   "en": "Prototype. Every halacha is marked: checked against the source, or for the rabbi."
+  },
+  "generated": "2026-12-02"
+ },
+ "holidays": [
+  {
+   "id": "rh",
+   "he": "ראש השנה",
+   "en": "Rosh Hashanah",
+   "intro": {
+    "he": "שופר, סימנים, תפילה והנהגות היום.",
+    "en": "Shofar, symbolic foods, prayer and the conduct of the day."
+   },
+   "items": [
+    {
+     "id": "rh1",
+     "t": {
+      "he": "תוקעים בשופר מעומד, ומברכים לפני התקיעות",
+      "en": "Blow the shofar standing, and recite the blessings first"
+     },
+     "em": {
+      "t": {
+       "he": "השו״ע: התקיעות נעשות מעומד.",
+       "en": "The Mechaber: the shofar is blown standing."
+      },
+      "src": {
+       "he": "שו״ע או״ח תקפ״ה, א׳",
+       "en": "Shulchan Aruch OC 585:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 585:1",
+      "v": "ok",
+      "q": "צריך לתקוע מעומד"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "לפני התקיעה מברכים ״לשמוע קול שופר״ ו״שהחיינו״.",
+        "en": "Before blowing, bless \"to hear the voice of the shofar\" and Shehecheyanu."
+       },
+       "src": {
+        "he": "שו״ע או״ח תקפ״ה, ב׳",
+        "en": "Shulchan Aruch OC 585:2"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 585:2",
+       "v": "ok",
+       "q": "קודם שיתקע יברך לשמוע קול שופר"
+      },
+      {
+       "t": {
+        "he": "בן איש חי: גם מי שנאנס ושומע תקיעות בביתו צריך לעמוד, כי זה חיוב מהתורה.",
+        "en": "Ben Ish Hai: even one who hears the blasts at home must stand, since this is the Torah obligation."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, נצבים, הלכה י״ז",
+        "en": "Ben Ish Hai, Halachot Year 1, Nitzavim 17"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Nitzavim 17:1",
+       "v": "ok",
+       "q": "צריך זה לעמוד בעת התקיעות"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אותו דין. הרמ״א מוסיף: טוב לתקוע לצד ימין, ולהפוך את השופר כלפי מעלה.",
+       "en": "Same ruling. The Rema adds: it is good to blow toward the right side, and to turn the shofar upward."
+      },
+      "src": {
+       "he": "רמ״א או״ח תקפ״ה, ב׳",
+       "en": "Rema on SA OC 585:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 585:2",
+      "v": "ok",
+      "q": "וטוב לתקוע בצד ימין"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "rh2",
+     "t": {
+      "he": "תשע תקיעות מהתורה, ובפועל עושים שלושה סדרים: תשר״ת, תש״ת, תר״ת",
+      "en": "Nine blasts are required by the Torah; in practice three sets are blown"
+     },
+     "em": {
+      "t": {
+       "he": "מפני הספק מהי ה״תרועה״ תוקעים שלוש פעמים תשר״ת, תש״ת ותר״ת.",
+       "en": "Because of doubt what the \"teruah\" is, one blows three sets: tashrat, tashat, tarat."
+      },
+      "src": {
+       "he": "שו״ע או״ח תק״צ, ב׳",
+       "en": "Shulchan Aruch OC 590:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 590:2",
+      "v": "ok",
+      "q": "כדי לצאת ידי ספק צריך לתקוע"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בסיס הדין: חייבים לשמוע תשע תקיעות.",
+        "en": "Basis: one must hear nine blasts."
+       },
+       "src": {
+        "he": "שו״ע או״ח תק״צ, א׳",
+        "en": "Shulchan Aruch OC 590:1"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 590:1",
+       "v": "ok",
+       "q": "כמה תקיעות חייב אדם לשמוע בראש השנה תשע"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: המנהג הפשוט לעשות כל סדר בשתי נשימות.",
+       "en": "Rema: the plain custom is to do each set in two breaths."
+      },
+      "src": {
+       "he": "רמ״א או״ח תק״צ, ד׳",
+       "en": "Rema on SA OC 590:4"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 590:4",
+      "v": "ok",
+      "q": "והמנהג הפשוט לעשות הכל בב נשימות"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "rh3",
+     "t": {
+      "he": "התקיעה ביום ולא בלילה, ובשבת אין תוקעין",
+      "en": "Shofar is blown by day, not at night, and not on Shabbat"
+     },
+     "em": {
+      "t": {
+       "he": "זמן התקיעה ביום ולא בלילה, ומצותה משעת הנץ החמה.",
+       "en": "Shofar is blown by day, not at night; its mitzvah begins at sunrise."
+      },
+      "src": {
+       "he": "שו״ע או״ח תקפ״ח, א׳",
+       "en": "Shulchan Aruch OC 588:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 588:1",
+      "v": "ok",
+      "q": "זמן תקיעת שופר ביום ולא בלילה"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שו״ע: בשבת אין תוקעין בשופר.",
+        "en": "Mechaber: no shofar on Shabbat."
+       },
+       "src": {
+        "he": "שו״ע או״ח תקפ״ח, ה׳",
+        "en": "Shulchan Aruch OC 588:5"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 588:5",
+       "v": "ok",
+       "q": "י ט של ר ה שחל להיות בשבת אין תוקעין בשופר"
+      },
+      {
+       "t": {
+        "he": "בן איש חי: אין תוקעין גם בערב ראש השנה.",
+        "en": "Ben Ish Hai: no shofar blowing on the eve of Rosh Hashanah either."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, נצבים, הלכה ב׳",
+        "en": "Ben Ish Hai, Halachot Year 1, Nitzavim 2"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Nitzavim 2:1",
+       "v": "ok",
+       "q": "אין תוקעין בערב ראש השנה לא ביום ולא בלילה"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: בשבת אסור לטלטל את השופר, אלא לצורך גופו או מקומו.",
+       "en": "Rema: on Shabbat the shofar may not be moved, except for its own use or its place."
+      },
+      "src": {
+       "he": "רמ״א או״ח תקפ״ח, ה׳",
+       "en": "Rema on SA OC 588:5"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 588:5",
+      "v": "ok",
+      "q": "ואסור לטלטלו אם לא לצורך גופו ומקומו"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "rh4",
+     "t": {
+      "he": "איזה שופר כשר",
+      "en": "Which shofar is valid"
+     },
+     "em": {
+      "t": {
+       "he": "מצוה לתקוע בשופר כבש (איל) כפוף. שופר של פרה פסול.",
+       "en": "The mitzvah is a bent ram’s horn. A cow’s horn is invalid."
+      },
+      "src": {
+       "he": "שו״ע או״ח תקפ״ו, א׳",
+       "en": "Shulchan Aruch OC 586:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 586:1",
+      "v": "ok",
+      "q": "שופר של ראש השנה מצותו בשל איל וכפוף"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שו״ע: שופר של פרה פסול.",
+        "en": "Mechaber: a cow’s horn is invalid."
+       },
+       "src": {
+        "he": "שו״ע או״ח תקפ״ו, א׳",
+        "en": "Shulchan Aruch OC 586:1"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 586:1",
+       "v": "ok",
+       "q": "ושל פרה פסול בכל גוונא"
+      },
+      {
+       "t": {
+        "he": "בן איש חי: להיזהר שהשופר לא יהיה פגום במקום הנחת הפה, ולתקנו לפני ראש השנה.",
+        "en": "Ben Ish Hai: make sure the shofar is not damaged at the mouthpiece; repair it before Rosh Hashanah."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, נצבים, הלכה ט״ז",
+        "en": "Ben Ish Hai, Halachot Year 1, Nitzavim 16"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Nitzavim 16:1",
+       "v": "ok",
+       "q": "ויזהר שלא יהיה השופר פגום"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: אם יש שופר אחר, אין לתקוע בשופר נקוב.",
+       "en": "Rema: if another shofar is available, do not use a pierced one."
+      },
+      "src": {
+       "he": "רמ״א או״ח תקפ״ו, ז׳",
+       "en": "Rema on SA OC 586:7"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 586:7",
+      "v": "ok",
+      "q": "מיהו אם יש שופר אחר אין לתקוע בזה"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "rh5",
+     "t": {
+      "he": "סימנים באכילה בליל ראש השנה",
+      "en": "Symbolic foods at the Rosh Hashanah meal"
+     },
+     "em": {
+      "t": {
+       "he": "השו״ע: רגילים לאכול רוביא, כרתי, סילקא, תמרי וקרא, ולבקש על כל אחד בקשה לפי שמו.",
+       "en": "The Mechaber: accustom oneself to eat rubia, leek, beet, dates and gourd, each with a matching request."
+      },
+      "src": {
+       "he": "שו״ע או״ח תקפ״ג, א׳",
+       "en": "Shulchan Aruch OC 583:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 583:1",
+      "v": "ok",
+      "q": "יהא אדם רגיל לאכול בראש השנה רוביא"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי (מנהג בגדאד): תחילה תמרים, אחר כך לוביא, כרתי, סלקא וקרא, ובסוף תפוח מבושל בסוכר, ״ואין אומרים כדבש״.",
+        "en": "Ben Ish Hai (Baghdad custom): dates first, then lubia, leek, beet and gourd, and apple cooked in sugar at the end, \"and one does not say like honey\"."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, נצבים, הלכה ד׳",
+        "en": "Ben Ish Hai, Halachot Year 1, Nitzavim 4"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Nitzavim 4:1",
+       "v": "ok",
+       "q": "ואין אומרים כדבש"
+      },
+      {
+       "t": {
+        "he": "משנה ברורה: מברכים על התפוח והוא פוטר את הדבש.",
+        "en": "Mishnah Berurah: bless on the apple, which exempts the honey."
+       },
+       "src": {
+        "he": "משנה ברורה תקפ״ג, ג׳",
+        "en": "Mishnah Berurah 583:3"
+       },
+       "ref": "Mishnah Berurah 583:3",
+       "v": "ok",
+       "q": "תפוח מתוק בדבש והתפוח עיקר"
+      },
+      {
+       "t": {
+        "he": "הרמ״א: יש מדקדקים שלא לאכול אגוזים.",
+        "en": "Rema: some are careful not to eat nuts."
+       },
+       "src": {
+        "he": "רמ״א או״ח תקפ״ג, ב׳",
+        "en": "Rema on SA OC 583:2"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 583:2",
+       "v": "ok",
+       "q": "יש מדקדקים שלא לאכול אגוזים"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: נוהגים לאכול תפוח מתוק בדבש ולומר ״תתחדש עלינו שנה מתוקה״.",
+       "en": "Rema: it is customary to eat a sweet apple in honey and say \"may a sweet year be renewed for us\"."
+      },
+      "src": {
+       "he": "רמ״א או״ח תקפ״ג, א׳",
+       "en": "Rema on SA OC 583:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 583:1",
+      "v": "ok",
+      "q": "ויש נוהגין לאכול תפוח מתוק בדבש"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "rh6",
+     "t": {
+      "he": "בראש השנה אוכלים ושמחים, ואין מתענים",
+      "en": "On Rosh Hashanah one eats and rejoices; no fasting"
+     },
+     "em": {
+      "t": {
+       "he": "אוכלים ושותים ושמחים, אך לא אוכלים עד שובע, כדי שתהיה יראת ה׳ על פניהם.",
+       "en": "One eats, drinks and rejoices, but not to satiety, so that awe of God remains."
+      },
+      "src": {
+       "he": "שו״ע או״ח תקצ״ז, א׳",
+       "en": "Shulchan Aruch OC 597:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 597:1",
+      "v": "ok",
+      "q": "אוכלים ושותים ושמחים ואין מתענין בר ה"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: אין ישנים ביום ראש השנה; מי שמוכרח ישן אחר חצות.",
+        "en": "Ben Ish Hai: one does not sleep on Rosh Hashanah day; if necessary, sleep after midday."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, נצבים, הלכה י״א",
+        "en": "Ben Ish Hai, Halachot Year 1, Nitzavim 11"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Nitzavim 11:1",
+       "v": "ok",
+       "q": "אין ישנים ביום ראש השנה"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "שו״ע או״ח תקצ״ז, א׳",
+       "en": "Shulchan Aruch OC 597:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 597:1",
+      "v": "ok",
+      "q": "אוכלים ושותים ושמחים ואין מתענין בר ה",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "rh7",
+     "t": {
+      "he": "״המלך הקדוש״ בעשרת ימי תשובה",
+      "en": "\"HaMelech HaKadosh\" during the Ten Days of Repentance"
+     },
+     "em": {
+      "t": {
+       "he": "בעשרת ימי תשובה אומרים ״המלך הקדוש״ ובברכת השיבה ״המלך המשפט״. מי שטעה בהמלך הקדוש חוזר לראש התפילה.",
+       "en": "During the Ten Days say \"HaMelech HaKadosh\" and \"HaMelech HaMishpat\". One who erred in \"HaMelech HaKadosh\" returns to the beginning of the Amida."
+      },
+      "src": {
+       "he": "שו״ע או״ח תקפ״ב, א׳",
+       "en": "Shulchan Aruch OC 582:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 582:1",
+      "v": "ok",
+      "q": "בעשרת ימי תשובה אומר המלך הקדוש המלך המשפט"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: אם אמר ״האל הקדוש״ או שהוא מסופק, חוזר לראש התפילה.",
+        "en": "Ben Ish Hai: if one said \"HaEl HaKadosh\" or is unsure, return to the beginning."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, נצבים, הלכה י״ח",
+        "en": "Ben Ish Hai, Halachot Year 1, Nitzavim 18"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Nitzavim 18:1",
+       "v": "ok",
+       "q": "ואם אמר האל הקדוש או שהוא מסופק חוזר לראש"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אותו דין; הטעם: אלה ימי דין והקב״ה מראה מלכותו.",
+       "en": "Same ruling; reason: these are days of judgment when God shows His kingship."
+      },
+      "src": {
+       "he": "משנה ברורה תקפ״ב, ב׳",
+       "en": "Mishnah Berurah 582:2"
+      },
+      "ref": "Mishnah Berurah 582:2",
+      "v": "ok",
+      "q": "המלך הקדוש משום שעכשיו הם ימי דין",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "rh8",
+     "t": {
+      "he": "תשליך",
+      "en": "Tashlich"
+     },
+     "em": {
+      "t": {
+       "he": "כף החיים: מנהג יפה ללכת לים או למעיין ולומר את פסוקי ״מי אל כמוך״ (תשליך).",
+       "en": "Kaf HaChayim: a fine custom to go to the sea or a spring and recite \"Mi El Kamocha\" (Tashlich)."
+      },
+      "src": {
+       "he": "כף החיים תקפ״ג, ל׳",
+       "en": "Kaf HaChayim OC 583:30"
+      },
+      "ref": "Kaf HaChayim on Shulchan Arukh, Orach Chayim 583:30:1",
+      "v": "ok",
+      "q": "וקורין אותו תשליך הנה הוא מנהג יפה"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: עושים תשליך גם כשחל ראש השנה בשבת; אם נאנס, ביום השני אחרי מוסף.",
+        "en": "Ben Ish Hai: Tashlich is done even if Rosh Hashanah is on Shabbat; if missed, on day two after Musaf."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, נצבים, הלכה י״ב",
+        "en": "Ben Ish Hai, Halachot Year 1, Nitzavim 12"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Nitzavim 12:1",
+       "v": "ok",
+       "q": "סדר התשליך עושין אפילו חל ראש השנה בשבת"
+      },
+      {
+       "t": {
+        "he": "כף החיים (מביא דעה אחרת): אם יום א׳ בשבת, לא יעשה תשליך עד יום ב׳. מחלוקת בין המקורות, לבירור הרב.",
+        "en": "Kaf HaChayim (cites another view): if day one is Shabbat, do not do Tashlich until day two. The sources differ; for the rabbi to rule."
+       },
+       "src": {
+        "he": "כף החיים תקפ״ג, ל״א",
+        "en": "Kaf HaChayim OC 583:31"
+       },
+       "ref": "Kaf HaChayim on Shulchan Arukh, Orach Chayim 583:31:1",
+       "v": "ok",
+       "q": "ואם חל יום א של ר ה בשבת לא יעשה תשליך עד יום ב",
+       "n": "הבן איש חי וכף החיים נראים חלוקים; להכרעת הרב."
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: הולכים אל הנהר לומר ״ותשליך במצולות ים כל חטאתם״.",
+       "en": "Rema: one goes to the river to say \"and You shall cast into the depths of the sea all their sins\"."
+      },
+      "src": {
+       "he": "רמ״א או״ח תקפ״ג, ב׳",
+       "en": "Rema on SA OC 583:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 583:2",
+      "v": "ok",
+      "q": "והולכין אל הנהר לומר פסוק ותשליך"
+     },
+     "ashMore": []
+    }
+   ]
+  },
+  {
+   "id": "yk",
+   "he": "יום הכיפורים",
+   "en": "Yom Kippur",
+   "intro": {
+    "he": "הצום, האיסורים, והכנה בערב היום.",
+    "en": "The fast, its restrictions, and preparation on the eve."
+   },
+   "items": [
+    {
+     "id": "yk1",
+     "t": {
+      "he": "חמישה עינויים ואיסור מלאכה",
+      "en": "The five afflictions and the ban on work"
+     },
+     "em": {
+      "t": {
+       "he": "אסור: מלאכה, אכילה ושתיה, רחיצה, סיכה, נעילת סנדל ותשמיש המיטה. הלילה כמו היום.",
+       "en": "Forbidden: work, eating and drinking, washing, anointing, leather shoes, marital relations. The night is like the day."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרי״א, א׳",
+       "en": "Shulchan Aruch OC 611:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 611:1",
+      "v": "ok",
+      "q": "ומה הם הדברים האסורים בו מלאכה אכילה ושתיה"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שו״ע: מלאכה אסורה כמו בשבת.",
+        "en": "Mechaber: work is forbidden as on Shabbat."
+       },
+       "src": {
+        "he": "שו״ע או״ח תרי״א, ב׳",
+        "en": "Shulchan Aruch OC 611:2"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 611:2",
+       "v": "ok",
+       "q": "כל מלאכה שחייבים עליה בשבת חייבים עליה ביום הכפורים"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרי״א, א׳",
+       "en": "Shulchan Aruch OC 611:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 611:1",
+      "v": "ok",
+      "q": "ומה הם הדברים האסורים בו מלאכה אכילה ושתיה",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "yk2",
+     "t": {
+      "he": "מצוה לאכול בערב יום הכיפורים",
+      "en": "It is a mitzvah to eat on the eve of Yom Kippur"
+     },
+     "em": {
+      "t": {
+       "he": "מצוה לאכול ולהרבות בסעודה בערב יום כיפור.",
+       "en": "It is a mitzvah to eat generously on the eve of Yom Kippur."
+      },
+      "src": {
+       "he": "שו״ע או״ח תר״ד, א׳",
+       "en": "Shulchan Aruch OC 604:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 604:1",
+      "v": "ok",
+      "q": "מצוה לאכול בעיוה כ ולהרבות בסעודה"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שו״ע: בסעודה המפסקת רק מאכלים קלים להתעכל.",
+        "en": "Mechaber: at the final meal only easily digested foods."
+       },
+       "src": {
+        "he": "שו״ע או״ח תר״ח, ד׳",
+        "en": "Shulchan Aruch OC 608:4"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 608:4",
+       "v": "ok",
+       "q": "בערב יום הכפורים אין לו לאכול אלא מאכלים קלים להתעכל"
+      },
+      {
+       "t": {
+        "he": "בן איש חי: מצוה לאכול ולהרבות, ויש שכתבו לאכול דגים בבוקר ערב יום כיפור.",
+        "en": "Ben Ish Hai: it is a mitzvah to eat generously; some write to eat fish that morning."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, וילך, הלכה א׳",
+        "en": "Ben Ish Hai, Halachot Year 1, Vayeilech 1"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Vayeilech 1:1",
+       "v": "ok",
+       "q": "מצוה לאכול בערב יום הכפורים ולהרבות בסעודה"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: אסור להתענות בערב יום כיפור, אפילו תענית חלום.",
+       "en": "Rema: one may not fast on the eve, not even a dream fast."
+      },
+      "src": {
+       "he": "רמ״א או״ח תר״ד, א׳",
+       "en": "Rema on SA OC 604:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 604:1",
+      "v": "ok",
+      "q": "ואסור להתענות בו אפי תענית חלום"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "yk3",
+     "t": {
+      "he": "תוספת יום הכיפורים",
+      "en": "Adding from the weekday to the holy day"
+     },
+     "em": {
+      "t": {
+       "he": "צריך להתחיל את הצום מעט לפני השקיעה ולהוסיף מהחול על הקודש.",
+       "en": "One must begin the fast a little before sunset, adding from the weekday to the holy day."
+      },
+      "src": {
+       "he": "שו״ע או״ח תר״ח, א׳",
+       "en": "Shulchan Aruch OC 608:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 608:1",
+      "v": "ok",
+      "q": "צריך להוסיף מחול על הקודש"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: התוספת חלה בברכת ״שהחיינו״ של ליל כיפור, או בקבלה בפה.",
+        "en": "Ben Ish Hai: the addition takes effect with the Shehecheyanu blessing of Kol Nidrei night, or by an explicit oral acceptance."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, וילך, הלכה י״ג",
+        "en": "Ben Ish Hai, Halachot Year 1, Vayeilech 13"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Vayeilech 13:1",
+       "v": "ok",
+       "q": "אך בליל כפור חל התוספת בברכת"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "שו״ע או״ח תר״ח, א׳",
+       "en": "Shulchan Aruch OC 608:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 608:1",
+      "v": "ok",
+      "q": "צריך להוסיף מחול על הקודש",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "yk4",
+     "t": {
+      "he": "איסור אכילה ושתיה, ושיעורם",
+      "en": "Eating and drinking: the measure"
+     },
+     "em": {
+      "t": {
+       "he": "חיוב כרת באכילה ככותבת הגסה (פחות מכביצה). אך איסור יש בכל שהוא.",
+       "en": "Karet applies to eating a date’s volume (less than an egg); but any amount is forbidden."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרי״ב, א׳",
+       "en": "Shulchan Aruch OC 612:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 612:1",
+      "v": "ok",
+      "q": "האוכל ביום הכפורים ככותב"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שו״ע: השיעור הוא לחיוב, אבל איסור יש בכל שהוא.",
+        "en": "Mechaber: the measure is for liability; any amount is forbidden."
+       },
+       "src": {
+        "he": "שו״ע או״ח תרי״ב, ה׳",
+        "en": "Shulchan Aruch OC 612:5"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 612:5",
+       "v": "ok",
+       "q": "אבל איסורא איכא בכל שהוא"
+      },
+      {
+       "t": {
+        "he": "בן איש חי: מותר לבלוע רוק.",
+        "en": "Ben Ish Hai: swallowing saliva is permitted."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, וילך, הלכה י״ז",
+        "en": "Ben Ish Hai, Halachot Year 1, Vayeilech 17"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Vayeilech 17:1",
+       "v": "ok",
+       "q": "ומותר לבלוע הרוק ביום הכפורים"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרי״ב, ה׳",
+       "en": "Shulchan Aruch OC 612:5"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 612:5",
+      "v": "ok",
+      "q": "הא דבעינן שיעור היינו לחיוב כרת",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "yk5",
+     "t": {
+      "he": "רחיצה",
+      "en": "Washing"
+     },
+     "em": {
+      "t": {
+       "he": "אסור לרחוץ, אפילו להושיט אצבע במים. מותר לרחוץ מקום מלוכלך.",
+       "en": "Washing is forbidden, even putting a finger in water. A soiled spot may be washed."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרי״ג, א׳",
+       "en": "Shulchan Aruch OC 613:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 613:1",
+      "v": "ok",
+      "q": "אסור לרחוץ ביום הכפורים בין בחמין בין בצונן"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שו״ע: נוטל ידיו בבוקר ומברך, ורק עד סוף קשרי האצבעות.",
+        "en": "Mechaber: one washes hands in the morning and blesses, only to the knuckles."
+       },
+       "src": {
+        "he": "שו״ע או״ח תרי״ג, ב׳",
+        "en": "Shulchan Aruch OC 613:2"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 613:2",
+       "v": "ok",
+       "q": "נוטל אדם ידיו שחרי"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: נהגו להחמיר גם ברחיצת העיניים, ואסור לרחוץ את הפה.",
+       "en": "Rema: the custom is strict even about rinsing the eyes, and rinsing the mouth is forbidden."
+      },
+      "src": {
+       "he": "רמ״א או״ח תרי״ג, ד׳",
+       "en": "Rema on SA OC 613:4"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 613:4",
+      "v": "ok",
+      "q": "ואפילו ברחיצת העינים שהיא קצת רפואה נהגו להחמיר"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "yk6",
+     "t": {
+      "he": "נעילת סנדל של עור",
+      "en": "Leather footwear"
+     },
+     "em": {
+      "t": {
+       "he": "אסור לנעול נעל של עור; מותר נעל של בד, קש או גמי.",
+       "en": "Leather shoes are forbidden; cloth, straw or reed shoes are permitted."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרי״ד, ב׳",
+       "en": "Shulchan Aruch OC 614:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 614:2",
+      "v": "ok",
+      "q": "אסור לנעול סנדל או מנעל של עור"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: מותר לעמוד על כרים וכסתות של עור, והמחמיר תבוא עליו ברכה.",
+       "en": "Rema: one may stand on leather cushions; whoever is stricter is blessed."
+      },
+      "src": {
+       "he": "רמ״א או״ח תרי״ד, ב׳",
+       "en": "Rema on SA OC 614:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 614:2",
+      "v": "ok",
+      "q": "ומותר לעמוד על כרים וכסתות של עור"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "yk7",
+     "t": {
+      "he": "עוברות, מניקות וחולים",
+      "en": "Pregnant, nursing and ill persons"
+     },
+     "em": {
+      "t": {
+       "he": "עוברות ומניקות מתענות ומשלימות את הצום.",
+       "en": "Pregnant and nursing women fast and complete the fast."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרי״ז, א׳",
+       "en": "Shulchan Aruch OC 617:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 617:1",
+      "v": "ok",
+      "q": "עוברות ומניקות מתענות ומשלימו"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שו״ע: לוחשים לה באוזן שהיום יום הכיפורים; אם נרגעה, מוטב.",
+        "en": "Mechaber: one whispers in her ear that it is Yom Kippur; if she settles, good."
+       },
+       "src": {
+        "he": "שו״ע או״ח תרי״ז, ב׳",
+        "en": "Shulchan Aruch OC 617:2"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 617:2",
+       "v": "ok",
+       "q": "לוחשין לה באזנה שיום הכפורים הוא"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אותו דין. חולה שאומר ״צריך אני״ שומעים לו, אפילו מאה רופאים אומרים אחרת. שאלת רב בכל מקרה.",
+       "en": "Same ruling. A patient who says \"I need\" is heeded even against a hundred doctors. Consult a rabbi in each case."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרי״ח, א׳",
+       "en": "Shulchan Aruch OC 618:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 618:1",
+      "v": "ok",
+      "q": "חולה שצריך לאכול אם יש שם רופא בקי",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "yk8",
+     "t": {
+      "he": "פיוס בין אדם לחברו",
+      "en": "Seeking forgiveness from others"
+     },
+     "em": {
+      "t": {
+       "he": "יום הכיפורים אינו מכפר על עבירות שבין אדם לחברו עד שמפייסים אותו.",
+       "en": "Yom Kippur does not atone for wrongs between people until one appeases the other."
+      },
+      "src": {
+       "he": "שו״ע או״ח תר״ו, א׳",
+       "en": "Shulchan Aruch OC 606:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 606:1",
+      "v": "ok",
+      "q": "עבירות שבין אדם לחבירו אין יום הכפורים מכפר עד שיפייסנו"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: לבקש מחילה בערב יום כיפור; החזן מכריז לפני כל נדרי ״תמחלו זה לזה״.",
+        "en": "Ben Ish Hai: ask forgiveness on the eve; the cantor announces before Kol Nidrei \"forgive one another\"."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, וילך, הלכה ז׳",
+        "en": "Ben Ish Hai, Halachot Year 1, Vayeilech 7"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Vayeilech 7:1",
+       "v": "ok",
+       "q": "עבירות שבין אדם לחבירו אין יום הכפורים מכפר עד שיפייסנו"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: אם לא התפייס אחרי שלוש פעמים, יאמר לפני עשרה שביקש מחילה.",
+       "en": "Rema: if not appeased after three tries, he says before ten that he asked forgiveness."
+      },
+      "src": {
+       "he": "רמ״א או״ח תר״ו, א׳",
+       "en": "Rema on SA OC 606:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 606:1",
+      "v": "ok",
+      "q": "מיהו יאמר אח כ לפני עשרה שביקש ממנו מחילה"
+     },
+     "ashMore": []
+    }
+   ]
+  },
+  {
+   "id": "sk",
+   "he": "סוכות",
+   "en": "Sukkot",
+   "intro": {
+    "he": "סוכה וארבעת המינים.",
+    "en": "The sukkah and the four species."
+   },
+   "items": [
+    {
+     "id": "sk1",
+     "t": {
+      "he": "אוכלים, שותים וישנים בסוכה כל שבעת הימים",
+      "en": "Eating, drinking and sleeping in the sukkah all seven days"
+     },
+     "em": {
+      "t": {
+       "he": "אוכלים ושותים וישנים בסוכה, ביום ובלילה. אכילת עראי (עד כביצה פת) ושתיית מים ויין מותרות מחוץ לסוכה.",
+       "en": "One eats, drinks and sleeps in the sukkah, day and night. A casual snack (up to an egg’s volume of bread) and water or wine are permitted outside."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרל״ט, ב׳",
+       "en": "Shulchan Aruch OC 639:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 639:2",
+      "v": "ok",
+      "q": "אוכלים ושותים וישנים בסוכה כל שבעה בין ביום בין בלילה"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: צריך לישב באוויר הסוכה, ולהיזהר שלא לישון תחת מיטה גבוהה.",
+        "en": "Ben Ish Hai: one must sit in the open air of the sukkah, and take care not to sleep under a raised bed."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, האזינו, הלכה א׳",
+        "en": "Ben Ish Hai, Halachot Year 1, Ha'Azinu 1"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Ha'Azinu 1:1",
+       "v": "ok",
+       "q": "צריך לישב באויר סוכה"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: נוהגים להקל בשינה בסוכה; רק המדקדקים במצוות ישנים בה. והוא מוסיף שטוב להחמיר ולהיות שם עם אשתו.",
+       "en": "Rema: the custom is lenient about sleeping in the sukkah; only the meticulous do. He adds that it is good to be strict and to be there with one’s wife."
+      },
+      "src": {
+       "he": "רמ״א או״ח תרל״ט, ב׳",
+       "en": "Rema on SA OC 639:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 639:2",
+      "v": "ok",
+      "q": "ומה שנוהגין להקל עכשיו בשינה שאין ישנים בסוכה רק המדקדקין במצות"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "sk2",
+     "t": {
+      "he": "ליל ראשון: חובה לאכול כזית בסוכה",
+      "en": "First night: eating a kezayit in the sukkah is obligatory"
+     },
+     "em": {
+      "t": {
+       "he": "בליל ראשון חובה לאכול בסוכה, ויוצאים בכזית פת. בשאר הלילות זו רשות.",
+       "en": "On the first night eating in the sukkah is obligatory, fulfilled with a kezayit of bread. On the other nights it is optional."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרל״ט, ג׳",
+       "en": "Shulchan Aruch OC 639:3"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 639:3",
+      "v": "ok",
+      "q": "אכילה בסוכה בליל יום טוב הראשון חובה"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: לא יאכל בערב סוכות מחצות ואילך, כדי לאכול בלילה לתיאבון.",
+        "en": "Ben Ish Hai: do not eat on the eve of Sukkot from midday, in order to eat with appetite at night."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, האזינו, הלכה ג׳",
+        "en": "Ben Ish Hai, Halachot Year 1, Ha'Azinu 3"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Ha'Azinu 3:1",
+       "v": "ok",
+       "q": "לא יאכל בערב סוכות מחצות ואילך"
+      },
+      {
+       "t": {
+        "he": "בן איש חי: מקדשים אחרי שיש לילה ודאי.",
+        "en": "Ben Ish Hai: make Kiddush after it is certainly night."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, האזינו, הלכה ד׳",
+        "en": "Ben Ish Hai, Halachot Year 1, Ha'Azinu 4"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Ha'Azinu 4:1",
+       "v": "ok",
+       "q": "יקדש אחר שיהיה לילה ודאי"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: לא יאכל בלילה הראשונה עד שיהיה ודאי לילה.",
+       "en": "Rema: do not eat on the first night until it is certainly night."
+      },
+      "src": {
+       "he": "רמ״א או״ח תרל״ט, ג׳",
+       "en": "Rema on SA OC 639:3"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 639:3",
+      "v": "ok",
+      "q": "ולא יאכל בלילה הראשונה עד שיהא ודאי לילה"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "sk3",
+     "t": {
+      "he": "הברכות על הסוכה",
+      "en": "The blessings on the sukkah"
+     },
+     "em": {
+      "t": {
+       "he": "בליל יו״ט: יין, קידוש, סוכה ואז ״שהחיינו״.",
+       "en": "On the festival night: wine, Kiddush, sukkah, then Shehecheyanu."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרמ״ג, א׳",
+       "en": "Shulchan Aruch OC 643:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 643:1",
+      "v": "ok",
+      "q": "סדר הקידוש יין קידוש וסוכה ואח כ זמן"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שו״ע: אין מברכים על עשיית הסוכה; ״שהחיינו״ של הקידוש כולל אותה.",
+        "en": "Mechaber: no blessing on making the sukkah; the Shehecheyanu of Kiddush covers it."
+       },
+       "src": {
+        "he": "שו״ע או״ח תרמ״א, א׳",
+        "en": "Shulchan Aruch OC 641:1"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 641:1",
+       "v": "ok",
+       "q": "העושה סוכה בין לעצמו בין לאחר אינו מברך על עשייתה"
+      },
+      {
+       "t": {
+        "he": "בן איש חי: בליל ראשון ״לישב בסוכה״ ואחר כך ״שהחיינו״; בליל שני ״שהחיינו״ ואחר כך ״לישב בסוכה״.",
+        "en": "Ben Ish Hai: first night \"to dwell in the sukkah\" then Shehecheyanu; second night Shehecheyanu then \"to dwell\"."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, האזינו, הלכה ד׳",
+        "en": "Ben Ish Hai, Halachot Year 1, Ha'Azinu 4"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Ha'Azinu 4:1",
+       "v": "ok",
+       "q": "ובליל ראשון יברך לישב בסוכה ואחר כך"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: בשבת וביו״ט מברכים על הסוכה אחרי הקידוש.",
+       "en": "Rema: on Shabbat and festivals, bless on the sukkah after Kiddush."
+      },
+      "src": {
+       "he": "רמ״א או״ח תרמ״ג, ג׳",
+       "en": "Rema on SA OC 643:3"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 643:3",
+      "v": "ok",
+      "q": "אבל בשבת ויו ט שיש בהן קידוש מברך לאחר קידוש"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "sk4",
+     "t": {
+      "he": "מי פטור מן הסוכה",
+      "en": "Who is exempt from the sukkah"
+     },
+     "em": {
+      "t": {
+       "he": "נשים, עבדים וקטנים פטורים מן הסוכה. גם מצטער (שסובל מהסוכה) פטור.",
+       "en": "Women, slaves and minors are exempt from the sukkah. One who suffers in it is also exempt."
+      },
+      "src": {
+       "he": "שו״ע או״ח תר״מ, א׳",
+       "en": "Shulchan Aruch OC 640:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 640:1",
+      "v": "ok",
+      "q": "נשים ועבדים וקטנים פטורים מן הסוכה"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שו״ע: מצטער פטור מן הסוכה.",
+        "en": "Mechaber: one who suffers is exempt from the sukkah."
+       },
+       "src": {
+        "he": "שו״ע או״ח תר״מ, ד׳",
+        "en": "Shulchan Aruch OC 640:4"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 640:4",
+       "v": "ok",
+       "q": "מצטער פטור מן הסוכה"
+      },
+      {
+       "t": {
+        "he": "בן איש חי: חולה פטור אם יש לו מנוחה מחוץ לסוכה, אבל בלילה הראשון אפילו חולה חייב כזית בסוכה.",
+        "en": "Ben Ish Hai: a sick person is exempt if he rests better outside, but on the first night even he must eat a kezayit in the sukkah."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, האזינו, הלכה י״ב",
+        "en": "Ben Ish Hai, Halachot Year 1, Ha'Azinu 12"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Ha'Azinu 12:1",
+       "v": "ok",
+       "q": "אבל לילה ראשונה אפילו חולה חייב לאכול כזית בסוכה"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א (בשם כל בו): בלילה הראשונה אפילו מצטער חייב לאכול שם כזית.",
+       "en": "Rema (citing Kol Bo): on the first night even one who suffers must eat a kezayit there."
+      },
+      "src": {
+       "he": "שו״ע או״ח תר״מ, ד׳",
+       "en": "Shulchan Aruch OC 640:4"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 640:4",
+      "v": "ok",
+      "q": "אבל בלילה ראשונה אפי מצטער חייב לאכול שם כזית"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "sk5",
+     "t": {
+      "he": "ארבעת המינים: האחיזה",
+      "en": "The four species: how to hold them"
+     },
+     "em": {
+      "t": {
+       "he": "לוקחים לולב אחד, שתי ערבות ושלושה הדסים (ואתרוג).",
+       "en": "Take one lulav, two aravot and three hadasim (and an etrog)."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרנ״א, א׳",
+       "en": "Shulchan Aruch OC 651:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 651:1",
+      "v": "ok",
+      "q": "מצות ד מינים שיטול כל אחד לולב א וב ערבות וג הדסים"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שו״ע: נוטל את האגודה (לולב, הדס וערבה) ביד ימין והאתרוג בשמאל.",
+        "en": "Mechaber: take the bundle in the right hand and the etrog in the left."
+       },
+       "src": {
+        "he": "שו״ע או״ח תרנ״א, ב׳",
+        "en": "Shulchan Aruch OC 651:2"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 651:2",
+       "v": "ok",
+       "q": "יטול האגודה בידו הימנית"
+      },
+      {
+       "t": {
+        "he": "שו״ע: גם אטר נוטל כמו כל אדם: לולב בימין ואתרוג בשמאל.",
+        "en": "Mechaber: a left-handed person also takes as everyone does: lulav in the right, etrog in the left."
+       },
+       "src": {
+        "he": "שו״ע או״ח תרנ״א, ג׳",
+        "en": "Shulchan Aruch OC 651:3"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 651:3",
+       "v": "ok",
+       "q": "אטר נוטל לולב בימין כל אדם ואתרוג בשמאל כל אדם"
+      },
+      {
+       "t": {
+        "he": "בן איש חי: לולב בימין ואתרוג בשמאל, גם בהקפות.",
+        "en": "Ben Ish Hai: lulav in the right, etrog in the left, also during the hakafot."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, האזינו, הלכה י״ד",
+        "en": "Ben Ish Hai, Halachot Year 1, Ha'Azinu 14"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Ha'Azinu 14:1",
+       "v": "ok",
+       "q": "וצריך שיטול הלולב בימין והאתרוג בשמאל"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: אטר (שמאלי) נוטל את הלולב ב״ימין שלו״, כלומר בידו החזקה.",
+       "en": "Rema: a left-handed person takes the lulav in \"his own right\", i.e. his dominant hand."
+      },
+      "src": {
+       "he": "רמ״א או״ח תרנ״א, ג׳",
+       "en": "Rema on SA OC 651:3"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 651:3",
+      "v": "ok",
+      "q": "ויש ליטול הלולב בימין דידיה ואתרוג בשמאל דידיה"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "sk6",
+     "t": {
+      "he": "ברכה ונטילה",
+      "en": "The blessing and taking"
+     },
+     "em": {
+      "t": {
+       "he": "מברכים ״על נטילת לולב״ ו״שהחיינו״ לפני שנוטלים את האתרוג. אסור לאכול לפני שנוטלים לולב.",
+       "en": "Bless \"on taking the lulav\" and Shehecheyanu before taking the etrog. One may not eat before taking the lulav."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרנ״א, ה׳",
+       "en": "Shulchan Aruch OC 651:5"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 651:5",
+      "v": "ok",
+      "q": "יברך על נטילת לולב ושהחיינו קודם שיטול האתרוג"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שו״ע: אסור לאכול לפני שנוטל את הלולב.",
+        "en": "Mechaber: one may not eat before taking the lulav."
+       },
+       "src": {
+        "he": "שו״ע או״ח תרנ״ב, ב׳",
+        "en": "Shulchan Aruch OC 652:2"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 652:2",
+       "v": "ok",
+       "q": "אסור לאכול קודם שיטלנו"
+      },
+      {
+       "t": {
+        "he": "בן איש חי: להסיר חציצה (בד או טבעת) לפני הברכה; ואסור לאכול לפני הברכה.",
+        "en": "Ben Ish Hai: remove any barrier (bandage, ring) before blessing; no eating before the blessing."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, האזינו, הלכה י״ג",
+        "en": "Ben Ish Hai, Halachot Year 1, Ha'Azinu 13"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Ha'Azinu 13:1",
+       "v": "ok",
+       "q": "ואסור לאכול קודם שיברך על הלולב"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: מברכים מעומד, ורק פעם אחת ביום.",
+       "en": "Rema: bless standing, and only once a day."
+      },
+      "src": {
+       "he": "רמ״א או״ח תרנ״א, ה׳",
+       "en": "Rema on SA OC 651:5"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 651:5",
+      "v": "ok",
+      "q": "ויברך מעומד"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "sk7",
+     "t": {
+      "he": "בשבת אין נוטלים לולב",
+      "en": "No lulav on Shabbat"
+     },
+     "em": {
+      "t": {
+       "he": "אם יום ראשון של סוכות חל בשבת, אין נוטלים לולב.",
+       "en": "If the first day falls on Shabbat, the lulav is not taken."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרנ״ח, ב׳",
+       "en": "Shulchan Aruch OC 658:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 658:2",
+      "v": "ok",
+      "q": "ביום שבת אינו ניטל אפי"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: אסור לטלטל את הלולב בשבת (הוא כאבן); האתרוג מותר לטלטל.",
+       "en": "Rema: the lulav may not be moved on Shabbat (it is like a stone); the etrog may."
+      },
+      "src": {
+       "he": "רמ״א או״ח תרנ״ח, ב׳",
+       "en": "Rema on SA OC 658:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 658:2",
+      "v": "ok",
+      "q": "ואסור לטלטל הלולב בשבת דהוי כאבן"
+     },
+     "ashMore": []
+    }
+   ]
+  },
+  {
+   "id": "ch",
+   "he": "חנוכה",
+   "en": "Chanukah",
+   "intro": {
+    "he": "הדלקת הנרות, ברכות והנהגות.",
+    "en": "Lighting, blessings and customs."
+   },
+   "items": [
+    {
+     "id": "ch1",
+     "t": {
+      "he": "שמונה ימים: ללא הספד ותענית, ונשים אינן עושות מלאכה בזמן הנרות",
+      "en": "Eight days: no eulogies or fasting; women refrain from work while the lights burn"
+     },
+     "em": {
+      "t": {
+       "he": "שמונת ימי חנוכה אסורים בהספד ובתענית, אך מותרים במלאכה. נשים נוהגות שלא לעשות מלאכה בזמן שהנרות דולקות.",
+       "en": "The eight days forbid eulogies and fasting but permit work. Women customarily do no work while the lights burn."
+      },
+      "src": {
+       "he": "שו״ע או״ח תר״ע, א׳",
+       "en": "Shulchan Aruch OC 670:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 670:1",
+      "v": "ok",
+      "q": "ואסורים בהספד ותענית אבל מותרין בעשיית מלאכה"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: הנשים נזהרות שלא לעשות מלאכה בעוד הנרות דולקות.",
+        "en": "Ben Ish Hai: women take care not to work while the lights burn."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, חנוכה, הלכה כ״ז",
+        "en": "Ben Ish Hai, Halachot Year 1, Chanukah 27"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Chanukah 27:1",
+       "v": "ok",
+       "q": "צריכין הנשים להזהר שלא יעשו מלאכה בעוד שהנרות של חנוכה דולקות"
+      },
+      {
+       "t": {
+        "he": "בן איש חי: אוכלים מאכלי חלב בחנוכה.",
+        "en": "Ben Ish Hai: dairy foods are eaten on Chanukah."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, חנוכה, הלכה כ״ד",
+        "en": "Ben Ish Hai, Halachot Year 1, Chanukah 24"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Chanukah 24:1",
+       "v": "ok",
+       "q": "אוכלין מאכלי חלב בחנוכה"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: יש אומרים לאכול גבינה בחנוכה (זכר לנס יהודית), ולומר זמירות בסעודות.",
+       "en": "Rema: some say to eat cheese on Chanukah (in memory of Yehudit’s miracle), and to sing at meals."
+      },
+      "src": {
+       "he": "רמ״א או״ח תר״ע, ב׳",
+       "en": "Rema on SA OC 670:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 670:2",
+      "v": "ok",
+      "q": "י א שיש לאכול גבינה בחנוכה"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "ch2",
+     "t": {
+      "he": "כמה נרות ומי מדליק",
+      "en": "How many lights, and who lights"
+     },
+     "em": {
+      "t": {
+       "he": "בלילה הראשון נר אחד, ובכל לילה מוסיפים נר עד שמונה. השו״ע: אפילו אם רבים בני הבית לא ידליקו יותר.",
+       "en": "One light the first night, adding one each night until eight. The Mechaber: even with many household members, no more are lit."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרע״א, ב׳",
+       "en": "Shulchan Aruch OC 671:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 671:2",
+      "v": "ok",
+      "q": "מוסיף והולך אחד בכל ליל"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי (מנהג בגדאד): בן גדול שאינו נשוי לא מדליק לעצמו אלא סומך על אביו; נשוי מדליק בחדרו בלי ברכה.",
+        "en": "Ben Ish Hai (Baghdad custom): an adult unmarried son does not light himself but relies on his father; a married son lights in his room without a blessing."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, חנוכה, הלכה ט״ז",
+        "en": "Ben Ish Hai, Halachot Year 1, Chanukah 16"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Chanukah 16:1",
+       "v": "ok",
+       "q": "הבן אף על פי שהוא גדול לא ידליק בעודו בחור"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: כל אחד מבני הבית מדליק, וכן המנהג פשוט (כל אחד במקום מיוחד).",
+       "en": "Rema: each household member lights, and this is the plain custom (each in his own place)."
+      },
+      "src": {
+       "he": "רמ״א או״ח תרע״א, ב׳",
+       "en": "Rema on SA OC 671:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 671:2",
+      "v": "ok",
+      "q": "וי א דכל אחד מבני הבית ידליק"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "ch3",
+     "t": {
+      "he": "זמן ההדלקה",
+      "en": "The time of lighting"
+     },
+     "em": {
+      "t": {
+       "he": "לא מדליקים לפני השקיעה, אלא עם סוף השקיעה.",
+       "en": "Do not light before sunset; light at the end of sunset."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרע״ב, א׳",
+       "en": "Shulchan Aruch OC 672:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 672:1",
+      "v": "ok",
+      "q": "אין מדליקין נר חנוכה קודם שתשקע החמה"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שו״ע: אם איחר, מדליק עד שתכלה רגל מן השוק (כחצי שעה).",
+        "en": "Mechaber: if late, light until the marketplace empties (about half an hour)."
+       },
+       "src": {
+        "he": "שו״ע או״ח תרע״ב, ב׳",
+        "en": "Shulchan Aruch OC 672:2"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 672:2",
+       "v": "ok",
+       "q": "מדליק והולך עד שתכלה רגל מן השוק"
+      },
+      {
+       "t": {
+        "he": "בן איש חי: זמן ההדלקה בצאת הכוכבים; כשהגיע הזמן לא אוכל ולא לומד עד שידליק.",
+        "en": "Ben Ish Hai: lighting time is at nightfall; once it arrives, do not eat or study until lighting."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, חנוכה, הלכה ז׳",
+        "en": "Ben Ish Hai, Halachot Year 1, Chanukah 7"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Chanukah 7:1",
+       "v": "ok",
+       "q": "זמן ההדלקה הוא בצאת הכוכבים"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: אם עבר הזמן ולא הדליק, מדליק והולך כל הלילה.",
+       "en": "Rema: if the time passed without lighting, one may still light throughout the night."
+      },
+      "src": {
+       "he": "רמ״א או״ח תרע״ב, ב׳",
+       "en": "Rema on SA OC 672:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 672:2",
+      "v": "ok",
+      "q": "ומיהו הני מילי לכתחלה אבל אם עבר זה הזמן ולא הדליק מדליק והולך כל הלילה"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "ch4",
+     "t": {
+      "he": "שמן, פתילות ושיעור",
+      "en": "Oil, wicks and duration"
+     },
+     "em": {
+      "t": {
+       "he": "כל השמנים והפתילות כשרים לנר חנוכה.",
+       "en": "All oils and wicks are valid for Chanukah lights."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרע״ג, א׳",
+       "en": "Shulchan Aruch OC 673:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 673:1",
+      "v": "ok",
+      "q": "כל השמנים והפתילות כשרים לנר חנוכה"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שו״ע: זמן כלות רגל מן השוק הוא כמו חצי שעה.",
+        "en": "Mechaber: the marketplace time is about half an hour."
+       },
+       "src": {
+        "he": "שו״ע או״ח תרע״ב, ב׳",
+        "en": "Shulchan Aruch OC 672:2"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 672:2",
+       "v": "ok",
+       "q": "שהוא כמו חצי שעה"
+      },
+      {
+       "t": {
+        "he": "בן איש חי: צריך לתת שמן לחצי שעה לפחות בעת ההדלקה; אם לא, גם אם הוסיף אחר כך לא יצא.",
+        "en": "Ben Ish Hai: there must be oil for at least half an hour at lighting; adding later does not help."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, חנוכה, הלכה ח׳",
+        "en": "Ben Ish Hai, Halachot Year 1, Chanukah 8"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Chanukah 8:1",
+       "v": "ok",
+       "q": "צריך שיתן בה שמן שידליק לפחות חצי שעה"
+      },
+      {
+       "t": {
+        "he": "בן איש חי: שמן זית מצוה מן המובחר.",
+        "en": "Ben Ish Hai: olive oil is the best way."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, חנוכה, הלכה י״ב",
+        "en": "Ben Ish Hai, Halachot Year 1, Chanukah 12"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Chanukah 12:1",
+       "v": "ok",
+       "q": "שמן זית מצוה מן המובחר"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: שמן זית הוא המובחר.",
+       "en": "Rema: olive oil is the preferred choice."
+      },
+      "src": {
+       "he": "רמ״א או״ח תרע״ג, א׳",
+       "en": "Rema on SA OC 673:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 673:1",
+      "v": "ok",
+      "q": "ומיהו שמן זית מצוה מן המובחר"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "ch5",
+     "t": {
+      "he": "הברכות וסדר ההדלקה",
+      "en": "The blessings and order of lighting"
+     },
+     "em": {
+      "t": {
+       "he": "בליל ראשון מברכים שלוש ברכות: להדליק, שעשה נסים, שהחיינו.",
+       "en": "On the first night three blessings are said: to light, \"who performed miracles\", Shehecheyanu."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרע״ו, א׳",
+       "en": "Shulchan Aruch OC 676:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 676:1",
+      "v": "ok",
+      "q": "המדליק בליל ראשון מברך שלש ברכות"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שו״ע: מהלילה השני ואילך שתי ברכות: להדליק ושעשה נסים.",
+        "en": "Mechaber: from the second night on, two blessings: to light and \"who performed miracles\"."
+       },
+       "src": {
+        "he": "שו״ע או״ח תרע״ו, ב׳",
+        "en": "Shulchan Aruch OC 676:2"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 676:2",
+       "v": "ok",
+       "q": "מליל ראשון ואילך מברך שתים להדליק ושעשה נסים"
+      },
+      {
+       "t": {
+        "he": "שו״ע: בליל ראשון מדליקים את הנר הימני; בליל ב׳ מוסיפים נר משמאל ומתחילים ממנו.",
+        "en": "Mechaber: on the first night light the rightmost; on the second add one on the left and begin with it."
+       },
+       "src": {
+        "he": "שו״ע או״ח תרע״ו, ה׳",
+        "en": "Shulchan Aruch OC 676:5"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 676:5",
+       "v": "ok",
+       "q": "יתחיל להדליק בליל ראשון בנר היותר ימיני"
+      },
+      {
+       "t": {
+        "he": "בן איש חי: אותו דין; כל המשפחה עומדת בשעת הברכה וההדלקה.",
+        "en": "Ben Ish Hai: same; the family stands during the blessings and lighting."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, חנוכה, הלכה א׳",
+        "en": "Ben Ish Hai, Halachot Year 1, Chanukah 1"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Chanukah 1:1",
+       "v": "ok",
+       "q": "בליל ראשון מברכים שלשה ברכות"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: מברכים את כל הברכות לפני שמתחילים להדליק.",
+       "en": "Rema: say all the blessings before beginning to light."
+      },
+      "src": {
+       "he": "רמ״א או״ח תרע״ו, ב׳",
+       "en": "Rema on SA OC 676:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 676:2",
+      "v": "ok",
+      "q": "ויברך כל הברכות קודם שיתחיל להדליק"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "ch6",
+     "t": {
+      "he": "ערב שבת",
+      "en": "Friday night"
+     },
+     "em": {
+      "t": {
+       "he": "בערב שבת מדליקים נר חנוכה קודם נר שבת.",
+       "en": "On Friday afternoon light Chanukah candles before Shabbat candles."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרע״ט, א׳",
+       "en": "Shulchan Aruch OC 679:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 679:1",
+      "v": "ok",
+      "q": "בערב שבת מדליקין נר חנוכה תחלה ואח כ נר שבת"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: נר חנוכה קודם נר שבת, והאשה ממתינה לבעל; ומתפללים מנחה לפני ההדלקה.",
+        "en": "Ben Ish Hai: Chanukah before Shabbat candles, the wife waits for her husband; Mincha is prayed before lighting."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, חנוכה, הלכה כ׳",
+        "en": "Ben Ish Hai, Halachot Year 1, Chanukah 20"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Chanukah 20:1",
+       "v": "ok",
+       "q": "נר חנוכה מדליק קודם נר שבת"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: מברכים כמו בחול, אף שמדליקים בעוד היום גדול.",
+       "en": "Rema: bless as on a weekday, though lighting while it is still day."
+      },
+      "src": {
+       "he": "רמ״א או״ח תרע״ט, א׳",
+       "en": "Rema on SA OC 679:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 679:1",
+      "v": "ok",
+      "q": "ומברך עליהם כמו בחול אע פ שמדליקין בעוד היום גדול"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "ch7",
+     "t": {
+      "he": "אין משתמשים לאור הנרות",
+      "en": "No using the light of the candles"
+     },
+     "em": {
+      "t": {
+       "he": "בן איש חי: אסור להשתמש לאור נרות חנוכה, אבל לשמש מותר (ויש מחמירים גם בשמש). זה רק בזמן שיעור המצוה.",
+       "en": "Ben Ish Hai: one may not use the light of the candles; the shamash is permitted (some are strict even about it). Only during the mitzvah time."
+      },
+      "src": {
+       "he": "בן איש חי, שנה א׳, חנוכה, הלכה י״ד",
+       "en": "Ben Ish Hai, Halachot Year 1, Chanukah 14"
+      },
+      "ref": "Ben Ish Hai, Halachot 1st Year, Chanukah 14:1",
+      "v": "ok",
+      "q": "אסור להשתמש לאורה"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "משנה ברורה: גם בנרות שמוסיפים המהדרין אסור להשתמש.",
+       "en": "Mishnah Berurah: even the extra lights added by the meticulous may not be used."
+      },
+      "src": {
+       "he": "משנה ברורה תרע״ג, ז׳",
+       "en": "Mishnah Berurah 673:7"
+      },
+      "ref": "Mishnah Berurah 673:7",
+      "v": "ok",
+      "q": "אפילו אותן שמוסיפין המהדרין בכל לילה"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "ch8",
+     "t": {
+      "he": "על הנסים והלל",
+      "en": "Al HaNissim and Hallel"
+     },
+     "em": {
+      "t": {
+       "he": "בכל שמונת הימים אומרים ״על הנסים״ בתפילה ובברכת המזון. אם לא אמר, אין מחזירים אותו.",
+       "en": "All eight days say \"Al HaNissim\" in the prayer and Birkat HaMazon. If omitted, one does not repeat."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרפ״ב, א׳",
+       "en": "Shulchan Aruch OC 682:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 682:1",
+      "v": "ok",
+      "q": "כל שמונת ימי חנוכה אומר על הנסים"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שו״ע: גומרים את ההלל בכל שמונת הימים.",
+        "en": "Mechaber: complete Hallel all eight days."
+       },
+       "src": {
+        "he": "שו״ע או״ח תרפ״ג, א׳",
+        "en": "Shulchan Aruch OC 683:1"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 683:1",
+       "v": "ok",
+       "q": "כל שמונת ימי חנוכה גומרין את ההלל"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: בחנוכה אין אומרים תחנון; ההלל נאמר כולו (שו״ע).",
+       "en": "Rema: no Tachanun on Chanukah; full Hallel is said (Mechaber)."
+      },
+      "src": {
+       "he": "רמ״א או״ח תרפ״ג, א׳",
+       "en": "Rema on SA OC 683:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 683:1",
+      "v": "ok",
+      "q": "וכל שמונת ימי חנוכה אין אומרים תחנון"
+     },
+     "ashMore": []
+    }
+   ]
+  },
+  {
+   "id": "pu",
+   "he": "פורים",
+   "en": "Purim",
+   "intro": {
+    "he": "מגילה, משלוח מנות, מתנות לאביונים וסעודה.",
+    "en": "Megillah, mishloach manot, gifts to the poor and the meal."
+   },
+   "items": [
+    {
+     "id": "pu1",
+     "t": {
+      "he": "קריאת המגילה בלילה וביום",
+      "en": "Reading the Megillah at night and by day"
+     },
+     "em": {
+      "t": {
+       "he": "חייבים לקרוא את המגילה בלילה ולחזור ולקרוא ביום. זמן הלילה כל הלילה; זמן היום מהנץ החמה עד סוף היום.",
+       "en": "One must read the Megillah at night and again by day. Night time is the whole night; day time is from sunrise to the end of the day."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרפ״ז, א׳",
+       "en": "Shulchan Aruch OC 687:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 687:1",
+      "v": "ok",
+      "q": "חייב אדם לקרו המגילה בלילה ולחזור ולשנותה ביום"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: אנשים ונשים חייבים; נשים שומעות מאנשים, ומי שקרא בבית הכנסת קורא שוב בבית בשבילן בלי ברכה.",
+        "en": "Ben Ish Hai: men and women are obligated; women hear it from men, and one who read in shul reads again at home for them, without a blessing."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, תצוה (פורים), הלכה כ״ה",
+        "en": "Ben Ish Hai, Halachot Year 1, Tetzaveh 25"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Tetzaveh 25:1",
+       "v": "ok",
+       "q": "הכל חייבין במקרא מגילה אנשים ונשים"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרפ״ז, א׳",
+       "en": "Shulchan Aruch OC 687:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 687:1",
+      "v": "ok",
+      "q": "חייב אדם לקרו המגילה בלילה ולחזור ולשנותה ביום",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "pu2",
+     "t": {
+      "he": "איך קוראים",
+      "en": "How the Megillah is read"
+     },
+     "em": {
+      "t": {
+       "he": "קוראים את כל המגילה מתוך הכתב; אם קרא על פה לא יצא.",
+       "en": "The whole Megillah is read from the text; if read by heart one has not fulfilled the obligation."
+      },
+      "src": {
+       "he": "שו״ע או״ח תר״צ, ג׳",
+       "en": "Shulchan Aruch OC 690:3"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 690:3",
+      "v": "ok",
+      "q": "צריך לקרותה כולה ומתוך הכתב"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שו״ע: קורא בעמידה או בישיבה, אך בציבור לא יקרא לכתחילה בישיבה מפני כבוד הציבור.",
+        "en": "Mechaber: one may read standing or sitting, but before a congregation not sitting, for the congregation’s honor."
+       },
+       "src": {
+        "he": "שו״ע או״ח תר״צ, א׳",
+        "en": "Shulchan Aruch OC 690:1"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 690:1",
+       "v": "ok",
+       "q": "קורא אדם את המגילה בין עומד בין יושב"
+      },
+      {
+       "t": {
+        "he": "בן איש חי: הברכות מעומד; הקריאה אינה צריכה עמידה, חוץ מהש״ץ.",
+        "en": "Ben Ish Hai: the blessings standing; the reading itself need not be standing, except the cantor."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, תצוה (פורים), הלכה כ״ח",
+        "en": "Ben Ish Hai, Halachot Year 1, Tetzaveh 28"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Tetzaveh 28:1",
+       "v": "ok",
+       "q": "הקורא את המגילה צריך לברך הברכות מעומד"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: החזן קורא רק אחרי שאומרים לו ״קרא״.",
+       "en": "Rema: the reader begins only after being told \"read\"."
+      },
+      "src": {
+       "he": "רמ״א או״ח תר״צ, א׳",
+       "en": "Rema on SA OC 690:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 690:1",
+      "v": "ok",
+      "q": "ואסור לחזן לקרוא את המגילה עד שאומרים לו קרא"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "pu3",
+     "t": {
+      "he": "ברכות המגילה",
+      "en": "The blessings of the Megillah"
+     },
+     "em": {
+      "t": {
+       "he": "לפני הקריאה שלוש ברכות: על מקרא מגילה, שעשה נסים, שהחיינו. ביום אין חוזרים על ״שהחיינו״.",
+       "en": "Three blessings before: on the reading, \"who performed miracles\", Shehecheyanu. By day, Shehecheyanu is not repeated."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרצ״ב, א׳",
+       "en": "Shulchan Aruch OC 692:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 692:1",
+      "v": "ok",
+      "q": "הקורא את המגילה מברך לפניה שלש ברכו"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: מי ששכח ״שהחיינו״ ונזכר בתוך הקריאה, מברך במקום שנזכר.",
+        "en": "Ben Ish Hai: one who forgot Shehecheyanu and remembers during the reading, blesses where he remembers."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, תצוה (פורים), הלכה כ״ט",
+        "en": "Ben Ish Hai, Halachot Year 1, Tetzaveh 29"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Tetzaveh 29:1",
+       "v": "ok",
+       "q": "מי ששכח ולא בירך שהחיינו אם נזכר אחר שהתחיל יברך במקום שנזכר"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: יש אומרים שגם ביום מברכים ״שהחיינו״, וכך נוהגים במדינות אלו (אשכנז).",
+       "en": "Rema: some say Shehecheyanu is also said by day, and this is the custom in these lands (Ashkenaz)."
+      },
+      "src": {
+       "he": "רמ״א או״ח תרצ״ב, א׳",
+       "en": "Rema on SA OC 692:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 692:1",
+      "v": "ok",
+      "q": "וי א אף ביום מברך שהחיינו"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "pu4",
+     "t": {
+      "he": "משלוח מנות",
+      "en": "Mishloach manot"
+     },
+     "em": {
+      "t": {
+       "he": "חייבים לשלוח לחבר שתי מנות (שני סוגי אוכל).",
+       "en": "One must send a friend two portions (two kinds of food)."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרצ״ה, ד׳",
+       "en": "Shulchan Aruch OC 695:4"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 695:4",
+      "v": "ok",
+      "q": "חייב לשלוח לחבירו שתי מנות"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: שתי מנות הן שני מיני אוכלים, כל אחד בכלי נפרד.",
+        "en": "Ben Ish Hai: two portions means two kinds of food, each in a separate vessel."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, תצוה (פורים), הלכה מ׳",
+        "en": "Ben Ish Hai, Halachot Year 1, Tetzaveh 40"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Tetzaveh 40:1",
+       "v": "ok",
+       "q": "חייב לשלוח כל אדם לחבירו שני מנות"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: שולחים מנות ביום ולא בלילה.",
+       "en": "Rema: send portions by day, not at night."
+      },
+      "src": {
+       "he": "רמ״א או״ח תרצ״ה, ד׳",
+       "en": "Rema on SA OC 695:4"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 695:4",
+      "v": "ok",
+      "q": "ויש לשלוח מנות ביום ולא בלילה"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "pu5",
+     "t": {
+      "he": "מתנות לאביונים",
+      "en": "Gifts to the poor"
+     },
+     "em": {
+      "t": {
+       "he": "כל אדם חייב לתת לפחות שתי מתנות לשני עניים.",
+       "en": "Everyone must give at least two gifts to two poor people."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרצ״ד, א׳",
+       "en": "Shulchan Aruch OC 694:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 694:1",
+      "v": "ok",
+      "q": "חייב כל אדם ליתן לפחות שתי מתנות לשני עניים"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: אותו חיוב, ואפילו עני חייב.",
+        "en": "Ben Ish Hai: same obligation, even a poor person is obligated."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, תצוה (פורים), הלכה ל״ט",
+        "en": "Ben Ish Hai, Halachot Year 1, Tetzaveh 39"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Tetzaveh 39:1",
+       "v": "ok",
+       "q": "חייב כל אדם ליתן שתי מתנות לשני עניים לפחות"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: יש אומרים לתת קודם פורים מחצית מהמטבע המקובל (זכר למחצית השקל).",
+       "en": "Rema: some say to give before Purim half of the local coin (in memory of the half-shekel)."
+      },
+      "src": {
+       "he": "רמ״א או״ח תרצ״ד, א׳",
+       "en": "Rema on SA OC 694:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 694:1",
+      "v": "ok",
+      "q": "יש אומרים שיש ליתן קודם פורים מחצית מן המטבע"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "pu6",
+     "t": {
+      "he": "סעודת פורים",
+      "en": "The Purim meal"
+     },
+     "em": {
+      "t": {
+       "he": "הסעודה ביום; סעודה בלילה לא מספיקה. ״חייב אינש לבסומי בפוריא עד דלא ידע בין ארור המן לברוך מרדכי״.",
+       "en": "The meal is by day; a night meal does not suffice. \"One must drink on Purim until he cannot tell \"cursed is Haman\" from \"blessed is Mordechai\".\""
+      },
+      "src": {
+       "he": "שו״ע או״ח תרצ״ה, א׳",
+       "en": "Shulchan Aruch OC 695:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 695:1",
+      "v": "ok",
+      "q": "סעודת פורים שעשאה בלילה לא יצא ידי חובתו"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שו״ע: חייב לשתות בפורים עד שלא ידע בין ארור המן לברוך מרדכי.",
+        "en": "Mechaber: one must drink on Purim until he does not know the difference between \"cursed is Haman\" and \"blessed is Mordechai\"."
+       },
+       "src": {
+        "he": "שו״ע או״ח תרצ״ה, ב׳",
+        "en": "Shulchan Aruch OC 695:2"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 695:2",
+       "v": "ok",
+       "q": "חייב אינש לבסומי בפוריא עד דלא ידע בין ארור המן לברוך מרדכי"
+      },
+      {
+       "t": {
+        "he": "בן איש חי: מצוה להרבות בסעודה; העיקר ביום, ומנהג לאכול זרעונים.",
+        "en": "Ben Ish Hai: it is a mitzvah to increase the meal; the main meal is by day; custom to eat seeds and legumes."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, תצוה (פורים), הלכה מ״ג",
+        "en": "Ben Ish Hai, Halachot Year 1, Tetzaveh 43"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Tetzaveh 43:1",
+       "v": "ok",
+       "q": "מצוה להרבות בסעודת פורים ועיקר הסעודה ביום"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: יש אומרים שאין צריך להשתכר כל כך, אלא לשתות יותר מהרגיל; אחד המרבה ואחד הממעיט, ובלבד שיכוון לשמים.",
+       "en": "Rema: some say one need not get so drunk, only drink more than usual; much or little, as long as one’s heart is directed to Heaven."
+      },
+      "src": {
+       "he": "רמ״א או״ח תרצ״ה, ב׳",
+       "en": "Rema on SA OC 695:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 695:2",
+      "v": "ok",
+      "q": "וי א דא צ להשתכר כל כך אלא שישתה יותר מלימודו"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "pu7",
+     "t": {
+      "he": "על הנסים",
+      "en": "Al HaNissim"
+     },
+     "em": {
+      "t": {
+       "he": "אומרים ״על הנסים״ בברכת המזון (וגם בתפילה).",
+       "en": "Say \"Al HaNissim\" in Birkat HaMazon (and in the Amida)."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרצ״ה, ג׳",
+       "en": "Shulchan Aruch OC 695:3"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 695:3",
+      "v": "ok",
+      "q": "אומר על הנסים בברכת המזון בברכת הארץ"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: ״על הנסים״ נאמר ביום י״ד דווקא, ולא בט״ו, אף בעיר שקוראים בה בט״ו מספק.",
+        "en": "Ben Ish Hai: \"Al HaNissim\" is said on the 14th only, not the 15th, even where the Megillah is read on the 15th due to doubt."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, תצוה (פורים), הלכה ל״ח",
+        "en": "Ben Ish Hai, Halachot Year 1, Tetzaveh 38"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Tetzaveh 38:1",
+       "v": "ok",
+       "q": "אומרים על הנסים בתפלה ובהמ ז ביום י ד דוקא"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרצ״ה, ג׳",
+       "en": "Shulchan Aruch OC 695:3"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 695:3",
+      "v": "ok",
+      "q": "אומר על הנסים בברכת המזון בברכת הארץ",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "pu8",
+     "t": {
+      "he": "תענית אסתר",
+      "en": "The Fast of Esther"
+     },
+     "em": {
+      "t": {
+       "he": "מתענים בי״ג באדר; אם פורים ביום ראשון, מקדימים ליום חמישי.",
+       "en": "Fast on 13 Adar; if Purim is on Sunday, advance the fast to Thursday."
+      },
+      "src": {
+       "he": "שו״ע או״ח תרפ״ו, ב׳",
+       "en": "Shulchan Aruch OC 686:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 686:2",
+      "v": "ok",
+      "q": "מתענין בי ג באדר ואם חל פורים באחד בשבת מקדימין להתענות ביום חמישי"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: תענית זו אינה חובה, ולכן מקילים לעת הצורך (מעוברות, מניקות, חולה).",
+       "en": "Rema: this fast is not obligatory, so one is lenient when needed (pregnant, nursing, ill)."
+      },
+      "src": {
+       "he": "רמ״א או״ח תרפ״ו, ב׳",
+       "en": "Rema on SA OC 686:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 686:2",
+      "v": "ok",
+      "q": "ותענית זה אינו חובה לכן יש להקל בו"
+     },
+     "ashMore": []
+    }
+   ]
+  },
+  {
+   "id": "pe",
+   "he": "פסח",
+   "en": "Pesach",
+   "intro": {
+    "he": "חמץ, ערב פסח וליל הסדר.",
+    "en": "Chametz, Erev Pesach and the Seder night."
+   },
+   "items": [
+    {
+     "id": "pe1",
+     "t": {
+      "he": "בדיקת חמץ",
+      "en": "Searching for chametz"
+     },
+     "em": {
+      "t": {
+       "he": "בודקים את החמץ בתחילת ליל י״ד בניסן, לאור נר, בחורים ובסדקים.",
+       "en": "Search for chametz at the start of the night of 14 Nisan, by candlelight, in holes and crevices."
+      },
+      "src": {
+       "he": "שו״ע או״ח תל״א, א׳",
+       "en": "Shulchan Aruch OC 431:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 431:1",
+      "v": "ok",
+      "q": "בתחלת ליל י ד בניסן בודקין את החמץ לאור הנר בחורין ובסדקין"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שו״ע: לפני הבדיקה מברכים ״על ביעור חמץ״ ולא מדברים עד סוף הבדיקה.",
+        "en": "Mechaber: before searching, bless \"on the removal of chametz\"; do not speak until the search ends."
+       },
+       "src": {
+        "he": "שו״ע או״ח תל״ב, א׳",
+        "en": "Shulchan Aruch OC 432:1"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 432:1",
+       "v": "ok",
+       "q": "יברך אשר קדשנו במצותיו וצונו על ביעור חמץ"
+      },
+      {
+       "t": {
+        "he": "בן איש חי: אותו דין; מי שבדק בלי ברכה מברך כל זמן שלא סיים הבדיקה.",
+        "en": "Ben Ish Hai: same; if one began without blessing, bless as long as the search is not finished."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, צו (פסח), הלכה ה׳",
+        "en": "Ben Ish Hai, Halachot Year 1, Tzav 5"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Tzav 5:1",
+       "v": "ok",
+       "q": "קודם בדיקה יברך אשר קדשנו במצותיו וציונו על ביעור חמץ"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: נוהגים להניח פתיתי חמץ כדי שהבודק ימצא ולא תהיה הברכה לבטלה.",
+       "en": "Rema: it is customary to place crumbs of chametz so the searcher finds some and the blessing is not in vain."
+      },
+      "src": {
+       "he": "רמ״א או״ח תל״ב, ב׳",
+       "en": "Rema on SA OC 432:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 432:2",
+      "v": "ok",
+      "q": "ונוהגים להניח פתיתי חמץ במקום שימצאם הבודק"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "pe2",
+     "t": {
+      "he": "ביטול החמץ",
+      "en": "Nullifying the chametz"
+     },
+     "em": {
+      "t": {
+       "he": "אחרי הבדיקה, באותו לילה, מבטלים את החמץ באמירת ״כל חמירא״.",
+       "en": "After the search, that night, nullify the chametz by saying \"Kol Chamira\"."
+      },
+      "src": {
+       "he": "שו״ע או״ח תל״ד, ב׳",
+       "en": "Shulchan Aruch OC 434:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 434:2",
+      "v": "ok",
+      "q": "אחר הבדיקה מיד בלילה יבטלנו ויאמר כל חמירא"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: צריך להבין את המילה ״חמירא״, ולומר את הביטול שלוש פעמים.",
+        "en": "Ben Ish Hai: one must understand the word \"chamira\", and say the nullification three times."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, צו (פסח), הלכה ז׳",
+        "en": "Ben Ish Hai, Halachot Year 1, Tzav 7"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Tzav 7:1",
+       "v": "ok",
+       "q": "וצריך שיבין מלת חמירא"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: יש לומר את הביטול בלשון שמבין.",
+       "en": "Rema: the nullification should be said in a language one understands."
+      },
+      "src": {
+       "he": "רמ״א או״ח תל״ד, ב׳",
+       "en": "Rema on SA OC 434:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 434:2",
+      "v": "ok",
+      "q": "ויאמר הביטול בלשון שמבין"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "pe3",
+     "t": {
+      "he": "אורז וקטניות",
+      "en": "Rice and legumes (kitniyot)"
+     },
+     "em": {
+      "t": {
+       "he": "אורז וקטניות אינם חמץ ואינם באים לידי חימוץ, ומותר לבשל מהם. (אך אין יוצאים בהם ידי חובת מצה.)",
+       "en": "Rice and legumes are not chametz and do not leaven, so they may be cooked. (But one does not fulfill the matza obligation with them.)"
+      },
+      "src": {
+       "he": "שו״ע או״ח תנ״ג, א׳",
+       "en": "Shulchan Aruch OC 453:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 453:1",
+      "v": "ok",
+      "q": "אבל לא באורז ושאר מיני קטנית וגם אינם באים לידי חימוץ"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: בבגדאד רבים נהגו שלא לאכול אורז בפסח, מחשש תערובת חיטה ושעורה, ומי שנוהג כך אסור לבשל לו.",
+        "en": "Ben Ish Hai: in Baghdad many did not eat rice on Pesach, for fear of grain mixed in; for one who keeps this, rice may not be cooked on the festival."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, צו (פסח), הלכה מ״א",
+        "en": "Ben Ish Hai, Halachot Year 1, Tzav 41"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Tzav 41:1",
+       "v": "ok",
+       "q": "יש הרבה בעלי בתים נוהגים שלא לאכול אורז בפסח",
+       "n": "הלכה למעשה לפי מנהג הקהילה; לבדיקת הרב."
+      },
+      {
+       "t": {
+        "he": "משנה ברורה: הטעם לחומרה הוא שלפעמים תבואה מעורבת בקטניות.",
+        "en": "Mishnah Berurah: the reason for the stringency is that grain is sometimes mixed in with legumes."
+       },
+       "src": {
+        "he": "משנה ברורה תנ״ג, ו׳",
+        "en": "Mishnah Berurah 453:6"
+       },
+       "ref": "Mishnah Berurah 453:6",
+       "v": "ok",
+       "q": "וטעם חומרא זו משום שלפעמים תבואה מעורב במיני קטניות"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: מנהג אשכנז להחמיר ולא לאכול קטניות, ואין לשנות.",
+       "en": "Rema: the Ashkenazi custom is to be strict about kitniyot, and one should not change."
+      },
+      "src": {
+       "he": "רמ״א או״ח תנ״ג, א׳",
+       "en": "Rema on SA OC 453:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 453:1",
+      "v": "ok",
+      "q": "והמנהג באשכנז להחמיר ואין לשנות"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "pe4",
+     "t": {
+      "he": "ערב פסח: לא אוכלים מצה",
+      "en": "Erev Pesach: not eating matza"
+     },
+     "em": {
+      "t": {
+       "he": "מהשעה העשירית ביום (ערב פסח) אסור לאכול פת, כדי לאכול מצה בלילה לתיאבון.",
+       "en": "From the tenth hour on Erev Pesach one may not eat bread, so as to eat matza at night with appetite."
+      },
+      "src": {
+       "he": "שו״ע או״ח תע״א, א׳",
+       "en": "Shulchan Aruch OC 471:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 471:1",
+      "v": "ok",
+      "q": "אסור לאכול פת משעה עשירית ולמעל"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שו״ע: לפני השעה העשירית מותר לאכול מצה עשירה.",
+        "en": "Mechaber: before the tenth hour \"rich\" matza is permitted."
+       },
+       "src": {
+        "he": "שו״ע או״ח תע״א, ב׳",
+        "en": "Shulchan Aruch OC 471:2"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 471:2",
+       "v": "ok",
+       "q": "וקודם שעה עשירית מותר לאכול מצה עשירה"
+      },
+      {
+       "t": {
+        "he": "בן איש חי: אסור לאכול מצה בערב פסח, ולא לאכול הרבה כדי לאכול בלילה לתיאבון.",
+        "en": "Ben Ish Hai: matza may not be eaten on Erev Pesach, nor should one eat much, to eat at night with appetite."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, צו (פסח), הלכה כ״ו",
+        "en": "Ben Ish Hai, Halachot Year 1, Tzav 26"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Tzav 26:1",
+       "v": "ok",
+       "q": "ואסור לאכול מצה בערב פסח"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: מצה שיוצאים בה בלילה אסורה באכילה כל יום י״ד (השו״ע התיר מצה עשירה לפני שעה עשירית).",
+       "en": "Rema: matza of the Seder kind may not be eaten all day on the 14th (the Mechaber permits \"rich\" matza before the tenth hour)."
+      },
+      "src": {
+       "he": "רמ״א או״ח תע״א, ב׳",
+       "en": "Rema on SA OC 471:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 471:2",
+      "v": "ok",
+      "q": "אבל מצות שיוצאין בה בלילה אסורים לאכול כל יום ארבעה עשר"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "pe5",
+     "t": {
+      "he": "תענית בכורות",
+      "en": "The fast of the firstborn"
+     },
+     "em": {
+      "t": {
+       "he": "הבכורות מתענים בערב פסח.",
+       "en": "Firstborns fast on Erev Pesach."
+      },
+      "src": {
+       "he": "שו״ע או״ח ת״ע, א׳",
+       "en": "Shulchan Aruch OC 470:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 470:1",
+      "v": "ok",
+      "q": "הבכורות מתענין בערב פסח בין בכור מאב בין בכור מאם"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: גם כהנים ולויים בכורים מתענים, זכרים בלבד; ובכור שהוא חתן, אבי הבן או סנדק אוכל.",
+        "en": "Ben Ish Hai: firstborn kohanim and levites also fast, males only; a firstborn who is a groom, father of the baby or sandak may eat."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, צו (פסח), הלכה כ״ה",
+        "en": "Ben Ish Hai, Halachot Year 1, Tzav 25"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Tzav 25:1",
+       "v": "ok",
+       "q": "הבכורות אפילו הם כהנים או לויים מתענים בערב פסח"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אותו דין (בכור זכר).",
+       "en": "Same ruling (a firstborn male)."
+      },
+      "src": {
+       "he": "שו״ע או״ח ת״ע, א׳",
+       "en": "Shulchan Aruch OC 470:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 470:1",
+      "v": "ok",
+      "q": "הבכורות מתענין בערב פסח בין בכור מאב בין בכור מאם",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "pe6",
+     "t": {
+      "he": "הסדר: ארבע כוסות והסיבה",
+      "en": "The Seder: four cups and reclining"
+     },
+     "em": {
+      "t": {
+       "he": "מסבים (נשענים) על צד שמאל.",
+       "en": "One reclines to the left."
+      },
+      "src": {
+       "he": "שו״ע או״ח תע״ב, ג׳",
+       "en": "Shulchan Aruch OC 472:3"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 472:3",
+      "v": "ok",
+      "q": "כשהוא מיסב לא יטה על גבו ולא על פניו ולא על ימינו אלא על שמאלו"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שו״ע: מוזגים כוס ראשון, מקדשים, ומברכים ״שהחיינו״.",
+        "en": "Mechaber: pour the first cup, make Kiddush and bless Shehecheyanu."
+       },
+       "src": {
+        "he": "שו״ע או״ח תע״ג, א׳",
+        "en": "Shulchan Aruch OC 473:1"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 473:1",
+       "v": "ok",
+       "q": "מוזגין לו כוס ראשון ומקדש עליו ומברך שהחיינו"
+      },
+      {
+       "t": {
+        "he": "בן איש חי: ארבע הכוסות וכל כזיתות המצה בהסיבה, בין אנשים בין נשים, בין גדולים בין קטנים.",
+        "en": "Ben Ish Hai: the four cups and all the matza portions are with reclining, men and women, adults and children."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, צו (פסח), הלכה כ״ח",
+        "en": "Ben Ish Hai, Halachot Year 1, Tzav 28"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Tzav 28:1",
+       "v": "ok",
+       "q": "גם אכילת כל ארבע כזיתות של מצה יהיו בהסיבה בין אנשים ובין הנשים"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: נשים אינן נוהגות להסב (סומכות על ראבי״ה, שאין להסב בזמן הזה).",
+       "en": "Rema: women do not customarily recline (relying on Ravyah that reclining is not required today)."
+      },
+      "src": {
+       "he": "רמ״א או״ח תע״ב, ד׳",
+       "en": "Rema on SA OC 472:4"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 472:4",
+      "v": "ok",
+      "q": "אך לא נהגו להסב"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "pe7",
+     "t": {
+      "he": "אפיקומן",
+      "en": "The afikoman"
+     },
+     "em": {
+      "t": {
+       "he": "אחרי הסעודה אוכלים כזית מהמצה השמורה, בהסיבה, בלי ברכה, ולפני חצות.",
+       "en": "After the meal, eat a kezayit of the saved matza, reclining, without a blessing, before midnight."
+      },
+      "src": {
+       "he": "שו״ע או״ח תע״ז, א׳",
+       "en": "Shulchan Aruch OC 477:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 477:1",
+      "v": "ok",
+      "q": "לאחר גמר כל הסעודה אוכלים ממצה השמורה תחת המפה כזית כל אחד"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שו״ע: אחר האפיקומן אין לאכול שום דבר.",
+        "en": "Mechaber: after the afikoman do not eat anything."
+       },
+       "src": {
+        "he": "שו״ע או״ח תע״ח, א׳",
+        "en": "Shulchan Aruch OC 478:1"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 478:1",
+       "v": "ok",
+       "q": "אחר אפיקומן אין לאכול שום דבר"
+      },
+      {
+       "t": {
+        "he": "בן איש חי: למצוה מן המובחר אוכלים שני כזיתות; זקן או חלש כזית אחד.",
+        "en": "Ben Ish Hai: ideally two kezeitim; an elderly or weak person one kezayit."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, צו (פסח), הלכה ל״ה",
+        "en": "Ben Ish Hai, Halachot Year 1, Tzav 35"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Tzav 35:1",
+       "v": "ok",
+       "q": "ויאכל ממנו שתי כזיתות למצוה מן המובחר"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: אין לאכול את האפיקומן בשני מקומות.",
+       "en": "Rema: do not eat the afikoman in two places."
+      },
+      "src": {
+       "he": "רמ״א או״ח תע״ח, א׳",
+       "en": "Rema on SA OC 478:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 478:1",
+      "v": "ok",
+      "q": "ולא יאכלנו בשני מקומות"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "pe8",
+     "t": {
+      "he": "ברכת המוציא ועל אכילת מצה",
+      "en": "The blessings on matza"
+     },
+     "em": {
+      "t": {
+       "he": "נוטל ידיים ומברך, לוקח את המצות, ומברך ״המוציא״ ו״על אכילת מצה״.",
+       "en": "Wash hands with the blessing, take the matzot, and bless \"Hamotzi\" and \"on eating matza\"."
+      },
+      "src": {
+       "he": "שו״ע או״ח תע״ה, א׳",
+       "en": "Shulchan Aruch OC 475:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 475:1",
+      "v": "ok",
+      "q": "יטול ידיו ויברך על נטילת ידים ויקח המצות"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: לוקח את שלוש המצות יחד ומברך ״המוציא״.",
+        "en": "Ben Ish Hai: take all three matzot together and bless Hamotzi."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, צו (פסח), הלכה ל״ד",
+        "en": "Ben Ish Hai, Halachot Year 1, Tzav 34"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Tzav 34:1",
+       "v": "ok",
+       "q": "ויקח המצות שלשתם ביחד משום לחם משנה"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: אין מטבילים במלח בליל ראשון.",
+       "en": "Rema: one does not dip in salt on the first night."
+      },
+      "src": {
+       "he": "רמ״א או״ח תע״ה, א׳",
+       "en": "Rema on SA OC 475:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 475:1",
+      "v": "ok",
+      "q": "ואין המנהג לטבלה במלח בלילה ראשונה"
+     },
+     "ashMore": []
+    }
+   ]
+  },
+  {
+   "id": "sh",
+   "he": "שבועות",
+   "en": "Shavuot",
+   "intro": {
+    "he": "מתן תורה: לילה של לימוד, ומנהגי החג.",
+    "en": "The giving of the Torah: a night of study, and the customs of the day."
+   },
+   "items": [
+    {
+     "id": "sh1",
+     "t": {
+      "he": "הקידוש בליל שבועות: אחרי צאת הכוכבים",
+      "en": "Kiddush on Shavuot night: after nightfall"
+     },
+     "em": {
+      "t": {
+       "he": "בן איש חי: בליל ראשון מקדשים אחרי צאת הכוכבים, כי כתוב ״שבע שבתות תמימות תהיינה״. בליל שני (בחוץ לארץ) אפשר לקדש מבעוד יום.",
+       "en": "Ben Ish Hai: on the first night Kiddush is after nightfall, since it says \"seven complete weeks\". On the second night (outside Israel) one may make Kiddush while it is still day."
+      },
+      "src": {
+       "he": "בן איש חי, שנה א׳, במדבר (שבועות), הלכה ב׳",
+       "en": "Ben Ish Hai, Halachot Year 1, Bamidbar 2"
+      },
+      "ref": "Ben Ish Hai, Halachot 1st Year, Bamidbar 2:1",
+      "v": "ok",
+      "q": "הקדוש בלילה הראשונה צריך להיות אחר צאת הכוכבים"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: ״שהחיינו״ בקידוש בשני הלילות.",
+        "en": "Ben Ish Hai: Shehecheyanu in Kiddush on both nights."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, במדבר (שבועות), הלכה א׳",
+        "en": "Ben Ish Hai, Halachot Year 1, Bamidbar 1"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Bamidbar 1:1",
+       "v": "ok",
+       "q": "ברכת שהחיינו בקדוש הלילה צריך לברך בשתי הלילות"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "משנה ברורה: מאחרים את תפילת ערבית עד צאת הכוכבים, כדי שימי הספירה יהיו 49 שלמים.",
+       "en": "Mishnah Berurah: Maariv is delayed until nightfall so that the Omer count is 49 complete days."
+      },
+      "src": {
+       "he": "משנה ברורה תצ״ד, א׳",
+       "en": "Mishnah Berurah 494:1"
+      },
+      "ref": "Mishnah Berurah 494:1",
+      "v": "ok",
+      "q": "ומאחרין להתפלל ערבית בכניסת שבועות בצאת הכוכבים"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "sh2",
+     "t": {
+      "he": "תפילה וקריאת התורה",
+      "en": "Prayer and Torah reading"
+     },
+     "em": {
+      "t": {
+       "he": "התפילה כביום טוב של פסח, עם ״זמן מתן תורתנו״, הלל שלם, ושני ספרי תורה: בראשון קוראים מ״בחודש השלישי״ (עשרת הדברות).",
+       "en": "The prayer is as on the festival days of Pesach, with \"the time of the giving of our Torah\", full Hallel and two Torah scrolls; the first is read from \"In the third month\" (the Ten Commandments)."
+      },
+      "src": {
+       "he": "שו״ע או״ח תצ״ד, א׳",
+       "en": "Shulchan Aruch OC 494:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 494:1",
+      "v": "ok",
+      "q": "וסדר התפלה כמו ביום טוב של פסח"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "משנה ברורה: המנהג לומר ״אקדמות״ לפני קריאת התורה.",
+       "en": "Mishnah Berurah: the custom is to say Akdamut before the Torah reading."
+      },
+      "src": {
+       "he": "משנה ברורה תצ״ד, ב׳",
+       "en": "Mishnah Berurah 494:2"
+      },
+      "ref": "Mishnah Berurah 494:2",
+      "v": "ok",
+      "q": "והמנהג לומר אקדמות"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "sh3",
+     "t": {
+      "he": "תיקון ליל שבועות: לימוד כל הלילה",
+      "en": "Tikkun Leil Shavuot: staying up to learn"
+     },
+     "em": {
+      "t": {
+       "he": "בן איש חי: סדר הלימוד בלילה זה: קודם תנ״ך, אחר כך מדרש, ואחר כך האדרא; ״אין ללמוד משניות בלילה זו״.",
+       "en": "Ben Ish Hai: the order of study that night: first Tanach, then Midrash, then the Idra; \"one does not learn Mishna on this night\"."
+      },
+      "src": {
+       "he": "בן איש חי, שנה א׳, במדבר (שבועות), הלכה ד׳",
+       "en": "Ben Ish Hai, Halachot Year 1, Bamidbar 4"
+      },
+      "ref": "Ben Ish Hai, Halachot 1st Year, Bamidbar 4:1",
+      "v": "ok",
+      "q": "סדר הלימוד בלילה הזו תחלה"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: אין ללמוד משניות בלילה זו.",
+        "en": "Ben Ish Hai: no Mishna study on this night."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, במדבר (שבועות), הלכה ד׳",
+        "en": "Ben Ish Hai, Halachot Year 1, Bamidbar 4"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Bamidbar 4:1",
+       "v": "ok",
+       "q": "ואין ללמוד משניות בלילה זו"
+      },
+      {
+       "t": {
+        "he": "כף החיים (בשם החיד״א בשם הטור ברקת): אין נכון ללמוד משנה בליל שבועות, וכן נתפשט המנהג בירושלים וחברון.",
+        "en": "Kaf HaChayim (citing the Chida citing Tur Bareket): it is not right to learn Mishna on Shavuot night, and that custom spread in Jerusalem and Hebron."
+       },
+       "src": {
+        "he": "כף החיים תצ״ד, ט׳",
+        "en": "Kaf HaChayim OC 494:9"
+       },
+       "ref": "Kaf HaChayim on Shulchan Arukh, Orach Chayim 494:9:1",
+       "v": "ok",
+       "q": "הרב טור ברקת שאין נכון ללמוד משנה בליל שבועות"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "משנה ברורה: לפי הזוהר החסידים הראשונים נעו כל הלילה בתורה, ורוב הלומדים נוהגים כך.",
+       "en": "Mishnah Berurah: per the Zohar the early pious stayed up all night in Torah, and most learners do so."
+      },
+      "src": {
+       "he": "משנה ברורה תצ״ד, א׳",
+       "en": "Mishnah Berurah 494:1"
+      },
+      "ref": "Mishnah Berurah 494:1",
+      "v": "ok",
+      "q": "איתא בזוהר שחסידים הראשונים היו נעורים כל הלילה ועוסקים בתורה"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "sh4",
+     "t": {
+      "he": "קריאת תהילים ביום החג",
+      "en": "Reading Psalms on the day of the festival"
+     },
+     "em": {
+      "t": {
+       "he": "בן איש חי: מצוה גדולה לקרוא את כל התהילים ביום שבועות, כי בו נפטר דוד המלך; מדלגים את לשונות מחילה וסליחה.",
+       "en": "Ben Ish Hai: it is a great need to learn all of Psalms on Shavuot, since King David passed away on it; skip the phrases of pardon and forgiveness."
+      },
+      "src": {
+       "he": "בן איש חי, שנה א׳, במדבר (שבועות), הלכה ו׳",
+       "en": "Ben Ish Hai, Halachot Year 1, Bamidbar 6"
+      },
+      "ref": "Ben Ish Hai, Halachot 1st Year, Bamidbar 6:1",
+      "v": "ok",
+      "q": "לימוד התהלים ביום השבועות הוא צורך גדול"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "המנהג מופיע גם בחיד״א (ברכי יוסף תצ״ד) ובפלאג׳י (מועד לכל חי ח, לא); אצל השל״ה (מסכת שבועות) מובאים רק מזמורים נבחרים. המנהג התפשט מאוחר יותר גם בקהילות אשכנז וחסידות.",
+        "en": "The custom also appears in the Chida (Birkei Yosef 494) and Palaggi (Moed LeChol Chai 8:31); the Shelah mentions only selected psalms. It later spread to Ashkenazi and Chassidic communities."
+       },
+       "src": {
+        "he": "הידברות; מקורות לא נבדקו בספרייה",
+        "en": "Hidabroot; sources not checked in the library"
+       },
+       "ref": "",
+       "v": "ask",
+       "q": "",
+       "n": {
+        "he": "הוכרע על ידי הרב דניאל. מקור משני (הידברות), לא נבדק בספרייה המקומית.",
+        "en": "Decided by Rabbi Daniel. Secondary source (Hidabroot), not checked in the local library."
+       }
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "לא אומת מקור אשכנזי לקריאת כל התהילים בשבועות.",
+       "en": "No Ashkenazi source for reading all of Psalms on Shavuot was confirmed."
+      },
+      "src": {
+       "he": "לא נמצא בספרייה",
+       "en": "Not found in library"
+      },
+      "ref": "",
+      "q": "",
+      "v": "ask",
+      "n": "לא נמצא בספרייה; לבדיקת הרב."
+     },
+     "ashMore": []
+    },
+    {
+     "id": "sh5",
+     "t": {
+      "he": "אין מתענים אחרי החג, ואין תחנון בראשית סיוון",
+      "en": "No fasting after the festival; no Tachanun early Sivan"
+     },
+     "em": {
+      "t": {
+       "he": "אסור להתענות במוצאי חג השבועות.",
+       "en": "Fasting is forbidden on the day after Shavuot."
+      },
+      "src": {
+       "he": "שו״ע או״ח תצ״ד, ג׳",
+       "en": "Shulchan Aruch OC 494:3"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 494:3",
+      "v": "ok",
+      "q": "אסור להתענות במוצאי חג השבועות"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: אין אומרים תחנון מראש חודש סיוון עד ח׳ בו.",
+       "en": "Rema: no Tachanun from Rosh Chodesh Sivan until the 8th."
+      },
+      "src": {
+       "he": "רמ״א או״ח תצ״ד, ג׳",
+       "en": "Rema on SA OC 494:3"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 494:3",
+      "v": "ok",
+      "q": "ואין אומרים תחנון מתחילת ראש חודש סיון עד ח בו"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "sh6",
+     "t": {
+      "he": "מנהגי החג: שושנים, חלב ודבש",
+      "en": "Customs: flowers, dairy and honey"
+     },
+     "em": {
+      "t": {
+       "he": "כף החיים: נוהגים לאכול דבש וחלב בשבועות, כי התורה נמשלה לדבש וחלב.",
+       "en": "Kaf HaChayim: it is customary to eat honey and milk on Shavuot, since the Torah is likened to honey and milk."
+      },
+      "src": {
+       "he": "כף החיים תצ״ד, ס׳",
+       "en": "Kaf HaChayim OC 494:60"
+      },
+      "ref": "Kaf HaChayim on Shulchan Arukh, Orach Chayim 494:60:1",
+      "v": "ok",
+      "q": "גם נהגו לאכול דבש וחלב בחג השבועות"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "כף החיים: יש נוהגים לפזר שושנים בבית הכנסת, ולקרוא מגילת רות ביום שני.",
+        "en": "Kaf HaChayim: some spread roses in the synagogue, and read Megillat Ruth on the second day."
+       },
+       "src": {
+        "he": "כף החיים תצ״ד, נ״ח",
+        "en": "Kaf HaChayim OC 494:58"
+       },
+       "ref": "Kaf HaChayim on Shulchan Arukh, Orach Chayim 494:58:1",
+       "v": "ok",
+       "q": "יש נוהגים בחג השבועות לפזר שושנים"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: נוהגים לשטוח עשבים בבית הכנסת ובבתים (זכר למתן תורה), ולאכול מאכלי חלב ביום הראשון.",
+       "en": "Rema: it is customary to spread greenery in the synagogue and homes (in memory of the giving of the Torah) and to eat dairy on the first day."
+      },
+      "src": {
+       "he": "רמ״א או״ח תצ״ד, ג׳",
+       "en": "Rema on SA OC 494:3"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 494:3",
+      "v": "ok",
+      "q": "ונוהגין בכל מקום לאכול מאכלי חלב ביום ראשון של שבועות"
+     },
+     "ashMore": []
+    }
+   ]
+  },
+  {
+   "id": "tb",
+   "he": "תשעה באב",
+   "en": "Tisha B’Av",
+   "intro": {
+    "he": "תשעת הימים, סעודה מפסקת והאיסורים.",
+    "en": "The Nine Days, the final meal and the restrictions."
+   },
+   "items": [
+    {
+     "id": "tb1",
+     "t": {
+      "he": "חמישה עינויים",
+      "en": "The five afflictions"
+     },
+     "em": {
+      "t": {
+       "he": "בתשעה באב אסור: רחיצה, סיכה, נעילת סנדל (של עור) ותשמיש המיטה, וכן לימוד תורה.",
+       "en": "On Tisha B’Av: no washing, anointing, leather footwear, marital relations, and no Torah study."
+      },
+      "src": {
+       "he": "שו״ע או״ח תקנ״ד, א׳",
+       "en": "Shulchan Aruch OC 554:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 554:1",
+      "v": "ok",
+      "q": "תשעה באב אסור ברחיצה וסיכה ונעילת הסנדל ותשמיש המיטה"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: אפילו להושיט אצבע במים אסור; נטילת ידיים עד סוף קשרי האצבעות.",
+        "en": "Ben Ish Hai: even putting a finger in water is forbidden; hand-washing only to the knuckles."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, דברים (תשעה באב), הלכה כ״ב",
+        "en": "Ben Ish Hai, Halachot Year 1, Devarim 22"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Devarim 22:1",
+       "v": "ok",
+       "q": "בתשעה באב לא ירחוץ ואפילו להושיט אצבעו במים אסור"
+      },
+      {
+       "t": {
+        "he": "בן איש חי: לובשים נעל של בד; של עור אסור.",
+        "en": "Ben Ish Hai: wear cloth shoes; leather is forbidden."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, דברים (תשעה באב), הלכה כ״א",
+        "en": "Ben Ish Hai, Halachot Year 1, Devarim 21"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Devarim 21:1",
+       "v": "ok",
+       "q": "ילבשו מנעל של בגד אבל של עור אסור"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "שו״ע או״ח תקנ״ד, א׳",
+       "en": "Shulchan Aruch OC 554:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 554:1",
+      "v": "ok",
+      "q": "תשעה באב אסור ברחיצה וסיכה ונעילת הסנדל ותשמיש המיטה",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "tb2",
+     "t": {
+      "he": "לימוד תורה",
+      "en": "Torah study"
+     },
+     "em": {
+      "t": {
+       "he": "אסור ללמוד תורה; מותר לקרוא איוב ואת הדברים הרעים שבירמיה (ולדלג על פסוקי נחמה).",
+       "en": "Torah study is forbidden; one may read Job and the sad parts of Jeremiah (skipping verses of comfort)."
+      },
+      "src": {
+       "he": "שו״ע או״ח תקנ״ד, א׳",
+       "en": "Shulchan Aruch OC 554:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 554:1",
+      "v": "ok",
+      "q": "אבל קורא הוא באיוב ובדברים הרעים שבירמיה"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שו״ע: מותר ללמוד מדרש איכה, פרק ״אלו מגלחין״ ופירוש איכה ואיוב.",
+        "en": "Mechaber: one may learn Midrash Eicha, the chapter \"Eilu Megalchin\", and commentary on Eicha and Job."
+       },
+       "src": {
+        "he": "שו״ע או״ח תקנ״ד, ב׳",
+        "en": "Shulchan Aruch OC 554:2"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 554:2",
+       "v": "ok",
+       "q": "ומותר ללמוד מדרש איכה"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: מותר לחזור על הפרשה.",
+       "en": "Rema: one may review the weekly Torah portion."
+      },
+      "src": {
+       "he": "רמ״א או״ח תקנ״ד, ד׳",
+       "en": "Rema on SA OC 554:4"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 554:4",
+      "v": "ok",
+      "q": "ומותר לחזור הפרשה בתשעה באב"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "tb3",
+     "t": {
+      "he": "סעודה מפסקת",
+      "en": "The final meal before the fast"
+     },
+     "em": {
+      "t": {
+       "he": "בסעודה המפסקת (אחרי חצות): לא בשר, לא יין, ולא שני תבשילין.",
+       "en": "At the final meal (after midday): no meat, no wine, and no two cooked dishes."
+      },
+      "src": {
+       "he": "שו״ע או״ח תקנ״ב, א׳",
+       "en": "Shulchan Aruch OC 552:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 552:1",
+      "v": "ok",
+      "q": "ערב תשעה באב לא יאכל אדם בסעודה המפסקת שאוכלה אחר חצות בשר"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: אסור שני תבשילין גם מאותו מין (למשל עבה ורך); פירות חיים מותרים.",
+        "en": "Ben Ish Hai: two cooked dishes are forbidden even of the same kind (e.g. thick and thin); raw fruits are permitted."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, דברים (תשעה באב), הלכה י״ט",
+        "en": "Ben Ish Hai, Halachot Year 1, Devarim 19"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Devarim 19:1",
+       "v": "ok",
+       "q": "בסעודה המפסקת אסור לאכול שני תבשילין אפילו מין אחד"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: ממעט בשתייה, ולא אוכל אחרי הסעודה צנון ומלוח.",
+       "en": "Rema: one reduces drinking, and eats no radish or salted foods after the meal."
+      },
+      "src": {
+       "he": "רמ״א או״ח תקנ״ב, א׳",
+       "en": "Rema on SA OC 552:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 552:1",
+      "v": "ok",
+      "q": "וכן לא יאכל אחר סעודתו צנון ומליח"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "tb4",
+     "t": {
+      "he": "תשעת הימים והשבוע שחל בו ט׳ באב",
+      "en": "The Nine Days and the week of Tisha B’Av"
+     },
+     "em": {
+      "t": {
+       "he": "בשבוע שחל בו ט׳ באב אסור לספר ולכבס. משנכנס אב ממעטים בשמחה.",
+       "en": "In the week in which 9 Av falls, haircuts and laundering are forbidden. When Av begins, joy is reduced."
+      },
+      "src": {
+       "he": "שו״ע או״ח תקנ״א, ג׳",
+       "en": "Shulchan Aruch OC 551:3"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 551:3",
+      "v": "ok",
+      "q": "שבוע שחל בו ט באב אסורים לספר ולכבס"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שו״ע: משנכנס אב ממעטים בשמחה.",
+        "en": "Mechaber: when Av begins, joy is reduced."
+       },
+       "src": {
+        "he": "שו״ע או״ח תקנ״א, א׳",
+        "en": "Shulchan Aruch OC 551:1"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 551:1",
+       "v": "ok",
+       "q": "משנכנס אב ממעטין בשמחה"
+      },
+      {
+       "t": {
+        "he": "שו״ע: יש נוהגים שלא לאכול בשר ולא לשתות יין בשבוע זה, ויש מוסיפים מראש חודש או מי״ז בתמוז.",
+        "en": "Mechaber: some do not eat meat or drink wine in this week; some add from Rosh Chodesh or 17 Tammuz."
+       },
+       "src": {
+        "he": "שו״ע או״ח תקנ״א, ט׳",
+        "en": "Shulchan Aruch OC 551:9"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 551:9",
+       "v": "ok",
+       "q": "יש נוהגים שלא לאכול בשר ושלא לשתות יין בשבת זו"
+      },
+      {
+       "t": {
+        "he": "בן איש חי: מנהג איסור בשר ויין בשבוע זה; בבגדאד נהגו מליל שני של אב עד ליל עשירי.",
+        "en": "Ben Ish Hai: custom forbids meat and wine that week; in Baghdad from the second night of Av until the night of the tenth."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, דברים (תשעה באב), הלכה ט״ו",
+        "en": "Ben Ish Hai, Halachot Year 1, Devarim 15"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Devarim 15:1",
+       "v": "ok",
+       "q": "אסור מכח המנהג לאכול בשר ולשתות יין בשבוע שחל בו תשעה באב"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: נוהגים להחמיר בכיבוס מתחילת ראש חודש, ובתספורת מי״ז בתמוז.",
+       "en": "Rema: the custom is to be strict about laundering from Rosh Chodesh, and about haircuts from 17 Tammuz."
+      },
+      "src": {
+       "he": "רמ״א או״ח תקנ״א, ד׳",
+       "en": "Rema on SA OC 551:4"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 551:4",
+      "v": "ok",
+      "q": "ונוהגין להחמיר מתחלת ר ח לענין כיבוס"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "tb5",
+     "t": {
+      "he": "תפילין וטלית",
+      "en": "Tefillin and tallit"
+     },
+     "em": {
+      "t": {
+       "he": "נוהגים שלא להניח תפילין ולא טלית בשחרית (לובשים טלית קטן בלא ברכה); במנחה מניחים ומברכים.",
+       "en": "The custom is not to wear tefillin or a tallit in the morning (a tallit katan is worn without a blessing); at Mincha they are put on with a blessing."
+      },
+      "src": {
+       "he": "שו״ע או״ח תקנ״ה, א׳",
+       "en": "Shulchan Aruch OC 555:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 555:1",
+      "v": "ok",
+      "q": "נוהגים שלא להניח תפילין בתשעה באב שחרית"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: מניח ציצית ותפילין בבוקר בבית וקורא קריאת שמע בלבד, ואז הולך לבית הכנסת.",
+        "en": "Ben Ish Hai: puts on tzitzit and tefillin at home in the morning and says only the Shema, then goes to the synagogue."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, דברים (תשעה באב), הלכה כ״ה",
+        "en": "Ben Ish Hai, Halachot Year 1, Devarim 25"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Devarim 25:1",
+       "v": "ok",
+       "q": "ביום תשעה באב יניח ציצית ותפילין רש י ור ת בבוקר בביתו",
+       "n": "שונה מהשו״ע; הלכה למעשה לפי מנהג הקהילה, לבדיקת הרב."
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "שו״ע או״ח תקנ״ה, א׳",
+       "en": "Shulchan Aruch OC 555:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 555:1",
+      "v": "ok",
+      "q": "ובמנח מניחים ציצית ותפילין ומברכים עליהם",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "tb6",
+     "t": {
+      "he": "״נחם״ בתפילה",
+      "en": "\"Nachem\" in the prayer"
+     },
+     "em": {
+      "t": {
+       "he": "בתשעה באב אומרים ״נחם״ בברכת בונה ירושלים, ו״עננו״ בשומע תפילה.",
+       "en": "On Tisha B’Av say \"Nachem\" in the blessing Boneh Yerushalayim, and \"Aneinu\" in Shome’a Tefilla."
+      },
+      "src": {
+       "he": "שו״ע או״ח תקנ״ז, א׳",
+       "en": "Shulchan Aruch OC 557:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 557:1",
+      "v": "ok",
+      "q": "בתשעה באב אומר בבונה ירושלים נחם"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: המנהג שאין אומרים ״נחם״ אלא בתפילת מנחה.",
+       "en": "Rema: the custom is that \"Nachem\" is said only at Mincha."
+      },
+      "src": {
+       "he": "רמ״א או״ח תקנ״ז, א׳",
+       "en": "Rema on SA OC 557:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 557:1",
+      "v": "ok",
+      "q": "והמנהג פשוט שאין אומרים נחם רק בתפלת מנחה של תשעה באב"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "tb7",
+     "t": {
+      "he": "עוברות ומניקות",
+      "en": "Pregnant and nursing women"
+     },
+     "em": {
+      "t": {
+       "he": "עוברות ומניקות מתענות ומשלימות בתשעה באב, כמו ביום כיפור. בשלושת הצומות האחרים הן פטורות.",
+       "en": "Pregnant and nursing women fast and complete the fast on Tisha B’Av, as on Yom Kippur; on the other three fasts they are exempt."
+      },
+      "src": {
+       "he": "שו״ע או״ח תקנ״ד, ה׳",
+       "en": "Shulchan Aruch OC 554:5"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 554:5",
+      "v": "ok",
+      "q": "עוברות ומניקות מתענות בט באב ומשלימות"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "שו״ע או״ח תקנ״ד, ה׳",
+       "en": "Shulchan Aruch OC 554:5"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 554:5",
+      "v": "ok",
+      "q": "עוברות ומניקות מתענות בט באב ומשלימות",
+      "same": true
+     },
+     "ashMore": []
+    }
+   ]
+  }
+ ]
+};
+const UI={
+ he:{dir:"rtl",brand:"מועדים",crumbs:"הלכות החגים",title:"מועדים",
+  lead:"הלכות מעשיות לכל חג. השורה הראשונה: עדות המזרח. אחריה: ההבדל לאשכנזים.",
+  ok:"✓ נבדק מול המקור",ask:"? לבדיקת הרב",legendText:"אב טיפוס. כל הלכה מסומנת:",
+  em:"עדות המזרח",ash:"אשכנזים",more:"עוד מקורות",open:"פתח מקורות והבדלים",close:"סגור",same:"אותו דין. ",
+  foot:"עדות המזרח: שו״ע, בן איש חי, כף החיים · אשכנזים: רמ״א, משנה ברורה · גרסת הדגמה",
+  ro:"דברי הרב עובדיה יוסף אינם בספרייה המקומית, ולכן לא נכללו.",
+  src:"מקור"},
+ en:{dir:"ltr",brand:"Moadim",crumbs:"Halacha of the holidays",title:"Moadim",
+  lead:"Practical halacha for each holiday. First line: Edot HaMizrach. Then: how Ashkenazim differ.",
+  ok:"✓ Checked against source",ask:"? For the rabbi to review",legendText:"Prototype. Every halacha is marked:",
+  em:"Edot HaMizrach",ash:"Ashkenazim",more:"More sources",open:"Open sources and differences",close:"Close",same:"Same ruling. ",
+  foot:"Edot HaMizrach: Shulchan Aruch, Ben Ish Hai, Kaf HaChayim · Ashkenaz: Rema, Mishnah Berurah · demo version",
+  ro:"Rav Ovadia Yosef’s rulings are not in the local library, so they are not included.",
+  src:"Source"},
+ es:{dir:"ltr",brand:"Moadim",crumbs:"Leyes de las festividades",title:"Moadim",
+  lead:"Halajá práctica para cada festividad. Primera línea: comunidades orientales (Edot HaMizraj). Después: en qué se diferencian los asquenazíes.",
+  ok:"✓ Verificado con la fuente",ask:"? Para revisión del rabino",legendText:"Prototipo. Cada halajá está marcada:",
+  em:"Comunidades orientales",ash:"Asquenazíes",more:"Más fuentes",open:"Abrir fuentes y diferencias",close:"Cerrar",same:"Misma ley. ",
+  foot:"Comunidades orientales: Shulján Aruj, Ben Ish Jai, Kaf HaJaim · Asquenazíes: Rema, Mishná Berurá · versión de demostración",
+  ro:"Las palabras del rabino Ovadia Yosef no están en la biblioteca local, por eso no se incluyeron.",
+  src:"Fuente"}
+};
+(function fb(o){if(o&&typeof o==="object"){if(typeof o.en==="string"&&o.es===undefined)o.es=o.en;for(const k in o)fb(o[k])}})(DATA);
+let lang="he",cur="rh",fs=1,theme=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function line(x,u,cls,who,opts){
+  opts=opts||{};
+  const dirAttr=lang!=="he"?' dir="ltr"':'';
+  const meta=`<span class="status ${x.v}">${u[x.v]}</span> <span class="src">${esc(x.src[lang])}</span>`;
+  const q=x.q?`<div class="quote" lang="he" dir="rtl">״${esc(x.q)}״<cite class="refline">${esc(x.ref)}</cite></div>`:"";
+  const note=x.n?`<div class="note">${esc(x.n)}</div>`:"";
+  const w=who?`<div class="who">${who}</div>`:"";
+  const body=(x.same&&opts.sameLabel?u.same:"")+x.t[lang];
+  return `<div class="${cls}"${dirAttr}>${w}<div class="txt">${esc(body)}</div><div class="item-meta">${meta}</div>${q}${note}</div>`;
+}
+function more(arr,u){
+  if(!arr.length)return "";
+  return `<h3>${u.more}</h3>`+arr.map(x=>`<div class="item">${line(x,u,"line",null)}</div>`).join("");
+}
+function card(it,i,open){
+  const u=UI[lang];
+  const ash=it.ash.v==="ask"?`<div class="nolib">${esc(it.ash.t[lang])} <span class="status ask">${u.ask}</span><div class="note">${esc(it.ash.n||"")}</div></div>`
+    :line(it.ash,u,"line ash",u.ash,{sameLabel:true});
+  const emv=line(it.em,u,"line",u.em);
+  const all=it.emMore.concat(it.ashMore);
+  return `<article class="seg card${open?" open":""}" data-id="${it.id}"><div class="frame"><div style="padding:18px 18px 14px">
+    <div class="seg-label"><span class="n">${i+1}</span></div>
+    <h2 class="card-title">${esc(it.t[lang])}</h2>
+    ${emv}
+    <button class="toggle" aria-expanded="${open}"><span>${open?u.close:u.open}</span><span class="arrow" aria-hidden="true">▾</span></button>
+    <div class="det" ${open?"":"hidden"}>${ash}<div class="more">${more(it.emMore,u)}${it.ashMore.length?`<h3>${u.ash}</h3>`+it.ashMore.map(x=>`<div class="item">${line(x,u,"line ash",null)}</div>`).join(""):""}</div></div>
+  </div></div></article>`;
+}
+function render(){
+  const u=UI[lang], h=DATA.holidays.find(x=>x.id===cur);
+  document.documentElement.lang=lang;document.documentElement.dir=u.dir;
+  $("brand").textContent=u.brand;$("crumbs").textContent=u.crumbs;$("title").textContent=u.title;$("lead").textContent=u.lead;$("foot").textContent=u.foot;
+  $("legend").innerHTML=`<span>${u.legendText}</span><span class="status ok">${u.ok}</span><span class="status ask">${u.ask}</span><span>${u.ro}</span>`;
+  $("langHe").setAttribute("aria-pressed",lang==="he");$("langEn").setAttribute("aria-pressed",lang==="en");$("langEs").setAttribute("aria-pressed",lang==="es");
+  $("fontDown").textContent=lang==="he"?"א-":"A-";$("fontUp").textContent=lang==="he"?"א+":"A+";
+  $("nav").innerHTML=DATA.holidays.map(x=>`<button class="chip" role="tab" data-id="${x.id}" aria-selected="${x.id===cur}">${esc(x[lang])}</button>`).join("");
+  $("intro").textContent=h.intro[lang];
+  const openIds=[...document.querySelectorAll(".card.open")].map(e=>e.dataset.id);
+  $("cards").innerHTML=h.items.map((it,i)=>card(it,i,openIds.includes(it.id))).join("");
+}
+$("nav").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;cur=c.dataset.id;store("hol",cur);render();window.scrollTo({top:0});});
+$("cards").addEventListener("click",e=>{
+  const t=e.target.closest(".toggle");if(!t)return;
+  const art=t.closest(".card"),open=!art.classList.contains("open");
+  art.classList.toggle("open",open);art.querySelector(".det").hidden=!open;
+  t.setAttribute("aria-expanded",open);t.querySelector("span").textContent=open?UI[lang].close:UI[lang].open;
+});
+function setFs(v){fs=Math.min(1.5,Math.max(.9,v));document.documentElement.style.setProperty("--fs",fs);store("fs",fs)}
+$("fontUp").onclick=()=>setFs(fs+.1);$("fontDown").onclick=()=>setFs(fs-.1);
+$("langHe").onclick=()=>{lang="he";store("lang",lang);render()};
+$("langEn").onclick=()=>{lang="en";store("lang",lang);render()};
+$("langEs").onclick=()=>{lang="es";store("lang",lang);render()};
+$("theme").onclick=()=>{const dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);theme=dark?"light":"dark";document.documentElement.dataset.theme=theme;store("theme",theme)};
+{const l0=load("lang");lang=(l0==="en"||l0==="es")?l0:"he";}
+const sv=load("hol");if(sv&&DATA.holidays.some(x=>x.id===sv))cur=sv;
+const f=parseFloat(load("fs"));if(f)setFs(f);
+const th=load("theme");if(th)document.documentElement.dataset.theme=th;
+render();
+</script>
+</body>
+</html>

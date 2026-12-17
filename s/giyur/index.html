@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>גיור ואמונה · הלכות גיור ויסודות האמונה</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Noto+Rashi+Hebrew:wght@400;600&family=Heebo:wght@400;500;700&display=swap">
+<style>
+/* Layout: a printed siddur page. A techelet ark-arch crowns the prayer title, each passage sits on paper inside a double gold rule, and the explanations open beneath like the commentary of a sefer, sources set in Rashi script. */
+:root{
+  --stone:#ECE6DA;      /* Jerusalem-stone ground */
+  --paper:#FFFDF8;      /* page */
+  --ink:#1F1B16;        /* print black */
+  --muted:#6B6256;
+  --rule:#D9CCB0;
+  --gold:#A67A1E;       /* gilt edge */
+  --techelet:#1B4A7A;   /* tzitzit blue */
+  --techelet-ink:#FFFDF8;
+  --accent:#1B4A7A;     /* link and label text */
+  --wash:#F4EEE1;
+  --ok:#2F6B3B; --ok-bg:#E5F0E3; --ask:#8A4B0F; --ask-bg:#FBEBD6;
+  --f-display:"Frank Ruhl Libre","Times New Roman",serif;
+  --f-prayer:"Frank Ruhl Libre","Times New Roman",serif;
+  --f-rashi:"Noto Rashi Hebrew","Frank Ruhl Libre",serif;
+  --f-ui:"Heebo","Segoe UI",Arial,sans-serif;
+  --prayer-size:1.7rem;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --stone:#0D1522; --paper:#141E2E; --ink:#EDE6D6; --muted:#A9A08F; --rule:#3A4458;
+  --gold:#D9AE55; --techelet:#24578C; --techelet-ink:#F3ECDD; --accent:#D9AE55; --wash:#1A2638;
+  --ok:#9CCF9F; --ok-bg:#1C2E22; --ask:#F0B46B; --ask-bg:#33240F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --stone:#0D1522; --paper:#141E2E; --ink:#EDE6D6; --muted:#A9A08F; --rule:#3A4458;
+  --gold:#D9AE55; --techelet:#24578C; --techelet-ink:#F3ECDD; --accent:#D9AE55; --wash:#1A2638;
+  --ok:#9CCF9F; --ok-bg:#1C2E22; --ask:#F0B46B; --ask-bg:#33240F; color-scheme:dark}
+body{background:var(--stone);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.65}
+.app{max-width:560px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--stone);padding-block:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule)}
+.brand{font-family:var(--f-display);font-weight:900;font-size:1.25rem;color:var(--accent);display:flex;align-items:center;gap:8px}
+.brand svg{width:20px;height:20px;flex:none}
+.controls{display:flex;gap:6px;flex-wrap:wrap}
+button,select{font:inherit;color:var(--ink)}
+.pill{border:1px solid var(--rule);background:var(--paper);border-radius:8px;padding:3px 10px;font-size:.88rem;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--techelet);border-color:var(--techelet);color:var(--techelet-ink)}
+.pill:focus-visible,.chip:focus-visible,.seg-head:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ark arch */
+.ark{position:relative;margin-top:20px;background:var(--techelet);color:var(--techelet-ink);border-radius:999px 999px 0 0/180px 180px 0 0;padding:44px 24px 22px;text-align:center;overflow:hidden}
+.ark::before{content:"";position:absolute;inset:8px 8px 0;border:1.5px solid var(--gold);border-bottom:0;border-radius:999px 999px 0 0/172px 172px 0 0;pointer-events:none}
+.ark .crumbs{font-size:.8rem;letter-spacing:.12em;color:var(--gold);font-weight:500}
+.ark h1{font-family:var(--f-display);font-weight:900;font-size:2.6rem;line-height:1.1;margin:6px 0 8px;text-wrap:balance}
+.ark .lead{margin:0 auto;max-width:34ch;font-size:.95rem;opacity:.9}
+.sill{height:10px;background:var(--gold);border-radius:0 0 4px 4px;margin-bottom:18px}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.82rem;color:var(--muted);margin-bottom:16px}
+.status{display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:1px 8px;font-size:.76rem;font-weight:700}
+.status.ok{background:var(--ok-bg);color:var(--ok)}
+.status.ask{background:var(--ask-bg);color:var(--ask)}
+
+.segs{display:flex;flex-direction:column;gap:16px}
+.seg{background:var(--paper);padding:6px;border-radius:4px;box-shadow:0 1px 0 var(--rule)}
+.frame{border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-5px;border-radius:2px}
+.seg-head{display:block;width:100%;text-align:start;background:none;border:0;padding:18px 18px 12px;cursor:pointer}
+.seg-label{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:.95rem;color:var(--gold);font-weight:700}
+.seg-label::before,.seg-label::after{content:"";height:1px;background:var(--rule);flex:1}
+.prayer{font-family:var(--f-prayer);font-size:var(--prayer-size);line-height:1.8;margin:8px 0 0;direction:rtl;text-align:justify;text-align-last:center}
+.big{font-size:1.4em;color:var(--gold);font-weight:900}
+.trans{color:var(--muted);font-size:.95rem;margin-top:8px;direction:ltr;text-align:center;font-style:italic}
+.summary{color:var(--muted);font-size:.95rem;margin-top:8px;text-align:center}
+.hint{display:flex;justify-content:center;align-items:center;gap:6px;color:var(--accent);font-size:.85rem;font-weight:500;margin-top:10px}
+.arrow{transition:transform .2s;display:inline-block}
+.seg.open .arrow{transform:rotate(180deg)}
+
+.layers{border-top:1px solid var(--rule);margin:0 12px;padding:12px 6px 16px}
+.chips{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.chip{flex:0 0 auto;border:0;background:none;padding:6px 10px;font-size:.9rem;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-7px}
+.chip[aria-selected="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--gold)}
+.panel{margin-top:14px}
+.panel h3{font-family:var(--f-display);font-size:1.05rem;margin:16px 0 4px;color:var(--ink)}
+.panel h3:first-child{margin-top:0}
+.panel p{margin:0 0 8px}
+.panel ul,.panel ol{margin:0 0 8px;padding-inline-start:20px;display:flex;flex-direction:column;gap:10px}
+.item-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.quote{font-family:var(--f-rashi);font-size:.92rem;line-height:1.7;color:var(--muted);background:var(--wash);border-inline-start:3px solid var(--gold);padding:6px 10px;margin-top:6px;border-radius:2px}
+.quote cite{display:block;font-family:var(--f-ui);font-style:normal;font-size:.78rem;margin-top:2px}
+.src{color:var(--muted);font-size:.82rem}
+.placeholder{border:1.5px dashed var(--rule);border-radius:4px;padding:10px 12px;color:var(--muted)}
+.linkcard{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--rule);background:var(--wash);border-radius:4px;padding:10px 12px;font-weight:500;margin-top:12px}
+.soon{font-size:.8rem;color:var(--muted)}
+footer{color:var(--muted);font-size:.82rem;margin-top:32px;text-align:center;font-family:var(--f-display)}
+@media (prefers-reduced-motion: reduce){.arrow{transition:none}}
+
+/* moadim additions */
+html{font-size:calc(16px*var(--fs,1))}
+.hol-nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 52px);z-index:4;background:var(--stone);padding-block:8px 2px;margin-bottom:12px;border-bottom:1px solid var(--rule)}
+.hol-nav .chips{border-bottom:0;padding-bottom:0}
+.hol-nav .chip{font-family:var(--f-display);font-size:1rem;margin-bottom:0;padding-block:6px 8px}
+.hol-intro{color:var(--muted);text-align:center;margin:0 0 14px;font-size:.95rem}
+.n{display:inline-flex;align-items:center;justify-content:center;min-width:1.7em;height:1.7em;border-radius:50%;background:var(--techelet);color:var(--techelet-ink);font-size:.8rem;font-weight:700}
+.card-title{font-family:var(--f-display);font-weight:700;font-size:1.2rem;line-height:1.4;margin:8px 0 0;color:var(--ink)}
+.line{margin-top:10px;padding:8px 10px;border-radius:4px;background:var(--wash);border-inline-start:3px solid var(--gold)}
+.line.ash{border-inline-start-color:var(--techelet)}
+.line .who{font-weight:700;font-size:.82rem;color:var(--accent);margin-bottom:2px}
+.line .txt{font-size:1rem}
+.more{margin-top:10px}
+.more h3{font-family:var(--f-display);font-size:.95rem;margin:12px 0 4px;color:var(--ink)}
+.item{margin-bottom:10px}
+.item .txt{margin:0}
+.note{color:var(--ask);font-size:.82rem;margin-top:2px}
+.quote cite{display:block;font-family:var(--f-ui);font-style:normal;font-size:.76rem;margin-top:2px;direction:ltr;text-align:start;unicode-bidi:plaintext}
+.refline{direction:ltr;unicode-bidi:plaintext}
+.toggle{display:flex;justify-content:center;align-items:center;gap:6px;color:var(--accent);font-size:.85rem;font-weight:500;margin-top:12px;cursor:pointer;background:none;border:0;width:100%;padding:4px}
+.toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.card.open .arrow{transform:rotate(180deg)}
+.card .det[hidden]{display:none}
+.nolib{border:1.5px dashed var(--rule);border-radius:4px;padding:8px 10px;color:var(--muted);margin-top:10px;font-size:.9rem}
+
+/* giyur additions */
+.gentle{border:1px solid var(--rule);border-inline-start:3px solid var(--techelet);background:var(--paper);border-radius:4px;padding:10px 12px;margin-bottom:14px;color:var(--ink);font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V10a8 8 0 0 1 16 0v12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v16" stroke="currentColor" stroke-width="1.5"/></svg><span id="brand"></span></div>
+    <div class="controls">
+      <button class="pill" id="theme" aria-label="theme">◐</button>
+      <button class="pill" id="fontDown" aria-label="-">א-</button>
+      <button class="pill" id="fontUp" aria-label="+">א+</button>
+      <button class="pill" id="langHe" aria-pressed="true">עב</button>
+      <button class="pill" id="langEn" aria-pressed="false">EN</button>
+      <button class="pill" id="langEs" aria-pressed="false">ES</button>
+    </div>
+  </header>
+  <section class="ark">
+    <div class="crumbs" id="crumbs"></div>
+    <h1 id="title"></h1>
+    <p class="lead" id="lead"></p>
+  </section>
+  <div class="sill"></div>
+  <div class="gentle" id="gentle" role="note"></div>
+  <div class="legend" id="legend"></div>
+  <nav class="hol-nav"><div class="chips" role="tablist" id="nav"></div></nav>
+  <p class="hol-intro" id="intro"></p>
+  <div class="segs" id="cards"></div>
+  <footer id="foot"></footer>
+</div>
+<script>
+const DATA = {
+ "meta": {
+  "title": {
+   "he": "גיור ואמונה",
+   "en": "Conversion and foundations of faith",
+   "es": "Conversión y fundamentos de la fe"
+  },
+  "note": {
+   "he": "אב טיפוס. כל הלכה מסומנת: נבדק מול המקור, או לבדיקת הרב.",
+   "en": "Prototype. Every halacha is marked: checked against the source, or for the rabbi.",
+   "es": "Prototipo. Cada halajá está marcada: verificada con la fuente, o para el rabino."
+  },
+  "gentle": {
+   "he": "גיור הלכתי נעשה אך ורק דרך בית דין מוכר. דף זה להכרות וללימוד ואינו תחליף לשאילת רב; מי שמעוניין להתגייר או ללוות גר, יפנה לבית דין לגיור מוכר.",
+   "en": "Halachic conversion is done only through a recognized beit din. This page is for orientation and learning, not a substitute for asking a rabbi; anyone wishing to convert, or to accompany a convert, should approach a recognized conversion beit din.",
+   "es": "La conversión halájica se realiza solo ante un beit din reconocido. Esta página es para orientación y estudio, no sustituye consultar a un rabino; quien desee convertirse, o acompañar a un converso, debe acudir a un beit din de conversión reconocido."
+  },
+  "generated": "2026-12-03"
+ },
+ "topics": [
+  {
+   "id": "g",
+   "he": "גיור: דרישות, קבלת הגר, ואהבתו",
+   "en": "Conversion: requirements, receiving the convert, loving him",
+   "es": "Conversión: requisitos, recibir al converso, amarlo",
+   "items": [
+    {
+     "id": "g1",
+     "t": {
+      "he": "בית דין של שלושה, ובלעדיו אין גיור",
+      "en": "A beit din of three; without it there is no conversion",
+      "es": "Un beit din de tres; sin él no hay conversión"
+     },
+     "em": {
+      "t": {
+       "he": "כל עניין הגר, הודעת המצוות וקבלתן, המילה והטבילה, צריך שייעשה בפני שלושה כשרים לדון, ובעיקר ביום.",
+       "en": "Everything in a conversion, informing him of the mitzvot and his accepting them, the circumcision and the immersion, is to be done before three men fit to judge, and by day.",
+       "es": "Todo en la conversión, informarle de las mitzvot y su aceptación de ellas, la circuncisión y la inmersión, debe hacerse ante tres hombres aptos para juzgar, y de día."
+      },
+      "src": {
+       "he": "שו״ע יו״ד רס״ח, ג׳",
+       "en": "Shulchan Aruch YD 268:3",
+       "es": "Shulján Aruj YD 268:3"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 268:3",
+      "refEs": "Shulján Aruj, Yoré Deá 268:3",
+      "q": "כל ענייני הגר בין להודיעו המצות לקבלם בין המילה בין הטבילה צריך שיהיו בג׳ הכשרים לדון וביום",
+      "v": "ok"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "אין מטבילים גר בשבת, ביום טוב או בלילה, כי טבילתו צריכה בית דין של שלושה. אם טבל, הרי הוא גר.",
+        "en": "A convert is not immersed on Shabbat, on a festival or at night, since his immersion needs a beit din of three; if he did immerse, he is a convert.",
+        "es": "Un converso no se sumerge en Shabat, en una festividad ni de noche, pues su inmersión necesita un beit din de tres; si se sumergió, es converso."
+       },
+       "src": {
+        "he": "שו״ע יו״ד רס״ח, ד׳",
+        "en": "Shulchan Aruch YD 268:4",
+        "es": "Shulján Aruj YD 268:4"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 268:4",
+       "refEs": "Shulján Aruj, Yoré Deá 268:4",
+       "q": "הואיל וטבילת גר צריך בית דין של ג׳ אין מטבילין אותו בשבת ולא בי״ט ולא בלילה",
+       "v": "ok"
+      },
+      {
+       "t": {
+        "he": "מי שאמר שנתגייר ביני לבין עצמו אסור בבת ישראל עד שיטבול בפני בית דין.",
+        "en": "One who says he converted privately is forbidden to a Jewish woman until he immerses before a beit din.",
+        "es": "Quien dice que se convirtió en privado está prohibido para una mujer judía hasta que se sumerja ante un beit din."
+       },
+       "src": {
+        "he": "שו״ע יו״ד רס״ח, י״א׳",
+        "en": "Shulchan Aruch YD 268:11",
+        "es": "Shulján Aruj YD 268:11"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 268:11",
+       "refEs": "Shulján Aruj, Yoré Deá 268:11",
+       "q": "עד שיטבול בפני בית דין",
+       "v": "ok"
+      },
+      {
+       "t": {
+        "he": "אילו בתי דין מוכרים לגיור בימינו: שאלה לרב ולרבנות, ואין לה מקור בספרייה.",
+        "en": "Which batei din are recognized for conversion today: a question for the rabbi and the rabbinate; the library has no source for it.",
+        "es": "Qué batei din están reconocidos para la conversión hoy: una pregunta para el rabino y el rabinato; la biblioteca no tiene fuente para ello."
+       },
+       "src": {
+        "he": "אין מקור בספרייה",
+        "en": "No source in library",
+        "es": "Sin fuente en la biblioteca"
+       },
+       "ref": "",
+       "q": "",
+       "v": "ask",
+       "n": {
+        "he": "לבדיקת הרב.",
+        "en": "For the rabbi to confirm.",
+        "es": "Para que el rabino lo confirme."
+       }
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "בעניין הגר כתוב ״משפט״, ללמד שצריך בית דין מומחים של שלושה.",
+       "en": "Regarding the convert the Torah says “mishpat”, teaching that an expert beit din of three is needed.",
+       "es": "Respecto al converso la Torá dice «mishpat», enseñando que se necesita un beit din experto de tres."
+      },
+      "src": {
+       "he": "ערוך השולחן יו״ד רס״ח, ג׳",
+       "en": "Arukh HaShulchan YD 268:3",
+       "es": "Aruj HaShulján YD 268:3"
+      },
+      "ref": "Arukh HaShulchan, Yoreh De'ah 268:3",
+      "refEs": "Aruj HaShulján, Yoré Deá 268:3",
+      "q": "צריך בית דין מומחין של שלשה",
+      "v": "ok"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "אם התגייר בינו לבין עצמו, אין זה כלום.",
+        "en": "If he converted privately, it is nothing.",
+        "es": "Si se convirtió en privado, no es nada."
+       },
+       "src": {
+        "he": "ערוך השולחן יו״ד רס״ח, ט״ז׳",
+        "en": "Arukh HaShulchan YD 268:16",
+        "es": "Aruj HaShulján YD 268:16"
+       },
+       "ref": "Arukh HaShulchan, Yoreh De'ah 268:16",
+       "refEs": "Aruj HaShulján, Yoré Deá 268:16",
+       "q": "ואם נתגייר בינו לבין עצמו אינו כלום",
+       "v": "ok"
+      },
+      {
+       "t": {
+        "he": "אין מטבילים אותו בלילה, בשבת וביום טוב.",
+        "en": "He is not immersed at night, on Shabbat or on a festival.",
+        "es": "No se sumerge de noche, en Shabat ni en una festividad."
+       },
+       "src": {
+        "he": "ערוך השולחן יו״ד רס״ח, ג׳",
+        "en": "Arukh HaShulchan YD 268:3",
+        "es": "Aruj HaShulján YD 268:3"
+       },
+       "ref": "Arukh HaShulchan, Yoreh De'ah 268:3",
+       "refEs": "Aruj HaShulján, Yoré Deá 268:3",
+       "q": "אין טובלין אותו בלילה ולא בשבת ויום טוב",
+       "v": "ok"
+      }
+     ]
+    },
+    {
+     "id": "g2",
+     "t": {
+      "he": "קבלת עול מצוות והודעת עיקרי הדת",
+      "en": "Accepting the mitzvot and learning the basics of the faith",
+      "es": "Aceptar las mitzvot y aprender lo básico de la fe"
+     },
+     "em": {
+      "t": {
+       "he": "כשבא להתגייר שואלים אותו מה ראה שבא, ומודיעים לו שמצבם של ישראל קשה. אם אמר ״יודע אני ואיני כדאי״, מקבלים אותו.",
+       "en": "When he comes to convert he is asked what he saw that brought him, and told that Israel are in hardship; if he says he knows and is unworthy, he is accepted.",
+       "es": "Cuando viene a convertirse se le pregunta qué vio que lo trajo, y se le dice que Israel está en apuros; si dice que lo sabe y que no es digno, se le acepta."
+      },
+      "src": {
+       "he": "שו״ע יו״ד רס״ח, ב׳",
+       "en": "Shulchan Aruch YD 268:2",
+       "es": "Shulján Aruj YD 268:2"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 268:2",
+      "refEs": "Shulján Aruj, Yoré Deá 268:2",
+      "q": "כשבא להתגייר אומרים לו מה ראית שבאת להתגייר",
+      "v": "ok"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "מודיעים לו את עיקרי הדת, יחוד ה׳ ואיסור עבודה זרה, ומאריכים בכך.",
+        "en": "He is told the principles of the faith, the unity of God and the prohibition of idolatry, at length.",
+        "es": "Se le dicen los principios de la fe, la unicidad de Dios y la prohibición de la idolatría, extensamente."
+       },
+       "src": {
+        "he": "שו״ע יו״ד רס״ח, ב׳",
+        "en": "Shulchan Aruch YD 268:2",
+        "es": "Shulján Aruj YD 268:2"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 268:2",
+       "refEs": "Shulján Aruj, Yoré Deá 268:2",
+       "q": "ומודיעים אותו עיקרי הדת שהוא יחוד ה׳ ואיסור עבודת כוכבים",
+       "v": "ok"
+      },
+      {
+       "t": {
+        "he": "מודיעים לו מקצת מצוות קלות ומקצת חמורות, ואין מרבים ואין מדקדקים עליו.",
+        "en": "He is told some lighter and some weightier mitzvot; one does not press him or be exacting.",
+        "es": "Se le dicen algunas mitzvot leves y otras graves; no se le presiona ni se le exige con rigor."
+       },
+       "src": {
+        "he": "שו״ע יו״ד רס״ח, ב׳",
+        "en": "Shulchan Aruch YD 268:2",
+        "es": "Shulján Aruj YD 268:2"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 268:2",
+       "refEs": "Shulján Aruj, Yoré Deá 268:2",
+       "q": "ומודיעים אותו מקצת מצות קלות ומקצת מצות חמורות",
+       "v": "ok"
+      },
+      {
+       "t": {
+        "he": "קבלת המצוות מעכבת: בלעדיה, גם אם טבל, אין הדבר מועיל אם לא נעשתה ביום ובשלושה.",
+        "en": "Acceptance of the mitzvot is indispensable and must be before three, by day.",
+        "es": "La aceptación de las mitzvot es indispensable y debe ser ante tres, de día."
+       },
+       "src": {
+        "he": "שו״ע יו״ד רס״ח, ג׳",
+        "en": "Shulchan Aruch YD 268:3",
+        "es": "Shulján Aruj YD 268:3"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 268:3",
+       "refEs": "Shulján Aruj, Yoré Deá 268:3",
+       "q": "חוץ מקבלת המצות שמעכבת אם אינה ביום ובשלשה",
+       "v": "ok"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אומרים לו ״מה ראית שבאת להתגייר?״ ואם אמר ״יודע אני ואיני כדאי״, מקבלים אותו.",
+       "en": "He is asked “what did you see that you came to convert?” and if he says “I know, and am unworthy”, he is accepted.",
+       "es": "Se le pregunta «¿qué viste que viniste a convertirte?» y si dice «lo sé, y no soy digno», se le acepta."
+      },
+      "src": {
+       "he": "ערוך השולחן יו״ד רס״ח, ו׳",
+       "en": "Arukh HaShulchan YD 268:6",
+       "es": "Aruj HaShulján YD 268:6"
+      },
+      "ref": "Arukh HaShulchan, Yoreh De'ah 268:6",
+      "refEs": "Aruj HaShulján, Yoré Deá 268:6",
+      "q": "אומרים לו מה ראית שבאת להתגייר",
+      "v": "ok"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "כשם שמודיעים לו עונש המצוות, כך מודיעים לו שכרן.",
+        "en": "Just as he is told the punishment for mitzvot, so he is told their reward.",
+        "es": "Así como se le dice el castigo por las mitzvot, se le dice su recompensa."
+       },
+       "src": {
+        "he": "ערוך השולחן יו״ד רס״ח, ז׳",
+        "en": "Arukh HaShulchan YD 268:7",
+        "es": "Aruj HaShulján YD 268:7"
+       },
+       "ref": "Arukh HaShulchan, Yoreh De'ah 268:7",
+       "refEs": "Aruj HaShulján, Yoré Deá 268:7",
+       "q": "וכשם שמודיעין אותו ענשן של מצות כך מודיעין אותו מתן שכרן של מצות",
+       "v": "ok"
+      },
+      {
+       "t": {
+        "he": "אין מרבים עליו ואין מדקדקים עליו, כדי שלא יפרוש.",
+        "en": "He is not pressed or scrutinized excessively, lest he withdraw.",
+        "es": "No se le presiona ni se le escudriña en exceso, no sea que se retire."
+       },
+       "src": {
+        "he": "ערוך השולחן יו״ד רס״ח, ו׳",
+        "en": "Arukh HaShulchan YD 268:6",
+        "es": "Aruj HaShulján YD 268:6"
+       },
+       "ref": "Arukh HaShulchan, Yoreh De'ah 268:6",
+       "refEs": "Aruj HaShulján, Yoré Deá 268:6",
+       "q": "ואין מרבין עליו ואין מדקדקין עליו",
+       "v": "ok"
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "t": {
+      "he": "בדיקת הכוונה: שלא לממון, שררה או פחד",
+      "en": "Checking motive: not for money, status or fear",
+      "es": "Verificar el motivo: no por dinero, posición o miedo"
+     },
+     "em": {
+      "t": {
+       "he": "בודקים אחרי הגר שמא בא בגלל ממון, שררה או פחד, ואם הוא איש שמא נתן עיניו באשה יהודית.",
+       "en": "The would-be convert is checked in case he comes for money, status or fear, or, if a man, for a Jewish woman.",
+       "es": "Al aspirante a converso se le examina por si viene por dinero, posición o miedo, o, si es hombre, por una mujer judía."
+      },
+      "src": {
+       "he": "שו״ע יו״ד רס״ח, י״ב׳",
+       "en": "Shulchan Aruch YD 268:12",
+       "es": "Shulján Aruj YD 268:12"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 268:12",
+      "refEs": "Shulján Aruj, Yoré Deá 268:12",
+      "q": "כשיבא הגר להתגייר בודקים אחריו שמא בגלל ממון שיטול או בשביל שררה שיזכה לה או מפני הפחד",
+      "v": "ok"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "אם לא נמצאה עילה, מודיעים לו כובד עול התורה; אם חזר מאהבה, מקבלים אותו.",
+        "en": "If no ulterior motive is found he is told how heavy the yoke of Torah is; if they see he persisted out of love, they accept him.",
+        "es": "Si no se encuentra un motivo oculto se le dice cuán pesado es el yugo de la Torá; si ven que persistió por amor, lo aceptan."
+       },
+       "src": {
+        "he": "שו״ע יו״ד רס״ח, י״ב׳",
+        "en": "Shulchan Aruch YD 268:12",
+        "es": "Shulján Aruj YD 268:12"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 268:12",
+       "refEs": "Shulján Aruj, Yoré Deá 268:12",
+       "q": "מודיעים להם כובד עול התורה וטורח שיש בעשייתה על עמי הארצות כדי שיפרשו אם קבלו ולא פירשו וראו אותם שחזרו מאהבה מקבלים אותם",
+       "v": "ok"
+      },
+      {
+       "t": {
+        "he": "אם לא בדקו אחריו אך מל וטבל בפני שלושה, בדיעבד הרי הוא גר.",
+        "en": "If he was not checked but was circumcised and immersed before three, after the fact he is a convert.",
+        "es": "Si no fue examinado pero fue circuncidado y se sumergió ante tres, a posteriori es converso."
+       },
+       "src": {
+        "he": "שו״ע יו״ד רס״ח, י״ב׳",
+        "en": "Shulchan Aruch YD 268:12",
+        "es": "Shulján Aruj YD 268:12"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 268:12",
+       "refEs": "Shulján Aruj, Yoré Deá 268:12",
+       "q": "ומל וטבל בפני ג׳ הדיוטות",
+       "v": "ok"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "בודקים אחריו יפה אם יש לו פניה ואין כוונתו לשמים.",
+       "en": "He is examined carefully for any ulterior motive and whether his intent is for the sake of heaven.",
+       "es": "Se le examina cuidadosamente por si hay algún motivo oculto y si su intención es por el cielo."
+      },
+      "src": {
+       "he": "ערוך השולחן יו״ד רס״ח, ט׳",
+       "en": "Arukh HaShulchan YD 268:9",
+       "es": "Aruj HaShulján YD 268:9"
+      },
+      "ref": "Arukh HaShulchan, Yoreh De'ah 268:9",
+      "refEs": "Aruj HaShulján, Yoré Deá 268:9",
+      "q": "וכשיבא להתגייר בודקין אחריו",
+      "v": "ok"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "אם לא נמצאה עילה ונראה שכוונתו לשמים, מודיעים לו כובד עול התורה; אם קיבל, מקבלים אותו.",
+        "en": "If no ulterior motive is found and his intent seems to be for heaven, he is told the weight of the yoke; if he accepts, he is accepted.",
+        "es": "Si no se encuentra un motivo oculto y su intención parece ser por el cielo, se le dice el peso del yugo; si lo acepta, es aceptado."
+       },
+       "src": {
+        "he": "ערוך השולחן יו״ד רס״ח, י׳",
+        "en": "Arukh HaShulchan YD 268:10",
+        "es": "Aruj HaShulján YD 268:10"
+       },
+       "ref": "Arukh HaShulchan, Yoreh De'ah 268:10",
+       "refEs": "Aruj HaShulján, Yoré Deá 268:10",
+       "q": "ואם פירשו מהגירות טוב ואם קבלו עליהם מקבלים אותם",
+       "v": "ok"
+      }
+     ]
+    },
+    {
+     "id": "g4",
+     "t": {
+      "he": "מילה והטפת דם ברית",
+      "en": "Circumcision and the drop of the covenant",
+      "es": "Circuncisión y gota de pacto"
+     },
+     "em": {
+      "t": {
+       "he": "גר שנכנס לקהל ישראל חייב מילה תחילה.",
+       "en": "A convert entering the congregation of Israel must first be circumcised.",
+       "es": "Un converso que entra en la congregación de Israel debe primero circuncidarse."
+      },
+      "src": {
+       "he": "שו״ע יו״ד רס״ח, א׳",
+       "en": "Shulchan Aruch YD 268:1",
+       "es": "Shulján Aruj YD 268:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 268:1",
+      "refEs": "Shulján Aruj, Yoré Deá 268:1",
+      "q": "גר שנכנס לקהל ישראל חייב מילה תחילה",
+      "v": "ok"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "אם נכרת הגיד, אין המילה מעכבת והטבילה מספיקה.",
+        "en": "If the organ was cut off, circumcision is not required and immersion suffices.",
+        "es": "Si el órgano fue cortado, no se requiere circuncisión y basta la inmersión."
+       },
+       "src": {
+        "he": "שו״ע יו״ד רס״ח, א׳",
+        "en": "Shulchan Aruch YD 268:1",
+        "es": "Shulján Aruj YD 268:1"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 268:1",
+       "refEs": "Shulján Aruj, Yoré Deá 268:1",
+       "q": "ואם נכרת הגיד אין מילתו מעכבת מלהתגייר וסגי ליה בטבילה",
+       "v": "ok"
+      },
+      {
+       "t": {
+        "he": "המל את הגרים מברך על המילה ועל הטפת דם ברית.",
+        "en": "The one circumcising converts blesses on the circumcision and on the drop of the covenant.",
+        "es": "Quien circuncida a conversos bendice sobre la circuncisión y sobre la gota de pacto."
+       },
+       "src": {
+        "he": "שו״ע יו״ד רס״ח, ה׳",
+        "en": "Shulchan Aruch YD 268:5",
+        "es": "Shulján Aruj YD 268:5"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 268:5",
+       "refEs": "Shulján Aruj, Yoré Deá 268:5",
+       "q": "ולהטיף מהם דם ברית שאלמלא דם ברית לא נתקיימו שמים וארץ",
+       "v": "ok"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אין גר בלא מילה וטבילה; אם טבל ולא מל או להפך, אינו כלום.",
+       "en": "There is no convert without circumcision and immersion; one without the other is nothing.",
+       "es": "No hay converso sin circuncisión e inmersión; una sin la otra no es nada."
+      },
+      "src": {
+       "he": "ערוך השולחן יו״ד רס״ח, ג׳",
+       "en": "Arukh HaShulchan YD 268:3",
+       "es": "Aruj HaShulján YD 268:3"
+      },
+      "ref": "Arukh HaShulchan, Yoreh De'ah 268:3",
+      "refEs": "Aruj HaShulján, Yoré Deá 268:3",
+      "q": "ואין גר בלא מילה וטבילה",
+      "v": "ok"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "המילה קודם הטבילה.",
+        "en": "Circumcision comes before immersion.",
+        "es": "La circuncisión va antes de la inmersión."
+       },
+       "src": {
+        "he": "ערוך השולחן יו״ד רס״ח, ג׳",
+        "en": "Arukh HaShulchan YD 268:3",
+        "es": "Aruj HaShulján YD 268:3"
+       },
+       "ref": "Arukh HaShulchan, Yoreh De'ah 268:3",
+       "refEs": "Aruj HaShulján, Yoré Deá 268:3",
+       "q": "והמילה קודם טבילה",
+       "v": "ok"
+      },
+      {
+       "t": {
+        "he": "המל את הגרים מברך על מילת הגרים.",
+        "en": "The one who circumcises converts recites the blessing on circumcising converts.",
+        "es": "Quien circuncida a conversos recita la bendición sobre la circuncisión de conversos."
+       },
+       "src": {
+        "he": "ערוך השולחן יו״ד רס״ח, ה׳",
+        "en": "Arukh HaShulchan YD 268:5",
+        "es": "Aruj HaShulján YD 268:5"
+       },
+       "ref": "Arukh HaShulchan, Yoreh De'ah 268:5",
+       "refEs": "Aruj HaShulján, Yoré Deá 268:5",
+       "q": "אשר קדשנו במצותיו וצונו למול את הגרים",
+       "v": "ok"
+      }
+     ]
+    },
+    {
+     "id": "g5",
+     "t": {
+      "he": "טבילה הוגנת בלי חציצה",
+      "en": "A proper immersion with no barrier",
+      "es": "Una inmersión correcta, sin barrera"
+     },
+     "em": {
+      "t": {
+       "he": "ממתינים עד שיתרפא מהמילה, ואז מטבילים אותו טבילה הוגנת בלא חציצה.",
+       "en": "They wait until he is fully healed, then immerse him properly, with no barrier.",
+       "es": "Esperan hasta que esté completamente sanado, luego lo sumergen correctamente, sin barrera."
+      },
+      "src": {
+       "he": "שו״ע יו״ד רס״ח, ב׳",
+       "en": "Shulchan Aruch YD 268:2",
+       "es": "Shulján Aruj YD 268:2"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 268:2",
+      "refEs": "Shulján Aruj, Yoré Deá 268:2",
+      "q": "וממתינים לו עד שיתרפא רפואה שלימה",
+      "v": "ok"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "אישה יושבת במים עד צוארה והדיינים מבחוץ; הם מחזירים פניהם כשהיא עולה.",
+        "en": "A woman sits in the water up to her neck and the judges stand outside; they turn away as she emerges.",
+        "es": "Una mujer se sienta en el agua hasta el cuello y los jueces permanecen afuera; se apartan cuando ella sale."
+       },
+       "src": {
+        "he": "שו״ע יו״ד רס״ח, ב׳",
+        "en": "Shulchan Aruch YD 268:2",
+        "es": "Shulján Aruj YD 268:2"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 268:2",
+       "refEs": "Shulján Aruj, Yoré Deá 268:2",
+       "q": "ואם היתה אשה נשים מושיבות אותה במים עד צוארה והדיינים מבחוץ",
+       "v": "ok"
+      },
+      {
+       "t": {
+        "he": "כיוון שטבל הרי הוא כישראל.",
+        "en": "Once he has immersed he is as a Jew.",
+        "es": "Una vez que se sumergió es como un judío."
+       },
+       "src": {
+        "he": "שו״ע יו״ד רס״ח, ב׳",
+        "en": "Shulchan Aruch YD 268:2",
+        "es": "Shulján Aruj YD 268:2"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 268:2",
+       "refEs": "Shulján Aruj, Yoré Deá 268:2",
+       "q": "וכיון שטבל הרי הוא כישראל",
+       "v": "ok"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "מטבילים אותו במקווה כשר, בלי חציצה על בשרו.",
+       "en": "He is immersed in a valid mikveh with nothing intervening on his body.",
+       "es": "Se sumerge en una mikvé válida sin nada que interponga en su cuerpo."
+      },
+      "src": {
+       "he": "ערוך השולחן יו״ד רס״ח, ז׳",
+       "en": "Arukh HaShulchan YD 268:7",
+       "es": "Aruj HaShulján YD 268:7"
+      },
+      "ref": "Arukh HaShulchan, Yoreh De'ah 268:7",
+      "refEs": "Aruj HaShulján, Yoré Deá 268:7",
+      "q": "מטבילין אותו טבילה הוגנת במקוה כשרה ושלא תהיה חציצה על בשרו",
+      "v": "ok"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "יש אומרים שיגלח שערותיו ויקצץ צפרניו לפני הטבילה, אך אין זה מעכב.",
+        "en": "Some say he trims hair and nails before immersing; this is not indispensable.",
+        "es": "Algunos dicen que se recorta el pelo y las uñas antes de sumergirse; esto no es indispensable."
+       },
+       "src": {
+        "he": "ערוך השולחן יו״ד רס״ח, ז׳",
+        "en": "Arukh HaShulchan YD 268:7",
+        "es": "Aruj HaShulján YD 268:7"
+       },
+       "ref": "Arukh HaShulchan, Yoreh De'ah 268:7",
+       "refEs": "Aruj HaShulján, Yoré Deá 268:7",
+       "q": "ויש אומרים שיגלח שערותיו ויטול צפרני ידיו ורגליו קודם הטבילה",
+       "v": "ok"
+      },
+      {
+       "t": {
+        "he": "אחרי הטבילה הוא כישראל.",
+        "en": "After the immersion he is as a Jew.",
+        "es": "Después de la inmersión es como un judío."
+       },
+       "src": {
+        "he": "ערוך השולחן יו״ד רס״ח, ח׳",
+        "en": "Arukh HaShulchan YD 268:8",
+        "es": "Aruj HaShulján YD 268:8"
+       },
+       "ref": "Arukh HaShulchan, Yoreh De'ah 268:8",
+       "refEs": "Aruj HaShulján, Yoré Deá 268:8",
+       "q": "ואחר הטבילה הרי הוא כישראל",
+       "v": "ok"
+      }
+     ]
+    },
+    {
+     "id": "g6",
+     "t": {
+      "he": "קבלת הגר: מיד, בסבר פנים ובלי להרחיק",
+      "en": "Receiving the convert: at once, warmly, without pushing away",
+      "es": "Recibir al converso: de inmediato, con calidez, sin rechazarlo"
+     },
+     "em": {
+      "t": {
+       "he": "אם אמר ״יודע אני ואיני כדאי להתחבר עמהם״, מקבלים אותו מיד.",
+       "en": "If he says “I know and I am not worthy to join them”, he is accepted at once.",
+       "es": "Si dice «lo sé y no soy digno de unirme a ellos», se le acepta de inmediato."
+      },
+      "src": {
+       "he": "שו״ע יו״ד רס״ח, ב׳",
+       "en": "Shulchan Aruch YD 268:2",
+       "es": "Shulján Aruj YD 268:2"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 268:2",
+      "refEs": "Shulján Aruj, Yoré Deá 268:2",
+      "q": "אם אמר יודע אני ואיני כדאי להתחבר עמהם מקבלין אותו מיד",
+      "v": "ok"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "מאריכים עמו בדברים כדי לחבב עליו את הדרך.",
+        "en": "They speak with him at length, to make the way dear to him.",
+        "es": "Se le habla extensamente, para hacerle querido el camino."
+       },
+       "src": {
+        "he": "שו״ע יו״ד רס״ח, ב׳",
+        "en": "Shulchan Aruch YD 268:2",
+        "es": "Shulján Aruj YD 268:2"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 268:2",
+       "refEs": "Shulján Aruj, Yoré Deá 268:2",
+       "q": "ומאריכין בדבר זה כדי לחבבן",
+       "v": "ok"
+      },
+      {
+       "t": {
+        "he": "חובת ישראל שלא להרחיק גר כן שוב ושוב: לא נמצא ניסוח מפורש בספרייה מעבר לדברים לעיל.",
+        "en": "The duty of a born Jew not to keep pushing away a sincere convert: no explicit formulation was found in the library beyond the above.",
+        "es": "El deber del judío de nacimiento de no seguir rechazando a un converso sincero: no se encontró en la biblioteca una formulación explícita más allá de lo anterior."
+       },
+       "src": {
+        "he": "אין מקור בספרייה",
+        "en": "No source in library",
+        "es": "Sin fuente en la biblioteca"
+       },
+       "ref": "",
+       "q": "",
+       "v": "ask",
+       "n": {
+        "he": "לבדיקת הרב.",
+        "en": "For the rabbi to confirm.",
+        "es": "Para que el rabino lo confirme."
+       }
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "מקבלים אותו מיד, והוא בא לחסות תחת כנפי השכינה.",
+       "en": "He is accepted at once; he comes to take shelter under the wings of the Shechinah.",
+       "es": "Se le acepta de inmediato; viene a refugiarse bajo las alas de la Shejiná."
+      },
+      "src": {
+       "he": "ערוך השולחן יו״ד רס״ח, ו׳",
+       "en": "Arukh HaShulchan YD 268:6",
+       "es": "Aruj HaShulján YD 268:6"
+      },
+      "ref": "Arukh HaShulchan, Yoreh De'ah 268:6",
+      "refEs": "Aruj HaShulján, Yoré Deá 268:6",
+      "q": "והרי זה בא לחסות תחת כנפי השכינה",
+      "v": "ok"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "אין להסית גוי להתגייר, ואם הוא חוזר בו, יחזור.",
+        "en": "One should not incite a non-Jew to convert; if he withdraws, he withdraws.",
+        "es": "No se debe incitar a un no judío a convertirse; si se retira, se retira."
+       },
+       "src": {
+        "he": "ערוך השולחן יו״ד רס״ח, ו׳",
+        "en": "Arukh HaShulchan YD 268:6",
+        "es": "Aruj HaShulján YD 268:6"
+       },
+       "ref": "Arukh HaShulchan, Yoreh De'ah 268:6",
+       "refEs": "Aruj HaShulján, Yoré Deá 268:6",
+       "q": "אין להסית שום גוי לגייר את עצמו",
+       "v": "ok",
+       "n": {
+        "he": "לשאול רב כיצד זה מתיישב עם קבלת גר כן מיד.",
+        "en": "Ask a rabbi how this fits with accepting a sincere convert at once.",
+        "es": "Preguntar a un rabino cómo esto se concilia con aceptar de inmediato a un converso sincero."
+       }
+      }
+     ]
+    },
+    {
+     "id": "g7",
+     "t": {
+      "he": "מצוות אהבת הגר",
+      "en": "The mitzvah to love the convert",
+      "es": "La mitzvá de amar al converso"
+     },
+     "em": {
+      "t": {
+       "he": "הקב״ה אוהב גרים; על כן הזהיר את ישראל ״ואהבתם את הגר״ ו״גר לא תונה״.",
+       "en": "God loves converts and so warned Israel “love the convert” and “do not oppress the convert”.",
+       "es": "Dios ama a los conversos y por eso advirtió a Israel «ama al converso» y «no oprimas al converso»."
+      },
+      "src": {
+       "he": "בן איש חי, דרשות, בהעלותך י׳",
+       "en": "Ben Ish Hai, Drashot, Beha’alotcha 10",
+       "es": "Ben Ish Jai, Derashot, Behaalotejá 10"
+      },
+      "ref": "Ben Ish Hai, Drashot, Beha'alotcha 10",
+      "refEs": "Ben Ish Jai, Derashot, Behaalotejá 10",
+      "q": "וכן הוא אומר ואהבתם את הגר וגר לא תונה",
+      "v": "ok"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "גר הוא בכלל הציווי ״ואהבתם את הגר״, שלא לצער אותו ולגמול לו חסד.",
+        "en": "The convert is commanded: love him, do not pain him and show him kindness.",
+        "es": "Al converso se le ordena: amarlo, no causarle dolor y mostrarle bondad."
+       },
+       "src": {
+        "he": "ספר החינוך, מצווה תל״א",
+        "en": "Sefer HaChinukh 431",
+        "es": "Sefer HaJinuj 431"
+       },
+       "ref": "Sefer HaChinukh 431:1",
+       "refEs": "Sefer HaJinuj 431:1",
+       "q": "שנצטוינו לאהב הגרים כלומר שנזהר שלא לצער אותם בשום דבר",
+       "v": "ok",
+       "n": {
+        "he": "מקור משותף לכל העדות; לא נמצא מקור נפרד בספרייה.",
+        "en": "A source common to all communities; no separate source was found in the library.",
+        "es": "Una fuente común a todas las comunidades; no se encontró una fuente aparte en la biblioteca."
+       }
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אהבת הגר היא שתי מצוות עשה: משום ״רעים״ ומשום ״ואהבתם את הגר״.",
+       "en": "Loving the convert is two positive mitzvot: as a “fellow”, and as a convert, “you shall love the convert”.",
+       "es": "Amar al converso son dos mitzvot positivas: como «prójimo», y como converso, «amarás al converso»."
+      },
+      "src": {
+       "he": "ערוך השולחן או״ח קנ״ו, ח׳",
+       "en": "Arukh HaShulchan OC 156:8",
+       "es": "Aruj HaShulján OJ 156:8"
+      },
+      "ref": "Arukh HaShulchan, Orach Chaim 156:8",
+      "refEs": "Aruj HaShulján, Oraj Jaím 156:8",
+      "q": "שתי מצות עשה אחת מפני שהוא בכלל רעים ואחת מפני שהוא גר שנאמר ואהבתם את הגר",
+      "v": "ok"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "g8",
+     "t": {
+      "he": "לא להונות, לא ללחוץ ולא להזכיר מעשיו הקודמים",
+      "en": "Not to wrong, oppress or remind him of his past",
+      "es": "No agraviar, oprimir ni recordarle su pasado"
+     },
+     "em": {
+      "t": {
+       "he": "״וגר לא תונה ולא תלחצנו״: התורה מזהירה על הגרים במקומות רבים.",
+       "en": "“Do not wrong a convert or oppress him”: the Torah warns about converts in many places.",
+       "es": "«No agravies al converso ni lo oprimas»: la Torá advierte sobre los conversos en muchos lugares."
+      },
+      "src": {
+       "he": "מכילתא דרבי ישמעאל, נזיקין י״ח, ג׳",
+       "en": "Mekhilta DeRabbi Yishmael, Nezikin 18:3",
+       "es": "Mejilta DeRabí Yishmael, Nezikin 18:3"
+      },
+      "ref": "Mekhilta DeRabbi Yishmael, Tractate Nezikin 18:3",
+      "refEs": "Mejilta DeRabí Yishmael, Tratado Nezikin 18:3",
+      "q": "וגר לא תונה ולא תלחצנו",
+      "v": "ok",
+      "n": {
+       "he": "מקור משותף לכל העדות; לא נמצא מקור נפרד בספרייה.",
+       "en": "A source common to all communities; no separate source was found in the library.",
+       "es": "Una fuente común a todas las comunidades; no se encontró una fuente aparte en la biblioteca."
+      }
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "אין לומר לגר ״זכור מעשיך הראשונים״.",
+        "en": "One may not say to a convert “remember your former deeds”.",
+        "es": "No se debe decir a un converso «recuerda tus acciones anteriores»."
+       },
+       "src": {
+        "he": "ספר החינוך, מצווה תל״א",
+        "en": "Sefer HaChinukh 431:3",
+        "es": "Sefer HaJinuj 431:3"
+       },
+       "ref": "Sefer HaChinukh 431:3",
+       "refEs": "Sefer HaJinuj 431:3",
+       "q": "שלא יאמר אדם לגר זכור מעשיך הראשונים",
+       "v": "ok",
+       "n": {
+        "he": "מקור משותף לכל העדות; לא נמצא מקור נפרד בספרייה.",
+        "en": "A source common to all communities; no separate source was found in the library.",
+        "es": "Una fuente común a todas las comunidades; no se encontró una fuente aparte en la biblioteca."
+       }
+      },
+      {
+       "t": {
+        "he": "אסור לבזות את הגר אפילו בדברים.",
+        "en": "It is forbidden to shame a convert even with words.",
+        "es": "Está prohibido avergonzar a un converso incluso con palabras."
+       },
+       "src": {
+        "he": "ספר החינוך, מצווה ס״ג",
+        "en": "Sefer HaChinukh 63:1",
+        "es": "Sefer HaJinuj 63:1"
+       },
+       "ref": "Sefer HaChinukh 63:1",
+       "refEs": "Sefer HaJinuj 63:1",
+       "q": "שאסור לנו לבזותו אפלו בדברים",
+       "v": "ok",
+       "n": {
+        "he": "מקור משותף לכל העדות; לא נמצא מקור נפרד בספרייה.",
+        "en": "A source common to all communities; no separate source was found in the library.",
+        "es": "Una fuente común a todas las comunidades; no se encontró una fuente aparte en la biblioteca."
+       }
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אסור לומר לבן גרים ״זכור מעשה אבותיך״.",
+       "en": "One may not say to a child of converts “remember your ancestors’ deeds”.",
+       "es": "No se debe decir a un hijo de conversos «recuerda las acciones de tus antepasados»."
+      },
+      "src": {
+       "he": "ערוך השולחן חו״מ רכ״ח, ב׳",
+       "en": "Arukh HaShulchan CM 228:2",
+       "es": "Aruj HaShulján JM 228:2"
+      },
+      "ref": "Arukh HaShulchan, Choshen Mishpat 228:2",
+      "refEs": "Aruj HaShulján, Jóshen Mishpat 228:2",
+      "q": "אם היה בן גרים לא יאמר לו זכור מעשה אבותיך",
+      "v": "ok"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "יש להיזהר ביותר באונאת הגר, בגופו ובממונו.",
+        "en": "One must be especially careful not to wrong a convert, in his person or his money.",
+        "es": "Hay que tener especial cuidado de no agraviar al converso, ni en su persona ni en su dinero."
+       },
+       "src": {
+        "he": "ערוך השולחן חו״מ רכ״ח, א׳",
+        "en": "Arukh HaShulchan CM 228:1",
+        "es": "Aruj HaShulján JM 228:1"
+       },
+       "ref": "Arukh HaShulchan, Choshen Mishpat 228:1",
+       "refEs": "Aruj HaShulján, Jóshen Mishpat 228:1",
+       "q": "וצריך ליזהר ביותר באונאת הגר בימים קדמונים בין בגופו בין בממונו",
+       "v": "ok"
+      }
+     ]
+    }
+   ],
+   "intro": {
+    "he": "מה נדרש כדי להתגייר, איך מקבלים גר, ואיך יש להתנהג כלפיו.",
+    "en": "What conversion requires, how a convert is received, and how a born Jew must treat him.",
+    "es": "Qué requiere la conversión, cómo se recibe a un converso y cómo debe tratarlo un judío de nacimiento."
+   }
+  },
+  {
+   "id": "e",
+   "he": "יסודות האמונה: י״ג העיקרים",
+   "en": "Foundations of faith: the thirteen principles",
+   "es": "Fundamentos de la fe: los trece principios",
+   "items": [
+    {
+     "id": "e1",
+     "t": {
+      "he": "הקב״ה בורא ומנהיג, מצוי ומשגיח",
+      "en": "God is Creator and guide, present and watching",
+      "es": "Dios es Creador y guía, presente y observando"
+     },
+     "em": {
+      "t": {
+       "he": "הקדוש ברוך הוא מצוי ומשגיח.",
+       "en": "The Holy One is present and watches over.",
+       "es": "El Santo está presente y vela."
+      },
+      "src": {
+       "he": "סידור עדות המזרח, שלושה עשר עיקרים",
+       "en": "Siddur Edot HaMizrach, Thirteen Principles of Faith",
+       "es": "Siddur Edot HaMizraj, Trece Principios de Fe"
+      },
+      "ref": "Siddur Edot HaMizrach, Additions for Shacharit, Thirteen Principles of Faith 3",
+      "refEs": "Siddur Edot HaMizraj, Adiciones para Shajarit, Trece Principios de Fe 3",
+      "q": "שהקדוש ברוך הוא מצוי ומשגיח",
+      "v": "ok"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "יש נוהגים לומר אחר התפילה את י״ג העיקרים כפי שסידרם הרמב״ם בריש פרק חלק.",
+        "en": "Some customarily recite after prayer the thirteen principles as the Rambam arranged them at the start of Perek Chelek.",
+        "es": "Algunos acostumbran recitar después de la oración los trece principios tal como el Rambam los ordenó al comienzo de Perek Jélek."
+       },
+       "src": {
+        "he": "סידור ספרד, י״ג עיקרים",
+        "en": "Siddur Sefard, Thirteen Principles",
+        "es": "Siddur Sefard, Trece Principios"
+       },
+       "ref": "Siddur Sefard, Additional Prayers , Thirteen Principles 1",
+       "refEs": "Siddur Sefard, Plegarias adicionales , Trece Principios 1",
+       "q": "יש נוהגין לומר אחר התפלה י״ג עיקרי הדת כפי שסדרם הרמב״ם ז״ל בריש פרק חלק",
+       "v": "ok",
+       "n": {
+        "he": "הנוסח כאן מן הסידורים. פירוש המשנה של הרמב״ם ויסודי התורה אינם בספרייה, ולכן אין ציטוט מהרמב״ם עצמו.",
+        "en": "The wording here is from the siddurim. The Rambam’s Perush HaMishnayot and Yesodei HaTorah are not in the library, so there is no quotation from the Rambam himself.",
+        "es": "La redacción aquí proviene de los sidurim. El Perush HaMishnayot y los Yesodei HaTorá del Rambam no están en la biblioteca, por lo que no hay cita del propio Rambam."
+       }
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הבורא הוא בורא ומנהיג לכל הברואים, והוא לבדו עשה ועושה ויעשה.",
+       "en": "The Creator is the Creator and guide of all creatures, and He alone made, makes and will make all deeds.",
+       "es": "El Creador es el Creador y guía de todas las criaturas, y Él solo hizo, hace y hará todas las obras."
+      },
+      "src": {
+       "he": "סידור אשכנז, אני מאמין, 1",
+       "en": "Siddur Ashkenaz, Ani Ma’amin, no. 1",
+       "es": "Siddur Ashkenaz, Ani Maamín, n.º 1"
+      },
+      "ref": "Siddur Ashkenaz, Weekday, Shacharit, Post Service, Thirteen Principles 1",
+      "refEs": "Siddur Ashkenaz, Días de semana, Shajarit, Después del servicio, Trece Principios 1",
+      "q": "הוא בורא ומנהיג לכל הברואים והוא לבדו עשה ועושה ויעשה לכל המעשים",
+      "v": "ok"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "e2",
+     "t": {
+      "he": "אחדות ה׳",
+      "en": "The oneness of God",
+      "es": "La unicidad de Dios"
+     },
+     "em": {
+      "t": {
+       "he": "הוא אחד.",
+       "en": "He is One.",
+       "es": "Él es Uno."
+      },
+      "src": {
+       "he": "סידור עדות המזרח, שלושה עשר עיקרים",
+       "en": "Siddur Edot HaMizrach, Thirteen Principles of Faith",
+       "es": "Siddur Edot HaMizraj, Trece Principios de Fe"
+      },
+      "ref": "Siddur Edot HaMizrach, Additions for Shacharit, Thirteen Principles of Faith 3",
+      "refEs": "Siddur Edot HaMizraj, Adiciones para Shajarit, Trece Principios de Fe 3",
+      "q": "והוא אחד",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "הבורא יחיד, ואין יחידות כמוהו בשום פנים.",
+       "en": "The Creator is One, and there is no oneness like His in any way.",
+       "es": "El Creador es Uno, y no hay unicidad como la Suya en modo alguno."
+      },
+      "src": {
+       "he": "סידור אשכנז, אני מאמין, 2",
+       "en": "Siddur Ashkenaz, Ani Ma’amin, no. 2",
+       "es": "Siddur Ashkenaz, Ani Maamín, n.º 2"
+      },
+      "ref": "Siddur Ashkenaz, Weekday, Shacharit, Post Service, Thirteen Principles 2",
+      "refEs": "Siddur Ashkenaz, Días de semana, Shajarit, Después del servicio, Trece Principios 2",
+      "q": "הוא יחיד ואין יחידות כמוהו בשום פנים והוא לבדו אלהינו היה הוה ויהיה",
+      "v": "ok"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "e3",
+     "t": {
+      "he": "אין לו גוף, והוא ראשון ואחרון",
+      "en": "He has no body; He is first and last",
+      "es": "No tiene cuerpo; es el primero y el último"
+     },
+     "em": {
+      "t": {
+       "he": "אין לו גוף ואין לו דמות הגוף, והוא קדמון לכל הקדומים.",
+       "en": "He has no body nor bodily form, and He precedes all that is ancient.",
+       "es": "No tiene cuerpo ni forma corporal, y precede a todo lo antiguo."
+      },
+      "src": {
+       "he": "סידור עדות המזרח, שלושה עשר עיקרים",
+       "en": "Siddur Edot HaMizrach, Thirteen Principles of Faith",
+       "es": "Siddur Edot HaMizraj, Trece Principios de Fe"
+      },
+      "ref": "Siddur Edot HaMizrach, Additions for Shacharit, Thirteen Principles of Faith 3",
+      "refEs": "Siddur Edot HaMizraj, Adiciones para Shajarit, Trece Principios de Fe 3",
+      "q": "ואין לו גוף ואין לו דמות הגוף ד ושהוא קדמון לכל קדומים",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "הבורא אינו גוף ואין לו שום דמיון כלל.",
+       "en": "The Creator is not a body and has no likeness at all.",
+       "es": "El Creador no es un cuerpo y no tiene semejanza alguna."
+      },
+      "src": {
+       "he": "סידור אשכנז, אני מאמין, 3",
+       "en": "Siddur Ashkenaz, Ani Ma’amin, no. 3",
+       "es": "Siddur Ashkenaz, Ani Maamín, n.º 3"
+      },
+      "ref": "Siddur Ashkenaz, Weekday, Shacharit, Post Service, Thirteen Principles 3",
+      "refEs": "Siddur Ashkenaz, Días de semana, Shajarit, Después del servicio, Trece Principios 3",
+      "q": "אינו גוף ולא ישיגוהו משיגי הגוף ואין לו שום דמיון כלל",
+      "v": "ok"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "הוא ראשון והוא אחרון.",
+        "en": "He is first and He is last.",
+        "es": "Él es el primero y Él es el último."
+       },
+       "src": {
+        "he": "סידור אשכנז, אני מאמין, 4",
+        "en": "Siddur Ashkenaz, Ani Ma’amin, no. 4",
+        "es": "Siddur Ashkenaz, Ani Maamín, n.º 4"
+       },
+       "ref": "Siddur Ashkenaz, Weekday, Shacharit, Post Service, Thirteen Principles 4",
+       "refEs": "Siddur Ashkenaz, Días de semana, Shajarit, Después del servicio, Trece Principios 4",
+       "q": "הוא ראשון והוא אחרון",
+       "v": "ok"
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "t": {
+      "he": "לו לבדו ראוי להתפלל",
+      "en": "To Him alone is it fitting to pray",
+      "es": "Solo a Él corresponde rezar"
+     },
+     "em": {
+      "t": {
+       "he": "אין עבודה לזולתו.",
+       "en": "There is no worship of any other.",
+       "es": "No hay culto a ningún otro."
+      },
+      "src": {
+       "he": "סידור עדות המזרח, שלושה עשר עיקרים",
+       "en": "Siddur Edot HaMizrach, Thirteen Principles of Faith",
+       "es": "Siddur Edot HaMizraj, Trece Principios de Fe"
+      },
+      "ref": "Siddur Edot HaMizrach, Additions for Shacharit, Thirteen Principles of Faith 3",
+      "refEs": "Siddur Edot HaMizraj, Adiciones para Shajarit, Trece Principios de Fe 3",
+      "q": "ואין עבודה לזולתו",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "לו לבדו ראוי להתפלל, ואין ראוי להתפלל לזולתו.",
+       "en": "To Him alone is it fitting to pray, and it is not fitting to pray to any other.",
+       "es": "Solo a Él corresponde rezar, y no corresponde rezar a ningún otro."
+      },
+      "src": {
+       "he": "סידור אשכנז, אני מאמין, 5",
+       "en": "Siddur Ashkenaz, Ani Ma’amin, no. 5",
+       "es": "Siddur Ashkenaz, Ani Maamín, n.º 5"
+      },
+      "ref": "Siddur Ashkenaz, Weekday, Shacharit, Post Service, Thirteen Principles 5",
+      "refEs": "Siddur Ashkenaz, Días de semana, Shajarit, Después del servicio, Trece Principios 5",
+      "q": "לו לבדו ראוי להתפלל ואין ראוי להתפלל לזולתו",
+      "v": "ok"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "e5",
+     "t": {
+      "he": "נבואה ונבואת משה",
+      "en": "Prophecy and the prophecy of Moses",
+      "es": "La profecía y la profecía de Moisés"
+     },
+     "em": {
+      "t": {
+       "he": "נבואת משה אמת, והוא אדון לכל הנביאים.",
+       "en": "Moses’ prophecy is true, and he is master of all prophets.",
+       "es": "La profecía de Moisés es verdadera, y él es el maestro de todos los profetas."
+      },
+      "src": {
+       "he": "סידור עדות המזרח, שלושה עשר עיקרים",
+       "en": "Siddur Edot HaMizrach, Thirteen Principles of Faith",
+       "es": "Siddur Edot HaMizraj, Trece Principios de Fe"
+      },
+      "ref": "Siddur Edot HaMizrach, Additions for Shacharit, Thirteen Principles of Faith 3",
+      "refEs": "Siddur Edot HaMizraj, Adiciones para Shajarit, Trece Principios de Fe 3",
+      "q": "ונבואת משה רבינו עליו השלום אמת ח ושהוא אדון לכל הנביאים",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "כל דברי הנביאים אמת, ונבואת משה אמיתית והוא אב לנביאים שלפניו ולבאים אחריו.",
+       "en": "All the words of the prophets are true; Moses’ prophecy was true and he was the father of the prophets before and after him.",
+       "es": "Todas las palabras de los profetas son verdaderas; la profecía de Moisés fue verdadera y él fue el padre de los profetas anteriores y posteriores a él."
+      },
+      "src": {
+       "he": "סידור אשכנז, אני מאמין, 7",
+       "en": "Siddur Ashkenaz, Ani Ma’amin, no. 7",
+       "es": "Siddur Ashkenaz, Ani Maamín, n.º 7"
+      },
+      "ref": "Siddur Ashkenaz, Weekday, Shacharit, Post Service, Thirteen Principles 7",
+      "refEs": "Siddur Ashkenaz, Días de semana, Shajarit, Después del servicio, Trece Principios 7",
+      "q": "נבואת משה רבנו עליו השלום היתה אמתית ושהוא היה אב לנביאים לקודמים לפניו ולבאים אחריו",
+      "v": "ok"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "כל דברי הנביאים אמת.",
+        "en": "All the words of the prophets are true.",
+        "es": "Todas las palabras de los profetas son verdaderas."
+       },
+       "src": {
+        "he": "סידור אשכנז, אני מאמין, 6",
+        "en": "Siddur Ashkenaz, Ani Ma’amin, no. 6",
+        "es": "Siddur Ashkenaz, Ani Maamín, n.º 6"
+       },
+       "ref": "Siddur Ashkenaz, Weekday, Shacharit, Post Service, Thirteen Principles 6",
+       "refEs": "Siddur Ashkenaz, Días de semana, Shajarit, Después del servicio, Trece Principios 6",
+       "q": "שכל דברי נביאים אמת",
+       "v": "ok"
+      }
+     ]
+    },
+    {
+     "id": "e6",
+     "t": {
+      "he": "התורה מן השמים ולא תוחלף",
+      "en": "The Torah is from Heaven and will not be replaced",
+      "es": "La Torá es del Cielo y no será reemplazada"
+     },
+     "em": {
+      "t": {
+       "he": "התורה נתונה מן השמים, ולא תשתנה בשום זמן.",
+       "en": "The Torah was given from Heaven and will never change.",
+       "es": "La Torá fue dada desde el Cielo y nunca cambiará."
+      },
+      "src": {
+       "he": "סידור עדות המזרח, שלושה עשר עיקרים",
+       "en": "Siddur Edot HaMizrach, Thirteen Principles of Faith",
+       "es": "Siddur Edot HaMizraj, Trece Principios de Fe"
+      },
+      "ref": "Siddur Edot HaMizrach, Additions for Shacharit, Thirteen Principles of Faith 3",
+      "refEs": "Siddur Edot HaMizraj, Adiciones para Shajarit, Trece Principios de Fe 3",
+      "q": "ושהתורה נתונה מן השמים י ושלא תשתנה בשום זמן חס ושלום",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "כל התורה שבידינו היא הנתונה למשה, ולא תהא תורה אחרת מאת הבורא.",
+       "en": "All the Torah in our hands is that given to Moses, and there will be no other Torah from the Creator.",
+       "es": "Toda la Torá que tenemos en nuestras manos es la que fue dada a Moisés, y no habrá otra Torá del Creador."
+      },
+      "src": {
+       "he": "סידור אשכנז, אני מאמין, 9",
+       "en": "Siddur Ashkenaz, Ani Ma’amin, no. 9",
+       "es": "Siddur Ashkenaz, Ani Maamín, n.º 9"
+      },
+      "ref": "Siddur Ashkenaz, Weekday, Shacharit, Post Service, Thirteen Principles 9",
+      "refEs": "Siddur Ashkenaz, Días de semana, Shajarit, Después del servicio, Trece Principios 9",
+      "q": "זאת התורה לא תהא מחלפת ולא תהא תורה אחרת מאת הבורא יתברך שמו",
+      "v": "ok"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "כל התורה המצויה בידינו היא הנתונה למשה רבנו.",
+        "en": "The whole Torah in our hands is the one given to Moses.",
+        "es": "Toda la Torá que tenemos en nuestras manos es la que fue dada a Moisés."
+       },
+       "src": {
+        "he": "סידור אשכנז, אני מאמין, 8",
+        "en": "Siddur Ashkenaz, Ani Ma’amin, no. 8",
+        "es": "Siddur Ashkenaz, Ani Maamín, n.º 8"
+       },
+       "ref": "Siddur Ashkenaz, Weekday, Shacharit, Post Service, Thirteen Principles 8",
+       "refEs": "Siddur Ashkenaz, Días de semana, Shajarit, Después del servicio, Trece Principios 8",
+       "q": "שכל התורה המצויה עתה בידינו היא הנתונה למשה רבנו עליו השלום",
+       "v": "ok"
+      }
+     ]
+    },
+    {
+     "id": "e7",
+     "t": {
+      "he": "ידיעת מעשי האדם, שכר ועונש",
+      "en": "God knows human deeds; reward and punishment",
+      "es": "Dios conoce las acciones humanas; recompensa y castigo"
+     },
+     "em": {
+      "t": {
+       "he": "הוא יודע מחשבות בני אדם, ומעניש לרשעים ומשלם שכר טוב לצדיקים.",
+       "en": "He knows people’s thoughts; punishes the wicked and rewards the righteous.",
+       "es": "Conoce los pensamientos de las personas; castiga a los malvados y recompensa a los justos."
+      },
+      "src": {
+       "he": "סידור עדות המזרח, שלושה עשר עיקרים",
+       "en": "Siddur Edot HaMizrach, Thirteen Principles of Faith",
+       "es": "Siddur Edot HaMizraj, Trece Principios de Fe"
+      },
+      "ref": "Siddur Edot HaMizrach, Additions for Shacharit, Thirteen Principles of Faith 3",
+      "refEs": "Siddur Edot HaMizraj, Adiciones para Shajarit, Trece Principios de Fe 3",
+      "q": "ו ויודע מחשבות בני אדם",
+      "v": "ok"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "הקב״ה מעניש לרשעים ומשלם שכר טוב לצדיקים.",
+        "en": "The Holy One punishes the wicked and pays good reward to the righteous.",
+        "es": "El Santo castiga a los malvados y paga buena recompensa a los justos."
+       },
+       "src": {
+        "he": "סידור עדות המזרח, שלושה עשר עיקרים",
+        "en": "Siddur Edot HaMizrach, Thirteen Principles of Faith",
+        "es": "Siddur Edot HaMizraj, Trece Principios de Fe"
+       },
+       "ref": "Siddur Edot HaMizrach, Additions for Shacharit, Thirteen Principles of Faith 3",
+       "refEs": "Siddur Edot HaMizraj, Adiciones para Shajarit, Trece Principios de Fe 3",
+       "q": "שהקדוש ברוך הוא מעניש לרשעים ומשלם שכר טוב לצדיקים",
+       "v": "ok"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הבורא יודע כל מעשה בני אדם ומחשבותם.",
+       "en": "The Creator knows all human deeds and thoughts.",
+       "es": "El Creador conoce todas las acciones y pensamientos humanos."
+      },
+      "src": {
+       "he": "סידור אשכנז, אני מאמין, 10",
+       "en": "Siddur Ashkenaz, Ani Ma’amin, no. 10",
+       "es": "Siddur Ashkenaz, Ani Maamín, n.º 10"
+      },
+      "ref": "Siddur Ashkenaz, Weekday, Shacharit, Post Service, Thirteen Principles 10",
+      "refEs": "Siddur Ashkenaz, Días de semana, Shajarit, Después del servicio, Trece Principios 10",
+      "q": "יודע כל מעשה בני אדם וכל מחשבותם",
+      "v": "ok"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "הבורא גומל טוב לשומרי מצוותיו ומעניש לעוברי מצוותיו.",
+        "en": "The Creator rewards those who keep His commandments and punishes those who transgress them.",
+        "es": "El Creador recompensa a quienes cumplen Sus mandamientos y castiga a quienes los transgreden."
+       },
+       "src": {
+        "he": "סידור אשכנז, אני מאמין, 11",
+        "en": "Siddur Ashkenaz, Ani Ma’amin, no. 11",
+        "es": "Siddur Ashkenaz, Ani Maamín, n.º 11"
+       },
+       "ref": "Siddur Ashkenaz, Weekday, Shacharit, Post Service, Thirteen Principles 11",
+       "refEs": "Siddur Ashkenaz, Días de semana, Shajarit, Después del servicio, Trece Principios 11",
+       "q": "גומל טוב לשומרי מצותיו ומעניש לעוברי מצותיו",
+       "v": "ok"
+      }
+     ]
+    },
+    {
+     "id": "e8",
+     "t": {
+      "he": "ביאת המשיח ותחיית המתים",
+      "en": "The coming of Mashiach and the resurrection of the dead",
+      "es": "La venida del Mashíaj y la resurrección de los muertos"
+     },
+     "em": {
+      "t": {
+       "he": "יבוא מלך המשיח, והמתים עתידים להחיות.",
+       "en": "The King Mashiach will come, and the dead are destined to live again.",
+       "es": "El Rey Mashíaj vendrá, y los muertos están destinados a vivir de nuevo."
+      },
+      "src": {
+       "he": "סידור עדות המזרח, שלושה עשר עיקרים",
+       "en": "Siddur Edot HaMizrach, Thirteen Principles of Faith",
+       "es": "Siddur Edot HaMizraj, Trece Principios de Fe"
+      },
+      "ref": "Siddur Edot HaMizrach, Additions for Shacharit, Thirteen Principles of Faith 3",
+      "refEs": "Siddur Edot HaMizraj, Adiciones para Shajarit, Trece Principios de Fe 3",
+      "q": "ושיבוא מלך המשיח יג ושהמתים עתידים להחיות",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "מאמינים בביאת המשיח, ואף אם יתמהמה מחכים לו בכל יום; ותהיה תחיית המתים בעת שיעלה רצון.",
+       "en": "We believe in the coming of Mashiach and, though he tarry, await him every day; the dead will be resurrected when the Creator wills.",
+       "es": "Creemos en la venida del Mashíaj y, aunque se demore, lo esperamos cada día; los muertos resucitarán cuando el Creador quiera."
+      },
+      "src": {
+       "he": "סידור אשכנז, אני מאמין, 12",
+       "en": "Siddur Ashkenaz, Ani Ma’amin, no. 12",
+       "es": "Siddur Ashkenaz, Ani Maamín, n.º 12"
+      },
+      "ref": "Siddur Ashkenaz, Weekday, Shacharit, Post Service, Thirteen Principles 12",
+      "refEs": "Siddur Ashkenaz, Días de semana, Shajarit, Después del servicio, Trece Principios 12",
+      "q": "בביאת המשיח ואף על פי שיתמהמה עם כל זה אחכה לו בכל יום שיבוא",
+      "v": "ok"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "תהיה תחיית המתים בעת שיעלה רצון מאת הבורא.",
+        "en": "There will be a resurrection of the dead when the Creator wills.",
+        "es": "Habrá una resurrección de los muertos cuando el Creador quiera."
+       },
+       "src": {
+        "he": "סידור אשכנז, אני מאמין, 13",
+        "en": "Siddur Ashkenaz, Ani Ma’amin, no. 13",
+        "es": "Siddur Ashkenaz, Ani Maamín, n.º 13"
+       },
+       "ref": "Siddur Ashkenaz, Weekday, Shacharit, Post Service, Thirteen Principles 13",
+       "refEs": "Siddur Ashkenaz, Días de semana, Shajarit, Después del servicio, Trece Principios 13",
+       "q": "שתהיה תחית המתים בעת שיעלה רצון מאת הבורא יתברך שמו",
+       "v": "ok"
+      },
+      {
+       "t": {
+        "he": "סדר העיקרים בסידור עדות המזרח שונה מהסדר בסידורי אשכנז: האם מדובר בהבדל מהותי או רק בסידור.",
+        "en": "The order of principles in the Edot HaMizrach siddur differs from the Ashkenazi one: is this a substantive difference or only arrangement.",
+        "es": "El orden de los principios en el siddur de Edot HaMizraj difiere del ashkenazí: ¿es una diferencia sustancial o solo de disposición?"
+       },
+       "src": {
+        "he": "אין מקור בספרייה",
+        "en": "No source in library",
+        "es": "Sin fuente en la biblioteca"
+       },
+       "ref": "",
+       "q": "",
+       "v": "ask",
+       "n": {
+        "he": "לבדיקת הרב; הרמב״ם עצמו אינו בספרייה.",
+        "en": "For the rabbi; the Rambam himself is not in the library.",
+        "es": "Para el rabino; el propio Rambam no está en la biblioteca."
+       }
+      }
+     ]
+    }
+   ],
+   "intro": {
+    "he": "שלושה עשר העיקרים כפי שהם בסידורים, ממוינים לשמונה נושאים.",
+    "en": "The thirteen principles as found in the siddurim, grouped into eight topics.",
+    "es": "Los trece principios tal como se encuentran en los sidurim, agrupados en ocho temas."
+   }
+  }
+ ]
+};
+const UI={
+ he:{dir:"rtl",brand:"גיור ואמונה",crumbs:"גיור ויסודות האמונה",title:"גיור ואמונה",
+  lead:"הלכות גיור ויסודות האמונה. השורה הראשונה: עדות המזרח. אחריה: ההבדל לאשכנזים.",
+  ok:"✓ נבדק מול המקור",ask:"? לבדיקת הרב",legendText:"אב טיפוס. כל הלכה מסומנת:",
+  em:"עדות המזרח",ash:"אשכנזים",more:"עוד מקורות",open:"פתח מקורות והבדלים",close:"סגור",same:"אותו דין. ",
+  foot:"עדות המזרח: שו״ע, בן איש חי, סידור עדות המזרח · אשכנזים: ערוך השולחן, סידור אשכנז · מקורות משותפים: ספר החינוך, מכילתא · גרסת הדגמה",
+  ro:"דברי הרב עובדיה יוסף אינם בספרייה המקומית, ולכן לא נכללו.",
+  src:"מקור"},
+ en:{dir:"ltr",brand:"Giyur and Emunah",crumbs:"Conversion and foundations of faith",title:"Conversion and foundations of faith",
+  lead:"Halacha of conversion and the foundations of faith. First line: Edot HaMizrach. Then: how Ashkenazim differ.",
+  ok:"✓ Checked against source",ask:"? For the rabbi to review",legendText:"Prototype. Every halacha is marked:",
+  em:"Edot HaMizrach",ash:"Ashkenazim",more:"More sources",open:"Open sources and differences",close:"Close",same:"Same ruling. ",
+  foot:"Edot HaMizrach: Shulchan Aruch, Ben Ish Hai, Siddur Edot HaMizrach · Ashkenaz: Arukh HaShulchan, Siddur Ashkenaz · Common: Sefer HaChinukh, Mekhilta · demo version",
+  ro:"Rav Ovadia Yosef’s rulings are not in the local library, so they are not included.",
+  src:"Source"},
+ es:{dir:"ltr",brand:"Guiur y Emuná",crumbs:"Conversión y fundamentos de la fe",title:"Conversión y fundamentos de la fe",lead:"Halajá de la conversión y de los fundamentos de la fe. Primera línea: Edot HaMizraj. Después: en qué difieren los ashkenazim.",ok:"✓ Verificado con la fuente",ask:"? Para revisión del rabino",legendText:"Prototipo. Cada halajá está marcada:",em:"Edot HaMizraj",ash:"Ashkenazim",more:"Más fuentes",open:"Abrir fuentes y diferencias",close:"Cerrar",same:"Mismo fallo. ",foot:"Edot HaMizraj: Shulján Aruj, Ben Ish Jai, Siddur Edot HaMizraj · Ashkenazim: Aruj HaShulján, Siddur Ashkenaz · Común: Sefer HaJinuj, Mejilta · versión de demostración",ro:"Los fallos del rabino Ovadia Yosef no están en la biblioteca local, por lo que no se incluyeron.",src:"Fuente"}
+};
+let lang="he",cur="g",fs=1,theme=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const T=o=>o[lang]||o.en||o.he;
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function nt(x){return x.n?(typeof x.n==="string"?x.n:T(x.n)):""}
+function line(x,u,cls,who,opts){
+  opts=opts||{};
+  const dirAttr=lang!=="he"?' dir="ltr"':'';
+  const meta=`<span class="status ${x.v}">${u[x.v]}</span> <span class="src">${esc(T(x.src))}</span>`;
+  const q=x.q?`<div class="quote" lang="he" dir="rtl">״${esc(x.q)}״<cite class="refline">${esc(lang==="es"&&x.refEs?x.refEs:x.ref)}</cite></div>`:"";
+  const note=nt(x)?`<div class="note">${esc(nt(x))}</div>`:"";
+  const w=who?`<div class="who">${who}</div>`:"";
+  const body=(x.same&&opts.sameLabel?u.same:"")+T(x.t);
+  return `<div class="${cls}"${dirAttr}>${w}<div class="txt">${esc(body)}</div><div class="item-meta">${meta}</div>${q}${note}</div>`;
+}
+function more(arr,u){
+  if(!arr.length)return "";
+  return `<h3>${u.more}</h3>`+arr.map(x=>`<div class="item">${line(x,u,"line",null)}</div>`).join("");
+}
+function card(it,i,open){
+  const u=UI[lang];
+  const ash=it.ash.v==="ask"?`<div class="nolib"><div class="who">${u.ash}</div>${esc(T(it.ash.t))} <span class="status ask">${u.ask}</span><div class="note">${esc(nt(it.ash))}</div></div>`
+    :line(it.ash,u,"line ash",u.ash,{sameLabel:true});
+  const emv=line(it.em,u,"line",u.em);
+  return `<article class="seg card${open?" open":""}" data-id="${it.id}"><div class="frame"><div style="padding:18px 18px 14px">
+    <div class="seg-label"><span class="n">${i+1}</span></div>
+    <h2 class="card-title">${esc(T(it.t))}</h2>
+    ${emv}
+    <button class="toggle" aria-expanded="${open}"><span>${open?u.close:u.open}</span><span class="arrow" aria-hidden="true">▾</span></button>
+    <div class="det" ${open?"":"hidden"}>${ash}<div class="more">${more(it.emMore,u)}${it.ashMore.length?`<h3>${u.ash}</h3>`+it.ashMore.map(x=>`<div class="item">${line(x,u,"line ash",null)}</div>`).join(""):""}</div></div>
+  </div></div></article>`;
+}
+function render(){
+  const u=UI[lang], h=DATA.topics.find(x=>x.id===cur);
+  document.documentElement.lang=lang;document.documentElement.dir=u.dir;
+  $("brand").textContent=u.brand;$("crumbs").textContent=u.crumbs;$("title").textContent=u.title;$("lead").textContent=u.lead;$("foot").textContent=u.foot;
+  $("gentle").textContent=T(DATA.meta.gentle);
+  $("legend").innerHTML=`<span>${u.legendText}</span><span class="status ok">${u.ok}</span><span class="status ask">${u.ask}</span><span>${u.ro}</span>`;
+  $("langHe").setAttribute("aria-pressed",lang==="he");$("langEn").setAttribute("aria-pressed",lang==="en");$("langEs").setAttribute("aria-pressed",lang==="es");
+  $("fontDown").textContent=lang==="he"?"א-":"A-";$("fontUp").textContent=lang==="he"?"א+":"A+";
+  $("nav").innerHTML=DATA.topics.map(x=>`<button class="chip" role="tab" data-id="${x.id}" aria-selected="${x.id===cur}">${esc(T(x))}</button>`).join("");
+  $("intro").textContent=T(h.intro);
+  const openIds=[...document.querySelectorAll(".card.open")].map(e=>e.dataset.id);
+  $("cards").innerHTML=h.items.map((it,i)=>card(it,i,openIds.includes(it.id))).join("");
+}
+$("nav").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;cur=c.dataset.id;store("gytopic",cur);render();window.scrollTo({top:0});});
+$("cards").addEventListener("click",e=>{
+  const t=e.target.closest(".toggle");if(!t)return;
+  const art=t.closest(".card"),open=!art.classList.contains("open");
+  art.classList.toggle("open",open);art.querySelector(".det").hidden=!open;
+  t.setAttribute("aria-expanded",open);t.querySelector("span").textContent=open?UI[lang].close:UI[lang].open;
+});
+function setFs(v){fs=Math.min(1.5,Math.max(.9,v));document.documentElement.style.setProperty("--fs",fs);store("fs",fs)}
+$("fontUp").onclick=()=>setFs(fs+.1);$("fontDown").onclick=()=>setFs(fs-.1);
+$("langHe").onclick=()=>{lang="he";store("lang",lang);render()};
+$("langEn").onclick=()=>{lang="en";store("lang",lang);render()};
+$("langEs").onclick=()=>{lang="es";store("lang",lang);render()};
+$("theme").onclick=()=>{const dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);theme=dark?"light":"dark";document.documentElement.dataset.theme=theme;store("theme",theme)};
+{const lg=load("lang");lang=lg==="en"||lg==="es"?lg:"he"}
+const sv=load("gytopic");if(sv&&DATA.topics.some(x=>x.id===sv))cur=sv;
+const f=parseFloat(load("fs"));if(f)setFs(f);
+const th=load("theme");if(th)document.documentElement.dataset.theme=th;
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שמיטה ויובל · הלכות שמיטה ויובל</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Noto+Rashi+Hebrew:wght@400;600&family=Heebo:wght@400;500;700&display=swap">
+<style>
+/* Layout: a printed siddur page. A techelet ark-arch crowns the prayer title, each passage sits on paper inside a double gold rule, and the explanations open beneath like the commentary of a sefer, sources set in Rashi script. */
+:root{
+  --stone:#ECE6DA;      /* Jerusalem-stone ground */
+  --paper:#FFFDF8;      /* page */
+  --ink:#1F1B16;        /* print black */
+  --muted:#6B6256;
+  --rule:#D9CCB0;
+  --gold:#A67A1E;       /* gilt edge */
+  --techelet:#1B4A7A;   /* tzitzit blue */
+  --techelet-ink:#FFFDF8;
+  --accent:#1B4A7A;     /* link and label text */
+  --wash:#F4EEE1;
+  --ok:#2F6B3B; --ok-bg:#E5F0E3; --ask:#8A4B0F; --ask-bg:#FBEBD6;
+  --f-display:"Frank Ruhl Libre","Times New Roman",serif;
+  --f-prayer:"Frank Ruhl Libre","Times New Roman",serif;
+  --f-rashi:"Noto Rashi Hebrew","Frank Ruhl Libre",serif;
+  --f-ui:"Heebo","Segoe UI",Arial,sans-serif;
+  --prayer-size:1.7rem;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --stone:#0D1522; --paper:#141E2E; --ink:#EDE6D6; --muted:#A9A08F; --rule:#3A4458;
+  --gold:#D9AE55; --techelet:#24578C; --techelet-ink:#F3ECDD; --accent:#D9AE55; --wash:#1A2638;
+  --ok:#9CCF9F; --ok-bg:#1C2E22; --ask:#F0B46B; --ask-bg:#33240F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --stone:#0D1522; --paper:#141E2E; --ink:#EDE6D6; --muted:#A9A08F; --rule:#3A4458;
+  --gold:#D9AE55; --techelet:#24578C; --techelet-ink:#F3ECDD; --accent:#D9AE55; --wash:#1A2638;
+  --ok:#9CCF9F; --ok-bg:#1C2E22; --ask:#F0B46B; --ask-bg:#33240F; color-scheme:dark}
+body{background:var(--stone);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.65}
+.app{max-width:560px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--stone);padding-block:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule)}
+.brand{font-family:var(--f-display);font-weight:900;font-size:1.25rem;color:var(--accent);display:flex;align-items:center;gap:8px}
+.brand svg{width:20px;height:20px;flex:none}
+.controls{display:flex;gap:6px;flex-wrap:wrap}
+button,select{font:inherit;color:var(--ink)}
+.pill{border:1px solid var(--rule);background:var(--paper);border-radius:8px;padding:3px 10px;font-size:.88rem;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--techelet);border-color:var(--techelet);color:var(--techelet-ink)}
+.pill:focus-visible,.chip:focus-visible,.seg-head:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ark arch */
+.ark{position:relative;margin-top:20px;background:var(--techelet);color:var(--techelet-ink);border-radius:999px 999px 0 0/180px 180px 0 0;padding:44px 24px 22px;text-align:center;overflow:hidden}
+.ark::before{content:"";position:absolute;inset:8px 8px 0;border:1.5px solid var(--gold);border-bottom:0;border-radius:999px 999px 0 0/172px 172px 0 0;pointer-events:none}
+.ark .crumbs{font-size:.8rem;letter-spacing:.12em;color:var(--gold);font-weight:500}
+.ark h1{font-family:var(--f-display);font-weight:900;font-size:2.6rem;line-height:1.1;margin:6px 0 8px;text-wrap:balance}
+.ark .lead{margin:0 auto;max-width:34ch;font-size:.95rem;opacity:.9}
+.sill{height:10px;background:var(--gold);border-radius:0 0 4px 4px;margin-bottom:18px}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.82rem;color:var(--muted);margin-bottom:16px}
+.status{display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:1px 8px;font-size:.76rem;font-weight:700}
+.status.ok{background:var(--ok-bg);color:var(--ok)}
+.status.ask{background:var(--ask-bg);color:var(--ask)}
+
+.segs{display:flex;flex-direction:column;gap:16px}
+.seg{background:var(--paper);padding:6px;border-radius:4px;box-shadow:0 1px 0 var(--rule)}
+.frame{border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-5px;border-radius:2px}
+.seg-head{display:block;width:100%;text-align:start;background:none;border:0;padding:18px 18px 12px;cursor:pointer}
+.seg-label{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:.95rem;color:var(--gold);font-weight:700}
+.seg-label::before,.seg-label::after{content:"";height:1px;background:var(--rule);flex:1}
+.prayer{font-family:var(--f-prayer);font-size:var(--prayer-size);line-height:1.8;margin:8px 0 0;direction:rtl;text-align:justify;text-align-last:center}
+.big{font-size:1.4em;color:var(--gold);font-weight:900}
+.trans{color:var(--muted);font-size:.95rem;margin-top:8px;direction:ltr;text-align:center;font-style:italic}
+.summary{color:var(--muted);font-size:.95rem;margin-top:8px;text-align:center}
+.hint{display:flex;justify-content:center;align-items:center;gap:6px;color:var(--accent);font-size:.85rem;font-weight:500;margin-top:10px}
+.arrow{transition:transform .2s;display:inline-block}
+.seg.open .arrow{transform:rotate(180deg)}
+
+.layers{border-top:1px solid var(--rule);margin:0 12px;padding:12px 6px 16px}
+.chips{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.chip{flex:0 0 auto;border:0;background:none;padding:6px 10px;font-size:.9rem;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-7px}
+.chip[aria-selected="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--gold)}
+.panel{margin-top:14px}
+.panel h3{font-family:var(--f-display);font-size:1.05rem;margin:16px 0 4px;color:var(--ink)}
+.panel h3:first-child{margin-top:0}
+.panel p{margin:0 0 8px}
+.panel ul,.panel ol{margin:0 0 8px;padding-inline-start:20px;display:flex;flex-direction:column;gap:10px}
+.item-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.quote{font-family:var(--f-rashi);font-size:.92rem;line-height:1.7;color:var(--muted);background:var(--wash);border-inline-start:3px solid var(--gold);padding:6px 10px;margin-top:6px;border-radius:2px}
+.quote cite{display:block;font-family:var(--f-ui);font-style:normal;font-size:.78rem;margin-top:2px}
+.src{color:var(--muted);font-size:.82rem}
+.placeholder{border:1.5px dashed var(--rule);border-radius:4px;padding:10px 12px;color:var(--muted)}
+.linkcard{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--rule);background:var(--wash);border-radius:4px;padding:10px 12px;font-weight:500;margin-top:12px}
+.soon{font-size:.8rem;color:var(--muted)}
+footer{color:var(--muted);font-size:.82rem;margin-top:32px;text-align:center;font-family:var(--f-display)}
+@media (prefers-reduced-motion: reduce){.arrow{transition:none}}
+
+/* moadim additions */
+html{font-size:calc(16px*var(--fs,1))}
+.hol-nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 52px);z-index:4;background:var(--stone);padding-block:8px 2px;margin-bottom:12px;border-bottom:1px solid var(--rule)}
+.hol-nav .chips{border-bottom:0;padding-bottom:0}
+.hol-nav .chip{font-family:var(--f-display);font-size:1rem;margin-bottom:0;padding-block:6px 8px}
+.hol-intro{color:var(--muted);text-align:center;margin:0 0 14px;font-size:.95rem}
+.n{display:inline-flex;align-items:center;justify-content:center;min-width:1.7em;height:1.7em;border-radius:50%;background:var(--techelet);color:var(--techelet-ink);font-size:.8rem;font-weight:700}
+.card-title{font-family:var(--f-display);font-weight:700;font-size:1.2rem;line-height:1.4;margin:8px 0 0;color:var(--ink)}
+.line{margin-top:10px;padding:8px 10px;border-radius:4px;background:var(--wash);border-inline-start:3px solid var(--gold)}
+.line.ash{border-inline-start-color:var(--techelet)}
+.line .who{font-weight:700;font-size:.82rem;color:var(--accent);margin-bottom:2px}
+.line .txt{font-size:1rem}
+.more{margin-top:10px}
+.more h3{font-family:var(--f-display);font-size:.95rem;margin:12px 0 4px;color:var(--ink)}
+.item{margin-bottom:10px}
+.item .txt{margin:0}
+.note{color:var(--ask);font-size:.82rem;margin-top:2px}
+.quote cite{display:block;font-family:var(--f-ui);font-style:normal;font-size:.76rem;margin-top:2px;direction:ltr;text-align:start;unicode-bidi:plaintext}
+.refline{direction:ltr;unicode-bidi:plaintext}
+.toggle{display:flex;justify-content:center;align-items:center;gap:6px;color:var(--accent);font-size:.85rem;font-weight:500;margin-top:12px;cursor:pointer;background:none;border:0;width:100%;padding:4px}
+.toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.card.open .arrow{transform:rotate(180deg)}
+.card .det[hidden]{display:none}
+.nolib{border:1.5px dashed var(--rule);border-radius:4px;padding:8px 10px;color:var(--muted);margin-top:10px;font-size:.9rem}
+
+/* giyur additions */
+.gentle{border:1px solid var(--rule);border-inline-start:3px solid var(--techelet);background:var(--paper);border-radius:4px;padding:10px 12px;margin-bottom:14px;color:var(--ink);font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V10a8 8 0 0 1 16 0v12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v16" stroke="currentColor" stroke-width="1.5"/></svg><span id="brand"></span></div>
+    <div class="controls">
+      <button class="pill" id="theme" aria-label="theme">◐</button>
+      <button class="pill" id="fontDown" aria-label="-">א-</button>
+      <button class="pill" id="fontUp" aria-label="+">א+</button>
+      <button class="pill" id="langHe" aria-pressed="true">עב</button>
+      <button class="pill" id="langEn" aria-pressed="false">EN</button>
+      <button class="pill" id="langEs" aria-pressed="false">ES</button>
+    </div>
+  </header>
+  <section class="ark">
+    <div class="crumbs" id="crumbs"></div>
+    <h1 id="title"></h1>
+    <p class="lead" id="lead"></p>
+  </section>
+  <div class="sill"></div>
+  <div class="gentle" id="gentle" role="note"></div>
+  <div class="legend" id="legend"></div>
+  <nav class="hol-nav"><div class="chips" role="tablist" id="nav"></div></nav>
+  <p class="hol-intro" id="intro"></p>
+  <div class="segs" id="cards"></div>
+  <footer id="foot"></footer>
+</div>
+<script>
+const DATA = {
+ "meta": {
+  "title": {
+   "he": "שמיטה ויובל",
+   "en": "Shmita and Yovel"
+  },
+  "note": {
+   "he": "אב טיפוס. כל הלכה מסומנת: נבדק מול המקור, או לבדיקת הרב.",
+   "en": "Prototype. Every halacha is marked: checked against the source, or for the rabbi."
+  },
+  "gentle": {
+   "he": "דף זה להכרות וללימוד, ואינו פוסק הלכה למעשה. הלכות שמיטה בימינו, כולל היתר מכירה ופרוזבול, נשאלות ברב. הרמב״ם הלכות שמיטה ויובל, שולחן ערוך חושן משפט והרמב״ן על ויקרא אינם בספרייה, ולכן נעזרנו בפסוקים, ברש״י, בספר החינוך, בטור, בבית יוסף ובערוך השולחן.",
+   "en": "This page is for orientation and learning, not a practical ruling. Shmita today, including heter mechira and prozbul, is for a rabbi. Rambam’s Hilchot Shmita VeYovel, Shulchan Arukh Choshen Mishpat and Ramban on Leviticus are not in the library, so we rely on the verses, Rashi, Sefer HaChinukh, the Tur, Beit Yosef and Arukh HaShulchan."
+  },
+  "generated": "2026-12-03"
+ },
+ "topics": [
+  {
+   "id": "a",
+   "he": "המצווה ומקורותיה",
+   "en": "The commandment and its sources",
+   "items": [
+    {
+     "id": "a1",
+     "t": {
+      "he": "השנה השביעית: שבת לה׳",
+      "en": "The seventh year: a Sabbath to the Lord"
+     },
+     "em": {
+      "t": {
+       "he": "התורה מצווה שהארץ תשבות בשנה השביעית, שבת לה׳.",
+       "en": "The Torah commands that the land rest in the seventh year, a Sabbath to the Lord."
+      },
+      "src": {
+       "he": "ויקרא כ״ה, 2",
+       "en": "Leviticus 25:2"
+      },
+      "ref": "Leviticus 25:2",
+      "q": "ושבתה הארץ שבת ליהוה",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "רש״י: ״שבת לה׳״ פירושו לשם ה׳, כשם שנאמר בשבת בראשית.",
+       "en": "Rashi: “a Sabbath to the Lord” means for the Lord’s name, as is said of the Sabbath of Creation."
+      },
+      "src": {
+       "he": "רש״י ויקרא כ״ה, 2",
+       "en": "Rashi on Leviticus 25:2"
+      },
+      "ref": "Rashi on Leviticus 25:2:1",
+      "q": "לשם ה׳, כשם שנאמר בשבת בראשית",
+      "v": "ok",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "a2",
+     "t": {
+      "he": "שמיטה והר סיני",
+      "en": "Shmita and Mount Sinai"
+     },
+     "em": {
+      "t": {
+       "he": "בן איש חי שואל מדוע נכתבה שמיטה דווקא ״בהר סיני״, ומשיב בדרך דרוש. זה דרוש ולא פסק.",
+       "en": "The Ben Ish Hai asks why shmita is introduced with “at Mount Sinai” and answers homiletically. This is derush, not a ruling."
+      },
+      "src": {
+       "he": "בן איש חי, דרשות, בהר 1",
+       "en": "Ben Ish Hai, Drashot, Behar 1"
+      },
+      "ref": "Ben Ish Hai, Drashot, Behar 1",
+      "q": "מה ענין שמיטה אצל הר סיני שזכר אותו במצוה זו טפי משאר מצות",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "רש״י שואל את אותה שאלה: כל המצוות נאמרו מסיני, ולמה נכתב כאן? למדנו שכללי השמיטה ופרטיה נאמרו מסיני.",
+       "en": "Rashi asks the same: all commandments were said at Sinai, so why here? He learns that shmita’s general rules and details were all given at Sinai."
+      },
+      "src": {
+       "he": "רש״י ויקרא כ״ה, 1",
+       "en": "Rashi on Leviticus 25:1"
+      },
+      "ref": "Rashi on Leviticus 25:1:1",
+      "q": "מה ענין שמטה אצל הר סיני? והלא כל המצות נאמרו מסיני",
+      "v": "ok"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "a3",
+     "t": {
+      "he": "שש שנים עובדים, בשביעית שובתים",
+      "en": "Six years of work, the seventh a rest"
+     },
+     "em": {
+      "t": {
+       "he": "בשנה השביעית הארץ שובתת: לא זורעים את השדה ולא מזמרים את הכרם.",
+       "en": "In the seventh year the land rests: the field is not sown and the vineyard is not pruned."
+      },
+      "src": {
+       "he": "ויקרא כ״ה, 4",
+       "en": "Leviticus 25:4"
+      },
+      "ref": "Leviticus 25:4",
+      "q": "ובשנה השביעת שבת שבתון יהיה לארץ שבת ליהוה שדך לא תזרע וכרמך לא תזמר",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "ספר החינוך מונה זאת מצוות ביטול עבודת הארץ בשנה השביעית.",
+       "en": "Sefer HaChinukh counts this as the commandment to cease working the land in the seventh year."
+      },
+      "src": {
+       "he": "ספר החינוך מצוה 112, 1",
+       "en": "Sefer HaChinukh 112:1"
+      },
+      "ref": "Sefer HaChinukh 112:1",
+      "q": "לבטל עבודת הארץ בשנה השביעית",
+      "v": "ok",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "a4",
+     "t": {
+      "he": "הארץ: ארץ ישראל",
+      "en": "The land: the Land of Israel"
+     },
+     "em": {
+      "t": {
+       "he": "החובה נאמרה על הארץ שה׳ נותן לישראל.",
+       "en": "The command is said about the land God gives to Israel."
+      },
+      "src": {
+       "he": "ויקרא כ״ה, 2",
+       "en": "Leviticus 25:2"
+      },
+      "ref": "Leviticus 25:2",
+      "q": "כי תבאו אל הארץ אשר אני נתן לכם",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "החינוך: שמיטת הקרקע נוהגת בארץ ישראל בלבד. מה דין הדבר בימינו, ראו ״היום״ למטה.",
+       "en": "The Chinukh: shmita of the land applies in the Land of Israel only. For how this stands today, see the “Today” section."
+      },
+      "src": {
+       "he": "ספר החינוך מצוה 84, 4",
+       "en": "Sefer HaChinukh 84:4"
+      },
+      "ref": "Sefer HaChinukh 84:4",
+      "q": "ונוהגת בזכרים ונקבות בארץ ישראל בלבד, ובזמן שישראל שם",
+      "v": "ok",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "a5",
+     "t": {
+      "he": "שמירת המצווה והישיבה בארץ",
+      "en": "Keeping it, and living in the land"
+     },
+     "em": {
+      "t": {
+       "he": "התורה מקשרת בין קיום החוקים והמשפטים לישיבה בארץ בביטחון.",
+       "en": "The Torah links keeping the statutes and laws with dwelling securely on the land."
+      },
+      "src": {
+       "he": "ויקרא כ״ה, 18",
+       "en": "Leviticus 25:18"
+      },
+      "ref": "Leviticus 25:18",
+      "q": "ועשיתם את חקתי ואת משפטי תשמרו ועשיתם אתם וישבתם על הארץ לבטח",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "רש״י: בעוון ביטול שמיטה ישראל גולים.",
+       "en": "Rashi: Israel is exiled for the sin of neglecting shmita."
+      },
+      "src": {
+       "he": "רש״י ויקרא כ״ה, 18",
+       "en": "Rashi on Leviticus 25:18"
+      },
+      "ref": "Rashi on Leviticus 25:18:1",
+      "q": "שבעון שמטה ישראל גולים",
+      "v": "ok",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "a6",
+     "t": {
+      "he": "הבטחת הברכה בשנה השישית",
+      "en": "The promise of blessing in the sixth year"
+     },
+     "em": {
+      "t": {
+       "he": "ה׳ מבטיח ברכה בשנה השישית, שתעשה תבואה לשלוש שנים.",
+       "en": "God promises blessing in the sixth year, so that it yields grain for three years."
+      },
+      "src": {
+       "he": "ויקרא כ״ה, 21",
+       "en": "Leviticus 25:21"
+      },
+      "ref": "Leviticus 25:21",
+      "q": "וצויתי את ברכתי לכם בשנה הששית ועשת את התבואה לשלש השנים",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "רש״י: לא תדאגו משנת הבצורת.",
+       "en": "Rashi: you need not worry about the year of scarcity."
+      },
+      "src": {
+       "he": "רש״י ויקרא כ״ה, 19",
+       "en": "Rashi on Leviticus 25:19"
+      },
+      "ref": "Rashi on Leviticus 25:19:1",
+      "q": "שלא תדאגו משנת בצרת",
+      "v": "ok",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "a7",
+     "t": {
+      "he": "שתי שמיטות: קרקע וכספים",
+      "en": "Two shmitot: land and money"
+     },
+     "em": {
+      "t": {
+       "he": "החינוך: הפרשה (דברים ט״ו) עוסקת בשתי שמיטות, שמיטת קרקע ושמיטת כספים.",
+       "en": "The Chinukh: the passage (Deut. 15) speaks of two shmitot, of the land and of debts."
+      },
+      "src": {
+       "he": "ספר החינוך מצוה 477, 1",
+       "en": "Sefer HaChinukh 477:1"
+      },
+      "ref": "Sefer HaChinukh 477:1",
+      "q": "בשתי שמטות הכתוב מדבר, אחת שמטת קרקע ואחת שמטת כספים",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "ערוך השולחן: מכפל הלשון למדים ששתי שמיטות נאמרו, קרקע וכספים.",
+       "en": "Arukh HaShulchan: from the doubled wording we learn two shmitot are meant, land and money."
+      },
+      "src": {
+       "he": "ערוך השולחן חו״מ ס״ז, 1",
+       "en": "Arukh HaShulchan CM 67:1"
+      },
+      "ref": "Arukh HaShulchan, Choshen Mishpat 67:1",
+      "q": "דבשני שמיטות הכתוב מדבר אחת שמיטת קרקע ואחת שמיטת כספים",
+      "v": "ok",
+      "same": true
+     },
+     "ashMore": []
+    }
+   ],
+   "intro": {
+    "he": "ויקרא כ״ה, א-ז ודברים ט״ו, א-יא: מה כתוב ומה מלמדים רש״י והחינוך.",
+    "en": "Leviticus 25:1-7 and Deuteronomy 15:1-11: what is written and what Rashi and the Chinukh teach."
+   }
+  },
+  {
+   "id": "b",
+   "he": "עבודת הקרקע",
+   "en": "Working the land",
+   "items": [
+    {
+     "id": "b1",
+     "t": {
+      "he": "אסור זריעה וזמירה",
+      "en": "No sowing and no pruning"
+     },
+     "em": {
+      "t": {
+       "he": "בשנה השביעית אסור לזרוע את השדה ולזמר את הכרם.",
+       "en": "In the seventh year it is forbidden to sow the field or prune the vineyard."
+      },
+      "src": {
+       "he": "ויקרא כ״ה, 4",
+       "en": "Leviticus 25:4"
+      },
+      "ref": "Leviticus 25:4",
+      "q": "שדך לא תזרע וכרמך לא תזמר",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "רש״י: ״לא תזמר״ פירושו לקצץ את זמורות הגפן.",
+       "en": "Rashi: “do not prune” means cutting the vine’s branches."
+      },
+      "src": {
+       "he": "רש״י ויקרא כ״ה, 4",
+       "en": "Rashi on Leviticus 25:4"
+      },
+      "ref": "Rashi on Leviticus 25:4:2",
+      "q": "לא תזמר. שקוצצין זמורותיה",
+      "v": "ok"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "b2",
+     "t": {
+      "he": "גם באילנות",
+      "en": "Trees too"
+     },
+     "em": {
+      "t": {
+       "he": "החינוך מונה כמצווה נפרדת: לא לעבוד גם את האילנות בשנה השביעית.",
+       "en": "The Chinukh counts as a separate commandment: not to work the trees either in the seventh year."
+      },
+      "src": {
+       "he": "ספר החינוך מצוה 327, 1",
+       "en": "Sefer HaChinukh 327:1"
+      },
+      "ref": "Sefer HaChinukh 327:1",
+      "q": "שלא נעשה עבודה גם באילנות בשנה השביעית",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "ובמצווה נפרדת: לא לעבוד את האדמה בשנה השביעית.",
+       "en": "And separately: not to work the soil in the seventh year."
+      },
+      "src": {
+       "he": "ספר החינוך מצוה 326, 1",
+       "en": "Sefer HaChinukh 326:1"
+      },
+      "ref": "Sefer HaChinukh 326:1",
+      "q": "שלא נעבד האדמה בשנה השביעית",
+      "v": "ok",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "b3",
+     "t": {
+      "he": "קצירה ובצירה כדרך הרגילה",
+      "en": "Reaping and harvesting in the usual way"
+     },
+     "em": {
+      "t": {
+       "he": "התורה אוסרת לקצור ולבצור כרגיל, כי השנה שנת שבתון לארץ.",
+       "en": "The Torah forbids reaping and gathering grapes as usual, since it is a year of rest."
+      },
+      "src": {
+       "he": "ויקרא כ״ה, 5",
+       "en": "Leviticus 25:5"
+      },
+      "ref": "Leviticus 25:5",
+      "q": "את ספיח קצירך לא תקצור ואת ענבי נזירך לא תבצר",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "רש״י: אסור לקצור כבעל הבית כבשאר שנים, אלא הפירות הפקר לכל.",
+       "en": "Rashi: one may not reap as owner as in other years; the produce is ownerless for all."
+      },
+      "src": {
+       "he": "רש״י ויקרא כ״ה, 5",
+       "en": "Rashi on Leviticus 25:5"
+      },
+      "ref": "Rashi on Leviticus 25:5:2",
+      "q": "לא תקצור. להיות מחזיק בו כשאר קציר, אלא הפקר יהיה לכל",
+      "v": "ok"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "b4",
+     "t": {
+      "he": "ספיחים",
+      "en": "Self-grown produce (sefichim)"
+     },
+     "em": {
+      "t": {
+       "he": "החינוך: אסור לקצור כרגיל את מה שהארץ מצמיחה מעצמה, והוא הנקרא ספיח. האכילה עצמה מותרת בדרך הפקר.",
+       "en": "The Chinukh: one may not reap in the usual way what the land grows of itself, called sefiach. Eating is allowed, in an ownerless manner."
+      },
+      "src": {
+       "he": "ספר החינוך מצוה 328, 1",
+       "en": "Sefer HaChinukh 328:1"
+      },
+      "ref": "Sefer HaChinukh 328:1",
+      "q": "שלא נקצר מה שתצמיח הארץ מעצמה בשנה השביעית",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "רש״י: ספיח הוא מה שצמח מזרע שנפל בשעת הקציר, גם בלי שזרעו.",
+       "en": "Rashi: sefiach is what grew from seed that fell at harvest, even if not sown."
+      },
+      "src": {
+       "he": "רש״י ויקרא כ״ה, 5",
+       "en": "Rashi on Leviticus 25:5"
+      },
+      "ref": "Rashi on Leviticus 25:5:1",
+      "q": "אפלו לא זרעתה והיא צמחה מן הזרע שנפל בה בעת הקציר והוא קרוי ספיח",
+      "v": "ok"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "b5",
+     "t": {
+      "he": "מה אסור מן התורה ומה מדרבנן",
+      "en": "What is forbidden by Torah, what rabbinically"
+     },
+     "em": {
+      "t": {
+       "he": "החינוך מונה: זריעה, זמירה, קצירה ובצירה אסורות מן התורה, ופעולות נוספות (כגון זיבול וחפירה) אסורות מדרבנן.",
+       "en": "The Chinukh lists sowing, pruning, reaping and gathering as Torah-forbidden, with further acts (such as fertilizing and digging) rabbinically forbidden."
+      },
+      "src": {
+       "he": "ספר החינוך מצוה 84, 3",
+       "en": "Sefer HaChinukh 84:3"
+      },
+      "ref": "Sefer HaChinukh 84:3",
+      "q": "מה הן הדברים מעבודות הארץ שהן לנו בחיוב שביתה זו מן התורה, כגון זריעה, זמירה, קצירה, בצירה",
+      "v": "ok"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "אילו עבודות גינה מותרות היום בגינה ביתית ובחקלאות: שאלה לרב ולרבנות, ואין להן מקור בספרייה.",
+        "en": "Which garden and farm tasks are permitted today: a question for the rabbi and the rabbinate; the library has no source for it."
+       },
+       "src": {
+        "he": "אין מקור בספרייה",
+        "en": "No source in library"
+       },
+       "ref": "",
+       "q": "",
+       "v": "ask",
+       "n": {
+        "he": "לבדיקת הרב.",
+        "en": "For the rabbi to confirm."
+       }
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "ועוד שם: אסורות מדרבנן כגון מזבל וחופר, ויש פעולות שהותרו.",
+       "en": "Same passage: rabbinically forbidden, such as fertilizing and digging, while some acts were permitted."
+      },
+      "src": {
+       "he": "ספר החינוך מצוה 84, 3",
+       "en": "Sefer HaChinukh 84:3"
+      },
+      "ref": "Sefer HaChinukh 84:3",
+      "q": "ואשר הן אסורות מדרבנן, כגון מזבל וחופר",
+      "v": "ok",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "b6",
+     "t": {
+      "he": "מי שעבר וזרע",
+      "en": "One who sowed anyway"
+     },
+     "em": {
+      "t": {
+       "he": "החינוך מביא שאף מי שעבר ונטע בשביעית, פירותיו מותרים באכילה מן התורה, ובלבד שלא יקצור כדרך הקוצרים. חכמים גזרו על ירקות ותבואה.",
+       "en": "The Chinukh cites that even if one sowed in the seventh year, the produce is Torah-permitted to eat, as long as it is not reaped in the usual way. The Sages forbade vegetables and grain."
+      },
+      "src": {
+       "he": "ספר החינוך מצוה 328, 3",
+       "en": "Sefer HaChinukh 328:3"
+      },
+      "ref": "Sefer HaChinukh 328:3",
+      "q": "שאפלו עבר אדם ונטע שדהו בשביעית וצמחה פרותיה מתרין באכילה מדאוריתא",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "ועוד שם: העונש על קציר כדרך הקוצרים נאמר בזמן הבית.",
+       "en": "Same passage: the penalty for reaping in the usual way is stated for Temple times."
+      },
+      "src": {
+       "he": "ספר החינוך מצוה 328, 4",
+       "en": "Sefer HaChinukh 328:4"
+      },
+      "ref": "Sefer HaChinukh 328:4",
+      "q": "והעובר על זה בזמן הבית וקצר תבואה שזרע כדרך הקוצרים",
+      "v": "ok",
+      "same": true
+     },
+     "ashMore": []
+    }
+   ],
+   "intro": {
+    "he": "מה אסור בשדה ובכרם בשנה השביעית.",
+    "en": "What is forbidden in the field and vineyard in the seventh year."
+   }
+  },
+  {
+   "id": "c",
+   "he": "פירות שביעית וביעור",
+   "en": "Seventh-year produce and bi’ur",
+   "items": [
+    {
+     "id": "c1",
+     "t": {
+      "he": "הפירות לאכילה, לא לבעל הבית",
+      "en": "The produce is for eating, not as an owner"
+     },
+     "em": {
+      "t": {
+       "he": "פירות השנה השביעית נועדו לאכילה, לכל בני הבית ולשכיר ולתושב.",
+       "en": "The seventh-year produce is meant for eating, by the owner, his servants, the hired worker and the resident."
+      },
+      "src": {
+       "he": "ויקרא כ״ה, 6",
+       "en": "Leviticus 25:6"
+      },
+      "ref": "Leviticus 25:6",
+      "q": "והיתה שבת הארץ לכם לאכלה לך ולעבדך ולאמתך ולשכירך ולתושבך הגרים עמך",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "רש״י: האיסור אינו באכילה אלא שלא ינהג בהם כבעל הבית, ואלא הכל שווים.",
+       "en": "Rashi: the restriction is not on eating, but that one not act as owner; all are equal in it."
+      },
+      "src": {
+       "he": "רש״י ויקרא כ״ה, 6",
+       "en": "Rashi on Leviticus 25:6"
+      },
+      "ref": "Rashi on Leviticus 25:6:1",
+      "q": "אלא שלא תנהג בהם כבעל הבית, אלא הכל יהיו שוים בה",
+      "v": "ok"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "c2",
+     "t": {
+      "he": "הפקר: כל הרוצה יזכה",
+      "en": "Ownerless: anyone may take"
+     },
+     "em": {
+      "t": {
+       "he": "החינוך: יש להפקיר את מה שהארץ מוציאה, ויזכה בו כל הרוצה.",
+       "en": "The Chinukh: one must make ownerless what the land produces, and anyone who wishes may take it."
+      },
+      "src": {
+       "he": "ספר החינוך מצוה 84, 1",
+       "en": "Sefer HaChinukh 84:1"
+      },
+      "ref": "Sefer HaChinukh 84:1",
+      "q": "להפקיר כל מה שתוציא הארץ בשנה השביעית",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "רש״י: אפשר לבצור מן הענבים שהופקרו, אך לא מן הכרם שנשמר כשלך.",
+       "en": "Rashi: one may gather from grapes made ownerless, but not from what is guarded as one’s own."
+      },
+      "src": {
+       "he": "רש״י ויקרא כ״ה, 11",
+       "en": "Rashi on Leviticus 25:11"
+      },
+      "ref": "Rashi on Leviticus 25:11:2",
+      "q": "אבל בוצר אתה מן המפקרים",
+      "v": "ok",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "c3",
+     "t": {
+      "he": "הכל שווים: עשיר, עני וגר",
+      "en": "All are equal"
+     },
+     "em": {
+      "t": {
+       "he": "הפסוק מונה את כולם כשווים בפירות.",
+       "en": "The verse lists all as equal in the produce."
+      },
+      "src": {
+       "he": "ויקרא כ״ה, 6",
+       "en": "Leviticus 25:6"
+      },
+      "ref": "Leviticus 25:6",
+      "q": "לך ולעבדך ולאמתך ולשכירך ולתושבך הגרים עמך",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "רש״י: בעלים, עבדים ושפחות נזכרים כאן, כלומר גם העשירים אוכלים.",
+       "en": "Rashi: owners, servants and maidservants are all mentioned, so the wealthy too may eat."
+      },
+      "src": {
+       "he": "רש״י ויקרא כ״ה, 6",
+       "en": "Rashi on Leviticus 25:6"
+      },
+      "ref": "Rashi on Leviticus 25:6:3",
+      "q": "הרי בעלים ועבדים ושפחות אמורים כאן",
+      "v": "ok",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "c4",
+     "t": {
+      "he": "קדושת השביעית: נחשבת כהקדש",
+      "en": "The sanctity of seventh-year produce"
+     },
+     "em": {
+      "t": {
+       "he": "החינוך מלמד שדיני הפירות, באכילה, במכירה ובביעור, שווים ביובל ובשביעית. הפרטים (מה מותר למכור ולמה) אינם מובאים כאן.",
+       "en": "The Chinukh teaches that rules of eating, selling and bi’ur apply equally to yovel and shmita. The details (what may be sold and for what) are not given here."
+      },
+      "src": {
+       "he": "ספר החינוך מצוה 332, 3",
+       "en": "Sefer HaChinukh 332:3"
+      },
+      "ref": "Sefer HaChinukh 332:3",
+      "q": "דין הפרות באכילה ובמכירה ובבעור שוה בשניהם",
+      "v": "ok"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "פרטי הדינים של קדושת פירות שביעית בימינו: אסור סחורה, דרך אכילה והשלכה, ושמירת השאריות. אין בספרייה מקור מפורט.",
+        "en": "The detailed rules of seventh-year produce today: not trading, manner of eating and discarding, and handling leftovers. The library has no detailed source."
+       },
+       "src": {
+        "he": "אין מקור בספרייה",
+        "en": "No source in library"
+       },
+       "ref": "",
+       "q": "",
+       "v": "ask",
+       "n": {
+        "he": "לבדיקת הרב.",
+        "en": "For the rabbi to confirm."
+       }
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "רש״י ליובל: ״קודש תהיה לכם״ פירושו שהפירות תופסים את דמיהם כהקדש. שביעית כיובל (רש״י שם, יא).",
+       "en": "Rashi on yovel: “it shall be holy” means it passes its sanctity to its value as hekdesh. Shmita is like yovel (Rashi there, v. 11)."
+      },
+      "src": {
+       "he": "רש״י ויקרא כ״ה, 12",
+       "en": "Rashi on Leviticus 25:12"
+      },
+      "ref": "Rashi on Leviticus 25:12:1",
+      "q": "קדש תהיה לכם. תופסת דמיה כהקדש",
+      "v": "ok",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "c5",
+     "t": {
+      "he": "אכילה בדרך הפקר ובשינוי",
+      "en": "Gathering with a change from the usual way"
+     },
+     "em": {
+      "t": {
+       "he": "החינוך: אוספים פירות אילן בשינוי מן הרגיל, כדי להראות שהכל הפקר.",
+       "en": "The Chinukh: tree fruit is gathered with a change from the usual way, to show that all is ownerless this year."
+      },
+      "src": {
+       "he": "ספר החינוך מצוה 329, 1",
+       "en": "Sefer HaChinukh 329:1"
+      },
+      "ref": "Sefer HaChinukh 329:1",
+      "q": "אבל יש לנו לעשות בדבר שנוי כדי להראות שהכל כהפקר בשנה זו",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "דוגמה מן החינוך: תאנים אין קוצים במקצה המיוחד אלא בכלי אחר.",
+       "en": "An example from the Chinukh: figs are not cut with the usual fig knife but with another tool."
+      },
+      "src": {
+       "he": "ספר החינוך מצוה 329, 1",
+       "en": "Sefer HaChinukh 329:1"
+      },
+      "ref": "Sefer HaChinukh 329:1",
+      "q": "תאנים של שביעית אין קוצין אותן במקצה, אבל קוצה הוא בחרבה",
+      "v": "ok",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "c6",
+     "t": {
+      "he": "ביעור: כשכלה לחיה בשדה",
+      "en": "Bi’ur: when the field produce is gone"
+     },
+     "em": {
+      "t": {
+       "he": "הפירות נועדו גם לבהמה ולחיה.",
+       "en": "The produce is for livestock and wild animals too."
+      },
+      "src": {
+       "he": "ויקרא כ״ה, 7",
+       "en": "Leviticus 25:7"
+      },
+      "ref": "Leviticus 25:7",
+      "q": "ולבהמתך ולחיה אשר בארצך תהיה כל תבואתה לאכל",
+      "v": "ok"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "זמני הביעור בכל סוג פרי, ומה עושים בפועל בפירות שנותרו: שאלה לרב, ואין מקור מפורט בספרייה.",
+        "en": "Bi’ur times for each fruit and what to do in practice with leftovers: a question for the rabbi; the library has no detailed source."
+       },
+       "src": {
+        "he": "אין מקור בספרייה",
+        "en": "No source in library"
+       },
+       "ref": "",
+       "q": "",
+       "v": "ask",
+       "n": {
+        "he": "לבדיקת הרב.",
+        "en": "For the rabbi to confirm."
+       }
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "רש״י: כשכלה הפרי מן השדה לחיה, כלה גם לבהמתך מן הבית (ביעור).",
+       "en": "Rashi: when the produce is gone from the field for the wild animals, it must be removed from the house for your livestock (bi’ur)."
+      },
+      "src": {
+       "he": "רש״י ויקרא כ״ה, 7",
+       "en": "Rashi on Leviticus 25:7"
+      },
+      "ref": "Rashi on Leviticus 25:7:1",
+      "q": "כלה לחיה מן השדה, כלה לבהמתך מן הבית",
+      "v": "ok"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "ועוד רש״י: אם כלה לחיה מן השדה צריך לבער מן הבית.",
+        "en": "Rashi again: if it is gone for the wild animals from the field, one must clear it from the house."
+       },
+       "src": {
+        "he": "רש״י ויקרא כ״ה, 12",
+        "en": "Rashi on Leviticus 25:12"
+       },
+       "ref": "Rashi on Leviticus 25:12:2",
+       "q": "אם כלה לחיה מן השדה, אתה צריך לבער מן הבית",
+       "v": "ok"
+      }
+     ]
+    }
+   ],
+   "intro": {
+    "he": "יסודות קדושת הפירות, ההפקר והביעור, ברמה בסיסית.",
+    "en": "The basics of the produce’s sanctity, ownerlessness and bi’ur."
+   }
+  },
+  {
+   "id": "d",
+   "he": "שמיטת כספים ופרוזבול",
+   "en": "Debt release and prozbul",
+   "items": [
+    {
+     "id": "d1",
+     "t": {
+      "he": "מקץ שבע שנים: שמיטת חובות",
+      "en": "At the end of seven years: release of debts"
+     },
+     "em": {
+      "t": {
+       "he": "התורה מצווה לעשות שמיטה בסוף כל שבע שנים.",
+       "en": "The Torah commands a release at the end of every seven years."
+      },
+      "src": {
+       "he": "דברים ט״ו, 1",
+       "en": "Deuteronomy 15:1"
+      },
+      "ref": "Deuteronomy 15:1",
+      "q": "מקץ שבע שנים תעשה שמטה",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "רש״י: ״שבע שנים״ הם מניין שנות השמיטה, לא שבע שנים לכל הלוואה.",
+       "en": "Rashi: “seven years” is the shmita cycle, not seven years from each loan."
+      },
+      "src": {
+       "he": "רש״י דברים ט״ו, 1",
+       "en": "Rashi on Deuteronomy 15:1"
+      },
+      "ref": "Rashi on Deuteronomy 15:1:1",
+      "q": "הא למדת שבע שנים למנין השמטה",
+      "v": "ok"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "d2",
+     "t": {
+      "he": "לא תובע בעל החוב",
+      "en": "The lender must not demand payment"
+     },
+     "em": {
+      "t": {
+       "he": "בעל ההלוואה משמט את ידו ואינו תובע את חברו.",
+       "en": "The lender releases his hand and does not press his fellow."
+      },
+      "src": {
+       "he": "דברים ט״ו, 2",
+       "en": "Deuteronomy 15:2"
+      },
+      "ref": "Deuteronomy 15:2",
+      "q": "וזה דבר השמטה שמוט כל בעל משה ידו אשר ישה ברעהו לא יגש את רעהו ואת אחיו",
+      "v": "ok"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "החינוך: השביעית משמטת רק בסופה.",
+        "en": "The Chinukh: shmita releases only at its end."
+       },
+       "src": {
+        "he": "ספר החינוך מצוה 477, 3",
+        "en": "Sefer HaChinukh 477:3"
+       },
+       "ref": "Sefer HaChinukh 477:3",
+       "q": "שאין השביעית משמטת אלא בסופה",
+       "v": "ok"
+      },
+      {
+       "t": {
+        "he": "בבית יוסף: בחישוב איזו שנה היא שנת השמיטה יש מחלוקת. איזו שנה נוהגים: שאלה לרב.",
+        "en": "Beit Yosef: there is a dispute about which year is the shmita year. Which count to follow: ask a rabbi."
+       },
+       "src": {
+        "he": "בית יוסף חו״מ ס״ז, 9",
+        "en": "Beit Yosef CM 67:9"
+       },
+       "ref": "Beit Yosef, Choshen Mishpat 67:9:1",
+       "q": "ובחשבון שנת שביעית איכא פלוגתא",
+       "v": "ok"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "ערוך השולחן: בשקיעת החמה בערב ראש השנה של מוצאי שביעית נשמט החוב, ומיד אסור לתובעו.",
+       "en": "Arukh HaShulchan: at sunset on the eve of the new year after the seventh year the debt is released, and it is at once forbidden to demand it."
+      },
+      "src": {
+       "he": "ערוך השולחן חו״מ ס״ז, 2",
+       "en": "Arukh HaShulchan CM 67:2"
+      },
+      "ref": "Arukh HaShulchan, Choshen Mishpat 67:2",
+      "q": "וכשתשקע החמה בער״ה של מוצאי שביעית אבד חובו ומיד אסור לו לתובעו",
+      "v": "ok"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "d3",
+     "t": {
+      "he": "אילו הלוואות נשמטות",
+      "en": "Which loans are released"
+     },
+     "em": {
+      "t": {
+       "he": "בית יוסף מביא: שביעית משמטת הלוואה בשטר ושלא בשטר.",
+       "en": "Beit Yosef cites: shmita releases a loan with or without a document."
+      },
+      "src": {
+       "he": "בית יוסף חו״מ ס״ז, 1",
+       "en": "Beit Yosef CM 67:1"
+      },
+      "ref": "Beit Yosef, Choshen Mishpat 67:1:1",
+      "q": "שביעית משמטת את המלוה בשטר ושלא בשטר",
+      "v": "ok"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "הטור: גם אם התנה שלא תשמיטנו שביעית, היא משמטת (תנאי על האמור בתורה). ערוך השולחן ס״ז, ו׳ מבחין בלשון התנאי, ולכן ליישום: שאלה לרב.",
+        "en": "The Tur: even if one stipulated that shmita not release it, it releases (a condition against what is written in the Torah). Arukh HaShulchan 67:6 distinguishes by the wording of the condition, so for practice ask a rabbi."
+       },
+       "src": {
+        "he": "טור חו״מ ס״ז, 2",
+        "en": "Tur CM 67:2"
+       },
+       "ref": "Tur, Choshen Mishpat 67:2",
+       "q": "ואפי׳ אם התנה ע״מ שלא תשמיטנו שביעית משמט",
+       "v": "ok"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "ערוך השולחן: נשמטת הלוואה בין בשטר בין בעל פה.",
+       "en": "Arukh HaShulchan: both written and oral loans are released."
+      },
+      "src": {
+       "he": "ערוך השולחן חו״מ ס״ז, 3",
+       "en": "Arukh HaShulchan CM 67:3"
+      },
+      "ref": "Arukh HaShulchan, Choshen Mishpat 67:3",
+      "q": "שביעית משמטת את המלוה בין מלוה בשטר בין בע״פ",
+      "v": "ok"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "d4",
+     "t": {
+      "he": "מה אינו נשמט",
+      "en": "What is not released"
+     },
+     "em": {
+      "t": {
+       "he": "בית יוסף: הקפת חנות אינה נשמטת, ואם הפכוה להלוואה היא נשמטת.",
+       "en": "Beit Yosef: a shop tab is not released, but if turned into a loan it is released."
+      },
+      "src": {
+       "he": "בית יוסף חו״מ ס״ז, 19",
+       "en": "Beit Yosef CM 67:19"
+      },
+      "ref": "Beit Yosef, Choshen Mishpat 67:19:1",
+      "q": "הקפת חנות אינה משמטת ואם עשאה מלוה משמטת",
+      "v": "ok"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "הטור: הלוואה על משכון אינה נשמטת (בפרטים יש מחלוקת).",
+        "en": "The Tur: a loan against a pledge is not released (details are disputed)."
+       },
+       "src": {
+        "he": "טור חו״מ ס״ז, 16",
+        "en": "Tur CM 67:16"
+       },
+       "ref": "Tur, Choshen Mishpat 67:16",
+       "q": "המלוה על המשכון אינה משמטת",
+       "v": "ok"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "ערוך השולחן: הקפת חנות אינה נשמטת, כי אינה הלוואה.",
+       "en": "Arukh HaShulchan: a shop tab is not released because it is not a loan."
+      },
+      "src": {
+       "he": "ערוך השולחן חו״מ ס״ז, 8",
+       "en": "Arukh HaShulchan CM 67:8"
+      },
+      "ref": "Arukh HaShulchan, Choshen Mishpat 67:8",
+      "q": "הקפת החנות שלקח סחורה בהקפה מחנווני או מסוחר אינה משמטת מפני שאין זה הלואה",
+      "v": "ok"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "d5",
+     "t": {
+      "he": "פרוזבול: תקנת הלל",
+      "en": "Prozbul: Hillel’s enactment"
+     },
+     "em": {
+      "t": {
+       "he": "בית יוסף: הלל הזקן תיקן את הפרוזבול כשראה שנמנעו מלהלוות.",
+       "en": "Beit Yosef: Hillel the Elder enacted the prozbul when he saw people refrained from lending."
+      },
+      "src": {
+       "he": "בית יוסף חו״מ ס״ז, 20",
+       "en": "Beit Yosef CM 67:20"
+      },
+      "ref": "Beit Yosef, Choshen Mishpat 67:20:1",
+      "q": "התקין הלל הזקן הפרוזבול",
+      "v": "ok"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "הפסוק: אזהרה לא להימנע מלהלוות בגלל שנת השמיטה.",
+        "en": "The verse warns not to refrain from lending because the seventh year approaches."
+       },
+       "src": {
+        "he": "דברים ט״ו, 9",
+        "en": "Deuteronomy 15:9"
+       },
+       "ref": "Deuteronomy 15:9",
+       "q": "השמר לך פן יהיה דבר עם לבבך בליעל לאמר קרבה שנת השבע שנת השמטה",
+       "v": "ok"
+      },
+      {
+       "t": {
+        "he": "איך כותבים פרוזבול בפועל היום, ובאיזה בית דין: שאלה לרב.",
+        "en": "How a prozbul is written in practice today and before which beit din: ask a rabbi."
+       },
+       "src": {
+        "he": "אין מקור בספרייה",
+        "en": "No source in library"
+       },
+       "ref": "",
+       "q": "",
+       "v": "ask",
+       "n": {
+        "he": "לבדיקת הרב.",
+        "en": "For the rabbi to confirm."
+       }
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "ערוך השולחן: בימי הלל ראו שהעם נמנעים מלהלוות, ועל כן תיקנו פרוזבול.",
+       "en": "Arukh HaShulchan: in Hillel’s days people refrained from lending, so a prozbul was enacted."
+      },
+      "src": {
+       "he": "ערוך השולחן חו״מ ס״ז, 10",
+       "en": "Arukh HaShulchan CM 67:10"
+      },
+      "ref": "Arukh HaShulchan, Choshen Mishpat 67:10",
+      "q": "בימי הלל הזקן ראו שנמנעו העם מלהלות זה לזה",
+      "v": "ok"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "d6",
+     "t": {
+      "he": "תנאי הפרוזבול: קרקע וזמן",
+      "en": "Prozbul requirements: land and timing"
+     },
+     "em": {
+      "t": {
+       "he": "בית יוסף: פרוזבול נכתב רק כשיש קרקע.",
+       "en": "Beit Yosef: a prozbul is written only where land exists."
+      },
+      "src": {
+       "he": "בית יוסף חו״מ ס״ז, 24",
+       "en": "Beit Yosef CM 67:24"
+      },
+      "ref": "Beit Yosef, Choshen Mishpat 67:24:1",
+      "q": "אין כותבין פרוזבול אלא על הקרקע",
+      "v": "ok"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "הטור: כותבים פרוזבול עד סוף השנה השישית.",
+        "en": "The Tur: a prozbul is written only until the end of the sixth year."
+       },
+       "src": {
+        "he": "טור חו״מ ס״ז, 32",
+        "en": "Tur CM 67:32"
+       },
+       "ref": "Tur, Choshen Mishpat 67:32",
+       "q": "ואין כותבין אותו אלא עד סוף שנה ששית",
+       "v": "ok"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "ערוך השולחן: כותבים פרוזבול רק על קרקע, ואפילו קרקע כל שהוא.",
+       "en": "Arukh HaShulchan: a prozbul is written only on land, even the smallest amount."
+      },
+      "src": {
+       "he": "ערוך השולחן חו״מ ס״ז, 11",
+       "en": "Arukh HaShulchan CM 67:11"
+      },
+      "ref": "Arukh HaShulchan, Choshen Mishpat 67:11",
+      "q": "אין כותבים פרוזבול אלא על הקרקע",
+      "v": "ok"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "ערוך השולחן לשיטת הרמב״ם: מותר עד סוף היום של ערב ראש השנה של השנה השמינית. יש חילוקי דעות, ולכן הכרעה לרב.",
+        "en": "Arukh HaShulchan on the Rambam’s view: until the end of the eve of the eighth year’s new year. Opinions differ, so ask a rabbi."
+       },
+       "src": {
+        "he": "ערוך השולחן חו״מ ס״ז, 13",
+        "en": "Arukh HaShulchan CM 67:13"
+       },
+       "ref": "Arukh HaShulchan, Choshen Mishpat 67:13",
+       "q": "כותבין פרוזבלין עד סוף היום של ער״ה של שנה שמינית",
+       "v": "ok"
+      }
+     ]
+    },
+    {
+     "id": "d7",
+     "t": {
+      "he": "החזרת חוב אחרי שמיטה",
+      "en": "Repaying a debt after shmita"
+     },
+     "em": {
+      "t": {
+       "he": "הטור: מי שמחזיר חוב שנשמט, המלווה אומר לו ״משמט אני״. ואם הלווה אומר שרוצה בכל זאת לתת, יקבל.",
+       "en": "The Tur: when returning a released debt the lender says “I release it”; if the borrower insists, he may accept."
+      },
+      "src": {
+       "he": "טור חו״מ ס״ז, 35",
+       "en": "Tur CM 67:35"
+      },
+      "ref": "Tur, Choshen Mishpat 67:35",
+      "q": "המחזיר חוב שעבר עליו שביעית צריך שיאמר לו המלוה משמט אני",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "ערוך השולחן: המלווה אומר ״משמט אני״, ואם הלווה רוצה לתת, יקבל כמתנה.",
+       "en": "Arukh HaShulchan: the lender says “I release it”; if the borrower wishes to give, he may accept it as a gift."
+      },
+      "src": {
+       "he": "ערוך השולחן חו״מ ס״ז, 14",
+       "en": "Arukh HaShulchan CM 67:14"
+      },
+      "ref": "Arukh HaShulchan, Choshen Mishpat 67:14",
+      "q": "צריך המלוה לומר להלוה משמט אני וכבר נפטרת ממני",
+      "v": "ok",
+      "same": true
+     },
+     "ashMore": []
+    }
+   ],
+   "intro": {
+    "he": "שמיטת חובות ותקנת הלל. חושן משפט ס״ז.",
+    "en": "Release of debts and Hillel’s enactment. Choshen Mishpat 67."
+   }
+  },
+  {
+   "id": "e",
+   "he": "היובל",
+   "en": "The Yovel",
+   "items": [
+    {
+     "id": "e1",
+     "t": {
+      "he": "ספירת שבע שבתות שנים",
+      "en": "Counting seven sabbatical cycles"
+     },
+     "em": {
+      "t": {
+       "he": "מונים שבע שבתות שנים עד היובל.",
+       "en": "One counts seven sabbatical cycles up to the Yovel."
+      },
+      "src": {
+       "he": "ויקרא כ״ה, 8",
+       "en": "Leviticus 25:8"
+      },
+      "ref": "Leviticus 25:8",
+      "q": "וספרת לך שבע שבתת שנים שבע שנים שבע פעמים",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "החינוך: מצוות מניין השנים עד היובל, בהיות ישראל בארץ.",
+       "en": "The Chinukh: the commandment to count the years up to the Yovel while Israel is in its land."
+      },
+      "src": {
+       "he": "ספר החינוך מצוה 330, 1",
+       "en": "Sefer HaChinukh 330:1"
+      },
+      "ref": "Sefer HaChinukh 330:1",
+      "q": "למנות השנים שבע שנים, שבע פעמים עד שנת היובל, בהיותנו בארץ ישראל",
+      "v": "ok"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "e2",
+     "t": {
+      "he": "שופר ביום הכיפורים",
+      "en": "The shofar on Yom Kippur"
+     },
+     "em": {
+      "t": {
+       "he": "בעשירי בתשרי, ביום הכיפורים, תוקעים בשופר בכל הארץ.",
+       "en": "On the tenth of Tishrei, Yom Kippur, the shofar is sounded throughout the land."
+      },
+      "src": {
+       "he": "ויקרא כ״ה, 9",
+       "en": "Leviticus 25:9"
+      },
+      "ref": "Leviticus 25:9",
+      "q": "והעברת שופר תרועה בחדש השבעי בעשור לחדש ביום הכפרים תעבירו שופר בכל ארצכם",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "רש״י: תקיעה זו דוחה שבת בכל הארץ.",
+       "en": "Rashi: this blast overrides Shabbat throughout the land."
+      },
+      "src": {
+       "he": "רש״י ויקרא כ״ה, 9",
+       "en": "Rashi on Leviticus 25:9"
+      },
+      "ref": "Rashi on Leviticus 25:9:2",
+      "q": "תקיעה בעשור לחדש דוחה שבת בכל ארצכם",
+      "v": "ok"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "e3",
+     "t": {
+      "he": "דרור לעבדים",
+      "en": "Liberty for servants"
+     },
+     "em": {
+      "t": {
+       "he": "קדשו את שנת החמישים, וקראו דרור בארץ לכל יושביה.",
+       "en": "Sanctify the fiftieth year and proclaim liberty throughout the land to all its inhabitants."
+      },
+      "src": {
+       "he": "ויקרא כ״ה, 10",
+       "en": "Leviticus 25:10"
+      },
+      "ref": "Leviticus 25:10",
+      "q": "וקדשתם את שנת החמשים שנה וקראתם דרור בארץ לכל ישביה יובל הוא",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "החינוך: התקיעה מפרסמת שחרור כל עבד עברי.",
+       "en": "The Chinukh: the blast publicizes the freeing of every Hebrew servant."
+      },
+      "src": {
+       "he": "ספר החינוך מצוה 331, 1",
+       "en": "Sefer HaChinukh 331:1"
+      },
+      "ref": "Sefer HaChinukh 331:1",
+      "q": "לפרסם חרות כל עבד עברי שיצא בן חורין",
+      "v": "ok",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "e4",
+     "t": {
+      "he": "היובל כשמיטה",
+      "en": "Yovel is like shmita"
+     },
+     "em": {
+      "t": {
+       "he": "גם ביובל לא זורעים ולא קוצרים ולא בוצרים.",
+       "en": "In the Yovel too one does not sow, reap or gather grapes."
+      },
+      "src": {
+       "he": "ויקרא כ״ה, 11",
+       "en": "Leviticus 25:11"
+      },
+      "ref": "Leviticus 25:11",
+      "q": "יובל הוא שנת החמשים שנה תהיה לכם לא תזרעו ולא תקצרו את ספיחיה ולא תבצרו את נזריה",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "החינוך: מה שאסור בשביעית אסור ביובל.",
+       "en": "The Chinukh: whatever work of the land is forbidden in shmita is forbidden in Yovel."
+      },
+      "src": {
+       "he": "ספר החינוך מצוה 332, 3",
+       "en": "Sefer HaChinukh 332:3"
+      },
+      "ref": "Sefer HaChinukh 332:3",
+      "q": "שכל שאסור בשנה השביעית מעבודת הארץ אסור ביובל",
+      "v": "ok",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "e5",
+     "t": {
+      "he": "חזרת השדות לבעליהן",
+      "en": "Fields return to their owners"
+     },
+     "em": {
+      "t": {
+       "he": "בשנת היובל כל אחד חוזר לאחוזתו.",
+       "en": "In the Yovel year each man returns to his holding."
+      },
+      "src": {
+       "he": "ויקרא כ״ה, 13",
+       "en": "Leviticus 25:13"
+      },
+      "ref": "Leviticus 25:13",
+      "q": "בשנת היובל הזאת תשבו איש אל אחזתו",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "החינוך: מחזירים את הקרקעות לבעליהן ללא תשלום.",
+       "en": "The Chinukh: land is returned to its owners without payment."
+      },
+      "src": {
+       "he": "ספר החינוך מצוה 340, 1",
+       "en": "Sefer HaChinukh 340:1"
+      },
+      "ref": "Sefer HaChinukh 340:1",
+      "q": "להשיב כל הקרקעות בין בית בין שדה וכרם ופרדסין בשנת היובל לבעליהן בלא כסף ובלא מחיר",
+      "v": "ok",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "e6",
+     "t": {
+      "he": "קנייה לפי מספר השנים",
+      "en": "Pricing by the years until Yovel"
+     },
+     "em": {
+      "t": {
+       "he": "הקנייה נקבעת לפי מספר השנים עד היובל.",
+       "en": "The purchase is set by the number of years until the Yovel."
+      },
+      "src": {
+       "he": "ויקרא כ״ה, 15",
+       "en": "Leviticus 25:15"
+      },
+      "ref": "Leviticus 25:15",
+      "q": "במספר שנים אחר היובל תקנה מאת עמיתך",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "רש״י: הפסוק מזהיר מפני אונאה, שדעו כמה שנים נותרו עד היובל.",
+       "en": "Rashi: the verse warns against overreaching; know how many years remain to the Yovel."
+      },
+      "src": {
+       "he": "רש״י ויקרא כ״ה, 15",
+       "en": "Rashi on Leviticus 25:15"
+      },
+      "ref": "Rashi on Leviticus 25:15:1",
+      "q": "על האונאה בא להזהיר",
+      "v": "ok",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "e7",
+     "t": {
+      "he": "היובל אינו נוהג היום",
+      "en": "The Yovel does not apply today"
+     },
+     "em": {
+      "t": {
+       "he": "החינוך: משגלו שבטי ראובן וגד וחצי מנשה, בטלה מצוות מניין היובל.",
+       "en": "The Chinukh: once Reuven, Gad and half of Menasheh went into exile, the Yovel count ceased."
+      },
+      "src": {
+       "he": "ספר החינוך מצוה 330, 6",
+       "en": "Sefer HaChinukh 330:6"
+      },
+      "ref": "Sefer HaChinukh 330:6",
+      "q": "ומשגלה שבט ראובן וגד וחצי שבט מנשה בטלה מצוה זו",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "ערוך השולחן: היובל בוודאי אינו נוהג, כי בטל כבר בזמן הבית.",
+       "en": "Arukh HaShulchan: the Yovel surely does not apply, having ceased already in Temple times."
+      },
+      "src": {
+       "he": "ערוך השולחן חו״מ ס״ז, 1",
+       "en": "Arukh HaShulchan CM 67:1"
+      },
+      "ref": "Arukh HaShulchan, Choshen Mishpat 67:1",
+      "q": "יובל בוודאי אינו נוהג דעוד בזמן הבית משגלו שבט ראובן וגד בטלו היובלות",
+      "v": "ok",
+      "same": true
+     },
+     "ashMore": []
+    }
+   ],
+   "intro": {
+    "he": "שנת החמישים: דרור, שופר והשבת קרקעות.",
+    "en": "The fiftieth year: liberty, the shofar and return of land."
+   }
+  },
+  {
+   "id": "f",
+   "he": "היום: לשאול רב",
+   "en": "Today: ask a rabbi",
+   "items": [
+    {
+     "id": "f1",
+     "t": {
+      "he": "שמיטת קרקע בימינו",
+      "en": "Land shmita today"
+     },
+     "em": {
+      "t": {
+       "he": "החינוך: כשאין יובל, שמיטת הקרקע נוהגת בארץ מדרבנן. הכרעת הלכה למעשה: שאלה לרב.",
+       "en": "The Chinukh: when there is no Yovel, land shmita applies in the Land rabbinically. Practical ruling: ask a rabbi."
+      },
+      "src": {
+       "he": "ספר החינוך מצוה 330, 7",
+       "en": "Sefer HaChinukh 330:7"
+      },
+      "ref": "Sefer HaChinukh 330:7",
+      "q": "ובזמן שאין היובל נוהג אין נוהגין כל אלו, זולתי שמטת קרקע בשביעית שנוהגת בארץ מדבריהם",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "ערוך השולחן: לפי פשט הירושלמי אינה נוהגת מן התורה אחרי החורבן, ולרמב״ם היא נוהגת. הכרעה לרב.",
+       "en": "Arukh HaShulchan: by the plain Yerushalmi it is not Torah-binding after the destruction; the Rambam holds it is. Ask a rabbi."
+      },
+      "src": {
+       "he": "ערוך השולחן חו״מ ס״ז, 1",
+       "en": "Arukh HaShulchan CM 67:1"
+      },
+      "ref": "Arukh HaShulchan, Choshen Mishpat 67:1",
+      "q": "ושמיטה אינה נוהגת בא״י לאחר החורבן מן התורה לפי פשטות הירושלמי",
+      "v": "ok"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "f2",
+     "t": {
+      "he": "שמיטת כספים בימינו",
+      "en": "Debt release today"
+     },
+     "em": {
+      "t": {
+       "he": "בית יוסף: שמיטת כספים נוהגת בימינו, כדעת הרמב״ם.",
+       "en": "Beit Yosef: debt release applies today, as the Rambam holds."
+      },
+      "src": {
+       "he": "בית יוסף חו״מ ס״ז, 3",
+       "en": "Beit Yosef CM 67:3"
+      },
+      "ref": "Beit Yosef, Choshen Mishpat 67:3:1",
+      "q": "והשמטת כספים נוהגת האידנא כן דעת הרמב״ם",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "הטור: שמיטת כספים נוהגת בזמננו. על הפרוזבול ראו בנושא ״שמיטת כספים ופרוזבול״.",
+       "en": "The Tur: debt release applies in our time. On the prozbul see the topic “Debt release and prozbul”."
+      },
+      "src": {
+       "he": "טור חו״מ ס״ז, 3",
+       "en": "Tur CM 67:3"
+      },
+      "ref": "Tur, Choshen Mishpat 67:3",
+      "q": "והשמטת כספים נוהגת האידנא",
+      "v": "ok"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "f3",
+     "t": {
+      "he": "היתר מכירה ושאר היתרים",
+      "en": "Heter mechira and similar arrangements"
+     },
+     "em": {
+      "t": {
+       "he": "היתר מכירה: הרב עובדיה יוסף התיר לסמוך על היתר המכירה. עם זאת, לפי ילקוט יוסף (שביעית, פרק כה), ירא שמיים יקנה רק מחנויות שומרות שמיטה.",
+       "en": "Heter mechira: Rav Ovadia Yosef permitted relying on the heter mechira. Yet according to Yalkut Yosef (Shevi'it, ch. 25), a God-fearing person should buy only from stores that keep shmita."
+      },
+      "src": {
+       "he": "ילקוט יוסף, שביעית, פרק כה (הידברות)",
+       "en": "Yalkut Yosef, Shevi'it, ch. 25 (Hidabroot)"
+      },
+      "ref": "",
+      "q": "",
+      "v": "ask",
+      "n": {
+       "he": "הוכרע על ידי הרב דניאל. מקור משני (הידברות), לא נבדק בספרייה המקומית.",
+       "en": "Decided by Rabbi Daniel. Secondary source (Hidabroot), not checked in the local library."
+      }
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "אוצר בית דין: לפי ילקוט יוסף (שביעית, פרק יח) מותר לכתחילה לקנות מאוצר המתנהל כהלכה ואינו מוכר ביוקר.",
+       "en": "Otzar beit din: per Yalkut Yosef (Shevi'it, ch. 18) one may buy from a properly run otzar that does not sell at a premium."
+      },
+      "src": {
+       "he": "ילקוט יוסף, שביעית, פרק יח (הידברות)",
+       "en": "Yalkut Yosef, Shevi'it, ch. 18 (Hidabroot)"
+      },
+      "ref": "",
+      "q": "",
+      "v": "ask",
+      "n": {
+       "he": "מקור משני (הידברות), לא נבדק בספרייה. נוסף כהשלמה; לבדיקת הרב.",
+       "en": "Secondary source (Hidabroot), not checked in the library. Added as a supplement; for the rabbi."
+      }
+     },
+     "ashMore": []
+    },
+    {
+     "id": "f4",
+     "t": {
+      "he": "איזו שנה היא שנת השמיטה",
+      "en": "Which year is the shmita year"
+     },
+     "em": {
+      "t": {
+       "he": "בית יוסף: בחשבון שנת השמיטה יש מחלוקת. איזו שנה נוהגים בפועל: לפי לוח הרבנות.",
+       "en": "Beit Yosef: there is a dispute in counting the shmita year. Which year is observed in practice: per the rabbinate’s calendar."
+      },
+      "src": {
+       "he": "בית יוסף חו״מ ס״ז, 9",
+       "en": "Beit Yosef CM 67:9"
+      },
+      "ref": "Beit Yosef, Choshen Mishpat 67:9:1",
+      "q": "ובחשבון שנת שביעית איכא פלוגתא",
+      "v": "ok"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "הטור: מביא את אותה מחלוקת (ר״י ורש״י).",
+       "en": "The Tur cites the same dispute (R. Yitzchak and Rashi)."
+      },
+      "src": {
+       "he": "טור חו״מ ס״ז, 9",
+       "en": "Tur CM 67:9"
+      },
+      "ref": "Tur, Choshen Mishpat 67:9",
+      "q": "ובחשבון שנת שביעית איכא פלוגתא",
+      "v": "ok",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "f5",
+     "t": {
+      "he": "פסקי הרב עובדיה יוסף וקיצור שולחן ערוך",
+      "en": "Rav Ovadia Yosef’s rulings and the Kitzur"
+     },
+     "em": {
+      "t": {
+       "he": "פסקי הרב עובדיה יוסף אינם בספרייה, ולכן לא צוטטו. גם בקיצור שולחן ערוך אין סימן על שמיטה בספרייה.",
+       "en": "Rav Ovadia Yosef’s rulings are not in the library, so none are cited. The Kitzur Shulchan Arukh in the library has no shmita chapter."
+      },
+      "src": {
+       "he": "אין מקור בספרייה",
+       "en": "No source in library"
+      },
+      "ref": "",
+      "q": "",
+      "v": "ask",
+      "n": {
+       "he": "לבדיקת הרב.",
+       "en": "For the rabbi to confirm."
+      }
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "הרמב״ם הלכות שמיטה ויובל ושולחן ערוך חושן משפט אינם בספרייה. השתמשנו בטור, בבית יוסף ובערוך השולחן.",
+       "en": "Rambam’s Hilchot Shmita VeYovel and Shulchan Arukh Choshen Mishpat are not in the library. We used the Tur, Beit Yosef and Arukh HaShulchan."
+      },
+      "src": {
+       "he": "אין מקור בספרייה",
+       "en": "No source in library"
+      },
+      "ref": "",
+      "q": "",
+      "v": "ask",
+      "n": {
+       "he": "לבדיקת הרב.",
+       "en": "For the rabbi to confirm."
+      }
+     },
+     "ashMore": []
+    }
+   ],
+   "intro": {
+    "he": "הכרעה למעשה, כולל היתר מכירה, שייכת לרב.",
+    "en": "Practical rulings, including heter mechira, belong to a rabbi."
+   }
+  }
+ ]
+};
+const UI={
+ he:{dir:"rtl",brand:"שמיטה ויובל",crumbs:"הלכות שמיטה ויובל",title:"שמיטה ויובל",
+  lead:"הלכות שמיטה ויובל. השורה הראשונה: עדות המזרח. אחריה: ההבדל לאשכנזים.",
+  ok:"✓ נבדק מול המקור",ask:"? לבדיקת הרב",legendText:"אב טיפוס. כל הלכה מסומנת:",
+  em:"עדות המזרח",ash:"אשכנזים",more:"עוד מקורות",open:"פתח מקורות והבדלים",close:"סגור",same:"אותו דין. ",
+  foot:"עדות המזרח: בית יוסף, בן איש חי · אשכנזים: טור, ערוך השולחן · מקורות משותפים: פסוקים, רש״י, רמב״ן, ספר החינוך · כשאין מקור נפרד, אותו מקור משותף מופיע בשתי השורות · גרסת הדגמה",
+  ro:"דברי הרב עובדיה יוסף אינם בספרייה המקומית, ולכן לא נכללו.",
+  src:"מקור"},
+ en:{dir:"ltr",brand:"Shmita and Yovel",crumbs:"Laws of Shmita and Yovel",title:"Shmita and Yovel",
+  lead:"Halacha of the Sabbatical and Jubilee years. First line: Edot HaMizrach. Then: how Ashkenazim differ.",
+  ok:"✓ Checked against source",ask:"? For the rabbi to review",legendText:"Prototype. Every halacha is marked:",
+  em:"Edot HaMizrach",ash:"Ashkenazim",more:"More sources",open:"Open sources and differences",close:"Close",same:"Same ruling. ",
+  foot:"Edot HaMizrach: Beit Yosef, Ben Ish Hai · Ashkenaz: Tur, Arukh HaShulchan · Common: verses, Rashi, Ramban, Sefer HaChinukh · where no separate source exists, the common source appears in both lines · demo version",
+  ro:"Rav Ovadia Yosef’s rulings are not in the local library, so they are not included.",
+  src:"Source"},
+ es:{dir:"ltr",brand:"Shemitá y Yovel",crumbs:"Leyes de Shemitá y Yovel",title:"Shemitá y Yovel",
+  lead:"Halajá del año sabático y del Jubileo. Primera línea: comunidades orientales (Edot HaMizraj). Después: en qué se diferencian los asquenazíes.",
+  ok:"✓ Verificado con la fuente",ask:"? Para revisión del rabino",legendText:"Prototipo. Cada halajá está marcada:",
+  em:"Comunidades orientales",ash:"Asquenazíes",more:"Más fuentes",open:"Abrir fuentes y diferencias",close:"Cerrar",same:"Misma ley. ",
+  foot:"Comunidades orientales: Beit Yosef, Ben Ish Jai · Asquenazíes: Tur, Arukh HaShulján · Fuentes comunes: versículos, Rashi, Rambán, Sefer HaJinuj · cuando no hay una fuente aparte, la fuente común aparece en ambas líneas · versión de demostración",
+  ro:"Las palabras del rabino Ovadia Yosef no están en la biblioteca local, por eso no se incluyeron.",
+  src:"Fuente",
+  gentle:"Esta página es para conocer y estudiar, no es una resolución práctica. La shemitá en la actualidad, incluido el heter mejirá y el prozbul, se consulta con un rabino. El Rambam (Hiljot Shemitá VeYovel), el Shulján Aruj (Joshen Mishpat) y el Rambán sobre Levítico no están en la biblioteca, por eso nos apoyamos en los versículos, Rashi, el Sefer HaJinuj, el Tur, el Beit Yosef y el Arukh HaShulján."}
+};
+(function fb(o){if(o&&typeof o==="object"){if(typeof o.en==="string"&&o.es===undefined)o.es=o.en;for(const k in o)fb(o[k])}})(DATA);
+DATA.meta.gentle.es=UI.es.gentle;
+let lang="he",cur="a",fs=1,theme=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function nt(x){return x.n?(typeof x.n==="string"?x.n:x.n[lang]):""}
+function line(x,u,cls,who,opts){
+  opts=opts||{};
+  const dirAttr=lang!=="he"?' dir="ltr"':'';
+  const meta=`<span class="status ${x.v}">${u[x.v]}</span> <span class="src">${esc(x.src[lang])}</span>`;
+  const q=x.q?`<div class="quote" lang="he" dir="rtl">״${esc(x.q)}״<cite class="refline">${esc(x.ref)}</cite></div>`:"";
+  const note=nt(x)?`<div class="note">${esc(nt(x))}</div>`:"";
+  const w=who?`<div class="who">${who}</div>`:"";
+  const body=(x.same&&opts.sameLabel?u.same:"")+x.t[lang];
+  return `<div class="${cls}"${dirAttr}>${w}<div class="txt">${esc(body)}</div><div class="item-meta">${meta}</div>${q}${note}</div>`;
+}
+function more(arr,u){
+  if(!arr.length)return "";
+  return `<h3>${u.more}</h3>`+arr.map(x=>`<div class="item">${line(x,u,"line",null)}</div>`).join("");
+}
+function card(it,i,open){
+  const u=UI[lang];
+  const ash=it.ash.v==="ask"?`<div class="nolib"><div class="who">${u.ash}</div>${esc(it.ash.t[lang])} <span class="status ask">${u.ask}</span><div class="note">${esc(nt(it.ash))}</div></div>`
+    :line(it.ash,u,"line ash",u.ash,{sameLabel:true});
+  const emv=line(it.em,u,"line",u.em);
+  return `<article class="seg card${open?" open":""}" data-id="${it.id}"><div class="frame"><div style="padding:18px 18px 14px">
+    <div class="seg-label"><span class="n">${i+1}</span></div>
+    <h2 class="card-title">${esc(it.t[lang])}</h2>
+    ${emv}
+    <button class="toggle" aria-expanded="${open}"><span>${open?u.close:u.open}</span><span class="arrow" aria-hidden="true">▾</span></button>
+    <div class="det" ${open?"":"hidden"}>${ash}<div class="more">${more(it.emMore,u)}${it.ashMore.length?`<h3>${u.ash}</h3>`+it.ashMore.map(x=>`<div class="item">${line(x,u,"line ash",null)}</div>`).join(""):""}</div></div>
+  </div></div></article>`;
+}
+function render(){
+  const u=UI[lang], h=DATA.topics.find(x=>x.id===cur);
+  document.documentElement.lang=lang;document.documentElement.dir=u.dir;
+  $("brand").textContent=u.brand;$("crumbs").textContent=u.crumbs;$("title").textContent=u.title;$("lead").textContent=u.lead;$("foot").textContent=u.foot;
+  $("gentle").textContent=DATA.meta.gentle[lang];
+  $("legend").innerHTML=`<span>${u.legendText}</span><span class="status ok">${u.ok}</span><span class="status ask">${u.ask}</span><span>${u.ro}</span>`;
+  $("langHe").setAttribute("aria-pressed",lang==="he");$("langEn").setAttribute("aria-pressed",lang==="en");$("langEs").setAttribute("aria-pressed",lang==="es");
+  $("fontDown").textContent=lang==="he"?"א-":"A-";$("fontUp").textContent=lang==="he"?"א+":"A+";
+  $("nav").innerHTML=DATA.topics.map(x=>`<button class="chip" role="tab" data-id="${x.id}" aria-selected="${x.id===cur}">${esc(x[lang])}</button>`).join("");
+  $("intro").textContent=h.intro[lang];
+  const openIds=[...document.querySelectorAll(".card.open")].map(e=>e.dataset.id);
+  $("cards").innerHTML=h.items.map((it,i)=>card(it,i,openIds.includes(it.id))).join("");
+}
+$("nav").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;cur=c.dataset.id;store("shtopic",cur);render();window.scrollTo({top:0});});
+$("cards").addEventListener("click",e=>{
+  const t=e.target.closest(".toggle");if(!t)return;
+  const art=t.closest(".card"),open=!art.classList.contains("open");
+  art.classList.toggle("open",open);art.querySelector(".det").hidden=!open;
+  t.setAttribute("aria-expanded",open);t.querySelector("span").textContent=open?UI[lang].close:UI[lang].open;
+});
+function setFs(v){fs=Math.min(1.5,Math.max(.9,v));document.documentElement.style.setProperty("--fs",fs);store("fs",fs)}
+$("fontUp").onclick=()=>setFs(fs+.1);$("fontDown").onclick=()=>setFs(fs-.1);
+$("langHe").onclick=()=>{lang="he";store("lang",lang);render()};
+$("langEn").onclick=()=>{lang="en";store("lang",lang);render()};
+$("langEs").onclick=()=>{lang="es";store("lang",lang);render()};
+$("theme").onclick=()=>{const dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);theme=dark?"light":"dark";document.documentElement.dataset.theme=theme;store("theme",theme)};
+{const l0=load("lang");lang=(l0==="en"||l0==="es")?l0:"he";}
+const sv=load("shtopic");if(sv&&DATA.topics.some(x=>x.id===sv))cur=sv;
+const f=parseFloat(load("fs"));if(f)setFs(f);
+const th=load("theme");if(th)document.documentElement.dataset.theme=th;
+render();
+</script>
+</body>
+</html>

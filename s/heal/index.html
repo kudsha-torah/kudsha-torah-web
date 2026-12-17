@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ריפוי</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&family=Heebo:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#EEF3EF;--paper:#FCFEFC;--ink:#17221B;--mut:#56685C;--acc:#2F6B4F;--acc2:#8CC2A4;--edge:#A9C9B6;--p1:#1D3B2E;--p2:#2F5A45;--gold:#E8C979;
+ --f-d:"Frank Ruhl Libre","Times New Roman",serif;--f-u:"Heebo","Segoe UI",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#101814;--paper:#18231D;--ink:#E4EEE7;--mut:#A3B8AA;--acc:#8CC2A4;--edge:#35523F;--p1:#16291F;--p2:#244233}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--f-u)}
+.app{max-width:860px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 70px max(16px,env(safe-area-inset-left))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.top a{color:var(--acc);text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.langs{display:flex;gap:6px}
+.langs button{min-width:48px;min-height:44px;border-radius:10px;border:1.5px solid var(--edge);background:var(--paper);color:var(--ink);font:700 .9rem var(--f-u);cursor:pointer}
+.langs button[aria-pressed=true]{background:linear-gradient(var(--p1),var(--p2));color:var(--gold);border-color:var(--acc2)}
+.hero{border-radius:18px;border:1.5px solid var(--acc2);background:linear-gradient(135deg,var(--p1),var(--p2));color:#EAF5EE;padding:24px 18px;text-align:center}
+.hero h1{font:900 2.1rem/1.2 var(--f-d);margin:0;color:var(--gold)}
+.hero p{margin:6px 0 0}
+.hero .pas{font-family:var(--f-d);font-size:1.15rem;margin-top:10px}
+.warn{background:var(--paper);border:1.5px dashed var(--acc);border-radius:12px;padding:10px 14px;margin:14px 0;font-size:.95rem}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:16px 0}
+.tabs button{min-height:56px;border-radius:14px;border:1.5px solid var(--edge);background:var(--paper);color:var(--ink);font:700 1rem var(--f-u);cursor:pointer;padding:8px}
+.tabs button[aria-pressed=true]{background:linear-gradient(var(--p1),var(--p2));color:var(--gold);border-color:var(--acc2)}
+.card{background:var(--paper);border:1px solid var(--edge);border-radius:14px;padding:16px;margin:12px 0}
+.card h2{font:700 1.25rem var(--f-d);margin:0 0 8px;color:var(--acc)}
+.q{font-family:var(--f-d);font-size:1.12rem;border-inline-start:4px solid var(--acc2);padding-inline-start:12px;margin:8px 0}
+.src{color:var(--mut);font-size:.85rem}
+.step{font-weight:700;color:var(--acc)}
+label{display:block;font-weight:500;margin:8px 0 4px}
+input[type=text],select{width:100%;min-height:46px;border-radius:10px;border:1.5px solid var(--edge);background:var(--bg);color:var(--ink);font:1rem var(--f-u);padding:6px 10px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.btn{min-height:52px;padding:0 22px;border-radius:14px;border:0;background:linear-gradient(var(--acc),var(--p2));color:#fff;font:700 1rem var(--f-u);cursor:pointer}
+.btn.sec{background:var(--paper);color:var(--ink);border:1.5px solid var(--edge)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.prayer{font:1.25rem/1.9 var(--f-d);background:var(--bg);border-radius:12px;padding:14px;margin-top:12px}
+.breath{display:grid;place-items:center;margin:18px 0}
+.orb{width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--acc2),var(--acc) 70%);display:grid;place-items:center;color:#fff;font:700 1.2rem var(--f-u);text-align:center;transform:scale(.6);transition:transform 4s ease-in-out;box-shadow:0 0 40px rgba(47,107,79,.35)}
+.bp{font:1.2rem var(--f-d);text-align:center;min-height:2.2em;margin-top:12px}
+.meter{font-size:.95rem;color:var(--mut);text-align:center}
+@media (prefers-reduced-motion:reduce){.orb{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top"><a id="home" href="https://kudsha-torah.github.io/kudsha-torah-web/?a=682c47d0-0e5b-4413-a3ae-1b6d23251cc1" target="_top" onclick="try{if(parent!==window){parent.postMessage('kd-home','*');return false}}catch(e){}"></a>
+  <div class="langs"><button type="button" data-l="he">עב</button><button type="button" data-l="en">EN</button><button type="button" data-l="es">ES</button></div></div>
+ <div class="hero"><h1 id="h1"></h1><p id="lead"></p><div class="pas" id="pas"></div></div>
+ <div class="warn" id="warn"></div>
+ <div class="tabs" id="tabs"></div>
+ <div id="pane"></div>
+</div>
+<script>
+const U={
+he:{dir:'rtl',home:'⌂ דף הבית',h1:'ריפוי',lead:'רפואת הנפש ורפואת הגוף מן המקורות: תפילה לחולה, נשימה, ניגון ושמחה.',pas:'״כִּי אֲנִי ה׳ רֹפְאֶךָ״ (שמות טו, כו)',
+ warn:'המדור אינו תחליף לרופא. התורה נתנה רשות לרופא לרפא (בבא קמא פה ע״א), והרמב״ם מחייב לשמור על בריאות הגוף (הלכות דעות ד, א). בכל בעיה רפואית פונים לרופא.',
+ tabs:['מן המקורות','תפילה לחולה','סדנת נשימה','צלילי רוגע','ניגון ושמחה'],
+ prName:'שם החולה',prMom:'שם האם',prSex:'החולה הוא',m:'איש',f:'אישה',prMake:'הצג את התפילה',prNote:'נוסח מקובל שנדפס בסידורים, להוספה בברכת ״רפאנו״ בתפילת העמידה. מותר להוסיף בה בקשה על חולה (שולחן ערוך אורח חיים קיט, א).',
+ brStart:'התחל',brStop:'עצור',brIn:'שאיפה',brOut:'נשיפה',brHold:'החזקה',brMin:'משך',brMins:['3 דקות','5 דקות','10 דקות'],brIntro:'נשימה איטית ושקטה. בשאיפה אומרים בלב את תחילת הפסוק, ובנשיפה את סופו. ״כל הנשמה תהלל יה״: על כל נשימה ונשימה שאדם נושם צריך לקלס לבוראו (בראשית רבה יד, ט).',brLeft:'נותרו',
+ brP:[['וַיִּפַּח בְּאַפָּיו','נִשְׁמַת חַיִּים'],['כֹּל הַנְּשָׁמָה','תְּהַלֵּל יָהּ'],['רְפָאֵנִי ה׳','וְאֵרָפֵא'],['לֵב שָׂמֵחַ','יֵיטִב גֵּהָה']],brPsrc:['בראשית ב, ז','תהלים קנ, ו','ירמיהו יז, יד','משלי יז, כב'],brPas:'הפסוק',
+ tnIntro:'צליל רך ושקט לרגיעה לפני תפילה, לימוד או שינה. אין כאן טענה רפואית: זה צליל נעים בלבד, בעוצמה נמוכה.',tnMood:'אופי הצליל',tnM:['מנוחה (נמוך ורך)','ריכוז (בינוני)','שחר (בהיר)'],tnPlay:'נגן',tnStop:'עצור',tnVol:'עוצמה',tnTime:'כיבוי אוטומטי',tnT:['10 דקות','20 דקות','30 דקות'],
+ nigIntro:'הניגון והשמחה מרפאים את הנפש. ניגוני הרקע של קודשא נמצאים בכפתור הזהב העגול שבדף הבית.'},
+en:{dir:'ltr',home:'⌂ Home',h1:'Healing',lead:'Healing of the soul and of the body from the sources: prayer for the sick, breathing, niggun and joy.',pas:'“For I am the Lord, your Healer” (Exodus 15:26)',
+ warn:'This section does not replace a doctor. The Torah gave the physician permission to heal (Bava Kamma 85a), and the Rambam requires us to guard the body\'s health (Hilchot De\'ot 4:1). For any medical problem, see a doctor.',
+ tabs:['From the sources','Prayer for the sick','Breathing workshop','Calming tones','Niggun and joy'],
+ prName:'Name of the sick person',prMom:'Mother\'s name',prSex:'The sick person is',m:'a man',f:'a woman',prMake:'Show the prayer',prNote:'A customary text printed in siddurim, added in the “Refa\'enu” blessing of the Amidah. One may add a request there for a sick person (Shulchan Arukh Orach Chaim 119:1).',
+ brStart:'Start',brStop:'Stop',brIn:'Breathe in',brOut:'Breathe out',brHold:'Hold',brMin:'Length',brMins:['3 minutes','5 minutes','10 minutes'],brIntro:'Slow, quiet breathing. As you breathe in, say the first half of the verse in your heart, and as you breathe out, the second half. “Let every soul praise God”: for every single breath a person takes, he should praise his Creator (Bereshit Rabbah 14:9).',brLeft:'Left',
+ brP:[['He breathed into his nostrils','the breath of life'],['Let every soul','praise God'],['Heal me, Lord,','and I shall be healed'],['A joyful heart','is good medicine']],brPsrc:['Genesis 2:7','Psalms 150:6','Jeremiah 17:14','Proverbs 17:22'],brPas:'Verse',
+ tnIntro:'A soft, quiet tone to settle down before prayer, study or sleep. No medical claim is made: it is only a pleasant sound at a low volume.',tnMood:'Character of the tone',tnM:['Rest (low and soft)','Focus (middle)','Dawn (bright)'],tnPlay:'Play',tnStop:'Stop',tnVol:'Volume',tnTime:'Auto off',tnT:['10 minutes','20 minutes','30 minutes'],
+ nigIntro:'Niggun and joy heal the soul. Kudsha\'s background niggunim are under the round gold button on the home page.'},
+es:{dir:'ltr',home:'⌂ Inicio',h1:'Curación',lead:'Curación del alma y del cuerpo desde las fuentes: oración por el enfermo, respiración, nigún y alegría.',pas:'«Porque Yo soy el Eterno, tu Sanador» (Éxodo 15:26)',
+ warn:'Esta sección no reemplaza al médico. La Torá le dio permiso al médico para curar (Babá Kamá 85a), y el Rambam obliga a cuidar la salud del cuerpo (Hiljot Deot 4:1). Ante cualquier problema médico, consulte a un médico.',
+ tabs:['De las fuentes','Oración por el enfermo','Taller de respiración','Sonidos de calma','Nigún y alegría'],
+ prName:'Nombre del enfermo',prMom:'Nombre de la madre',prSex:'La persona enferma es',m:'un hombre',f:'una mujer',prMake:'Mostrar la oración',prNote:'Un texto acostumbrado, impreso en los sidurim, que se agrega en la bendición «Refaenu» de la Amidá. Se puede agregar allí un pedido por un enfermo (Shulján Aruj Óraj Jaím 119:1).',
+ brStart:'Comenzar',brStop:'Detener',brIn:'Inhala',brOut:'Exhala',brHold:'Sostén',brMin:'Duración',brMins:['3 minutos','5 minutos','10 minutos'],brIntro:'Respiración lenta y tranquila. Al inhalar, di en tu corazón la primera mitad del versículo, y al exhalar, la segunda. «Toda alma alabe a Dios»: por cada respiración que la persona respira, debe alabar a su Creador (Bereshit Rabá 14:9).',brLeft:'Quedan',
+ brP:[['Sopló en su nariz','aliento de vida'],['Toda alma','alabe a Dios'],['Sáname, Eterno,','y seré sanado'],['Un corazón alegre','es buena medicina']],brPsrc:['Génesis 2:7','Salmos 150:6','Jeremías 17:14','Proverbios 17:22'],brPas:'Versículo',
+ tnIntro:'Un tono suave y tranquilo para calmarse antes de la oración, el estudio o el sueño. No se afirma nada médico: es solo un sonido agradable a volumen bajo.',tnMood:'Carácter del tono',tnM:['Descanso (bajo y suave)','Concentración (medio)','Amanecer (brillante)'],tnPlay:'Reproducir',tnStop:'Detener',tnVol:'Volumen',tnTime:'Apagado automático',tnT:['10 minutos','20 minutos','30 minutos'],
+ nigIntro:'El nigún y la alegría curan el alma. Los niguním de fondo de Kudsha están en el botón dorado redondo de la página de inicio.'}};
+/* the sources: [he quote, source he, he explanation, en explanation, es explanation, source en] */
+const SRC=[
+['״וַיֹּאמֶר אִם שָׁמוֹעַ תִּשְׁמַע לְקוֹל ה׳ אֱלֹקֶיךָ... כָּל הַמַּחֲלָה אֲשֶׁר שַׂמְתִּי בְמִצְרַיִם לֹא אָשִׂים עָלֶיךָ כִּי אֲנִי ה׳ רֹפְאֶךָ״','שמות טו, כו','הקב״ה הוא הרופא. שמירת התורה והמצוות היא שמירה מן המחלה.','The Holy One is the Healer. Keeping the Torah and the mitzvot is a protection from illness.','El Santo, bendito sea, es el Sanador. Cumplir la Torá y las mitzvot es una protección contra la enfermedad.','Exodus 15:26'],
+['״וְרַפֹּא יְרַפֵּא: מִכָּאן שֶׁנִּיתְּנָה רְשׁוּת לָרוֹפֵא לְרַפְּאוֹת״','בבא קמא פה ע״א','האמונה ברופא האמיתי אינה סותרת את הרופא. התורה עצמה נתנה לו רשות, ולכן הולכים לרופא ומתפללים גם יחד.','Faith in the true Healer does not contradict the doctor. The Torah itself gave him permission, so we go to the doctor and pray together.','La fe en el verdadero Sanador no contradice al médico. La misma Torá le dio permiso, así que vamos al médico y rezamos a la vez.','Bava Kamma 85a'],
+['״הוֹאִיל וֶהֱיוֹת הַגּוּף בָּרִיא וְשָׁלֵם מִדַּרְכֵי הַשֵּׁם הוּא... צָרִיךְ לְהַרְחִיק אָדָם עַצְמוֹ מִדְּבָרִים הַמְאַבְּדִין אֶת הַגּוּף, וּלְהַנְהִיג עַצְמוֹ בִּדְבָרִים הַמַּבְרִין וְהַמַּחְלִימִים״','רמב״ם, הלכות דעות ד, א','שמירת הבריאות היא חלק מעבודת ה׳: אי אפשר להבין ולדעת דבר מידיעת הבורא כשהגוף חולה. בפרק הזה הרמב״ם מפרט הנהגות של אכילה, שינה ותנועה (ראו מדור התזונה).','Guarding one\'s health is part of serving God: one cannot understand or know the Creator while the body is ill. In this chapter the Rambam details habits of eating, sleep and exercise (see the nutrition section).','Cuidar la salud es parte del servicio a Dios: no se puede entender ni conocer al Creador cuando el cuerpo está enfermo. En este capítulo el Rambam detalla hábitos de comida, sueño y ejercicio (ver la sección de nutrición).','Rambam, Hilchot De\'ot 4:1'],
+['״חוֹלֵי הַנְּפָשׁוֹת צְרִיכִין לֵילֵךְ אֵצֶל הַחֲכָמִים שֶׁהֵן רוֹפְאֵי הַנְּפָשׁוֹת״','רמב״ם, הלכות דעות ב, א','כמו שיש חולי גוף, יש חולי נפש: מידות רעות. הרפואה שלהן היא הדרכה של חכמים, ונטייה לצד השני עד שחוזרים לדרך האמצע (ראו תורת המידות).','Just as there are illnesses of the body, there are illnesses of the soul: bad traits. Their cure is the guidance of the wise, leaning to the other side until one returns to the middle path (see Torat HaMiddot).','Así como hay enfermedades del cuerpo, hay enfermedades del alma: los malos rasgos. Su cura es la guía de los sabios, inclinándose al otro lado hasta volver al camino del medio (ver Torat HaMidot).','Rambam, Hilchot De\'ot 2:1'],
+['״חָשׁ בְּרֹאשׁוֹ יַעֲסֹק בַּתּוֹרָה... חָשׁ בְּכָל גּוּפוֹ יַעֲסֹק בַּתּוֹרָה, שֶׁנֶּאֱמַר: וּלְכָל בְּשָׂרוֹ מַרְפֵּא״','עירובין נד ע״א','לימוד התורה הוא רפואה לגוף כולו. הגמרא דורשת את הפסוק ״ולכל בשרו מרפא״ (משלי ד, כב).','Torah study is healing for the whole body. The Gemara expounds the verse “and healing for all his flesh” (Proverbs 4:22).','El estudio de la Torá es curación para todo el cuerpo. La Guemará explica el versículo «y medicina para toda su carne» (Proverbios 4:22).','Eruvin 54a'],
+['״לֵב שָׂמֵחַ יֵיטִב גֵּהָה, וְרוּחַ נְכֵאָה תְּיַבֶּשׁ גָּרֶם״','משלי יז, כב','השמחה מרפאה, והעצבות מחלישה את הגוף. רבי נחמן מברסלב: ״מצוה גדולה להיות בשמחה תמיד״ (ליקוטי מוהר״ן תנינא כד).','Joy heals, and sadness weakens the body. Rebbe Nachman of Breslov: “It is a great mitzvah to be happy always” (Likutei Moharan II 24).','La alegría cura, y la tristeza debilita el cuerpo. Rabí Najmán de Breslov: «Es una gran mitzvá estar siempre alegre» (Likutei Moharán II 24).','Proverbs 17:22'],
+['״וְהָיָה בִּהְיוֹת רוּחַ אֱלֹקִים אֶל שָׁאוּל, וְלָקַח דָּוִד אֶת הַכִּנּוֹר וְנִגֵּן בְּיָדוֹ, וְרָוַח לְשָׁאוּל וְטוֹב לוֹ, וְסָרָה מֵעָלָיו רוּחַ הָרָעָה״','שמואל א טז, כג','הניגון של דוד הרגיע את רוחו של שאול. גם אלישע ביקש ״וְעַתָּה קְחוּ לִי מְנַגֵּן״ (מלכים ב ג, טו), והנגינה השיבה אליו את השמחה ואת הנבואה.','David\'s playing calmed Saul\'s spirit. Elisha too asked, “Now bring me a musician” (II Kings 3:15), and the music restored his joy and his prophecy.','La música de David calmó el espíritu de Saúl. También Elishá pidió «Ahora tráiganme un músico» (II Reyes 3:15), y la música le devolvió la alegría y la profecía.','I Samuel 16:23'],
+['״אֲפִלּוּ חֶרֶב חַדָּה מֻנַּחַת עַל צַוָּארוֹ שֶׁל אָדָם, אַל יִמְנַע עַצְמוֹ מִן הָרַחֲמִים״','ברכות י ע״א','לעולם לא מתייאשים מתפילה. כך אמר חזקיהו המלך לישעיהו הנביא בחוליו, וחזקיהו התפלל ונוספו לו חמש עשרה שנה.','Never give up on prayer. So King Hezekiah told the prophet Isaiah in his illness; Hezekiah prayed and was granted fifteen more years.','Nunca hay que renunciar a la oración. Así le dijo el rey Jizkiyahu al profeta Yeshayahu en su enfermedad; Jizkiyahu rezó y se le agregaron quince años.','Berakhot 10a'],
+['״כָּל הַמְבַקֵּר אֶת הַחוֹלֶה, נוֹטֵל אֶחָד מִשִּׁשִּׁים בְּצַעֲרוֹ״','נדרים לט ע״ב','ביקור חולים מקל על החולה. השולחן ערוך מוסיף שעיקר הביקור הוא להתפלל עליו, ומי שביקר ולא ביקש עליו רחמים לא קיים את המצוה (יורה דעה שלה, ד).','Visiting the sick eases the sick person\'s suffering. The Shulchan Arukh adds that the main part of the visit is to pray for him, and one who visited without asking for mercy did not fulfill the mitzvah (Yoreh De\'ah 335:4).','Visitar al enfermo alivia su sufrimiento. El Shulján Aruj agrega que lo principal de la visita es rezar por él, y quien visitó sin pedir misericordia no cumplió la mitzvá (Yoré Deá 335:4).','Nedarim 39b']];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function ld(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+let L=ld('lang','he');if(!U[L])L='he';let TAB=+ld('heal-tab','0')||0;
+const LI={he:2,en:3,es:4};
+const srcES=t=>t.replace('Exodus','Éxodo').replace('Proverbs','Proverbios').replace('Berakhot','Berajot').replace('Bava Kamma','Babá Kamá').replace('Hilchot De\'ot','Hiljot Deot');
+function chrome(){const u=U[L];document.documentElement.lang=L;document.documentElement.dir=u.dir;document.title=u.h1;
+ $('#home').textContent=u.home;$('#h1').textContent=u.h1;$('#lead').textContent=u.lead;$('#pas').textContent=u.pas;$('#warn').textContent=u.warn;
+ document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+ $('#tabs').innerHTML=u.tabs.map((t,i)=>`<button type="button" data-tab="${i}" aria-pressed="${i===TAB}">${t}</button>`).join('')}
+let BR=null,AC=null,TN=null;
+function stopAll(){if(BR){clearInterval(BR.iv);clearTimeout(BR.to);BR=null}tnStop()}
+function pane(){stopAll();const u=U[L];let h='';
+ if(TAB===0)h=SRC.map(s=>`<div class="card"><div class="q" lang="he" dir="rtl">${s[0]}</div><p class="src">${esc(L==='he'?s[1]:L==='es'?srcES(s[5]):s[5])}</p><p>${esc(s[LI[L]])}</p></div>`).join('');
+ else if(TAB===1){const o=JSON.parse(ld('heal-pr','{}')||'{}');
+  h=`<div class="card"><div class="row"><div><label for="pn">${u.prName}</label><input type="text" id="pn" lang="he" dir="rtl" value="${esc(o.n||'')}"></div><div><label for="pm">${u.prMom}</label><input type="text" id="pm" lang="he" dir="rtl" value="${esc(o.m||'')}"></div>
+  <div><label for="ps">${u.prSex}</label><select id="ps"><option value="m"${o.s!=='f'?' selected':''}>${u.m}</option><option value="f"${o.s==='f'?' selected':''}>${u.f}</option></select></div></div>
+  <div class="btns"><button type="button" class="btn" id="prm">${u.prMake}</button></div><div id="pr"></div><p class="src" style="margin-top:10px">${u.prNote}</p></div>
+  <div class="card"><div class="q" lang="he" dir="rtl">״אֵל נָא רְפָא נָא לָהּ״</div><p class="src">${L==='he'?'במדבר יב, יג':L==='es'?'Números 12:13':'Numbers 12:13'}</p><p>${L==='he'?'התפילה הקצרה של משה רבנו על מרים. ממנה למדו שאפשר להתפלל על חולה גם בקצרה (ברכות לד ע״א).':L==='es'?'La breve oración de Moshé Rabenu por Miriam. De ella se aprende que se puede rezar por un enfermo también brevemente (Berajot 34a).':'Moses\'s short prayer for Miriam. From it we learn that one may pray for a sick person briefly as well (Berakhot 34a).'}</p></div>`}
+ else if(TAB===2){h=`<div class="card"><p>${u.brIntro}</p><div class="row"><div><label for="bm">${u.brMin}</label><select id="bm">${u.brMins.map((x,i)=>`<option value="${[3,5,10][i]}">${x}</option>`).join('')}</select></div>
+  <div><label for="bv">${u.brPas}</label><select id="bv">${u.brP.map((p,i)=>`<option value="${i}">${p[0]} ${p[1]} (${u.brPsrc[i]})</option>`).join('')}</select></div></div>
+  <div class="breath"><div class="orb" id="orb" aria-live="polite">${u.brStart}</div><div class="bp" id="bp" lang="he"></div><div class="meter" id="bt"></div></div>
+  <div class="btns" style="justify-content:center"><button type="button" class="btn" id="bgo">${u.brStart}</button><button type="button" class="btn sec" id="bst">${u.brStop}</button></div></div>`}
+ else if(TAB===3){h=`<div class="card"><p>${u.tnIntro}</p><div class="row"><div><label for="tm">${u.tnMood}</label><select id="tm">${u.tnM.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select></div>
+  <div><label for="tt">${u.tnTime}</label><select id="tt">${u.tnT.map((x,i)=>`<option value="${[10,20,30][i]}">${x}</option>`).join('')}</select></div>
+  <div><label for="tv">${u.tnVol}</label><input type="range" id="tv" min="0" max="100" value="35" style="width:100%;min-height:44px"></div></div>
+  <div class="btns"><button type="button" class="btn" id="tgo">${u.tnPlay}</button><button type="button" class="btn sec" id="tst">${u.tnStop}</button></div></div>`}
+ else{h=`<div class="card"><p>${u.nigIntro}</p></div>`+[5,6].map(i=>SRC[i]).map(s=>`<div class="card"><div class="q" lang="he" dir="rtl">${s[0]}</div><p class="src">${esc(L==='he'?s[1]:L==='es'?srcES(s[5]):s[5])}</p><p>${esc(s[LI[L]])}</p></div>`).join('')}
+ $('#pane').innerHTML=h}
+function prayer(){const n=$('#pn').value.trim(),m=$('#pm').value.trim(),f=$('#ps').value==='f';sv('heal-pr',JSON.stringify({n,m,s:f?'f':'m'}));
+ const who=(n||'פלוני'+(f?'ת':''))+' '+(f?'בַּת':'בֶּן')+' '+(m||'פלונית');
+ $('#pr').innerHTML=`<div class="prayer" lang="he" dir="rtl">יְהִי רָצוֹן מִלְּפָנֶיךָ ה׳ אֱלֹקַי וֵאלֹקֵי אֲבוֹתַי, שֶׁתִּשְׁלַח מְהֵרָה רְפוּאָה שְׁלֵמָה מִן הַשָּׁמַיִם, רְפוּאַת הַנֶּפֶשׁ וּרְפוּאַת הַגּוּף, ${f?'לַחוֹלָה':'לַחוֹלֶה'} ${esc(who)} בְּתוֹךְ שְׁאָר חוֹלֵי יִשְׂרָאֵל.</div>`}
+function breathe(){const u=U[L],mins=+$('#bm').value,v=+$('#bv').value,orb=$('#orb'),bp=$('#bp'),bt=$('#bt');const end=Date.now()+mins*6e4;
+ const P=[[u.brIn,4000,1,0],[u.brHold,2000,1,null],[u.brOut,6000,.6,1]];let k=0;
+ const tick=()=>{if(!BR)return;if(Date.now()>=end){stopAll();orb.textContent='✓';orb.style.transform='scale(.6)';bp.textContent='';return}
+  const ph=P[k%3];orb.textContent=ph[0];orb.style.transitionDuration=ph[1]+'ms';orb.style.transform='scale('+ph[2]+')';if(ph[3]!=null)bp.textContent=U.he.brP[v][ph[3]];
+  const s=Math.ceil((end-Date.now())/1000);bt.textContent=u.brLeft+' '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');BR.to=setTimeout(tick,ph[1]);k++};
+ stopAll();BR={};tick()}
+function tnPlay(){tnStop();try{AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}AC.resume&&AC.resume();
+ const base=[110,174.6,220][+$('#tm').value],g=AC.createGain(),lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;g.gain.value=0;g.connect(AC.destination);lp.connect(g);
+ const osc=[1,1.5,2].map((r,i)=>{const o=AC.createOscillator(),og=AC.createGain();o.type='sine';o.frequency.value=base*r;og.gain.value=[.5,.18,.12][i];o.connect(og).connect(lp);o.start();return o});
+ const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.1;lg.gain.value=.04;lfo.connect(lg).connect(g.gain);lfo.start();
+ const vol=()=>(+$('#tv').value/100)*.25;g.gain.setTargetAtTime(vol(),AC.currentTime,1.5);
+ TN={g,osc:[...osc,lfo],vol,off:setTimeout(tnStop,+$('#tt').value*6e4)}}
+function tnStop(){if(!TN)return;const t=TN;TN=null;clearTimeout(t.off);try{t.g.gain.cancelScheduledValues(AC.currentTime);t.g.gain.setTargetAtTime(0,AC.currentTime,.4);setTimeout(()=>t.osc.forEach(o=>{try{o.stop()}catch(e){}}),1500)}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.l){L=b.dataset.l;sv('lang',L);chrome();pane();return}
+ if(b.dataset.tab){TAB=+b.dataset.tab;sv('heal-tab',TAB);chrome();pane();return}
+ if(b.id==='prm')prayer();if(b.id==='bgo')breathe();if(b.id==='bst'){stopAll();const o=$('#orb');if(o){o.textContent=U[L].brStart;o.style.transform='scale(.6)'}}
+ if(b.id==='tgo')tnPlay();if(b.id==='tst')tnStop()});
+document.addEventListener('input',e=>{if(e.target.id==='tv'&&TN)TN.g.gain.setTargetAtTime(TN.vol(),AC.currentTime,.2)});
+chrome();pane();
+</script>
+</body>
+</html>

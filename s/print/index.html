@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מדור הדפסות</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&family=Heebo:wght@400;500;700&display=swap">
+<style>
+:root{--f-d:"Frank Ruhl Libre","David Libre","Noto Serif Hebrew","David","Times New Roman",serif;--f-u:"Assistant","Heebo","Segoe UI",Arial,sans-serif;
+ --navy:#13294B;--navy-d:#0B1830;--gold:#D4AE5A;--gold-d:#8A6414;--gold-l:#F3DDA0;--cream:#FBF4E1;--card:#FFFBF0;--line:#C9A95E;--ink:#1B1710;--mut:#5C4C2E;--ok:#2F6B3A}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:17px/1.6 var(--f-u);background:var(--navy-d) url(../kuntres/ui/leather.jpg) center/480px 360px;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 0,rgba(212,174,90,.16),transparent 60%),linear-gradient(rgba(5,12,28,.35),rgba(5,12,28,.6));pointer-events:none;z-index:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.app{position:relative;z-index:1;max-width:1040px;margin:16px auto 40px;padding:26px 22px 30px;background:linear-gradient(180deg,#FFFCF2,#F7EDD0);border:1px solid #E8D39A;border-radius:6px;
+ box-shadow:0 0 0 5px var(--navy-d),0 0 0 6px var(--gold),0 0 0 10px var(--navy-d),0 0 0 11px rgba(212,174,90,.6),0 24px 50px rgba(0,0,0,.55)}
+@media(max-width:520px){.app{margin:10px 10px 30px;padding:20px 12px 24px}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.top a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:3px;text-decoration:none;color:var(--gold-l);font:700 .95rem var(--f-d);background:linear-gradient(var(--navy),var(--navy-d));border:1px solid var(--gold);box-shadow:inset 0 0 0 2px var(--navy-d),inset 0 0 0 3px rgba(212,174,90,.5)}
+.langs{display:flex;gap:6px}
+.langs button{min-width:48px;min-height:44px;border-radius:3px;border:1px solid var(--gold-d);background:linear-gradient(180deg,#FFFDF4,#F1E6C8);color:var(--navy);font:700 .95rem var(--f-d);cursor:pointer;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
+.langs button[aria-pressed=true]{background:linear-gradient(180deg,var(--navy),var(--navy-d));color:var(--gold-l);border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--navy-d),inset 0 0 0 3px rgba(212,174,90,.65)}
+.hero{container-type:inline-size;position:relative;max-width:780px;margin:4px auto 4px;background:url(../kuntres/ui/hero.jpg) center/100% 100% no-repeat;aspect-ratio:756/260;outline:1px solid #B8913A;outline-offset:-1px}
+.hero>div{position:absolute;inset:33% 14% 26% 14%;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center}
+.hero h1{margin:0;font:900 clamp(20px,7cqw,50px)/1.05 var(--f-d);color:transparent;background:linear-gradient(180deg,#FFF3C4,#E3BD6A 55%,#B88A2E);-webkit-background-clip:text;background-clip:text}
+.hero p{margin:2px 0 0;font:700 clamp(10px,3.3cqw,20px)/1.2 var(--f-d);color:var(--gold-l);white-space:nowrap}
+h2.sec{font:900 clamp(1.4rem,4.6vw,1.9rem)/1.15 var(--f-d);color:var(--navy);text-align:center;margin:26px 0 2px}
+h2.sec::after{content:"";display:block;height:14px;margin:8px auto 0;width:min(260px,70%);background:linear-gradient(90deg,transparent,#B8913A 30%,#B8913A 70%,transparent) center/100% 1px no-repeat;position:relative}
+h2.sec::before{content:"";display:block;width:12px;height:12px;margin:0 auto -20px;transform:rotate(45deg);background:var(--gold);border:2px solid var(--navy);position:relative;top:34px;z-index:2}
+p.sub{font:500 1.05rem/1.6 var(--f-d);color:var(--mut);text-align:center;margin:16px auto 14px;max-width:36em}
+.resume{display:none;align-items:center;gap:14px;margin:16px 0 0;padding:14px 18px;border-radius:3px;border:1px solid var(--gold-d);background:linear-gradient(180deg,#FFFDF6,#F3E8CB);box-shadow:inset 0 0 0 3px rgba(255,255,255,.7),inset 0 0 0 4px rgba(184,145,58,.45)}
+.resume.on{display:flex;flex-wrap:wrap}
+.resume div{flex:1;min-width:200px;font:600 1.02rem var(--f-d);color:var(--navy)}.resume small{display:block;font:500 .88rem var(--f-d);color:var(--mut)}
+.bks{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:880px){.bks{grid-template-columns:repeat(3,1fr)}}
+.bk{display:flex;gap:16px;align-items:stretch;padding:14px;border-radius:3px;text-decoration:none;color:var(--ink);border:1px solid var(--gold-d);background:linear-gradient(180deg,#FFFDF6,#F3E8CB);
+ box-shadow:inset 0 0 0 3px rgba(255,255,255,.7),inset 0 0 0 4px rgba(184,145,58,.45),0 6px 14px rgba(60,40,10,.18);transition:transform .15s,box-shadow .15s}
+.bk:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px var(--gold),0 14px 24px rgba(11,24,48,.3)}
+@media(min-width:880px){.bk{flex-direction:column;align-items:center;text-align:center}}
+.cv{container-type:inline-size;position:relative;flex:none;width:112px;border:1px solid var(--gold-d);box-shadow:0 6px 14px rgba(0,0,0,.35);overflow:hidden;background:#13294B}
+@media(min-width:880px){.cv{width:78%;max-width:230px}}
+.cv img{width:100%;height:100%;object-fit:cover;display:block}
+.cv b{position:absolute;left:8%;right:8%;display:flex;align-items:center;justify-content:center;text-align:center;font:900 14cqw/1.1 var(--f-d);color:transparent;background:linear-gradient(180deg,#FFF3C4,#E3BD6A 55%,#B88A2E);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+.cv{aspect-ratio:3/4}.cv.c1 img{object-position:50% 47%}.cv.c1 b{top:44.4%;height:8.4%;font-size:12.5cqw}.cv.c2 b{top:38%;height:22%;font-size:13cqw;left:20%;right:20%}.cv.c3 b{top:13%;left:23%;right:30%;height:6%;font-size:7cqw;color:var(--navy);background:none;-webkit-background-clip:initial;filter:none}
+.bt{display:flex;flex-direction:column;gap:6px;justify-content:center;min-width:0}
+.bt h3{margin:0;font:900 1.35rem/1.15 var(--f-d);color:var(--navy)}
+.bt p{margin:0;font:500 .95rem/1.5 var(--f-d);color:var(--mut)}
+.go{align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:3px;border:1px solid #8A6414;background:linear-gradient(180deg,#F6DE9C,#D8B05A 55%,#C09432);color:#1B1305;font:900 1.02rem var(--f-d);box-shadow:inset 0 0 0 2px rgba(255,247,215,.7),0 3px 0 #6C4E10,0 8px 14px rgba(0,0,0,.2)}
+@media(min-width:880px){.go{align-self:center}}
+.card{background:var(--card);border:1px solid var(--gold-d);border-radius:3px;padding:16px;margin:12px 0;box-shadow:inset 0 0 0 3px rgba(255,255,255,.7),inset 0 0 0 4px rgba(184,145,58,.4),0 6px 14px rgba(60,40,10,.12)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px;justify-content:center}
+.tabs button{flex:1 1 200px;max-width:340px;min-height:52px;border-radius:3px;border:1px solid var(--gold-d);background:linear-gradient(180deg,#FFFDF4,#F1E6C8);color:var(--navy);font:900 1.05rem var(--f-d);cursor:pointer;padding:6px 12px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
+.tabs button[aria-pressed=true]{background:linear-gradient(180deg,var(--navy),var(--navy-d));color:var(--gold-l);border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--navy-d),inset 0 0 0 3px rgba(212,174,90,.65)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:block;font:900 1rem var(--f-d);color:var(--navy);margin-bottom:4px}
+input[type=text],select{width:100%;min-height:48px;border-radius:3px;border:1px solid var(--gold-d);background:#FFFEF8;color:var(--ink);font:1rem var(--f-u);padding:6px 10px;box-shadow:inset 0 2px 5px rgba(120,90,30,.18)}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:8px;border:1px solid var(--gold-d);border-radius:3px;padding:6px 14px;min-height:46px;cursor:pointer;margin:0;font:700 .98rem var(--f-d);background:linear-gradient(180deg,#FFFDF4,#F1E6C8)}
+.checks input{width:20px;height:20px;accent-color:var(--navy)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:3px;border:1px solid #8A6414;background:linear-gradient(180deg,#F6DE9C,#D8B05A 55%,#C09432);color:#1B1305;font:900 1.05rem var(--f-d);cursor:pointer;text-decoration:none;box-shadow:inset 0 0 0 2px rgba(255,247,215,.7),0 3px 0 #6C4E10,0 8px 14px rgba(0,0,0,.2)}
+.btn:active{transform:translateY(2px)}
+.btn.sec{background:linear-gradient(180deg,#FFFDF4,#F0E5C6);color:var(--navy);border-color:var(--gold-d);box-shadow:inset 0 0 0 2px rgba(255,255,255,.8),0 3px 0 var(--line)}
+.note{background:#FFF3D0;border:1px solid var(--gold-d);border-radius:3px;padding:10px 12px;font:500 .95rem var(--f-d);color:var(--mut)}
+.ready{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.ready button{text-align:start;min-height:100px;border-radius:3px;border:1px solid var(--gold-d);background:linear-gradient(180deg,#FFFDF6,#F3E8CB);color:var(--mut);padding:14px;cursor:pointer;font:500 .95rem/1.5 var(--f-d);box-shadow:inset 0 0 0 3px rgba(255,255,255,.7),inset 0 0 0 4px rgba(184,145,58,.4)}
+.ready button b{display:block;font:900 1.15rem var(--f-d);color:var(--navy);margin-bottom:4px}
+.ready button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px var(--gold),0 0 0 3px var(--navy)}
+.sheetwrap{overflow:auto;margin-top:18px;padding:10px;background:rgba(11,24,48,.07);border:1px solid var(--line);border-radius:3px}
+.sheet{background:#fff;color:#111;max-width:820px;margin:0 auto;padding:26px 30px;border:1px solid #ccc;box-shadow:0 6px 18px rgba(0,0,0,.25);font:15px/1.55 var(--f-d)}
+.sheet .bsd{font-size:.8rem;text-align:start}
+.sheet header{text-align:center;border-bottom:3px double #8a6a20;padding-bottom:8px;margin-bottom:12px}
+.sheet header h1{font:900 1.9rem/1.15 var(--f-d);margin:2px 0}
+.sheet header .sub{font-size:1rem}
+.sheet .ded{font-size:.95rem;margin-top:4px;font-style:italic}
+.sheet .cols{column-count:2;column-gap:22px;column-rule:1px solid #d9c79a}
+.sheet section{break-inside:avoid-column;margin:0 0 12px}
+.sheet h3{font:700 1.08rem var(--f-d);margin:0 0 4px;color:#6b4e12;border-bottom:1px solid #d9c79a}
+.sheet p{margin:0 0 6px}
+.sheet .src{font-size:.78rem;color:#555}
+.sheet footer{border-top:3px double #8a6a20;margin-top:10px;padding-top:6px;text-align:center;font-size:.8rem}
+.sheet.s-sefaradi header{border-color:#1f4e6e}.sheet.s-sefaradi h3{color:#1f4e6e;border-color:#a9c4d6}.sheet.s-sefaradi .cols{column-rule-color:#a9c4d6}
+.sheet.s-chassidi header{border-color:#5a2a5a}.sheet.s-chassidi h3{color:#5a2a5a;border-color:#d3b7d3}.sheet.s-chassidi .cols{column-rule-color:#d3b7d3}
+/* royal sheet: Kudsha banner from Daniel's designs */
+.sheet.s-royal{background:#FFFDF6;border:2px solid #13294B;outline:1px solid #C9A24B;outline-offset:-9px;padding:22px 28px 26px;box-shadow:0 6px 24px rgba(0,0,0,.28)}
+.sheet.s-royal header{container-type:inline-size;border:0;padding:0;margin:0 -8px 14px;aspect-ratio:756/260;background:url(../kuntres/ui/hero.jpg) center/100% 100% no-repeat;position:relative;display:block}
+.sheet.s-royal header .rt{position:absolute;inset:31% 13% 22% 13%;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.sheet.s-royal header h1{margin:0;font:900 clamp(16px,6.2cqw,40px)/1.05 var(--f-d);color:transparent;background:linear-gradient(180deg,#FFF3C4,#E3BD6A 55%,#B88A2E);-webkit-background-clip:text;background-clip:text}
+.sheet.s-royal header .sub{font:700 clamp(9px,3cqw,16px)/1.2 var(--f-d);color:#F3DDA0;white-space:nowrap;margin-top:2px}
+.sheet.s-royal .ded{text-align:center;color:#8A6414;font-weight:700;margin:0 0 10px}
+.sheet.s-royal .bsd{color:#8A6414;font-weight:700}
+.sheet.s-royal h3{color:#13294B;border-bottom:0;text-align:center;font-weight:900;position:relative;padding-bottom:7px}
+.sheet.s-royal h3::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:7px;background:linear-gradient(90deg,transparent,#C9A24B 25%,#C9A24B 75%,transparent) center 3px/100% 1px no-repeat}
+.sheet.s-royal .cols{column-rule-color:#C9A24B}
+.sheet.s-royal footer{border-top:1px solid #C9A24B;border-image:none;color:#5C4C2E}
+.sheet.a5{max-width:560px;font-size:13.5px}.sheet.a5 .cols{column-count:1}
+@media (max-width:640px){.sheet{padding:16px}.sheet .cols{column-count:1}}
+@media print{
+ html,body{background:#fff!important}body::before{display:none}
+ .app{background:none;border:0;box-shadow:none;margin:0;padding:0;max-width:none}
+ .app>*:not(.sheetwrap){display:none!important}.sheetwrap{margin:0;overflow:visible;padding:0;background:none;border:0}
+ .sheet{box-shadow:none;border:0;max-width:none;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sheet .cols{column-count:2}.sheet.a5 .cols{column-count:1}
+ .sheet.im{zoom:1!important;width:auto!important}.ipg{margin:0!important;box-shadow:none!important;width:210mm;height:296.5mm;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ipg:last-child{break-after:auto;page-break-after:auto}
+ .sheet:not(.im){padding:12mm!important}
+}
+/* royal pages: Daniel's Higgsfield Kudsha templates (kud_first / kud_inner) */
+.sheet.im{max-width:none;width:794px;padding:0;background:none;border:0;box-shadow:none;margin:0 auto;font-family:var(--f-d);color:#1c2340}
+.ipg{position:relative;width:794px;height:1123px;margin:0 auto 14px;background-size:100% 100%;background-repeat:no-repeat;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.ipg .ic{position:absolute;overflow:hidden;font-size:16.5px;line-height:1.62}
+.ipg .it{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font:900 40px/1.15 var(--f-d);color:#F1D58E;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.ipg .ibsd{position:absolute;top:1.6%;right:6.5%;font:700 14px var(--f-u);color:#F1D58E}
+.ipg section{margin:0 0 13px}
+.ipg h3{margin:0 0 5px;font:900 20px/1.25 var(--f-d);color:#1F2F5C;border-bottom:2px solid #C9A24B;padding-bottom:1px}
+.ipg p{margin:0 0 6px}.ipg .src{font:12px/1.4 var(--f-u);opacity:.75}
+.ipg .imeta{text-align:center;margin:0 0 12px}.ipg .imeta .sub{font:900 19px var(--f-d);color:#8A6414}.ipg .imeta .ded{font:700 16px var(--f-d);margin-top:3px}
+.ipg .ft{font:13px/1.5 var(--f-u);text-align:center;opacity:.8;border-top:1px solid #C9A24B;padding-top:6px}
+
+/* keep own look even when the shell injects its royal button layer */
+.app .top a{background:linear-gradient(var(--navy),var(--navy-d))!important;color:var(--gold-l)!important;border:1px solid var(--gold)!important}
+.app .langs button,.app .tabs button{background:linear-gradient(180deg,#FFFDF4,#F1E6C8)!important;color:var(--navy)!important;border:1px solid var(--gold-d)!important}
+.app .langs button[aria-pressed=true],.app .tabs button[aria-pressed=true]{background:linear-gradient(180deg,var(--navy),var(--navy-d))!important;color:var(--gold-l)!important;border-color:var(--gold)!important}
+.app .go,.app .btn:not(.sec){color:#1B1305!important}
+.app .btn.sec{background:linear-gradient(180deg,#FFFDF4,#F0E5C6)!important;color:var(--navy)!important}
+@page{size:A4;margin:0}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+ <div class="top"><a id="home" href="https://kudsha-torah.github.io/kudsha-torah-web/?a=682c47d0-0e5b-4413-a3ae-1b6d23251cc1" target="_top" onclick="try{if(parent!==window){parent.postMessage('kd-home','*');return false}}catch(e){}"></a>
+  <div class="langs"><button type="button" data-l="he">עב</button><button type="button" data-l="en">EN</button><button type="button" data-l="es">ES</button></div></div>
+ <div class="hero"><div><h1 id="h1"></h1><p id="lead"></p></div></div>
+ <div class="resume" id="resume"></div>
+ <h2 class="sec" id="bkT"></h2><p class="sub" id="bkP"></p>
+ <div class="bks" id="bks"></div>
+ <h2 class="sec" id="quickT"></h2><p class="sub" id="quickP"></p>
+ <div class="tabs" role="group"><button type="button" data-tab="alon"></button><button type="button" data-tab="ready"></button></div>
+ <div id="pane"></div>
+ <div class="sheetwrap" id="sw"></div>
+</div>
+<script>
+const U={
+he:{dir:'rtl',home:'⌂ דף הבית',h1:'מדור הדפסות',lead:'קונטרסים, עלונים ודפי לימוד בעיצוב קודשא',tabs:['עלון שבת אישי','דפים מוכנים'],bkT:'בונים קונטרס',bkP:'שלוש דרכים לבנות קונטרס מעוצב, עם מקורות שמורים במקורם. הכול נשמר אצלכם, אפשר להמשיך בכל רגע.',quickT:'מוכן להדפסה, בלחיצה',quickP:'עלון שבת אישי או דף מוכן: בוחרים, רואים תצוגה ומדפיסים.',bk:[['p','פרשת השבוע','בוחרים פרשה ומקבלים שלב אחרי שלב: פסוקים עם רש״י, שאלות לשולחן וזמני שבת.'],['s','בנה שיעור','נושא חופשי, קטעים משלכם ומקורות מספרי מוסר, בתבנית מעוצבת.'],['k','קונטרס לשבת','נושא, פסוקים, ביאור פשוט ורעיונות מפי הרבנים, והקונטרס מתעצב לבד.']],go:'להתחיל',resume:'המשך את הקונטרס שהתחלת',resumeB:'להמשיך',resumeM:{kuntres:'פרשת השבוע',bar:'קונטרס לשבת',shiur:'בנה שיעור'},styles:['קודשא מלכותי','קלאסי','ספרדי','חסידי'],unt:'קונטרס ללא שם',
+ fam:'שם המשפחה או הקהילה',famPh:'למשל: משפחת כהן',dedT:'הקדשה',ded:['ללא','לעילוי נשמת','לרפואת','להצלחת'],dedN:'שם',par:'פרשה',loc:'מקום',il:'ארץ ישראל',di:'חוץ לארץ',parts:'מה ייכנס לעלון',
+ P:{sum:'הפרשה בקצרה',cm:'מן המפרשים',hal:'הלכות השבוע',story:'סיפור צדיק',kids:'פינת הילדים',women:'לשולחן השבת'},len:'אורך',short:'קצר',full:'מלא',style:'סגנון',size:'גודל דף',
+ make:'הצג את העלון',print:'הדפס',
+ ready:[['halw','הלכות השבוע','שבעה ימים של הלכה יומית, שורה תחתונה לכל יום.'],['stories','סיפורי צדיקים לשבת','ארבעה סיפורים עם מקור, לקריאה ליד השולחן.'],['kidsk','פינת הילדים על הפרשה','שלושה סיפורים ופעילויות לילדים מתוך הפרשה.'],['sumk','הפרשה בפשטות','שבע העליות בלשון פשוטה, עם רש״י במקומות שצריך.']],
+
+ thisWeek:'פרשת השבוע',sh:'שבת פרשת',alonOf:'עלון שבת',day:['יום ראשון','יום שני','יום שלישי','יום רביעי','יום חמישי','יום שישי'],
+ keep:'העלון מכיל דברי תורה. נא לשמור על קדושתו ולא לזרוק.',madeBy:'ביאור פשוט לפי דברי המפרשים, ממתין לבדיקת הרב.',loading:'טוען…',nohal:'אין הלכה שמורה לתאריך הזה.',
+ heOnly:'',src:'מקור',docs:'מתועד',trad:'מסורת'},
+en:{dir:'ltr',home:'⌂ Home',h1:'Print Center',lead:'Booklets and sheets in Kudsha design',tabs:['Personal Shabbat leaflet','Ready sheets'],bkT:'Build a booklet',bkP:'Three ways to build a designed booklet, with sources kept in their original. Everything is saved on your device; continue any time.',quickT:'Ready to print, in one tap',quickP:'A personal Shabbat leaflet or a ready sheet: choose, preview and print.',bk:[['p','Weekly portion','Pick the portion and go step by step: verses with Rashi, table questions and Shabbat times.','Parasha'],['s','Build a lesson','Your own topic and passages, plus mussar sources, in a designed template.','Lesson'],['k','Shabbat booklet','Topic, verses, plain explanation and ideas from the rabbis; the booklet designs itself.','Shabbat']],go:'Start',resume:'Continue the booklet you started',resumeB:'Continue',resumeM:{kuntres:'Weekly portion',bar:'Shabbat booklet',shiur:'Build a lesson'},styles:['Kudsha royal','Classic','Sephardi','Chassidic'],unt:'Untitled booklet',
+ fam:'Family or community name',famPh:'e.g. The Cohen family',dedT:'Dedication',ded:['None','In memory of','For the healing of','For the success of'],dedN:'Name',par:'Parasha',loc:'Location',il:'Land of Israel',di:'Outside Israel',parts:'What goes in the leaflet',
+ P:{sum:'The parasha in brief',cm:'From the commentators',hal:'Halachot of the week',story:'A story of a tzaddik',kids:'Children\'s corner',women:'For the Shabbat table'},len:'Length',short:'Short',full:'Full',style:'Style',size:'Page size',
+ make:'Show the leaflet',print:'Print',
+ ready:[['halw','Halachot of the week','Seven days of the daily halacha, the bottom line for each day.'],['stories','Tzaddik stories for Shabbat','Four stories with sources, to read at the table.'],['kidsk','Children\'s corner on the parasha','Three stories and activities for children from the parasha.'],['sumk','The parasha, simply','The seven aliyot in plain language, with Rashi where needed.']],
+
+ thisWeek:'This week',sh:'Shabbat Parashat',alonOf:'Shabbat leaflet',day:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'],
+ keep:'This leaflet contains words of Torah. Please treat it with respect and do not throw it away.',madeBy:'Plain explanation based on the commentators; awaiting a rabbi\'s review.',loading:'Loading…',nohal:'No halacha saved for this date.',
+ heOnly:'The parasha texts are in Hebrew.',src:'Source',docs:'Documented',trad:'Tradition'},
+es:{dir:'ltr',home:'⌂ Inicio',h1:'Centro de impresión',lead:'Cuadernillos y hojas, diseño Kudsha',tabs:['Hoja de Shabat personal','Hojas listas'],bkT:'Armar un cuadernillo',bkP:'Tres maneras de armar un cuadernillo diseñado, con las fuentes en su original. Todo se guarda en tu dispositivo.',quickT:'Listo para imprimir, con un toque',quickP:'Una hoja de Shabat personal o una hoja lista: elige, mira la vista previa e imprime.',bk:[['p','Parashá de la semana','Elige la parashá y avanza paso a paso: versículos con Rashí, preguntas para la mesa y horarios.','Parashá'],['s','Armar una clase','Tu propio tema y textos, más fuentes de musar, en una plantilla diseñada.','Clase'],['k','Cuadernillo de Shabat','Tema, versículos, explicación sencilla e ideas de los rabinos; el cuadernillo se diseña solo.','Shabat']],go:'Empezar',resume:'Continúa el cuadernillo que empezaste',resumeB:'Continuar',resumeM:{kuntres:'Parashá de la semana',bar:'Cuadernillo de Shabat',shiur:'Armar una clase'},styles:['Kudsha real','Clásico','Sefaradí','Jasídico'],unt:'Cuadernillo sin título',
+ fam:'Nombre de la familia o comunidad',famPh:'p. ej. Familia Cohen',dedT:'Dedicatoria',ded:['Ninguna','En memoria de','Por la curación de','Por el éxito de'],dedN:'Nombre',par:'Parashá',loc:'Lugar',il:'Tierra de Israel',di:'Fuera de Israel',parts:'Qué incluye la hoja',
+ P:{sum:'La parashá en breve',cm:'De los comentaristas',hal:'Halajot de la semana',story:'Una historia de un tzadik',kids:'Rincón de los niños',women:'Para la mesa de Shabat'},len:'Extensión',short:'Corta',full:'Completa',style:'Estilo',size:'Tamaño de página',
+ make:'Mostrar la hoja',print:'Imprimir',
+ ready:[['halw','Halajot de la semana','Siete días de la halajá diaria, la conclusión de cada día.'],['stories','Historias de tzadikim para Shabat','Cuatro historias con su fuente, para leer en la mesa.'],['kidsk','Rincón de los niños sobre la parashá','Tres historias y actividades para niños de la parashá.'],['sumk','La parashá, en sencillo','Las siete aliot en lenguaje sencillo, con Rashí donde hace falta.']],
+
+ thisWeek:'Esta semana',sh:'Shabat Parashat',alonOf:'Hoja de Shabat',day:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes'],
+ keep:'Esta hoja contiene palabras de Torá. Por favor trátala con respeto y no la tires.',madeBy:'Explicación sencilla según los comentaristas; en espera de la revisión de un rabino.',loading:'Cargando…',nohal:'No hay halajá guardada para esta fecha.',
+ heOnly:'Los textos de la parashá están en hebreo.',src:'Fuente',docs:'Documentado',trad:'Tradición'}};
+const PIDX=["בראשית","נח","לך לך","וירא","חיי שרה","תולדות","ויצא","וישלח","וישב","מקץ","ויגש","ויחי","שמות","וארא","בא","בשלח","יתרו","משפטים","תרומה","תצוה","כי תשא","ויקהל","פקודי","ויקרא","צו","שמיני","תזריע","מצורע","אחרי מות","קדושים","אמור","בהר","בחוקותי","במדבר","נשא","בהעלותך","שלח","קרח","חוקת","בלק","פינחס","מטות","מסעי","דברים","ואתחנן","עקב","ראה","שופטים","כי תצא","כי תבוא","נצבים","וילך","האזינו","וזאת הברכה"];
+const PEN=["Bereshit","Noach","Lech Lecha","Vayera","Chayei Sarah","Toldot","Vayetze","Vayishlach","Vayeshev","Miketz","Vayigash","Vayechi","Shemot","Va'era","Bo","Beshalach","Yitro","Mishpatim","Terumah","Tetzaveh","Ki Tisa","Vayakhel","Pekudei","Vayikra","Tzav","Shemini","Tazria","Metzora","Acharei Mot","Kedoshim","Emor","Behar","Bechukotai","Bamidbar","Naso","Beha'alotecha","Shelach","Korach","Chukat","Balak","Pinchas","Matot","Masei","Devarim","Va'etchanan","Eikev","Re'eh","Shoftim","Ki Teitzei","Ki Tavo","Nitzavim","Vayelech","Haazinu","Vezot Haberachah"];
+const PES=["Bereshit","Noaj","Lej Lejá","Vayerá","Jayei Sará","Toldot","Vayetzé","Vayishlaj","Vayéshev","Miketz","Vayigash","Vayejí","Shemot","Vaerá","Bo","Beshalaj","Yitró","Mishpatim","Terumá","Tetzavé","Ki Tisá","Vayakhel","Pekudei","Vayikrá","Tzav","Sheminí","Tazría","Metzorá","Ajarei Mot","Kedoshim","Emor","Behar","Bejukotai","Bamidbar","Nasó","Behaalotejá","Shelaj","Kóraj","Jukat","Balak","Pinjás","Matot","Masei","Devarim","Vaetjanán","Ékev","Reé","Shoftim","Ki Tetzé","Ki Tavó","Nitzavim","Vayélej","Haazinu","Vezot Haberajá"];
+const SW={"s": "2026-01-03", "il": "<=>?@ABCDEgHI0JhiOjRSTUVWXYl\\]^_`abm0e00123456789:;<=>?@ABCDEFGHIJKL0MNOPQRSTUVWXYl\\]^_`abm0e00123456789:;<=>?@ABCDEgHI0JhiOjRSTUVWXYl\\]^_`abme00123456789:;<=>?@ABCDEgHI0JhiOPQRSTUVWXYl\\]^_`abcde0123456789:;<=>?@ABCDEFGHIJKL0MNOPQRSTUVWXYl\\]^_`abm0e00123456789:", "di": "<=>?@ABCDEgHI0JhiOjR0STUVkYl\\]^_`abm0e00123456789:;<=>?@ABCDEFGHIJKL0MNOPQR0STUVkYl\\]^_`abm0e00123456789:;<=>?@ABCDEgHI0JhiOjRSTUVWXYl\\]^_`abme00123456789:;<=>?@ABCDEgHI00JhiOjRSTUVWXYl\\]^_`abcde0123456789:;<=>?@ABCDEFGHIJKL0MNOPQR0STUVkYl\\]^_`abm0e00123456789:"},PDB=[22,27,29,32,39,42,51];
+function weekPI(){const n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate(),12),sat=new Date(d);sat.setDate(d.getDate()+(6-d.getDay()));
+  let i=Math.round((sat-new Date(2026,0,3,12))/6048e5);const str=SW[LOC];if(i<0||i>=str.length)return null;let c=str.charCodeAt(i)-48;while(!c&&i<str.length-1){i++;c=str.charCodeAt(i)-48}if(!c)return null;return c>54?{p:PDB[c-55]-1,dbl:1}:{p:c-1}}
+const pname=i=>L==='en'?PEN[i]:PIDX[i][0];
+function wkBar(){const W=weekPI(),el=$('#wk');if(!W){el.hidden=true;return}el.hidden=false;
+  const nm=pname(W.p)+(W.dbl?(L==='en'?'–':'־')+pname(W.p+1):'');
+  const here=PI===W.p||(W.dbl&&PI===W.p+1);
+  let h=`<span>${TR('פרשת השבוע','This week')}: <b>${nm}</b></span>`;
+  if(!here)h+=`<button type="button" class="b" data-wk="go">${TR('לפרשת השבוע','Go to this week')}</button>`;
+  else if(RES&&!(RES[0]===PI&&RES[1]===AI))h+=`<button type="button" class="b" data-wk="res">${TR('המשך מאיפה שעצרת','Continue where you stopped')}: ${pname(RES[0])}</button>`;
+  h+=`<button type="button" class="loc" data-wk="loc">${LOC==='il'?TR('לפי ארץ ישראל','Israel schedule'):TR('לפי חוץ לארץ','Diaspora schedule')}</button>`;el.innerHTML=h}
+const firstA=p=>{for(let a=0;a<7;a++)if(!DN[p+':'+a])return a;return 0};
+const ALN=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שביעי"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function ld(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+let L=ld('lang','he');if(!U[L])L='he';
+let TAB=ld('pr-tab','alon');if(TAB==='own')TAB='alon',READY=null;
+let O={};try{O=JSON.parse(ld('pr-opt2','{}'))||{}}catch(e){O={}}
+O=Object.assign({fam:'',dt:0,dn:'',loc:'il',p:null,len:'short',style:0,size:'a4',parts:{sum:1,cm:1,hal:1,story:1,kids:1,women:0}},O);
+const pn=i=>L==='en'?PEN[i]:L==='es'?PES[i]:PIDX[i];
+function satOf(base){const d=new Date(base.getFullYear(),base.getMonth(),base.getDate(),12);const s=new Date(d);s.setDate(d.getDate()+(6-d.getDay()));return s}
+function weekP(loc){const sat=satOf(new Date());let i=Math.round((sat-new Date(2026,0,3,12))/6048e5);const str=SW[loc]||SW.il;if(i<0||i>=str.length)return null;let c=str.charCodeAt(i)-48;while(!c&&i<str.length-1){i++;c=str.charCodeAt(i)-48}if(!c)return null;return c>54?{p:PDB[c-55]-1,dbl:1}:{p:c-1}}
+// the Shabbat on which parasha p is read (searching forward from this week, then backward)
+function satForP(p,loc){const str=SW[loc]||SW.il,base=new Date(2026,0,3,12);const now=Math.round((satOf(new Date())-base)/6048e5);
+ const hit=i=>{let c=str.charCodeAt(i)-48;if(!c)return false;return c>54?(PDB[c-55]-1===p||PDB[c-55]===p):c-1===p};
+ for(let i=Math.max(0,now);i<str.length;i++)if(hit(i))return new Date(base.getTime()+i*6048e5);
+ for(let i=Math.min(now,str.length-1);i>=0;i--)if(hit(i))return new Date(base.getTime()+i*6048e5);return satOf(new Date())}
+const cache={};async function get(f){if(cache[f])return cache[f];const r=await fetch(f);if(!r.ok)throw new Error(f);return cache[f]=await r.json()}
+const tx=o=>o?(o[L]||o.en||o.he||''):'';
+const first=(t,n)=>{const s=String(t).split(/(?<=[.!?״"])\s+/);return s.slice(0,n).join(' ')};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function hdate(d){try{return new Intl.DateTimeFormat((L==='he'?'he':L)+'-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){return''}}
+function chrome(){const u=U[L];document.documentElement.lang=L;document.documentElement.dir=u.dir;document.title=u.h1;
+ $('#home').textContent=u.home;$('#h1').textContent=u.h1;$('#lead').textContent=u.lead;$('#bkT').textContent=u.bkT;$('#bkP').textContent=u.bkP;$('#quickT').textContent=u.quickT;$('#quickP').textContent=u.quickP;hub();
+ document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+ document.querySelectorAll('[data-tab]').forEach((b,i)=>{b.textContent=u.tabs[i];b.setAttribute('aria-pressed',b.dataset.tab===TAB)})}
+
+const KUNU='https://kudsha-torah.github.io/kudsha-torah-web/?a=JYxJQKnegAJRJ2SAd55QMP';
+function hub(){const u=U[L];
+ const bk=[['p','#parasha','c1','kud_first.jpg'],['s','#shiur','c2','navy_cover.jpg'],['k','#kuntres','c3','crown_page.jpg']];
+ $('#bks').innerHTML=u.bk.map((r,i)=>`<a class="bk" href="${KUNU}${bk[i][1]}" target="_blank" rel="noopener" data-h="${bk[i][1].slice(1)}"><span class="cv ${bk[i][2]}"><img src="../kuntres/tpl/${bk[i][3]}" alt="" loading="lazy"><b>${esc(r[3]||r[1])}</b></span><span class="bt"><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p><span class="go">${u.go}</span></span></a>`).join('');
+ const R=$('#resume');let S=null;try{S=JSON.parse(localStorage.getItem('kud_kuntres_v1')||'null')}catch(e){}
+ if(S&&S.mode&&S.step>1){const nm=(S.title&&S.title.trim())||u.unt;R.className='resume on';
+  R.innerHTML=`<div>${u.resume}<small>${esc(u.resumeM[S.mode]||'')} · ${esc(nm)}</small></div><a class="btn" href="${KUNU}" target="_blank" rel="noopener" data-h="">${u.resumeB}</a>`}
+ else{R.className='resume';R.innerHTML=''}}
+function pane(){const u=U[L];let h='';
+ if(TAB==='alon'){const W=weekP(O.loc);if(O.p==null&&W)O.p=W.p;if(O.p==null)O.p=0;
+  h+=`<div class="card"><div class="grid">
+  <div><label for="fam">${u.fam}</label><input type="text" id="fam" value="${esc(O.fam)}" placeholder="${esc(u.famPh)}"></div>
+  <div><label for="dt">${u.dedT}</label><select id="dt">${u.ded.map((x,i)=>`<option value="${i}"${+O.dt===i?' selected':''}>${x}</option>`).join('')}</select></div>
+  <div><label for="dn">${u.dedN}</label><input type="text" id="dn" value="${esc(O.dn)}"></div>
+  <div><label for="par">${u.par}</label><select id="par">${PIDX.map((x,i)=>`<option value="${i}"${+O.p===i?' selected':''}>${esc(pn(i))}${W&&W.p===i?' · '+u.thisWeek:''}</option>`).join('')}</select></div>
+  <div><label for="loc">${u.loc}</label><select id="loc"><option value="il"${O.loc==='il'?' selected':''}>${u.il}</option><option value="di"${O.loc==='di'?' selected':''}>${u.di}</option></select></div>
+  <div><label for="len">${u.len}</label><select id="len"><option value="short"${O.len==='short'?' selected':''}>${u.short}</option><option value="full"${O.len==='full'?' selected':''}>${u.full}</option></select></div>
+  <div><label for="sty">${u.style}</label><select id="sty">${u.styles.map((x,i)=>`<option value="${i}"${+O.style===i?' selected':''}>${x}</option>`).join('')}</select></div>
+  <div><label for="siz">${u.size}</label><select id="siz"${+O.style===0?' disabled':''}><option value="a4"${O.size==='a4'?' selected':''}>A4</option><option value="a5"${O.size==='a5'?' selected':''}>A5</option></select></div>
+  </div><p style="margin:14px 0 6px;font-weight:700">${u.parts}</p><div class="checks">${Object.keys(u.P).map(k=>`<label><input type="checkbox" data-part="${k}"${O.parts[k]?' checked':''}>${u.P[k]}</label>`).join('')}</div>
+  <div class="btns"><button type="button" class="btn" id="make">${u.make}</button><button type="button" class="btn sec" id="prn">${u.print}</button></div></div>`}
+ else if(TAB==='ready'){h+=`<div class="ready">${u.ready.map(r=>`<button type="button" data-ready="${r[0]}" aria-pressed="${READY===r[0]}"><b>${r[1]}</b>${r[2]}</button>`).join('')}</div>
+  <div class="btns"><button type="button" class="btn sec" id="prn">${u.print}</button></div>`}
+ else{h+=''}
+ $('#pane').innerHTML=h}
+function readForm(){const v=id=>{const e=$('#'+id);return e?e.value:null};if(!$('#fam'))return;
+ O.fam=v('fam');O.dt=+v('dt');O.dn=v('dn');O.p=+v('par');O.loc=v('loc');O.len=v('len');O.style=+v('sty');O.size=v('siz');if(+O.style===0)O.size='a4';
+ document.querySelectorAll('[data-part]').forEach(c=>O.parts[c.dataset.part]=c.checked?1:0);sv('pr-opt2',JSON.stringify(O))}
+function weekDates(sat){const a=[];for(let k=6;k>=1;k--){const d=new Date(sat);d.setDate(sat.getDate()-k);a.push(d)}return a}
+function halSec(H,sat){const u=U[L];return weekDates(sat).map((d,i)=>{const x=H[iso(d)];return `<p><b>${u.day[i]}${x&&x.t?': '+esc(tx(x.t)):''}</b><br>${x?esc(tx(x.b)):`<span class="src">${u.nohal}</span>`}</p>`}).join('')}
+function storySec(S,idx,n){const u=U[L];let h='';for(let k=0;k<n;k++){const s=S[(idx*7+k*61)%S.length];const he=L==='he'||!s.b[1];
+ h+=`<p><b>${esc(he?s.t[0]:s.t[1])}</b>${s.n&&(s.n.he||s.n.en)?' · '+esc(he?s.n.he:(s.n[L]||s.n.en)):''}</p><p${he?' lang="he" dir="rtl"':''}>${esc(he?s.b[0]:s.b[1])}</p><p class="src">${u.src}: ${esc(he?s.s[0]:s.s[1])} · ${s.k==='doc'?u.docs:u.trad}</p>`}return h}
+
+function fitFs(t,w,h,fs){const n=t.length||1;while(fs>13){const per=Math.max(1,Math.floor(w/(fs*.5))),lines=Math.ceil(n/per);if(lines*fs*1.18<=h)break;fs-=2}return fs}
+function fitRoyal(){const a=$('#sw .sheet.im');if(!a)return;a.style.zoom='';a.style.zoom=Math.min(1,($('#sw').clientWidth-24)/794)}
+window.addEventListener('resize',fitRoyal);
+function royal(title,sub,ded,body,foot,dir,cont){
+ const sw=$('#sw');sw.innerHTML='';const art=document.createElement('article');art.className='sheet im';art.setAttribute('dir',dir);if(dir==='ltr')art.style.textAlign='left';sw.appendChild(art);
+ let cur=null;
+ const mk=first=>{const pg=document.createElement('div');pg.className='ipg';pg.style.backgroundImage='url(../kuntres/tpl/'+(first?'kud_first':'kud_inner')+'.jpg)';
+  if(first){pg.innerHTML='<div class="ibsd" dir="rtl">בס״ד</div><div class="it" style="left:182.6px;top:497.5px;width:424.8px;height:97.7px"></div>';const t=pg.querySelector('.it');t.textContent=title;t.style.fontSize=fitFs(title,424.8*.92,97.7,40)+'px'}
+  const box=document.createElement('div');box.className='ic';box.style.cssText=first?'left:55.6px;top:634.5px;width:682.8px;height:444px':'left:55.6px;top:73px;width:682.8px;height:988px';
+  pg.appendChild(box);art.appendChild(pg);cur={pg,box}};
+ mk(true);
+ cur.box.insertAdjacentHTML('beforeend','<div class="imeta"><div class="sub">'+sub+'</div>'+ded+'</div>');
+ const over=b=>b.scrollHeight>b.clientHeight+1;
+ const tmp=document.createElement('div');tmp.innerHTML=body+'<section class="ft">'+foot+'</section>';
+ [...tmp.children].forEach(sec=>{
+  cur.box.appendChild(sec);if(!over(cur.box))return;
+  cur.box.removeChild(sec);
+  if(cur.box.querySelector('section')){mk(false);cur.box.appendChild(sec);if(!over(cur.box))return;cur.box.removeChild(sec)}
+  const h3=sec.querySelector('h3'),inner=sec.children[1];
+  if(!inner){mk(false);cur.box.appendChild(sec);return}
+  const ps=[...inner.children],at=inner.getAttribute('lang')?' lang="'+inner.getAttribute('lang')+'" dir="'+inner.getAttribute('dir')+'"':'';
+  const part=c=>{const x=document.createElement('section');x.innerHTML='<h3>'+(h3?h3.innerHTML:'')+(c?' · '+cont:'')+'</h3><div'+at+'></div>';return x};
+  let x=part(0),d=x.querySelector('div');cur.box.appendChild(x);
+  ps.forEach(p=>{d.appendChild(p);if(!over(cur.box))return;d.removeChild(p);
+   if(!d.children.length)cur.box.removeChild(x);
+   mk(false);x=part(1);cur.box.appendChild(x);d=x.querySelector('div');d.appendChild(p)})
+ });
+ fitRoyal()}
+async function sheet(kind){const u=U[L],sw=$('#sw');sw.innerHTML=`<p class="note">${u.loading}</p>`;
+ try{const p=TAB==='alon'?O.p:(weekP(O.loc)||{p:0}).p;const sat=satForP(p,O.loc);
+  const need=[get('d/p.json').then(a=>a[p])];const P=O.parts;const wantH=kind?kind==='halw':P.hal,wantS=kind?kind==='stories':P.story;
+  const [D,H,S]=await Promise.all([need[0],wantH?get('d/h.json'):null,wantS?get('d/s.json'):null]);
+  const title=kind?u.ready.find(r=>r[0]===kind)[1]:(u.alonOf+(O.fam?' · '+O.fam:''));
+  const he=' lang="he" dir="rtl"';let body='';
+  const sec=(t,c,heb)=>`<section><h3>${t}</h3><div${heb?he:''}>${c}</div></section>`;
+  const sumC=D.a.map((t,i)=>`<p><b>${ALN[i]}:</b> ${esc(O.len==='full'&&!kind?t:(kind==='sumk'?t:first(t,2)))}</p>`).join('');
+  if(!kind){if(P.sum)body+=sec(u.P.sum,sumC,1);
+   if(P.cm)body+=sec(u.P.cm,String(D.cm[0]||'').split('\n').slice(0,4).map(l=>`<p>${esc(l)}</p>`).join(''),1);
+   if(P.hal)body+=sec(u.P.hal,halSec(H,sat));
+   if(P.story)body+=sec(u.P.story,storySec(S,p,1));
+   if(P.kids)body+=sec(u.P.kids,`<p>${esc(D.kids[0]||'')}</p>`,1);
+   if(P.women)body+=sec(u.P.women,`<p>${esc(D.women[0]||'')}</p>`,1)}
+  else if(kind==='halw')body+=sec(u.P.hal,halSec(H,sat));
+  else if(kind==='stories')body+=sec(u.P.story,storySec(S,p,4));
+  else if(kind==='kidsk')body+=D.kids.map((k,i)=>sec(u.P.kids+' '+(i+1),`<p>${esc(k)}</p>`,1)).join('');
+  else if(kind==='sumk')body+=sec(u.P.sum,sumC,1);
+  const ded=(!kind&&+O.dt&&O.dn)?`<div class="ded">${esc(u.ded[+O.dt])} ${esc(O.dn)}</div>`:'';
+  const cls='sheet '+(['s-royal','','s-sefaradi','s-chassidi'][+O.style]||'')+(O.size==='a5'?' a5':'');
+  if(+O.style===0){try{await document.fonts.ready}catch(x){}
+   royal(title,esc(u.sh+' '+pn(p)+' · '+hdate(sat)),ded,body,u.keep+'<br>'+u.madeBy+(L!=='he'&&u.heOnly?'<br>'+u.heOnly:''),u.dir,L==='he'?'המשך':L==='es'?'cont.':'cont.');return}
+  sw.innerHTML=`<article class="${cls}" dir="${u.dir}" lang="${L}"><div class="bsd" dir="rtl">בס״ד</div><header><div class="rt"><h1>${esc(title)}</h1><div class="sub">${u.sh} ${esc(pn(p))} · ${esc(hdate(sat))}</div></div>${+O.style===0?'':ded}</header>${+O.style===0?ded:''}${L!=='he'&&u.heOnly?`<div class="src">${u.heOnly}</div>`:''}<div class="cols">${body}</div><footer>${u.keep}<br>${u.madeBy}</footer></article>`;
+ }catch(e){sw.innerHTML=`<p class="note">${esc(e.message)}</p>`}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.l){L=b.dataset.l;sv('lang',L);readForm();chrome();pane();if($('#sw').innerHTML)TAB==='ready'&&READY?sheet(READY):TAB==='alon'?sheet():0;return}
+ if(b.dataset.tab){readForm();TAB=b.dataset.tab;sv('pr-tab',TAB);$('#sw').innerHTML='';chrome();pane();if(TAB==='ready'&&READY)sheet(READY);return}
+ if(b.dataset.ready){READY=b.dataset.ready;pane();sheet(READY);return}
+ if(b.id==='make'){readForm();sheet();return}
+ if(b.id==='prn'){readForm();const go=()=>{try{window.print()}catch(x){}};if(!$('#sw .sheet')){(TAB==='ready'&&READY?sheet(READY):sheet()).then(go)}else go();return}
+});
+document.addEventListener('change',e=>{if(e.target.closest('#pane')){readForm();if(e.target.id==='loc'||e.target.id==='sty'){pane()}}});
+chrome();pane();if(TAB==='alon')sheet();
+</script>
+</body>
+</html>

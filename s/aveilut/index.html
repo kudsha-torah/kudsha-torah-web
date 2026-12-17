@@ -1,0 +1,2921 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אבלות ופטירה · הלכות אבלות</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Noto+Rashi+Hebrew:wght@400;600&family=Heebo:wght@400;500;700&display=swap">
+<style>
+/* Layout: a printed siddur page. A techelet ark-arch crowns the prayer title, each passage sits on paper inside a double gold rule, and the explanations open beneath like the commentary of a sefer, sources set in Rashi script. */
+:root{
+  --stone:#ECE6DA;      /* Jerusalem-stone ground */
+  --paper:#FFFDF8;      /* page */
+  --ink:#1F1B16;        /* print black */
+  --muted:#6B6256;
+  --rule:#D9CCB0;
+  --gold:#A67A1E;       /* gilt edge */
+  --techelet:#1B4A7A;   /* tzitzit blue */
+  --techelet-ink:#FFFDF8;
+  --accent:#1B4A7A;     /* link and label text */
+  --wash:#F4EEE1;
+  --ok:#2F6B3B; --ok-bg:#E5F0E3; --ask:#8A4B0F; --ask-bg:#FBEBD6;
+  --f-display:"Frank Ruhl Libre","Times New Roman",serif;
+  --f-prayer:"Frank Ruhl Libre","Times New Roman",serif;
+  --f-rashi:"Noto Rashi Hebrew","Frank Ruhl Libre",serif;
+  --f-ui:"Heebo","Segoe UI",Arial,sans-serif;
+  --prayer-size:1.7rem;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --stone:#0D1522; --paper:#141E2E; --ink:#EDE6D6; --muted:#A9A08F; --rule:#3A4458;
+  --gold:#D9AE55; --techelet:#24578C; --techelet-ink:#F3ECDD; --accent:#D9AE55; --wash:#1A2638;
+  --ok:#9CCF9F; --ok-bg:#1C2E22; --ask:#F0B46B; --ask-bg:#33240F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --stone:#0D1522; --paper:#141E2E; --ink:#EDE6D6; --muted:#A9A08F; --rule:#3A4458;
+  --gold:#D9AE55; --techelet:#24578C; --techelet-ink:#F3ECDD; --accent:#D9AE55; --wash:#1A2638;
+  --ok:#9CCF9F; --ok-bg:#1C2E22; --ask:#F0B46B; --ask-bg:#33240F; color-scheme:dark}
+body{background:var(--stone);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.65}
+.app{max-width:560px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--stone);padding-block:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule)}
+.brand{font-family:var(--f-display);font-weight:900;font-size:1.25rem;color:var(--accent);display:flex;align-items:center;gap:8px}
+.brand svg{width:20px;height:20px;flex:none}
+.controls{display:flex;gap:6px;flex-wrap:wrap}
+button,select{font:inherit;color:var(--ink)}
+.pill{border:1px solid var(--rule);background:var(--paper);border-radius:8px;padding:3px 10px;font-size:.88rem;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--techelet);border-color:var(--techelet);color:var(--techelet-ink)}
+.pill:focus-visible,.chip:focus-visible,.seg-head:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ark arch */
+.ark{position:relative;margin-top:20px;background:var(--techelet);color:var(--techelet-ink);border-radius:999px 999px 0 0/180px 180px 0 0;padding:44px 24px 22px;text-align:center;overflow:hidden}
+.ark::before{content:"";position:absolute;inset:8px 8px 0;border:1.5px solid var(--gold);border-bottom:0;border-radius:999px 999px 0 0/172px 172px 0 0;pointer-events:none}
+.ark .crumbs{font-size:.8rem;letter-spacing:.12em;color:var(--gold);font-weight:500}
+.ark h1{font-family:var(--f-display);font-weight:900;font-size:2.6rem;line-height:1.1;margin:6px 0 8px;text-wrap:balance}
+.ark .lead{margin:0 auto;max-width:34ch;font-size:.95rem;opacity:.9}
+.sill{height:10px;background:var(--gold);border-radius:0 0 4px 4px;margin-bottom:18px}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.82rem;color:var(--muted);margin-bottom:16px}
+.status{display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:1px 8px;font-size:.76rem;font-weight:700}
+.status.ok{background:var(--ok-bg);color:var(--ok)}
+.status.ask{background:var(--ask-bg);color:var(--ask)}
+
+.segs{display:flex;flex-direction:column;gap:16px}
+.seg{background:var(--paper);padding:6px;border-radius:4px;box-shadow:0 1px 0 var(--rule)}
+.frame{border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-5px;border-radius:2px}
+.seg-head{display:block;width:100%;text-align:start;background:none;border:0;padding:18px 18px 12px;cursor:pointer}
+.seg-label{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:.95rem;color:var(--gold);font-weight:700}
+.seg-label::before,.seg-label::after{content:"";height:1px;background:var(--rule);flex:1}
+.prayer{font-family:var(--f-prayer);font-size:var(--prayer-size);line-height:1.8;margin:8px 0 0;direction:rtl;text-align:justify;text-align-last:center}
+.big{font-size:1.4em;color:var(--gold);font-weight:900}
+.trans{color:var(--muted);font-size:.95rem;margin-top:8px;direction:ltr;text-align:center;font-style:italic}
+.summary{color:var(--muted);font-size:.95rem;margin-top:8px;text-align:center}
+.hint{display:flex;justify-content:center;align-items:center;gap:6px;color:var(--accent);font-size:.85rem;font-weight:500;margin-top:10px}
+.arrow{transition:transform .2s;display:inline-block}
+.seg.open .arrow{transform:rotate(180deg)}
+
+.layers{border-top:1px solid var(--rule);margin:0 12px;padding:12px 6px 16px}
+.chips{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.chip{flex:0 0 auto;border:0;background:none;padding:6px 10px;font-size:.9rem;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-7px}
+.chip[aria-selected="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--gold)}
+.panel{margin-top:14px}
+.panel h3{font-family:var(--f-display);font-size:1.05rem;margin:16px 0 4px;color:var(--ink)}
+.panel h3:first-child{margin-top:0}
+.panel p{margin:0 0 8px}
+.panel ul,.panel ol{margin:0 0 8px;padding-inline-start:20px;display:flex;flex-direction:column;gap:10px}
+.item-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.quote{font-family:var(--f-rashi);font-size:.92rem;line-height:1.7;color:var(--muted);background:var(--wash);border-inline-start:3px solid var(--gold);padding:6px 10px;margin-top:6px;border-radius:2px}
+.quote cite{display:block;font-family:var(--f-ui);font-style:normal;font-size:.78rem;margin-top:2px}
+.src{color:var(--muted);font-size:.82rem}
+.placeholder{border:1.5px dashed var(--rule);border-radius:4px;padding:10px 12px;color:var(--muted)}
+.linkcard{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--rule);background:var(--wash);border-radius:4px;padding:10px 12px;font-weight:500;margin-top:12px}
+.soon{font-size:.8rem;color:var(--muted)}
+footer{color:var(--muted);font-size:.82rem;margin-top:32px;text-align:center;font-family:var(--f-display)}
+@media (prefers-reduced-motion: reduce){.arrow{transition:none}}
+
+/* moadim additions */
+html{font-size:calc(16px*var(--fs,1))}
+.hol-nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 52px);z-index:4;background:var(--stone);padding-block:8px 2px;margin-bottom:12px;border-bottom:1px solid var(--rule)}
+.hol-nav .chips{border-bottom:0;padding-bottom:0}
+.hol-nav .chip{font-family:var(--f-display);font-size:1rem;margin-bottom:0;padding-block:6px 8px}
+.hol-intro{color:var(--muted);text-align:center;margin:0 0 14px;font-size:.95rem}
+.n{display:inline-flex;align-items:center;justify-content:center;min-width:1.7em;height:1.7em;border-radius:50%;background:var(--techelet);color:var(--techelet-ink);font-size:.8rem;font-weight:700}
+.card-title{font-family:var(--f-display);font-weight:700;font-size:1.2rem;line-height:1.4;margin:8px 0 0;color:var(--ink)}
+.line{margin-top:10px;padding:8px 10px;border-radius:4px;background:var(--wash);border-inline-start:3px solid var(--gold)}
+.line.ash{border-inline-start-color:var(--techelet)}
+.line .who{font-weight:700;font-size:.82rem;color:var(--accent);margin-bottom:2px}
+.line .txt{font-size:1rem}
+.more{margin-top:10px}
+.more h3{font-family:var(--f-display);font-size:.95rem;margin:12px 0 4px;color:var(--ink)}
+.item{margin-bottom:10px}
+.item .txt{margin:0}
+.note{color:var(--ask);font-size:.82rem;margin-top:2px}
+.quote cite{display:block;font-family:var(--f-ui);font-style:normal;font-size:.76rem;margin-top:2px;direction:ltr;text-align:start;unicode-bidi:plaintext}
+.refline{direction:ltr;unicode-bidi:plaintext}
+.toggle{display:flex;justify-content:center;align-items:center;gap:6px;color:var(--accent);font-size:.85rem;font-weight:500;margin-top:12px;cursor:pointer;background:none;border:0;width:100%;padding:4px}
+.toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.card.open .arrow{transform:rotate(180deg)}
+.card .det[hidden]{display:none}
+.nolib{border:1.5px dashed var(--rule);border-radius:4px;padding:8px 10px;color:var(--muted);margin-top:10px;font-size:.9rem}
+
+/* aveilut additions */
+.gentle{border:1px solid var(--rule);border-inline-start:3px solid var(--techelet);background:var(--paper);border-radius:4px;padding:10px 12px;margin-bottom:14px;color:var(--ink);font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V10a8 8 0 0 1 16 0v12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v16" stroke="currentColor" stroke-width="1.5"/></svg><span id="brand"></span></div>
+    <div class="controls">
+      <button class="pill" id="theme" aria-label="theme">◐</button>
+      <button class="pill" id="fontDown" aria-label="-">א-</button>
+      <button class="pill" id="fontUp" aria-label="+">א+</button>
+      <button class="pill" id="langHe" aria-pressed="true">עב</button>
+      <button class="pill" id="langEn" aria-pressed="false">EN</button>
+      <button class="pill" id="langEs" aria-pressed="false">ES</button>
+    </div>
+  </header>
+  <section class="ark">
+    <div class="crumbs" id="crumbs"></div>
+    <h1 id="title"></h1>
+    <p class="lead" id="lead"></p>
+  </section>
+  <div class="sill"></div>
+  <div class="gentle" id="gentle" role="note"></div>
+  <div class="legend" id="legend"></div>
+  <nav class="hol-nav"><div class="chips" role="tablist" id="nav"></div></nav>
+  <p class="hol-intro" id="intro"></p>
+  <div class="segs" id="cards"></div>
+  <footer id="foot"></footer>
+</div>
+<script>
+const DATA = {
+ "meta": {
+  "title": {
+   "he": "אבלות ופטירה",
+   "en": "Aveilut: mourning and death"
+  },
+  "note": {
+   "he": "אב טיפוס. כל הלכה מסומנת: נבדק מול המקור, או לבדיקת הרב.",
+   "en": "Prototype. Every halacha is marked: checked against the source, or for the rabbi."
+  },
+  "gentle": {
+   "he": "דף זה אינו תחליף לשאילת רב בשעת מעשה. בשעת פטירה או אבל, פנו מיד לרב ולחברא קדישא; כל הלכה כאן היא להכרות וללימוד.",
+   "en": "This page is not a substitute for asking a rabbi at the time. When a death or mourning comes, please turn first to your rabbi and the Chevra Kadisha; everything here is for orientation and learning."
+  },
+  "generated": "2026-12-02"
+ },
+ "topics": [
+  {
+   "id": "d",
+   "he": "ברגעי הפטירה והקבורה",
+   "en": "At death and burial",
+   "items": [
+    {
+     "id": "d1",
+     "t": {
+      "he": "הגוסס נחשב כחי לכל דבריו",
+      "en": "The dying person is treated as fully alive"
+     },
+     "em": {
+      "t": {
+       "he": "הגוסס הרי הוא כחי לכל דבר, ואין עושים בו פעולות שמקרבות את מיתתו.",
+       "en": "A dying person is considered alive in every respect; nothing may be done that hastens death."
+      },
+      "src": {
+       "he": "שו״ע יו״ד של״ט, א׳",
+       "en": "Shulchan Aruch YD 339:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 339:1",
+      "v": "ok",
+      "q": "הגוסס הרי הוא כחי לכל דבריו"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "מי שעוצם את עיניו עם יציאת הנפש נחשב כשופך דמים, ולכן ממתינים עד שתצא הנפשו.",
+        "en": "One who closes the eyes as the soul leaves is likened to one who sheds blood, so one waits until the soul has left."
+       },
+       "src": {
+        "he": "שו״ע יו״ד של״ט, א׳",
+        "en": "Shulchan Aruch YD 339:1"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 339:1",
+       "v": "ok",
+       "q": "וכל המעמץ עם יציאת הנפש הז שופך דמים"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אותו דין. הקיצור שו״ע מוסיף שאסור לגעת בגוסס.",
+       "en": "Same ruling. The Kitzur adds that one may not touch the dying person."
+      },
+      "src": {
+       "he": "קיצור שו״ע קצ״ד, א׳",
+       "en": "Kitzur Shulchan Aruch 194:1"
+      },
+      "ref": "Kitzur Shulchan Arukh 194:1",
+      "v": "ok",
+      "q": "הרי הוא כחי לכל דבריו",
+      "same": true
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "אסור לגעת בגוסס, כי הנוגע בו נחשב כמי ששופך דמים.",
+        "en": "One may not touch the dying person."
+       },
+       "src": {
+        "he": "קיצור שו״ע קצ״ד, א׳",
+        "en": "Kitzur Shulchan Aruch 194:1"
+       },
+       "ref": "Kitzur Shulchan Arukh 194:1",
+       "v": "ok",
+       "q": "ולכן אסור לגע בו"
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "t": {
+      "he": "לא עוזבים את הגוסס לבדו",
+      "en": "The dying person is not left alone"
+     },
+     "em": {
+      "t": {
+       "he": "משעה שהאדם נוטה למות אין נפרדים ממנו, כדי שלא תצא נפשו כשהוא לבד.",
+       "en": "Once a person is near death, one does not leave him, so his soul does not depart while he is alone."
+      },
+      "src": {
+       "he": "שו״ע יו״ד של״ט, ד׳",
+       "en": "Shulchan Aruch YD 339:4"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 339:4",
+      "v": "ok",
+      "q": "כיון שנטה אדם למות אין רשאין ליפרד ממנו כדי שלא תצא נפשו והוא יחידי"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "קיצור שו״ע קצ״ד, ד׳",
+       "en": "Kitzur Shulchan Aruch 194:4"
+      },
+      "ref": "Kitzur Shulchan Arukh 194:4",
+      "v": "ok",
+      "q": "כיון שנטה אדם למות אין שום אדם רשאי לפרד ממנו שלא תצא נפשו והוא יחידי",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "d3",
+     "t": {
+      "he": "וידוי לפני המיתה",
+      "en": "Vidui (confession) before death"
+     },
+     "em": {
+      "t": {
+       "he": "כשאדם נוטה למות אומרים לו להתוודות; אם אינו יכול בפיו, יתוודה בלבו.",
+       "en": "When a person is near death he is told to confess; if he cannot speak, he confesses in his heart."
+      },
+      "src": {
+       "he": "שו״ע יו״ד של״ח, א׳",
+       "en": "Shulchan Aruch YD 338:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 338:1",
+      "v": "ok",
+      "q": "נטה למות אומרים לו התודה"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "נוסח הווידוי הקצר שבשולחן ערוך.",
+        "en": "The short text of the confession given in the Shulchan Aruch."
+       },
+       "src": {
+        "he": "שו״ע יו״ד של״ח, ב׳",
+        "en": "Shulchan Aruch YD 338:2"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 338:2",
+       "v": "ok",
+       "q": "מודה אני לפניך ה אלהי ואלהי אבותי שרפואתי ומיתתי בידך"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "לא נמצא נוסח אשכנזי נפרד בספרייה; ההלכה כאן היא מהשולחן ערוך.",
+       "en": "No separate Ashkenazi text was found in the library; the ruling shown is from the Shulchan Aruch."
+      },
+      "src": {
+       "he": "לא נמצא בספרייה",
+       "en": "Not found in library"
+      },
+      "ref": "",
+      "q": "",
+      "v": "ask",
+      "n": {
+       "he": "לבדיקת הרב אם יש הבדל בנוסח.",
+       "en": "For the rabbi: whether the wording differs."
+      }
+     },
+     "ashMore": []
+    },
+    {
+     "id": "d4",
+     "t": {
+      "he": "טהרה ותכריכים",
+      "en": "Tahara and shrouds"
+     },
+     "em": {
+      "t": {
+       "he": "התכריכים פשוטים: לא קוברים בתכריכים יקרים, אפילו נשיא.",
+       "en": "The shrouds are simple: one is not buried in costly shrouds, not even a prince of Israel."
+      },
+      "src": {
+       "he": "שו״ע יו״ד שנ״ב, א׳",
+       "en": "Shulchan Aruch YD 352:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 352:1",
+      "v": "ok",
+      "q": "אין קוברין המת בתכריכים יקרים אפילו לנשיא שבישראל"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "נוהגים בבגדי פשתן לבנים ונאים, אך לא יקרים מדי.",
+       "en": "The custom is white linen shrouds that are fine, but not too costly."
+      },
+      "src": {
+       "he": "קיצור שו״ע קצ״ז, א׳",
+       "en": "Kitzur Shulchan Aruch 197:1"
+      },
+      "ref": "Kitzur Shulchan Arukh 197:1",
+      "v": "ok",
+      "q": "נוהגין להדר אחר בגדי פשתן לבנים לתכריכין ויהיו נאים"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "לא יהיו חשובים יותר מדי.",
+        "en": "They should not be too costly."
+       },
+       "src": {
+        "he": "קיצור שו״ע קצ״ז, א׳",
+        "en": "Kitzur Shulchan Aruch 197:1"
+       },
+       "ref": "Kitzur Shulchan Arukh 197:1",
+       "v": "ok",
+       "q": "אבל לא יהיו חשובים יותר מדי"
+      },
+      {
+       "t": {
+        "he": "סדר הטהרה: רוחצים את כל גופו וראשו במים חמים.",
+        "en": "The tahara: the whole body and head are washed in warm water."
+       },
+       "src": {
+        "he": "קיצור שו״ע קצ״ז, ב׳",
+        "en": "Kitzur Shulchan Aruch 197:2"
+       },
+       "ref": "Kitzur Shulchan Arukh 197:2",
+       "v": "ok",
+       "q": "מרחיצין במים חמים כל גופו וראשו"
+      }
+     ]
+    },
+    {
+     "id": "d5",
+     "t": {
+      "he": "אין מלינים את המת",
+      "en": "The deceased is not left overnight"
+     },
+     "em": {
+      "t": {
+       "he": "אסור להשאיר את המת ללילה, אלא לצורך כבודו, כמו הכנת ארון ותכריכים.",
+       "en": "One may not leave the deceased overnight, except for his honor, such as to prepare a coffin and shrouds."
+      },
+      "src": {
+       "he": "שו״ע יו״ד שנ״ז, א׳",
+       "en": "Shulchan Aruch YD 357:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 357:1",
+      "v": "ok",
+      "q": "אסור להלין המת אלא אם כן הלינו לכבודו להביא לו ארון ותכריכין"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "אותו דין, אלא אם עושים זאת לכבודו.",
+       "en": "Same ruling, unless done for his honor."
+      },
+      "src": {
+       "he": "קיצור שו״ע קצ״ח, ג׳",
+       "en": "Kitzur Shulchan Aruch 198:3"
+      },
+      "ref": "Kitzur Shulchan Arukh 198:3",
+      "v": "ok",
+      "q": "אסור להלין את המת",
+      "same": true
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "המזרז את הקבורה משובח, אך באביו ואמו אין למהר אלא בערב שבת או יום טוב וכדומה.",
+        "en": "One who hastens burial is praised, though for one’s own parents not to rush except before Shabbat or Yom Tov and the like."
+       },
+       "src": {
+        "he": "קיצור שו״ע קצ״ח, ד׳",
+        "en": "Kitzur Shulchan Aruch 198:4"
+       },
+       "ref": "Kitzur Shulchan Arukh 198:4",
+       "v": "ok",
+       "q": "הממהר להוציאו למנוחתו הרי זה משבח"
+      }
+     ]
+    },
+    {
+     "id": "d6",
+     "t": {
+      "he": "קבורה בקרקע",
+      "en": "Burial in the ground"
+     },
+     "em": {
+      "t": {
+       "he": "מצוה לקבור בקרקע ממש, וכשהמת בארון אין איסור אם קוברים בקרקע.",
+       "en": "It is preferable to bury directly in the ground; a coffin is fine if the burial is in the ground."
+      },
+      "src": {
+       "he": "שו״ע יו״ד שס״ב, א׳",
+       "en": "Shulchan Aruch YD 362:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 362:1",
+      "v": "ok",
+      "q": "ומכל מקום יפה לקברו בקרקע ממש"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "הקבורה שבתורה היא בקרקע ממש; במקומות רבים קוברים בארון עם נקבים.",
+       "en": "Torah burial means placing the body in the ground itself; in many places a coffin with holes is used."
+      },
+      "src": {
+       "he": "קיצור שו״ע קצ״ט, א׳",
+       "en": "Kitzur Shulchan Aruch 199:1"
+      },
+      "ref": "Kitzur Shulchan Arukh 199:1",
+      "v": "ok",
+      "q": "קבורה האמורה בתורה היא שיתן את המת בקרקע ממש"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "d7",
+     "t": {
+      "he": "ללוות את המת",
+      "en": "Accompanying the deceased"
+     },
+     "em": {
+      "t": {
+       "he": "מצוה ללוות את המת, והרואה מת ואינו מלווהו נחשב כמזלזל.",
+       "en": "It is a mitzvah to accompany the deceased; one who sees a funeral and does not join is faulted."
+      },
+      "src": {
+       "he": "שו״ע יו״ד שמ״ג, א׳",
+       "en": "Shulchan Aruch YD 343:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 343:1",
+      "v": "ok",
+      "q": "כל הרואה מת ואינו מלווהו עד שיהא לו כל צרכו בר נידוי הוא"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "אותו דין; לפחות ילווה ארבע אמות.",
+       "en": "Same ruling; at the least accompany four cubits."
+      },
+      "src": {
+       "he": "קיצור שו״ע קצ״ח, ח׳",
+       "en": "Kitzur Shulchan Aruch 198:8"
+      },
+      "ref": "Kitzur Shulchan Arukh 198:8",
+      "v": "ok",
+      "q": "הרואה את המת ואינו מלוה אותו עובר משום לועג לרש",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "d8",
+     "t": {
+      "he": "כהן ומת",
+      "en": "A kohen and the deceased"
+     },
+     "em": {
+      "t": {
+       "he": "כהן מוזהר שלא להיטמא למת.",
+       "en": "A kohen may not become impure through a corpse."
+      },
+      "src": {
+       "he": "שו״ע יו״ד שס״ט, א׳",
+       "en": "Shulchan Aruch YD 369:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 369:1",
+      "v": "ok",
+      "q": "הכהן מוזהר שלא ליטמא במת"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "אותו דין. לשאלה מעשית מה לעשות בבית חולים או בלוויה, לשאול רב.",
+       "en": "Same ruling. For practical questions at a hospital or funeral, ask a rabbi."
+      },
+      "src": {
+       "he": "קיצור שו״ע ר״ב, א׳",
+       "en": "Kitzur Shulchan Aruch 202:1"
+      },
+      "ref": "Kitzur Shulchan Arukh 202:1",
+      "v": "ok",
+      "q": "הכהן מזהר שלא לטמא למת",
+      "same": true
+     },
+     "ashMore": []
+    }
+   ],
+   "intro": {
+    "he": "מה עושים סביב הגוסס, הטהרה, התכריכים והלוויה.",
+    "en": "What is done around the dying person, the tahara, the shrouds and the funeral."
+   }
+  },
+  {
+   "id": "k",
+   "he": "קריעה וברכת דיין האמת",
+   "en": "Keriah and the blessing Dayan HaEmet",
+   "items": [
+    {
+     "id": "k1",
+     "t": {
+      "he": "צידוק הדין וקריעה בשעת הפטירה",
+      "en": "Tzidduk HaDin and tearing at the moment of death"
+     },
+     "em": {
+      "t": {
+       "he": "אומרים צידוק הדין, וכשמגיעים ל״דיין אמת״ האבל קורע.",
+       "en": "Tzidduk HaDin is said, and when reaching “Dayan Emet” the mourner tears."
+      },
+      "src": {
+       "he": "שו״ע יו״ד של״ט, ג׳",
+       "en": "Shulchan Aruch YD 339:3"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 339:3",
+      "v": "ok",
+      "q": "אומרים צידוק הדין עם יציאת נשמה וכשמגיע לדיין אמת קורע האבל"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "אותו סדר. הקיצור שו״ע מזכיר ברכה בשם ומלכות בעת הקריעה.",
+       "en": "Same order. The Kitzur says the blessing with Name and Kingship at the tearing."
+      },
+      "src": {
+       "he": "קיצור שו״ע קצ״ד, ה׳",
+       "en": "Kitzur Shulchan Aruch 194:5"
+      },
+      "ref": "Kitzur Shulchan Arukh 194:5",
+      "v": "ok",
+      "q": "והאבלים אומרים צדוק הדין וכשמגיעים לברוך דין האמת אומרים בשם ומלכות וקורעין",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "k2",
+     "t": {
+      "he": "ברכת דיין האמת על מות קרוב",
+      "en": "The blessing Dayan HaEmet on a relative’s death"
+     },
+     "em": {
+      "t": {
+       "he": "כשמת אביו מברך ״ברוך אתה ה׳ אלוהינו מלך העולם דיין האמת״.",
+       "en": "When one’s father dies he blesses “Dayan HaEmet”."
+      },
+      "src": {
+       "he": "שו״ע או״ח רכ״ג, ב׳",
+       "en": "Shulchan Aruch OC 223:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 223:2",
+      "v": "ok",
+      "q": "מת אביו מברך דיין האמת"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "על שמועות רעות בכלל מברכים דיין האמת בשם ומלכות.",
+        "en": "On bad tidings in general one blesses “Dayan HaEmet” with Name and Kingship."
+       },
+       "src": {
+        "he": "שו״ע או״ח רכ״ב, ב׳",
+        "en": "Shulchan Aruch OC 222:2"
+       },
+       "ref": "Shulchan Arukh, Orach Chayim 222:2",
+       "v": "ok",
+       "q": "על שמועות רעות מברך באי אמה דיין האמת"
+      },
+      {
+       "t": {
+        "he": "המקור בגמרא: על בשורות רעות אומרים ״ברוך דיין האמת״.",
+        "en": "The source in the Gemara: on bad news one says “Baruch Dayan HaEmet”."
+       },
+       "src": {
+        "he": "ברכות נ״ד ע״א, ג׳",
+        "en": "Berakhot 54a:3"
+       },
+       "ref": "Berakhot 54a:3",
+       "v": "ok",
+       "q": "על בשורות רעות אומר ברוך דיין האמת"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "כשמת אביו או קרוב אחר, או אדם כשר שהוא מצטער עליו, מברך בשם ומלכות.",
+       "en": "On the death of a father, other relative, or a righteous person one grieves for, one blesses with Name and Kingship."
+      },
+      "src": {
+       "he": "קיצור שו״ע נ״ט, ו׳",
+       "en": "Kitzur Shulchan Aruch 59:6"
+      },
+      "ref": "Kitzur Shulchan Arukh 59:6",
+      "v": "ok",
+      "q": "מברך ברוך אתה ה אלקינו מלך העולם דין האמת",
+      "n": {
+       "he": "בקיצור שו״ע נדפס ״דין האמת״ ובשו״ע ״דיין האמת״; הנוסח המדויק לבדיקת הרב.",
+       "en": "The Kitzur prints “Din HaEmet”, the Shulchan Aruch “Dayan HaEmet”; the exact wording is for the rabbi."
+      }
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "על אדם שאינו מצטער עליו כל כך אומרים בלא שם ומלכות.",
+        "en": "For someone one does not grieve for as much, one says it without Name and Kingship."
+       },
+       "src": {
+        "he": "קיצור שו״ע נ״ט, ו׳",
+        "en": "Kitzur Shulchan Aruch 59:6"
+       },
+       "ref": "Kitzur Shulchan Arukh 59:6",
+       "v": "ok",
+       "q": "ועל שאר אדם שאינו מצטער כל כך אומר ברוך דין האמת בלא שם ומלכות"
+      }
+     ]
+    },
+    {
+     "id": "k3",
+     "t": {
+      "he": "הקריעה בעמידה",
+      "en": "Tearing is done standing"
+     },
+     "em": {
+      "t": {
+       "he": "חייבים לקרוע על כל קרוב שמתאבלים עליו, מעומד; מי שקרע בישיבה לא יצא ידי חובה.",
+       "en": "One must tear for a relative one mourns, standing; one who tore sitting has not fulfilled it."
+      },
+      "src": {
+       "he": "שו״ע יו״ד ש״מ, א׳",
+       "en": "Shulchan Aruch YD 340:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 340:1",
+      "v": "ok",
+      "q": "חייב לקרוע עליו וצריך שיקרע מעומד ואם קרע מיושב לא יצא"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "קיצור שו״ע קצ״ה, א׳",
+       "en": "Kitzur Shulchan Aruch 195:1"
+      },
+      "ref": "Kitzur Shulchan Arukh 195:1",
+      "v": "ok",
+      "q": "וחיב לקרע מעמד",
+      "same": true
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "לכתחילה קורעים לפני סתימת הקבר, בעוד צער הלב חם.",
+        "en": "Ideally one tears before the grave is closed."
+       },
+       "src": {
+        "he": "קיצור שו״ע קצ״ה, א׳",
+        "en": "Kitzur Shulchan Aruch 195:1"
+       },
+       "ref": "Kitzur Shulchan Arukh 195:1",
+       "v": "ok",
+       "q": "לכתחלה צריך לקרע קדם שיסתמו פני המת בקבר"
+      }
+     ]
+    },
+    {
+     "id": "k4",
+     "t": {
+      "he": "מקום הקריעה ושיעורה",
+      "en": "Where to tear and how large"
+     },
+     "em": {
+      "t": {
+       "he": "הקריעה בבית הצואר, מלפנים.",
+       "en": "The tear is at the neckline, in the front."
+      },
+      "src": {
+       "he": "שו״ע יו״ד ש״מ, ב׳",
+       "en": "Shulchan Aruch YD 340:2"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 340:2",
+      "v": "ok",
+      "q": "מקום הקריעה בכל מקום בבית הצואר לפניו"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "שיעור הקריעה טפח.",
+        "en": "The tear is a handbreadth."
+       },
+       "src": {
+        "he": "שו״ע יו״ד ש״מ, ג׳",
+        "en": "Shulchan Aruch YD 340:3"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 340:3",
+       "v": "ok",
+       "q": "שיעור קריעה טפח"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "קיצור שו״ע קצ״ה, ב׳",
+       "en": "Kitzur Shulchan Aruch 195:2"
+      },
+      "ref": "Kitzur Shulchan Arukh 195:2",
+      "v": "ok",
+      "q": "צריך לקרע בבית הצואר לפניו",
+      "same": true
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "על קרוב רגיל טפח בבגד העליון, ואין להרבות.",
+        "en": "For an ordinary relative a handbreadth in the outer garment, no more."
+       },
+       "src": {
+        "he": "קיצור שו״ע קצ״ה, ג׳",
+        "en": "Kitzur Shulchan Aruch 195:3"
+       },
+       "ref": "Kitzur Shulchan Arukh 195:3",
+       "v": "ok",
+       "q": "על כל המתים קורע טפח בבגד העליון ודיו"
+      }
+     ]
+    },
+    {
+     "id": "k5",
+     "t": {
+      "he": "קריעה על אב ואם",
+      "en": "Keriah for a parent"
+     },
+     "em": {
+      "t": {
+       "he": "על אב ואם קורעים את כל הבגדים עד שמגלים את הלב.",
+       "en": "For a parent one tears all garments until the heart is exposed."
+      },
+      "src": {
+       "he": "שו״ע יו״ד ש״מ, ט׳",
+       "en": "Shulchan Aruch YD 340:9"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 340:9",
+      "v": "ok",
+      "q": "ועל אביו ואמו קורע כל בגדיו אפילו הוא לבוש י עד שמגלה לבו"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "על אב ואם: שוללים אחרי שלושים ואין מאחים לעולם.",
+        "en": "For a parent one may loosely baste after thirty days, and never fully mends."
+       },
+       "src": {
+        "he": "שו״ע יו״ד ש״מ, ט״ו",
+        "en": "Shulchan Aruch YD 340:15"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 340:15",
+       "v": "ok",
+       "q": "על אביו ואמו שולל לאחר ל יום ואינו מאחה לעולם"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "קיצור שו״ע קצ״ה, ג׳",
+       "en": "Kitzur Shulchan Aruch 195:3"
+      },
+      "ref": "Kitzur Shulchan Arukh 195:3",
+      "v": "ok",
+      "q": "ועל אביו ואמו צריך לקרע כל הבגדים עד כנגד לבו",
+      "same": true
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "אותו דין לשלילה ולאיחוי.",
+        "en": "Same for basting and mending."
+       },
+       "src": {
+        "he": "קיצור שו״ע קצ״ה, ז׳",
+        "en": "Kitzur Shulchan Aruch 195:7"
+       },
+       "ref": "Kitzur Shulchan Arukh 195:7",
+       "v": "ok",
+       "q": "על אביו ואמו שולל לאחר שלשים ואינו מאחה לעולם"
+      }
+     ]
+    },
+    {
+     "id": "k6",
+     "t": {
+      "he": "קריעה ביד",
+      "en": "Tearing by hand"
+     },
+     "em": {
+      "t": {
+       "he": "על אב ואם קורעים ביד; על שאר קרובים מותר גם בכלי.",
+       "en": "For a parent one tears by hand; for other relatives a tool is also allowed."
+      },
+      "src": {
+       "he": "שו״ע יו״ד ש״מ, י״ד",
+       "en": "Shulchan Aruch YD 340:14"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 340:14",
+      "v": "ok",
+      "q": "על כל המתים רצה קורע ביד רצה קורע בכלי על אביו ואמו ביד"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "אותו דין, ונוהגים שאיש חברא קדישא חותך קצת בסכין והאבל ממשיך ביד.",
+       "en": "Same, and the custom is that a Chevra Kadisha member cuts slightly with a knife and the mourner continues by hand."
+      },
+      "src": {
+       "he": "קיצור שו״ע קצ״ה, ה׳",
+       "en": "Kitzur Shulchan Aruch 195:5"
+      },
+      "ref": "Kitzur Shulchan Arukh 195:5",
+      "v": "ok",
+      "q": "על אביו ואמו דוקא ביד",
+      "same": true
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "מנהג החברא קדישא לחתוך קצת בסכין.",
+        "en": "The Chevra Kadisha custom of making a small cut with a knife."
+       },
+       "src": {
+        "he": "קיצור שו״ע קצ״ה, ה׳",
+        "en": "Kitzur Shulchan Aruch 195:5"
+       },
+       "ref": "Kitzur Shulchan Arukh 195:5",
+       "v": "ok",
+       "q": "והמנהג שאחד מאנשי חברא קדישא חותך קצת בסכין והאבל תופס במקום החתך וקורע"
+      }
+     ]
+    },
+    {
+     "id": "k7",
+     "t": {
+      "he": "קריעה בחול המועד",
+      "en": "Keriah on Chol HaMoed"
+     },
+     "em": {
+      "t": {
+       "he": "בחול המועד קורעים על כל קרוב לפי דינו; ביום טוב עצמו לא קורעים.",
+       "en": "On Chol HaMoed one tears for each relative according to the rules; on Yom Tov itself one does not tear."
+      },
+      "src": {
+       "he": "שו״ע יו״ד ש״מ, ל״א",
+       "en": "Shulchan Aruch YD 340:31"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 340:31",
+      "v": "ok",
+      "q": "אבל בחול המועד קורעין על כל אחד כפי מה שהוא"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: נוהגים לקרוע בחול המועד רק על אב ואם, ועל שאר קרובים אחרי המועד.",
+       "en": "The Rema: the custom is to tear on Chol HaMoed only for parents; for others after the festival."
+      },
+      "src": {
+       "he": "רמ״א יו״ד ש״מ, ל״א",
+       "en": "Rema YD 340:31"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 340:31",
+      "v": "ok",
+      "q": "ויא דנוהגין שאין לקרוע בחול המועד רק על אביו ואמו ועל שאר מתים קורעין לאחר המועד"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "אותו מנהג בקיצור שו״ע.",
+        "en": "The Kitzur records the same custom."
+       },
+       "src": {
+        "he": "קיצור שו״ע קצ״ה, י״ד",
+        "en": "Kitzur Shulchan Aruch 195:14"
+       },
+       "ref": "Kitzur Shulchan Arukh 195:14",
+       "v": "ok",
+       "q": "בחל המועד נוהגים במדינות אלו שאין קורעין כי אם על אביו ואמו",
+       "same": true
+      }
+     ]
+    },
+    {
+     "id": "k8",
+     "t": {
+      "he": "ברכת שהחיינו והטוב והמטיב על ירושה",
+      "en": "Shehecheyanu or Hatov Vehametiv on an inheritance"
+     },
+     "em": {
+      "t": {
+       "he": "אחרי דיין האמת: אם יורש לבדו מברך שהחיינו; אם יש יורשים נוספים, הטוב והמטיב.",
+       "en": "After Dayan HaEmet: a sole heir adds Shehecheyanu; with other heirs, Hatov Vehametiv."
+      },
+      "src": {
+       "he": "שו״ע או״ח רכ״ג, ב׳",
+       "en": "Shulchan Aruch OC 223:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 223:2",
+      "v": "ok",
+      "q": "היה לו ממון שיורשו אם אין לו אחים מברך גם כן שהחיינו ואם יש לו אחים במקום שהחיינו מברך הטוב והמטיב"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "קיצור שו״ע נ״ט, ו׳",
+       "en": "Kitzur Shulchan Aruch 59:6"
+      },
+      "ref": "Kitzur Shulchan Arukh 59:6",
+      "v": "ok",
+      "q": "אם נשאר מאביו ממון לירש מברך גם כן שהחינו ואם יש לו עוד אחים לחלוק בירשה אזי במקום ברכת שהחינו מברך הטוב והמטיב",
+      "same": true
+     },
+     "ashMore": []
+    }
+   ],
+   "intro": {
+    "he": "הקריעה, מקומה ושיעורה, והברכה על המיתה.",
+    "en": "The tear, its place and size, and the blessing on a death."
+   }
+  },
+  {
+   "id": "a",
+   "he": "אנינות",
+   "en": "Aninut (from death until burial)",
+   "items": [
+    {
+     "id": "a1",
+     "t": {
+      "he": "מי הוא אונן ועד מתי",
+      "en": "Who is an onen and until when"
+     },
+     "em": {
+      "t": {
+       "he": "מי שמת לו קרוב שהוא חייב להתאבל עליו נקרא אונן עד הקבורה; חלים עליו דיני אנינות.",
+       "en": "One whose relative died, for whom he must mourn, is an onen until burial."
+      },
+      "src": {
+       "he": "שו״ע יו״ד שמ״א, א׳",
+       "en": "Shulchan Aruch YD 341:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 341:1",
+      "v": "ok",
+      "q": "מי שמת לו מת שהוא חייב להתאבל עליו קודם קבורה"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "אותו דין. הקיצור מוסיף שלא ינהג קלות ראש אלא יהיה טרוד בקבורה.",
+       "en": "Same ruling. The Kitzur adds that he should not act lightly but be occupied with the burial."
+      },
+      "src": {
+       "he": "קיצור שו״ע קצ״ו, א׳",
+       "en": "Kitzur Shulchan Aruch 196:1"
+      },
+      "ref": "Kitzur Shulchan Arukh 196:1",
+      "v": "ok",
+      "q": "הרי זה אונן עד לאחר הקבורה",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "a2",
+     "t": {
+      "he": "פטור מקריאת שמע ותפילה ומצוות",
+      "en": "Exempt from Shema, prayer and mitzvot"
+     },
+     "em": {
+      "t": {
+       "he": "האונן פטור מקריאת שמע ומתפילה, ואינו רשאי להחמיר על עצמו.",
+       "en": "The onen is exempt from Shema and prayer and may not be stringent on himself."
+      },
+      "src": {
+       "he": "שו״ע או״ח ע״א, א׳",
+       "en": "Shulchan Aruch OC 71:1"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 71:1",
+      "v": "ok",
+      "q": "פטור מקריאת שמע ומתפלה ואפי אם רוצה להחמי על עצמו ולקרות אינו רשאי"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "פטור מכל מצוות התורה.",
+        "en": "Exempt from all mitzvot of the Torah."
+       },
+       "src": {
+        "he": "שו״ע יו״ד שמ״א, א׳",
+        "en": "Shulchan Aruch YD 341:1"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 341:1",
+       "v": "ok",
+       "q": "ופטור מכל מצות האמורות בתורה"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "קיצור שו״ע קצ״ו, ב׳",
+       "en": "Kitzur Shulchan Aruch 196:2"
+      },
+      "ref": "Kitzur Shulchan Arukh 196:2",
+      "v": "ok",
+      "q": "אונן פטור מכל המצות שבתורה",
+      "same": true
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "אינו רשאי להחמיר, מפני כבוד המת.",
+        "en": "He may not be stringent, out of respect for the deceased."
+       },
+       "src": {
+        "he": "קיצור שו״ע קצ״ו, ב׳",
+        "en": "Kitzur Shulchan Aruch 196:2"
+       },
+       "ref": "Kitzur Shulchan Arukh 196:2",
+       "v": "ok",
+       "q": "ואפלו אם רוצה להחמיר על עצמו אינו רשאי מפני כבוד המת"
+      }
+     ]
+    },
+    {
+     "id": "a3",
+     "t": {
+      "he": "אכילה, בשר ויין וברכות",
+      "en": "Eating, meat, wine and blessings"
+     },
+     "em": {
+      "t": {
+       "he": "האונן לא אוכל בשר ולא שותה יין, ואינו מברך המוציא וברכת המזון. מדינא אוכל בבית אחר.",
+       "en": "The onen does not eat meat or drink wine and does not say Hamotzi or Birkat Hamazon."
+      },
+      "src": {
+       "he": "שו״ע יו״ד שמ״א, א׳",
+       "en": "Shulchan Aruch YD 341:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 341:1",
+      "v": "ok",
+      "q": "ואינו אוכל בשר ואינו שותה יין ואינו מברך ברכת המוציא ולא ברכת המזון"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "קיצור שו״ע קצ״ו, ב׳",
+       "en": "Kitzur Shulchan Aruch 196:2"
+      },
+      "ref": "Kitzur Shulchan Arukh 196:2",
+      "v": "ok",
+      "q": "אינו מברך לא המוציא ולא ברכת המזון",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "a4",
+     "t": {
+      "he": "כשחברא קדישא מקבלת על עצמה",
+      "en": "When the Chevra Kadisha takes over"
+     },
+     "em": {
+      "t": {
+       "he": "אחרי שמסרו את הקבורה לקברנים, הקרובים מותרים בבשר וביין.",
+       "en": "After the relatives hand the burial to the burial society they are permitted meat and wine."
+      },
+      "src": {
+       "he": "שו״ע יו״ד שמ״א, ג׳",
+       "en": "Shulchan Aruch YD 341:3"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 341:3",
+      "v": "ok",
+      "q": "ולאחר שנתעסקו הקרובים בצרכי הקבורה ימסרוהו להם והם יקברוהו משמסרוהו להם מותרים הקרובים בבשר ויין"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "אותו דין. לפרטים (למשל שמיעת קריאת שמע ותפילה) לשאול רב.",
+       "en": "Same ruling. For details (such as Shema and prayer) ask a rabbi."
+      },
+      "src": {
+       "he": "קיצור שו״ע קצ״ו, ה׳",
+       "en": "Kitzur Shulchan Aruch 196:5"
+      },
+      "ref": "Kitzur Shulchan Arukh 196:5",
+      "v": "ok",
+      "q": "אין עוד על הקרובים דין אונן ומתרין בבשר ויין",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "a5",
+     "t": {
+      "he": "נעליים וישיבה לפני הקבורה",
+      "en": "Shoes and sitting before burial"
+     },
+     "em": {
+      "t": {
+       "he": "עד הקבורה אינו חולץ מנעליו ואינו יושב על הארץ; אסור לישב או לישון על מיטה.",
+       "en": "Until burial he does not remove shoes; he may not sit or sleep on a bed."
+      },
+      "src": {
+       "he": "שו״ע יו״ד שמ״א, ה׳",
+       "en": "Shulchan Aruch YD 341:5"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 341:5",
+      "v": "ok",
+      "q": "כל זמן שלא נקבר המת אינו חולץ מנעל וסנדל"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "קיצור שו״ע קצ״ו, ו׳",
+       "en": "Kitzur Shulchan Aruch 196:6"
+      },
+      "ref": "Kitzur Shulchan Arukh 196:6",
+      "v": "ok",
+      "q": "כל זמן שלא נקבר המת אינו חולץ מנעליו",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "a6",
+     "t": {
+      "he": "מי שמת לו מת בשבת",
+      "en": "When a death occurs on Shabbat"
+     },
+     "em": {
+      "t": {
+       "he": "בשבת וביום טוב אוכל בשר ושותה יין, כי אין קוברים.",
+       "en": "On Shabbat and Yom Tov he eats meat and drinks wine, since burial does not take place."
+      },
+      "src": {
+       "he": "שו״ע יו״ד שמ״א, א׳",
+       "en": "Shulchan Aruch YD 341:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 341:1",
+      "v": "ok",
+      "q": "ובשבת ויוט אוכל בשר ושותה יין"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "במוצאי שבת אוכל בלי הבדלה, ומבדיל אחרי הקבורה.",
+        "en": "On Motzei Shabbat he eats without Havdalah, and makes Havdalah after the burial."
+       },
+       "src": {
+        "he": "שו״ע יו״ד שמ״א, ב׳",
+        "en": "Shulchan Aruch YD 341:2"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 341:2",
+       "v": "ok",
+       "q": "מי שמת לו מת בשבת יאכל במוצאי שבת בלא הבדלה"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אותו דין: בשבת לא חלה אנינות.",
+       "en": "Same: aninut does not take effect on Shabbat."
+      },
+      "src": {
+       "he": "קיצור שו״ע קצ״ו, ט׳",
+       "en": "Kitzur Shulchan Aruch 196:9"
+      },
+      "ref": "Kitzur Shulchan Arukh 196:9",
+      "v": "ok",
+      "q": "מי שמת לו מת בשבת כיון דאסור לקברו היום לא חלה עליו אנינות ומתר בבשר ויין",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "a7",
+     "t": {
+      "he": "הדלקת נרות חנוכה לאונן",
+      "en": "Chanukah lights for an onen"
+     },
+     "em": {
+      "t": {
+       "he": "אונן מדליק בלי ברכה, ואם אפשר עדיף שליח; אבל מברך שהחיינו.",
+       "en": "An onen lights without a blessing, preferably through an agent; a mourner does say Shehecheyanu."
+      },
+      "src": {
+       "he": "בן איש חי, שנה א׳, חנוכה, הלכה ג׳",
+       "en": "Ben Ish Hai, Year 1, Chanukah 3"
+      },
+      "ref": "Ben Ish Hai, Halachot 1st Year, Chanukah 3:1",
+      "v": "ok",
+      "q": "וגם האבל יברך שהחיינו אבל אונן ידליק בלא ברכה ואם אפשר בשליח נכון ועדיף יותר"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "לא נמצא בספרייה מקור אשכנזי לדין זה.",
+       "en": "No Ashkenazi source for this ruling was found in the library."
+      },
+      "src": {
+       "he": "לא נמצא בספרייה",
+       "en": "Not found in library"
+      },
+      "ref": "",
+      "q": "",
+      "v": "ask",
+      "n": {
+       "he": "לבדיקת הרב.",
+       "en": "For the rabbi."
+      }
+     },
+     "ashMore": []
+    }
+   ],
+   "intro": {
+    "he": "הזמן שבין הפטירה לקבורה: האונן פטור ממצוות ועוסק בצרכי הקבורה.",
+    "en": "The time between death and burial: the onen is exempt from mitzvot and attends to the burial."
+   }
+  },
+  {
+   "id": "s",
+   "he": "שבעה: הנהגות האבל",
+   "en": "Shiva: the mourner’s conduct",
+   "items": [
+    {
+     "id": "s1",
+     "t": {
+      "he": "תחילת האבלות והליכה מבית הקברות",
+      "en": "When shiva begins and leaving the cemetery"
+     },
+     "em": {
+      "t": {
+       "he": "האבלות מתחילה מיד בסיום הקבורה ובסתימת הקבר.",
+       "en": "Mourning begins immediately once the grave is filled."
+      },
+      "src": {
+       "he": "שו״ע יו״ד שע״ה, א׳",
+       "en": "Shulchan Aruch YD 375:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 375:1",
+      "v": "ok",
+      "q": "משנקבר ונגמר סתימת הקבר בעפר מיד מתחיל האבלות"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בבית הקברות: אומרים קדיש, תולשים עשבים, משליכים אחור, ורוחצים ידיים.",
+        "en": "At the cemetery: Kaddish is said, grass is plucked and thrown behind, and hands are washed."
+       },
+       "src": {
+        "he": "שו״ע יו״ד שע״ו, ד׳",
+        "en": "Shulchan Aruch YD 376:4"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 376:4",
+       "v": "ok",
+       "q": "ואומרים קדיש דהוא עתיד לחדתא עלמא ואחר כך תולשין עפר ותולשין עשבים ומשליכים אחר גוום ורוחצין ידיהם במים"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אותו דין, והאבל חולץ מנעליו שם בבית הקברות.",
+       "en": "Same ruling, and the mourner removes his shoes there at the cemetery."
+      },
+      "src": {
+       "he": "קיצור שו״ע ר״ד, א׳",
+       "en": "Kitzur Shulchan Aruch 204:1"
+      },
+      "ref": "Kitzur Shulchan Arukh 204:1",
+      "v": "ok",
+      "q": "משנקבר המת ונגמרה סתימת הקבר בעפר מיד מתחילה האבלות וחולץ המנעלים שם בבית הקברות",
+      "same": true
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "הרמ״א: במדינות אשכנז יושבים שלוש פעמים אחרי נטילת ידיים.",
+        "en": "The Rema: in these lands one sits three times after washing the hands."
+       },
+       "src": {
+        "he": "רמ״א יו״ד שע״ו, ד׳",
+        "en": "Rema YD 376:4"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 376:4",
+       "v": "ok",
+       "q": "ובמדינות אלו לא נהגו לישב רק גפ אחר שרחצו הידים"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "t": {
+      "he": "חמשת האיסורים",
+      "en": "The five prohibitions"
+     },
+     "em": {
+      "t": {
+       "he": "האבל אסור במלאכה, רחיצה, סיכה, נעילת סנדל (עור) ותשמיש המיטה.",
+       "en": "The mourner may not work, bathe, anoint, wear leather shoes, or have marital relations."
+      },
+      "src": {
+       "he": "שו״ע יו״ד ש״פ, א׳",
+       "en": "Shulchan Aruch YD 380:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 380:1",
+      "v": "ok",
+      "q": "אלו דברים שהאבל אסור בהם במלאכה ברחיצה וסיכה ונעילת הסנדל ותשמיש המטה"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "קיצור שו״ע ר״ח, א׳",
+       "en": "Kitzur Shulchan Aruch 208:1"
+      },
+      "ref": "Kitzur Shulchan Arukh 208:1",
+      "v": "ok",
+      "q": "אלו דברים שהאבל אסור בהם כל שבעה במלאכה ברחיצה בסיכה בנעילת הסנדל ובתשמיש המטה",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "s3",
+     "t": {
+      "he": "ישיבה על הקרקע",
+      "en": "Sitting low"
+     },
+     "em": {
+      "t": {
+       "he": "כל היום יושב על הקרקע; בשינה ובאכילה על מיטה כפויה.",
+       "en": "He sits on the ground all day; for sleep and meals, on an overturned bed."
+      },
+      "src": {
+       "he": "שו״ע יו״ד שפ״ז, א׳",
+       "en": "Shulchan Aruch YD 387:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 387:1",
+      "v": "ok",
+      "q": "אבל חייב בכפיית המטה ובשעת שינה ואכילה יושב על מטה כפויה אבל כל היום אינו יושב אפילו על מטה כפויה אלא על גבי קרקע"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "אותו דין: לא על ספסל, רק על הקרקע.",
+       "en": "Same: not on a bench, only on the ground."
+      },
+      "src": {
+       "he": "קיצור שו״ע רי״א, א׳",
+       "en": "Kitzur Shulchan Aruch 211:1"
+      },
+      "ref": "Kitzur Shulchan Arukh 211:1",
+      "v": "ok",
+      "q": "אסור לישב כל שבעה על גבי ספסל או על גבי כרים וכסתות כי אם על גבי קרקע",
+      "same": true
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "חולה וזקן שקשה להם מותרים לשים כרית קטנה.",
+        "en": "The ill and elderly may place a small cushion beneath."
+       },
+       "src": {
+        "he": "קיצור שו״ע רי״א, א׳",
+        "en": "Kitzur Shulchan Aruch 211:1"
+       },
+       "ref": "Kitzur Shulchan Arukh 211:1",
+       "v": "ok",
+       "q": "מתרין לשים כר קטן תחתיהם"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "t": {
+      "he": "עטיפת הראש",
+      "en": "Covering the head"
+     },
+     "em": {
+      "t": {
+       "he": "האבל חייב בעטיפת ראש, ומגלה אותו בפני מנחמים לכבודם.",
+       "en": "The mourner must cover his head, and uncovers before visitors out of respect for them."
+      },
+      "src": {
+       "he": "שו״ע יו״ד שפ״ו, א׳",
+       "en": "Shulchan Aruch YD 386:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 386:1",
+      "v": "ok",
+      "q": "אבל חייב בעטיפת הראש"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: אין נוהגים בעטיפה במדינות אשכנז.",
+       "en": "The Rema: this is not the custom in these lands."
+      },
+      "src": {
+       "he": "רמ״א יו״ד שפ״ו, א׳",
+       "en": "Rema YD 386:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 386:1",
+      "v": "ok",
+      "q": "ויא שאין נוהגין במדינות אלו בעטיפה"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "הקיצור שו״ע: אין נוהגים, אך יש למשוך את הכובע מעט למטה כל השבעה, חוץ משבת.",
+        "en": "The Kitzur: not the custom, but pull the hat down somewhat all seven days except Shabbat."
+       },
+       "src": {
+        "he": "קיצור שו״ע רי״א, ג׳",
+        "en": "Kitzur Shulchan Aruch 211:3"
+       },
+       "ref": "Kitzur Shulchan Arukh 211:3",
+       "v": "ok",
+       "q": "עטיפת הראש אין נוהגין במדינות אלו"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "t": {
+      "he": "רחיצה",
+      "en": "Washing"
+     },
+     "em": {
+      "t": {
+       "he": "כל הגוף אסור אפילו בצונן; פנים ידיים ורגליים בחמין אסור ובצונן מותר.",
+       "en": "The whole body is forbidden even in cold water; face, hands and feet are forbidden in hot water but permitted in cold."
+      },
+      "src": {
+       "he": "שו״ע יו״ד שפ״א, א׳",
+       "en": "Shulchan Aruch YD 381:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 381:1",
+      "v": "ok",
+      "q": "אסור לרחוץ כל גופו אפילו בצונן אבל פניו ידיו ורגליו בחמין אסור בצונן מותר"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: מדינא הרחיצה אסורה רק שבעה, אך נוהגים לאסור כל שלושים יום.",
+       "en": "The Rema: by law only seven days, but the custom is to forbid it thirty days."
+      },
+      "src": {
+       "he": "רמ״א יו״ד שפ״א, א׳",
+       "en": "Rema YD 381:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 381:1",
+      "v": "ok",
+      "q": "אלא שנהגו האידנא לאסור כל רחיצה כל ל יום"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "הקיצור שו״ע: רחיצה בחמין אסורה כל שלושים.",
+        "en": "The Kitzur: hot washing is forbidden thirty days."
+       },
+       "src": {
+        "he": "קיצור שו״ע ר״ט, א׳",
+        "en": "Kitzur Shulchan Aruch 209:1"
+       },
+       "ref": "Kitzur Shulchan Arukh 209:1",
+       "v": "ok",
+       "q": "ורחיצה בחמין אסורה כל שלשים"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "t": {
+      "he": "לימוד תורה",
+      "en": "Torah study"
+     },
+     "em": {
+      "t": {
+       "he": "אסור ללמוד תורה כל שבעה, כי היא משמחת הלב.",
+       "en": "Torah study is forbidden for seven days, as it gladdens the heart."
+      },
+      "src": {
+       "he": "שו״ע יו״ד שפ״ד, א׳",
+       "en": "Shulchan Aruch YD 384:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 384:1",
+      "v": "ok",
+      "q": "אבל כל שבעה ימים אסור לקרות בתורה נביאים וכתובים משנה גמרא הלכות ואגדות"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "מותר לקרוא באיוב ובקינות ובחלקי ירמיהו הקשים.",
+       "en": "One may read Job, Lamentations and the sad passages of Jeremiah."
+      },
+      "src": {
+       "he": "קיצור שו״ע ר״י, א׳",
+       "en": "Kitzur Shulchan Aruch 210:1"
+      },
+      "ref": "Kitzur Shulchan Arukh 210:1",
+      "v": "ok",
+      "q": "אבל מתר לקרות באיוב ובקינות"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "הרמ״א: אסור לומר הלכה לתלמידים.",
+        "en": "The Rema: he may not teach halacha to his students."
+       },
+       "src": {
+        "he": "רמ״א יו״ד שפ״ד, א׳",
+        "en": "Rema YD 384:1"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 384:1",
+       "v": "ok",
+       "q": "אבל אסור לומר הלכה לתלמידיו וכן נוהגים"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "t": {
+      "he": "תפילין ביום הראשון",
+      "en": "Tefillin on the first day"
+     },
+     "em": {
+      "t": {
+       "he": "ביום הראשון לא מניח תפילין; ביום השני אחרי הנץ מניח.",
+       "en": "On day one he does not put on tefillin; on day two after sunrise he does."
+      },
+      "src": {
+       "he": "שו״ע יו״ד שפ״ח, א׳",
+       "en": "Shulchan Aruch YD 388:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 388:1",
+      "v": "ok",
+      "q": "אבל אסור להניח תפילין ביום ראשון ואחר שהנץ החמה ביום ב מותר להניחם"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "קיצור שו״ע רי״א, ב׳",
+       "en": "Kitzur Shulchan Aruch 211:2"
+      },
+      "ref": "Kitzur Shulchan Arukh 211:2",
+      "v": "ok",
+      "q": "אבל ביום הראשון אסור להניח תפלין",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "s8",
+     "t": {
+      "he": "מלאכה ופרנסה",
+      "en": "Work and livelihood"
+     },
+     "em": {
+      "t": {
+       "he": "שלושה ימים ראשונים אסור במלאכה אפילו עני; מהרביעי עני יכול לעשות בצנעא בבית.",
+       "en": "The first three days work is forbidden even for the poor; from day four a poor person may work privately at home."
+      },
+      "src": {
+       "he": "שו״ע יו״ד ש״פ, ב׳",
+       "en": "Shulchan Aruch YD 380:2"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 380:2",
+      "v": "ok",
+      "q": "כל ג ימים הראשונים אסור במלאכה אפי עני המתפרנס מן הצדקה"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "מהיום הרביעי, עני שאין לו מה לאכול יעשה בצנעה בביתו.",
+        "en": "From day four a poor person with nothing to eat works privately at home."
+       },
+       "src": {
+        "he": "שו״ע יו״ד ש״פ, ב׳",
+        "en": "Shulchan Aruch YD 380:2"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 380:2",
+       "v": "ok",
+       "q": "מכאן ואילך אם הוא עני ואין לו מה יאכל עושה בצינעה בתוך ביתו"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "קיצור שו״ע ר״ח, ב׳",
+       "en": "Kitzur Shulchan Aruch 208:2"
+      },
+      "ref": "Kitzur Shulchan Arukh 208:2",
+      "v": "ok",
+      "q": "כל שלשה ימים הראשונים אסור במלאכה אפלו הוא עני המתפרנס מן הצדקה",
+      "same": true
+     },
+     "ashMore": []
+    }
+   ],
+   "intro": {
+    "he": "שבעת הימים הראשונים אחרי הקבורה.",
+    "en": "The first seven days after burial."
+   }
+  },
+  {
+   "id": "y",
+   "he": "שלושים ושנת האבל",
+   "en": "Shloshim and the year of mourning",
+   "items": [
+    {
+     "id": "y1",
+     "t": {
+      "he": "תספורת וגילוח",
+      "en": "Haircuts and shaving"
+     },
+     "em": {
+      "t": {
+       "he": "אסור לגלח כל שלושים יום.",
+       "en": "Shaving and haircuts are forbidden for thirty days."
+      },
+      "src": {
+       "he": "שו״ע יו״ד ש״צ, א׳",
+       "en": "Shulchan Aruch YD 390:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 390:1",
+      "v": "ok",
+      "q": "אבל אסור לגלח שערו אחד שער ראשו ואחד שער זקנו ואחד כל שער שבו"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "קיצור שו״ע רי״א, י״ב",
+       "en": "Kitzur Shulchan Aruch 211:12"
+      },
+      "ref": "Kitzur Shulchan Arukh 211:12",
+      "v": "ok",
+      "q": "אסור לגלח שערו כל שלשים בין שער ראשו בין שער זקנו",
+      "same": true
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "על אב ואם: עד שחבריו גוערים בו. לשיעור, לשאול רב.",
+        "en": "For a parent: until friends reprove him. For the extent, ask a rabbi."
+       },
+       "src": {
+        "he": "קיצור שו״ע רי״א, י״ב",
+        "en": "Kitzur Shulchan Aruch 211:12"
+       },
+       "ref": "Kitzur Shulchan Arukh 211:12",
+       "v": "ok",
+       "q": "ועל אביו ואמו אסור לגלח עד שיגערו בו חבריו"
+      }
+     ]
+    },
+    {
+     "id": "y2",
+     "t": {
+      "he": "נישואין",
+      "en": "Marriage"
+     },
+     "em": {
+      "t": {
+       "he": "אסור להינשא שלושים יום; אחרי שלושים מותר אפילו על אב ואם.",
+       "en": "Marriage is forbidden for thirty days; after that it is permitted even for a parent."
+      },
+      "src": {
+       "he": "שו״ע יו״ד שצ״ב, א׳",
+       "en": "Shulchan Aruch YD 392:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 392:1",
+      "v": "ok",
+      "q": "אסור לישא אשה כל ל יום אפילו בלא סעודה ולאחר שלשים מותר אפי על אביו ואמו"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "קיצור שו״ע רי״ג, א׳",
+       "en": "Kitzur Shulchan Aruch 213:1"
+      },
+      "ref": "Kitzur Shulchan Arukh 213:1",
+      "v": "ok",
+      "q": "כל שלשים אסור לשא אשה",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "y3",
+     "t": {
+      "he": "סעודות שמחה ומשתאות",
+      "en": "Festive meals and celebrations"
+     },
+     "em": {
+      "t": {
+       "he": "אחרי שלושים על שאר קרובים; על אב ואם אחרי שנים עשר חודש.",
+       "en": "After thirty days for other relatives; for a parent after twelve months."
+      },
+      "src": {
+       "he": "שו״ע יו״ד שצ״א, ב׳",
+       "en": "Shulchan Aruch YD 391:2"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 391:2",
+      "v": "ok",
+      "q": "על כל המתים נכנס לבית המשתה לאחר שלשים יום על אביו ועל אמו לאחר יב חדש"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: המנהג שלא לאכול בשום סעודה מחוץ לבית כל י״ב חודש על הורים.",
+       "en": "The Rema: the custom is not to eat at any feast outside the home for twelve months for a parent."
+      },
+      "src": {
+       "he": "רמ״א יו״ד שצ״א, ב׳",
+       "en": "Rema YD 391:2"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 391:2",
+      "v": "ok",
+      "q": "והמנהג שלא לאכול בשום סעודה בעולם כל יב חדש אם הוא חוץ לביתו"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "אותו דין בקיצור שו״ע.",
+        "en": "The Kitzur agrees."
+       },
+       "src": {
+        "he": "קיצור שו״ע רי״ב, א׳",
+        "en": "Kitzur Shulchan Aruch 212:1"
+       },
+       "ref": "Kitzur Shulchan Arukh 212:1",
+       "v": "ok",
+       "q": "וכל שנים עשר חדש על אביו ואמו",
+       "same": true
+      }
+     ]
+    },
+    {
+     "id": "y4",
+     "t": {
+      "he": "כמה חודשים אומרים קדיש",
+      "en": "How many months Kaddish is said"
+     },
+     "em": {
+      "t": {
+       "he": "בן איש חי: בעיקר י״ב חודש, אך מפחיתים שבוע אחרון, וכך נהגו בבגדד.",
+       "en": "Ben Ish Hai: in principle twelve months, but the last week is omitted, as the custom was in Baghdad."
+      },
+      "src": {
+       "he": "בן איש חי, שנה א׳, ויחי, הלכה י״ד",
+       "en": "Ben Ish Hai, Year 1, Vayechi 14"
+      },
+      "ref": "Ben Ish Hai, Halachot 1st Year, Vayechi 14:1",
+      "v": "ok",
+      "q": "נראה שיאמר קדיש כל שנים עשר חודש אלא מפני ההמון יפחית שבוע אחרון"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "כך נהגו בבגדד, עיר בן איש חי.",
+        "en": "This was the custom in Baghdad."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, ויחי, הלכה י״ד",
+        "en": "Ben Ish Hai, Year 1, Vayechi 14"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Vayechi 14:1",
+       "v": "ok",
+       "q": "ופה עירינו בגדאד נהגו בכך"
+      },
+      {
+       "t": {
+        "he": "לפי חזון עובדיה: י״ב חודש עם הפסקה של כשבוע בתחילת החודש ה־12, וחוזרים לומר קדיש עד יום השנה. קרובים שאינם הורים: שלושים יום.",
+        "en": "Per Chazon Ovadia: twelve months with a pause of about a week at the start of the twelfth month, then Kaddish again until the first yahrzeit. Other relatives: thirty days."
+       },
+       "src": {
+        "he": "חזון עובדיה (הידברות, שאלה 94994)",
+        "en": "Chazon Ovadia (Hidabroot, question 94994)"
+       },
+       "ref": "",
+       "v": "ask",
+       "q": "",
+       "n": {
+        "he": "הוכרע על ידי הרב דניאל. מקור משני (הידברות), לא נבדק בספרייה המקומית.",
+        "en": "Decided by Rabbi Daniel. Secondary source (Hidabroot), not checked in the local library."
+       }
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "בקיצור שו״ע: אומרים קדיש רק י״א חודשים, שלא להחזיק את ההורים כרשעים.",
+       "en": "The Kitzur: Kaddish is said only eleven months, so as not to treat the parents as wicked."
+      },
+      "src": {
+       "he": "קיצור שו״ע כ״ו, י״ז",
+       "en": "Kitzur Shulchan Aruch 26:17"
+      },
+      "ref": "Kitzur Shulchan Arukh 26:17",
+      "v": "ok",
+      "q": "נוהגין שאין אומרים קדיש רק יא חדשים"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "הרמ״א ביו״ד מזכיר י״ב חודש; הקיצור שו״ע י״א. למעשה לשאול רב.",
+        "en": "The Rema in Yoreh De’ah mentions twelve months; the Kitzur eleven. In practice ask a rabbi."
+       },
+       "src": {
+        "he": "רמ״א יו״ד שע״ו, ד׳",
+        "en": "Rema YD 376:4"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 376:4",
+       "v": "ok",
+       "q": "עכ נהגו לומר על אב ואם קדיש בתרא יב חדש",
+       "n": {
+        "he": "שני המקורות בספרייה אינם אומרים אותו דבר; לבדיקת הרב מה נוהגים.",
+        "en": "The two sources in the library differ; for the rabbi to state the practice."
+       }
+      }
+     ]
+    },
+    {
+     "id": "y5",
+     "t": {
+      "he": "קדיש יתום בתפילה",
+      "en": "Mourner’s Kaddish in the service"
+     },
+     "em": {
+      "t": {
+       "he": "בן איש חי: הקדיש הזה, לפני ״עלינו״, הוא קדיש יתום.",
+       "en": "Ben Ish Hai: the Kaddish before Aleinu is the mourner’s Kaddish."
+      },
+      "src": {
+       "he": "בן איש חי, שנה א׳, ויחי, הלכה י״ב",
+       "en": "Ben Ish Hai, Year 1, Vayechi 12"
+      },
+      "ref": "Ben Ish Hai, Halachot 1st Year, Vayechi 12:1",
+      "v": "ok",
+      "q": "וקדיש שקודם עלינו לשבח שאומרים אחר תנא דבי אליהו זה נקרא קדיש יתום"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: אומרים קדיש יתום אחרי עלינו.",
+       "en": "The Rema: the mourner’s Kaddish is said after Aleinu."
+      },
+      "src": {
+       "he": "רמ״א או״ח קל״ב, ב׳",
+       "en": "Rema OC 132:2"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 132:2",
+      "v": "ok",
+      "q": "ואומרים קדיש יתום אחר עלינו"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "y6",
+     "t": {
+      "he": "מי אומר קדיש כשאין בן",
+      "en": "Who says Kaddish when there is no son"
+     },
+     "em": {
+      "t": {
+       "he": "בן איש חי: היה מנהג קדום לשכור אדם שיאמר קדיש לנפטר.",
+       "en": "Ben Ish Hai: there was an old custom to engage someone to say Kaddish for the deceased."
+      },
+      "src": {
+       "he": "בן איש חי, שנה א׳, ויחי, הלכה ט״ו",
+       "en": "Ben Ish Hai, Year 1, Vayechi 15"
+      },
+      "ref": "Ben Ish Hai, Halachot 1st Year, Vayechi 15:1",
+      "v": "ok",
+      "q": "משמע שהיה להם מנהג קדמון לשכור אדם לומר קדיש בשביל נפש הנפטר"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: אם אין אבל בבית הכנסת, אומר מי שאין לו הורים קדיש בעד כל מתי ישראל.",
+       "en": "The Rema: if no mourner is present, one without parents says it for all the dead of Israel."
+      },
+      "src": {
+       "he": "רמ״א יו״ד שע״ו, ד׳",
+       "en": "Rema YD 376:4"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 376:4",
+      "v": "ok",
+      "q": "ואם אין בבה אבל על אביו ואמו אומר אותו קדיש מי שאין לו אב ואם בעד כל מתי ישראל"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "y7",
+     "t": {
+      "he": "שנה על הורים: שלום, בגדים ומקום",
+      "en": "The year for parents: greetings, clothes, seat"
+     },
+     "em": {
+      "t": {
+       "he": "על הורים: אחרי שבעה שואל בשלום, ואחרים לא שואלים בשלומו עד י״ב חודש.",
+       "en": "For parents: after seven days he greets others, but others do not greet him until twelve months."
+      },
+      "src": {
+       "he": "שו״ע יו״ד שפ״ה, א׳",
+       "en": "Shulchan Aruch YD 385:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 385:1",
+      "v": "ok",
+      "q": "על אביו ואמו שואל בשלום אחרים אחר שבעה ואין אחרים שואלים בשלומו עד אחר יב חדש"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "בקיצור שו״ע: על הורים לא לובשים בגדים חדשים י״ב חודש.",
+       "en": "The Kitzur: for parents, no new clothes for twelve months."
+      },
+      "src": {
+       "he": "קיצור שו״ע רי״א, י׳",
+       "en": "Kitzur Shulchan Aruch 211:10"
+      },
+      "ref": "Kitzur Shulchan Arukh 211:10",
+      "v": "ok",
+      "q": "ועל אביו ואמו נהגו אסור ללבוש בגדים חדשים כל שנים עשר חדש"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "משנה מקומו בבית הכנסת, שלושים יום, ועל הורים י״ב חודש.",
+        "en": "He changes his seat in the synagogue: thirty days, and for parents twelve months."
+       },
+       "src": {
+        "he": "קיצור שו״ע רי״א, ט״ו",
+        "en": "Kitzur Shulchan Aruch 211:15"
+       },
+       "ref": "Kitzur Shulchan Arukh 211:15",
+       "v": "ok",
+       "q": "נוהגין שהאבל משנה מקומו בבית הכנסת כל שלשים ולאחר אביו ואמו שנים עשר חדש"
+      }
+     ]
+    },
+    {
+     "id": "y8",
+     "t": {
+      "he": "כהן אבל ונשיאת כפיים",
+      "en": "A kohen mourner and the priestly blessing"
+     },
+     "em": {
+      "t": {
+       "he": "בן איש חי: כהן אבל יוצא בשעת ברכת כהנים, ואחרי השבעה נושא כפיו.",
+       "en": "Ben Ish Hai: a kohen mourner leaves for the priestly blessing and after the seven days he blesses."
+      },
+      "src": {
+       "he": "בן איש חי, שנה א׳, תצוה, הלכה כ״ב",
+       "en": "Ben Ish Hai, Year 1, Tetzaveh 22"
+      },
+      "ref": "Ben Ish Hai, Halachot 1st Year, Tetzaveh 22:1",
+      "v": "ok",
+      "q": "כהן אבל יוצא מבית הכנסת בשעה שקורא כהנים ואחר שבעת ימי אבלות ישא כפיו"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "לא נמצא בספרייה מקור אשכנזי נפרד לדין זה.",
+       "en": "No separate Ashkenazi source for this ruling was found in the library."
+      },
+      "src": {
+       "he": "לא נמצא בספרייה",
+       "en": "Not found in library"
+      },
+      "ref": "",
+      "q": "",
+      "v": "ask",
+      "n": {
+       "he": "לבדיקת הרב.",
+       "en": "For the rabbi."
+      }
+     },
+     "ashMore": []
+    }
+   ],
+   "intro": {
+    "he": "שלושים יום, שנים עשר חודש על הורים, והקדיש.",
+    "en": "Thirty days, twelve months for parents, and Kaddish."
+   }
+  },
+  {
+   "id": "c",
+   "he": "ניחום אבלים",
+   "en": "Comforting a mourner",
+   "items": [
+    {
+     "id": "c1",
+     "t": {
+      "he": "מצוות ניחום אבלים",
+      "en": "The mitzvah of comforting mourners"
+     },
+     "em": {
+      "t": {
+       "he": "מקור כללי (רבנו בחיי): כשם שהקב״ה מנחם אבלים, כך האדם מנחם אבלים.",
+       "en": "A general source (Rabbeinu Bahya): as God comforts mourners, so should you."
+      },
+      "src": {
+       "he": "רבנו בחיי, ויקרא י׳, י״ב",
+       "en": "Rabbeinu Bahya, Vayikra 10:12"
+      },
+      "ref": "Rabbeinu Bahya, Vayikra 10:12:1",
+      "v": "ok",
+      "q": "מה הוא מנחם אבלים אף אתה היה מנחם אבלים",
+      "n": {
+       "he": "מקור משותף לכל העדות, אין בו הבדל.",
+       "en": "A shared source with no difference between communities."
+      }
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "מצוה גדולה לנחם אבלים, והיא גמילות חסד עם החיים ועם המתים.",
+       "en": "A great mitzvah to comfort mourners, an act of kindness to the living and the dead."
+      },
+      "src": {
+       "he": "קיצור שו״ע ר״ז, א׳",
+       "en": "Kitzur Shulchan Aruch 207:1"
+      },
+      "ref": "Kitzur Shulchan Arukh 207:1",
+      "v": "ok",
+      "q": "מצוה גדולה לנחם אבלים"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "c2",
+     "t": {
+      "he": "שותקים עד שהאבל פותח",
+      "en": "Visitors stay silent until the mourner speaks"
+     },
+     "em": {
+      "t": {
+       "he": "המנחמים לא פותחים בדברים עד שהאבל פותח.",
+       "en": "The comforters do not begin speaking until the mourner does."
+      },
+      "src": {
+       "he": "שו״ע יו״ד שע״ו, א׳",
+       "en": "Shulchan Aruch YD 376:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 376:1",
+      "v": "ok",
+      "q": "אין המנחמים רשאים לפתוח עד שיפתח האבל תחלה"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "כשהאבל מסמן בראשו שפוטר אותם, אין להישאר.",
+        "en": "When the mourner signals with his head that he releases them, they may not stay."
+       },
+       "src": {
+        "he": "שו״ע יו״ד שע״ו, א׳",
+        "en": "Shulchan Aruch YD 376:1"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 376:1",
+       "v": "ok",
+       "q": "וכיון שנענע האבל בראשו בענין שנראה שפוטר את המנחמים אינם רשאים לישב אצלו"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "קיצור שו״ע ר״ז, א׳",
+       "en": "Kitzur Shulchan Aruch 207:1"
+      },
+      "ref": "Kitzur Shulchan Arukh 207:1",
+      "v": "ok",
+      "q": "אין המנחמים רשאים לפתוח פיהם עד שיפתח האבל תחלה",
+      "same": true
+     },
+     "ashMore": []
+    },
+    {
+     "id": "c3",
+     "t": {
+      "he": "לא אומרים לאבל \"שב\"",
+      "en": "Do not say “sit” to a mourner"
+     },
+     "em": {
+      "t": {
+       "he": "לאבל או לחולה לא אומרים ״שב״, כי משמע ״שב באבלותך״.",
+       "en": "To a mourner or ill person one does not say “sit”, as it could mean “sit in your mourning”."
+      },
+      "src": {
+       "he": "שו״ע יו״ד שע״ו, ב׳",
+       "en": "Shulchan Aruch YD 376:2"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 376:2",
+      "v": "ok",
+      "q": "הבא לכבד את חבירו ולקום מפניו אומר לו שב אלא אכ הוא אבל או חולה"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "אבל וחולה אינם צריכים לקום אפילו מפני נשיא.",
+       "en": "A mourner or ill person need not stand even for a prince."
+      },
+      "src": {
+       "he": "קיצור שו״ע ר״ז, ב׳",
+       "en": "Kitzur Shulchan Aruch 207:2"
+      },
+      "ref": "Kitzur Shulchan Arukh 207:2",
+      "v": "ok",
+      "q": "אבל או חולה אינן צריכין לעמוד אפלו מפני נשיא"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "c4",
+     "t": {
+      "he": "מה לא אומרים לאבל",
+      "en": "What not to say to a mourner"
+     },
+     "em": {
+      "t": {
+       "he": "לא נמצא בספרייה מקור נפרד לעדות המזרח; הדין מופיע בהגהת הרמ״א.",
+       "en": "No separate Edot HaMizrach source was found in the library; the ruling appears in the Rema’s gloss."
+      },
+      "src": {
+       "he": "לא נמצא בספרייה",
+       "en": "Not found in library"
+      },
+      "ref": "",
+      "q": "",
+      "v": "ask",
+      "n": {
+       "he": "לבדיקת הרב.",
+       "en": "For the rabbi."
+      }
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: לא אומרים לאבל ״מה לך לעשות, אי אפשר לשנות״, אלא מקבלים את גזירת ה׳ באהבה.",
+       "en": "The Rema: do not say to a mourner “what can you do, it cannot be changed”; rather accept God’s decree with love."
+      },
+      "src": {
+       "he": "רמ״א יו״ד שע״ו, ב׳",
+       "en": "Rema YD 376:2"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 376:2",
+      "v": "ok",
+      "q": "ואל יאמר אדם לאבל מה לך לעשות כי אי אפשר לשנות"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "אותו דין בקיצור שו״ע.",
+        "en": "The Kitzur agrees."
+       },
+       "src": {
+        "he": "קיצור שו״ע ר״ז, ד׳",
+        "en": "Kitzur Shulchan Aruch 207:4"
+       },
+       "ref": "Kitzur Shulchan Arukh 207:4",
+       "v": "ok",
+       "q": "לא יאמר אדם לאבל מה לך לעשות אי אפשר לשנות מה שעשה הקדוש ברוך הוא"
+      }
+     ]
+    },
+    {
+     "id": "c5",
+     "t": {
+      "he": "סעודת הבראה: השכנים מאכילים",
+      "en": "The meal of consolation: neighbors provide it"
+     },
+     "em": {
+      "t": {
+       "he": "האבל לא אוכל משלו בסעודה הראשונה; מצוה על שכניו להאכיל אותו.",
+       "en": "The mourner does not eat the first meal from his own food; neighbors have the mitzvah of feeding him."
+      },
+      "src": {
+       "he": "שו״ע יו״ד שע״ח, א׳",
+       "en": "Shulchan Aruch YD 378:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 378:1",
+      "v": "ok",
+      "q": "ומצוה על שכניו שיאכילוהו משלהם"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "קיצור שו״ע ר״ה, א׳",
+       "en": "Kitzur Shulchan Aruch 205:1"
+      },
+      "ref": "Kitzur Shulchan Arukh 205:1",
+      "v": "ok",
+      "q": "ומצוה על שכניו שישלחו לו לסעודה הראשונה ונקראת סעודת הבראה",
+      "same": true
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "נוהגים להתחיל בביצים או עדשים.",
+        "en": "The custom is to begin with eggs or lentils."
+       },
+       "src": {
+        "he": "קיצור שו״ע ר״ה, א׳",
+        "en": "Kitzur Shulchan Aruch 205:1"
+       },
+       "ref": "Kitzur Shulchan Arukh 205:1",
+       "v": "ok",
+       "q": "ותחלת הסעודה תהא בבצים או עדשים"
+      }
+     ]
+    },
+    {
+     "id": "c6",
+     "t": {
+      "he": "תחנון והלל בבית האבל",
+      "en": "Tachanun and Hallel in the mourner’s house"
+     },
+     "em": {
+      "t": {
+       "he": "לא אומרים נפילת אפיים (תחנון) בבית האבל.",
+       "en": "Tachanun is not said in the mourner’s house."
+      },
+      "src": {
+       "he": "שו״ע או״ח קל״א, ד׳",
+       "en": "Shulchan Aruch OC 131:4"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 131:4",
+      "v": "ok",
+      "q": "נהגו שלא ליפול על פניהם לא בבית האבל"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "אותו דין.",
+       "en": "Same ruling."
+      },
+      "src": {
+       "he": "שו״ע או״ח קל״א, ד׳",
+       "en": "Shulchan Aruch OC 131:4"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 131:4",
+      "v": "ok",
+      "q": "נהגו שלא ליפול על פניהם לא בבית האבל",
+      "same": true
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "בקיצור שו״ע: לא אומרים הלל בבית הנפטר כשיש אבל בתוך שבעה.",
+        "en": "The Kitzur: Hallel is not said in the deceased’s house when a mourner is within the seven days."
+       },
+       "src": {
+        "he": "קיצור שו״ע ר״ז, ו׳",
+        "en": "Kitzur Shulchan Aruch 207:6"
+       },
+       "ref": "Kitzur Shulchan Arukh 207:6",
+       "v": "ok",
+       "q": "אין אומרים הלל בבית הנפטר אם יש שם אבל תוך שבעה"
+      }
+     ]
+    },
+    {
+     "id": "c7",
+     "t": {
+      "he": "ברכת אבלים בברכת המזון",
+      "en": "The mourners’ blessing in Birkat Hamazon"
+     },
+     "em": {
+      "t": {
+       "he": "בשולחן ערוך: בברכת המזון בבית האבל מוסיפים נוסח מיוחד בברכה הרביעית.",
+       "en": "The Shulchan Aruch: at Birkat Hamazon in the mourner’s house a special wording is added in the fourth blessing."
+      },
+      "src": {
+       "he": "שו״ע יו״ד שע״ט, א׳",
+       "en": "Shulchan Aruch YD 379:1"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 379:1",
+      "v": "ok",
+      "q": "כשמברכין ברכת המזון בבית האבל אומר ברכה רביעית בנוסח זו",
+      "n": {
+       "he": "אם נוהגים כך למעשה בעדות המזרח, לבדיקת הרב.",
+       "en": "Whether this is practiced in Edot HaMizrach, for the rabbi."
+      }
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "בקיצור שו״ע: אין נוהגים עכשיו באמירת ברכת אבלים בברכת המזון.",
+       "en": "The Kitzur: the mourners’ blessing in Birkat Hamazon is not currently practiced."
+      },
+      "src": {
+       "he": "קיצור שו״ע ר״ז, ז׳",
+       "en": "Kitzur Shulchan Aruch 207:7"
+      },
+      "ref": "Kitzur Shulchan Arukh 207:7",
+      "v": "ok",
+      "q": "ברכת אבלים שבברכת המזון לא נהיגי עכשו"
+     },
+     "ashMore": []
+    },
+    {
+     "id": "c8",
+     "t": {
+      "he": "מי שלא יודע שמת לו קרוב",
+      "en": "One who does not know a relative has died"
+     },
+     "em": {
+      "t": {
+       "he": "אין חובה להודיע; ואם שואל, אין לשקר ולומר שחי.",
+       "en": "There is no duty to tell him; but if he asks, one may not lie and say he is alive."
+      },
+      "src": {
+       "he": "שו״ע יו״ד ת״ב, י״ב",
+       "en": "Shulchan Aruch YD 402:12"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 402:12",
+      "v": "ok",
+      "q": "מי שמת לו מת ולא נודע לו אינו חובה שיאמרו לו ואפילו באביו ואמו"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: לבנים זכרים נוהגים להודיע, כדי שיאמרו קדיש.",
+       "en": "The Rema: for sons the custom is to inform them so they may say Kaddish."
+      },
+      "src": {
+       "he": "רמ״א יו״ד ת״ב, י״ב",
+       "en": "Rema YD 402:12"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 402:12",
+      "v": "ok",
+      "q": "וממ בבנים זכרים נהגו להודיע כדי שיאמר קדיש"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "אסור לשקר; אומרים בלשון דו־משמעית.",
+        "en": "One may not lie; one answers in an ambiguous way."
+       },
+       "src": {
+        "he": "קיצור שו״ע ר״ו, י׳",
+        "en": "Kitzur Shulchan Aruch 206:10"
+       },
+       "ref": "Kitzur Shulchan Arukh 206:10",
+       "v": "ok",
+       "q": "אין לו לשקר ולומר חי הוא"
+      }
+     ]
+    }
+   ],
+   "intro": {
+    "he": "איך מבקרים אבל, מה אומרים, ומה נוהגים בבית האבל.",
+    "en": "How to visit a mourner, what to say, and the customs in the house of mourning."
+   }
+  },
+  {
+   "id": "z",
+   "he": "יום השנה (יארצייט)",
+   "en": "Yahrzeit",
+   "items": [
+    {
+     "id": "z1",
+     "t": {
+      "he": "איזה יום",
+      "en": "Which day"
+     },
+     "em": {
+      "t": {
+       "he": "היום הקבוע הוא יום המיתה, לא יום הקבורה.",
+       "en": "The day is the day of death, not the day of burial."
+      },
+      "src": {
+       "he": "שו״ע או״ח תקס״ח, ח׳",
+       "en": "Shulchan Aruch OC 568:8"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 568:8",
+      "v": "ok",
+      "q": "אין צריך להתענות אלא ביום מיתת אביו ולא ביום קבורה"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "כף החיים: בשנה הראשונה עושים את היארצייט ביום הקבורה.",
+        "en": "Kaf HaChayim: in the first year the yahrzeit is kept on the day of burial."
+       },
+       "src": {
+        "he": "כף החיים או״ח תקס״ח, צ׳",
+        "en": "Kaf HaChayim OC 568:90"
+       },
+       "ref": "Kaf HaChayim on Shulchan Arukh, Orach Chayim 568:90:1",
+       "v": "ok",
+       "q": "אבל בשנה ראשונה לעולם עושין היאצ ביום הקבורה ולא ביום המיתה"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: יום המיתה ולא יום הקבורה.",
+       "en": "The Rema: the day of death, not burial."
+      },
+      "src": {
+       "he": "רמ״א יו״ד ת״ב, י״ב",
+       "en": "Rema YD 402:12"
+      },
+      "ref": "Shulchan Arukh, Yoreh De'ah 402:12",
+      "v": "ok",
+      "q": "ומתענין יום המיתה ולא יום הקבורה"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "בשנה הראשונה, אם הקבורה התעכבה, ביום הקבורה; אחר כך תמיד ביום המיתה.",
+        "en": "In the first year, if burial was delayed, on the burial day; afterward always on the day of death."
+       },
+       "src": {
+        "he": "קיצור שו״ע רכ״א, ב׳",
+        "en": "Kitzur Shulchan Aruch 221:2"
+       },
+       "ref": "Kitzur Shulchan Arukh 221:2",
+       "v": "ok",
+       "q": "אך אם הקבורה נמשכה מן המיתה איזה ימים אזי יתענה שנה הראשונה ביום הקבורה ואחר כך תמיד ביום המיתה"
+      }
+     ]
+    },
+    {
+     "id": "z2",
+     "t": {
+      "he": "תענית יום השנה ומתי אין מתענים",
+      "en": "The yahrzeit fast and when not to fast"
+     },
+     "em": {
+      "t": {
+       "he": "כף החיים: גם בני ספרד נוהגים שאם יום המיתה חל בר״ח או ביום ללא תחנון, אין מתענים.",
+       "en": "Kaf HaChayim: Sephardim too do not fast if the day falls on Rosh Chodesh or another day without Tachanun."
+      },
+      "src": {
+       "he": "כף החיים או״ח תקס״ח, צ״ח",
+       "en": "Kaf HaChayim OC 568:98"
+      },
+      "ref": "Kaf HaChayim on Shulchan Arukh, Orach Chayim 568:98:1",
+      "v": "ok",
+      "q": "דכה המנהג של בני ספרד גכ שאם מת ברח או בשאר הימים שאין בהם תחנון כטו באב וכו שאין מתענין כלל",
+      "n": {
+       "he": "חובת/מנהג התענית עצמה אצל עדות המזרח נלמדת רק מכאן; לבדיקת הרב.",
+       "en": "The fast itself in Edot HaMizrach is learned only from this; for the rabbi."
+      }
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "מצוה להתענות ביום זה, כדי להתעורר לתשובה.",
+       "en": "It is a mitzvah to fast on this day each year, to awaken to repentance."
+      },
+      "src": {
+       "he": "קיצור שו״ע רכ״א, א׳",
+       "en": "Kitzur Shulchan Aruch 221:1"
+      },
+      "ref": "Kitzur Shulchan Arukh 221:1",
+      "v": "ok",
+      "q": "מצוה להתענות בכל שנה יום שמת בו אביו או אמו"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "הרמ״א: ביום שאין בו תחנון אין מתענים כלל.",
+        "en": "The Rema: on a day without Tachanun one does not fast at all."
+       },
+       "src": {
+        "he": "רמ״א יו״ד ת״ב, י״ב",
+        "en": "Rema YD 402:12"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 402:12",
+       "v": "ok",
+       "q": "ואם אירע יום זה ביום שאין אומרים בו תחנון אין מתענין כלל"
+      },
+      {
+       "t": {
+        "he": "אותו דין.",
+        "en": "Same ruling."
+       },
+       "src": {
+        "he": "קיצור שו״ע רכ״א, ו׳",
+        "en": "Kitzur Shulchan Aruch 221:6"
+       },
+       "ref": "Kitzur Shulchan Arukh 221:6",
+       "v": "ok",
+       "q": "ביום שאין אומרים בו תחנון אין מתענין תענית יארצייט",
+       "same": true
+      }
+     ]
+    },
+    {
+     "id": "z3",
+     "t": {
+      "he": "נר, קדיש ולימוד לעילוי הנשמה",
+      "en": "Candle, Kaddish and study for the soul"
+     },
+     "em": {
+      "t": {
+       "he": "גם כשאין מתענים: מדליקים נר, אומרים קדיש ולומדים לעילוי הנשמה באותו יום.",
+       "en": "Even when not fasting: light a candle, say Kaddish and study for the soul on that day."
+      },
+      "src": {
+       "he": "כף החיים או״ח תקס״ח, צ״ט",
+       "en": "Kaf HaChayim OC 568:99"
+      },
+      "ref": "Kaf HaChayim on Shulchan Arukh, Orach Chayim 568:99:1",
+      "v": "ok",
+      "q": "אבל להדליק הנר ולומר קדיש וללמוד לעילוי נשמתו צל באותו היום"
+     },
+     "emMore": [
+      {
+       "t": {
+        "he": "בן איש חי: קדיש היתומים נאמר בכל יארצייט, אפילו אחרי שנים.",
+        "en": "Ben Ish Hai: the mourner’s Kaddish is said at every yahrzeit, even years later."
+       },
+       "src": {
+        "he": "בן איש חי, שנה א׳, כי תשא, הלכה י״ח",
+        "en": "Ben Ish Hai, Year 1, Ki Tisa 18"
+       },
+       "ref": "Ben Ish Hai, Halachot 1st Year, Ki Tisa 18:1",
+       "v": "ok",
+       "q": "לכך אומרים אותו בכל יום יארצייט אפילו אחר כמה שנים משנפטר"
+      }
+     ],
+     "ash": {
+      "t": {
+       "he": "בקיצור שו״ע: גם בימים שאינו מתענה, עוסקים בתורה ובמצוות לעילוי נשמת ההורים.",
+       "en": "The Kitzur: even when not fasting, engage in Torah and mitzvot to merit the parents’ souls."
+      },
+      "src": {
+       "he": "קיצור שו״ע רכ״א, ו׳",
+       "en": "Kitzur Shulchan Aruch 221:6"
+      },
+      "ref": "Kitzur Shulchan Arukh 221:6",
+      "v": "ok",
+      "q": "ובימים שאינו מתענה על כל פנים יעסק בתורה ובמצות ובשאר מעשים טובים לזכות נשמת אביו ואמו"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "הרמ״א: ביום השנה אומרים קדיש יתום, תמיד.",
+        "en": "The Rema: on the yahrzeit the mourner’s Kaddish is said, always."
+       },
+       "src": {
+        "he": "רמ״א יו״ד שע״ו, ד׳",
+        "en": "Rema YD 376:4"
+       },
+       "ref": "Shulchan Arukh, Yoreh De'ah 376:4",
+       "v": "ok",
+       "q": "ונהגו שאם מגיע לאדם יום שמת בו אביו ואמו שאומרים עליהם קדיש יתום לעולם"
+      }
+     ]
+    },
+    {
+     "id": "z4",
+     "t": {
+      "he": "יארצייט בחנוכה: בית הקברות",
+      "en": "Yahrzeit during Chanukah: the cemetery"
+     },
+     "em": {
+      "t": {
+       "he": "בן איש חי: בחנוכה לא הולכים לבית הקברות ביום היארצייט; הולך לפני החנוכה.",
+       "en": "Ben Ish Hai: during Chanukah one does not go to the cemetery on the yahrzeit; one goes before Chanukah."
+      },
+      "src": {
+       "he": "בן איש חי, שנה א׳, חנוכה, הלכה כ״ב",
+       "en": "Ben Ish Hai, Year 1, Chanukah 22"
+      },
+      "ref": "Ben Ish Hai, Halachot 1st Year, Chanukah 22:1",
+      "v": "ok",
+      "q": "בחנוכה אין הולכים לבית הקברות ביום יארצייט כנהוג ומי שיש לו יארצייט בתוך ימי חנוכה ילך קודם חנוכה"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "לא נמצא בספרייה מקור אשכנזי לדין זה.",
+       "en": "No Ashkenazi source for this ruling was found in the library."
+      },
+      "src": {
+       "he": "לא נמצא בספרייה",
+       "en": "Not found in library"
+      },
+      "ref": "",
+      "q": "",
+      "v": "ask",
+      "n": {
+       "he": "לבדיקת הרב.",
+       "en": "For the rabbi."
+      }
+     },
+     "ashMore": []
+    },
+    {
+     "id": "z5",
+     "t": {
+      "he": "מנהג בגדאד: קדיש מהשבת שלפני",
+      "en": "Baghdad custom: Kaddish from the preceding Shabbat"
+     },
+     "em": {
+      "t": {
+       "he": "בן איש חי: בבגדד היתומים אומרים קדיש מליל שבת שלפני היארצייט.",
+       "en": "Ben Ish Hai: in Baghdad the mourners begin saying Kaddish from the Shabbat evening before the yahrzeit."
+      },
+      "src": {
+       "he": "בן איש חי, שנה א׳, ויחי, הלכה י״ד",
+       "en": "Ben Ish Hai, Year 1, Vayechi 14"
+      },
+      "ref": "Ben Ish Hai, Halachot 1st Year, Vayechi 14:1",
+      "v": "ok",
+      "q": "שאם חל יום יארצייט באמצע השבוע מתחילין היתומים לומר הקדישים מליל שבת הקודם"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "לא נמצא בספרייה מקור אשכנזי למנהג זה.",
+       "en": "No Ashkenazi source for this custom was found in the library."
+      },
+      "src": {
+       "he": "לא נמצא בספרייה",
+       "en": "Not found in library"
+      },
+      "ref": "",
+      "q": "",
+      "v": "ask",
+      "n": {
+       "he": "לבדיקת הרב.",
+       "en": "For the rabbi."
+      }
+     },
+     "ashMore": []
+    },
+    {
+     "id": "z6",
+     "t": {
+      "he": "יארצייט באדר בשנה מעוברת",
+      "en": "Yahrzeit in Adar in a leap year"
+     },
+     "em": {
+      "t": {
+       "he": "שו״ע: מי שנפטר באדר ובשנה מעוברת, מתענה באדר ב׳.",
+       "en": "Shulchan Aruch: if the death was in Adar and the year is a leap year, he fasts in Adar II."
+      },
+      "src": {
+       "he": "שו״ע או״ח תקס״ח, ז׳",
+       "en": "Shulchan Aruch OC 568:7"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 568:7",
+      "v": "ok",
+      "q": "כשאירע יום שמת אביו או אמו באדר והשנה מעובר יתענה באדר ב"
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "הרמ״א: המנהג להתענות באדר ראשון.",
+       "en": "The Rema: the custom is to fast in the first Adar."
+      },
+      "src": {
+       "he": "רמ״א או״ח תקס״ח, ז׳",
+       "en": "Rema OC 568:7"
+      },
+      "ref": "Shulchan Arukh, Orach Chayim 568:7",
+      "v": "ok",
+      "q": "וכן המנהג להתענות בראשון"
+     },
+     "ashMore": [
+      {
+       "t": {
+        "he": "בקיצור שו״ע: אם נפטר בשנה פשוטה, בשנה מעוברת באדר ראשון.",
+        "en": "The Kitzur: if the death was in a regular year, in a leap year in Adar I."
+       },
+       "src": {
+        "he": "קיצור שו״ע רכ״א, ג׳",
+        "en": "Kitzur Shulchan Aruch 221:3"
+       },
+       "ref": "Kitzur Shulchan Arukh 221:3",
+       "v": "ok",
+       "q": "אם מת בשנה פשוטה אזי בשנה מעברת יתענה באדר ראשון"
+      }
+     ]
+    },
+    {
+     "id": "z7",
+     "t": {
+      "he": "כשלא יודעים את יום הפטירה",
+      "en": "When the date of death is unknown"
+     },
+     "em": {
+      "t": {
+       "he": "לא נמצא בספרייה מקור לעדות המזרח לדין זה.",
+       "en": "No Edot HaMizrach source for this ruling was found in the library."
+      },
+      "src": {
+       "he": "לא נמצא בספרייה",
+       "en": "Not found in library"
+      },
+      "ref": "",
+      "q": "",
+      "v": "ask",
+      "n": {
+       "he": "לבדיקת הרב.",
+       "en": "For the rabbi."
+      }
+     },
+     "emMore": [],
+     "ash": {
+      "t": {
+       "he": "מי שלא יודע את יום הפטירה, קובע לעצמו יום אחד בשנה.",
+       "en": "One who does not know the date of death fixes one day a year for himself."
+      },
+      "src": {
+       "he": "קיצור שו״ע רכ״א, ח׳",
+       "en": "Kitzur Shulchan Aruch 221:8"
+      },
+      "ref": "Kitzur Shulchan Arukh 221:8",
+      "v": "ok",
+      "q": "מי שאינו יודע יום מיתת אביו או אמו יברר לו יום אחד בשנה להתענות"
+     },
+     "ashMore": []
+    }
+   ],
+   "intro": {
+    "he": "יום פטירת ההורים: מתי, איך, והמנהגים.",
+    "en": "The anniversary of a parent’s death: when, how, and customs."
+   }
+  }
+ ]
+};
+const UI={
+ he:{dir:"rtl",brand:"אבלות ופטירה",crumbs:"הלכות אבלות",title:"אבלות ופטירה",
+  lead:"הלכות מעשיות לימי הפטירה והאבל. השורה הראשונה: עדות המזרח. אחריה: ההבדל לאשכנזים.",
+  ok:"✓ נבדק מול המקור",ask:"? לבדיקת הרב",legendText:"אב טיפוס. כל הלכה מסומנת:",
+  em:"עדות המזרח",ash:"אשכנזים",more:"עוד מקורות",open:"פתח מקורות והבדלים",close:"סגור",same:"אותו דין. ",
+  foot:"עדות המזרח: שו״ע, בן איש חי, כף החיים · אשכנזים: רמ״א, קיצור שו״ע · גרסת הדגמה",
+  ro:"דברי הרב עובדיה יוסף אינם בספרייה המקומית, ולכן לא נכללו.",
+  src:"מקור"},
+ en:{dir:"ltr",brand:"Aveilut",crumbs:"Halacha of mourning",title:"Aveilut: mourning and death",
+  lead:"Practical halacha for the days of death and mourning. First line: Edot HaMizrach. Then: how Ashkenazim differ.",
+  ok:"✓ Checked against source",ask:"? For the rabbi to review",legendText:"Prototype. Every halacha is marked:",
+  em:"Edot HaMizrach",ash:"Ashkenazim",more:"More sources",open:"Open sources and differences",close:"Close",same:"Same ruling. ",
+  foot:"Edot HaMizrach: Shulchan Aruch, Ben Ish Hai, Kaf HaChayim · Ashkenaz: Rema, Kitzur Shulchan Aruch · demo version",
+  ro:"Rav Ovadia Yosef’s rulings are not in the local library, so they are not included.",
+  src:"Source"},
+ es:{dir:"ltr",brand:"Avelut",crumbs:"Leyes del duelo",title:"Avelut: duelo y fallecimiento",
+  lead:"Halajá práctica para los días del fallecimiento y del duelo. Primera línea: comunidades orientales (Edot HaMizraj). Después: en qué se diferencian los asquenazíes.",
+  ok:"✓ Verificado con la fuente",ask:"? Para revisión del rabino",legendText:"Prototipo. Cada halajá está marcada:",
+  em:"Comunidades orientales",ash:"Asquenazíes",more:"Más fuentes",open:"Abrir fuentes y diferencias",close:"Cerrar",same:"Misma ley. ",
+  foot:"Comunidades orientales: Shulján Aruj, Ben Ish Jai, Kaf HaJaim · Asquenazíes: Rema, Kitzur Shulján Aruj · versión de demostración",
+  ro:"Las palabras del rabino Ovadia Yosef no están en la biblioteca local, por eso no se incluyeron.",
+  src:"Fuente",
+  gentle:"Esta página no reemplaza consultar a un rabino en el momento. Ante un fallecimiento o un duelo, acuda primero a su rabino y a la Jevrá Kadishá; todo lo que figura aquí es para conocer y estudiar."}
+};
+(function fb(o){if(o&&typeof o==="object"){if(typeof o.en==="string"&&o.es===undefined)o.es=o.en;for(const k in o)fb(o[k])}})(DATA);
+DATA.meta.gentle.es=UI.es.gentle;
+let lang="he",cur="d",fs=1,theme=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function nt(x){return x.n?(typeof x.n==="string"?x.n:x.n[lang]):""}
+function line(x,u,cls,who,opts){
+  opts=opts||{};
+  const dirAttr=lang!=="he"?' dir="ltr"':'';
+  const meta=`<span class="status ${x.v}">${u[x.v]}</span> <span class="src">${esc(x.src[lang])}</span>`;
+  const q=x.q?`<div class="quote" lang="he" dir="rtl">״${esc(x.q)}״<cite class="refline">${esc(x.ref)}</cite></div>`:"";
+  const note=nt(x)?`<div class="note">${esc(nt(x))}</div>`:"";
+  const w=who?`<div class="who">${who}</div>`:"";
+  const body=(x.same&&opts.sameLabel?u.same:"")+x.t[lang];
+  return `<div class="${cls}"${dirAttr}>${w}<div class="txt">${esc(body)}</div><div class="item-meta">${meta}</div>${q}${note}</div>`;
+}
+function more(arr,u){
+  if(!arr.length)return "";
+  return `<h3>${u.more}</h3>`+arr.map(x=>`<div class="item">${line(x,u,"line",null)}</div>`).join("");
+}
+function card(it,i,open){
+  const u=UI[lang];
+  const ash=it.ash.v==="ask"?`<div class="nolib"><div class="who">${u.ash}</div>${esc(it.ash.t[lang])} <span class="status ask">${u.ask}</span><div class="note">${esc(nt(it.ash))}</div></div>`
+    :line(it.ash,u,"line ash",u.ash,{sameLabel:true});
+  const emv=line(it.em,u,"line",u.em);
+  return `<article class="seg card${open?" open":""}" data-id="${it.id}"><div class="frame"><div style="padding:18px 18px 14px">
+    <div class="seg-label"><span class="n">${i+1}</span></div>
+    <h2 class="card-title">${esc(it.t[lang])}</h2>
+    ${emv}
+    <button class="toggle" aria-expanded="${open}"><span>${open?u.close:u.open}</span><span class="arrow" aria-hidden="true">▾</span></button>
+    <div class="det" ${open?"":"hidden"}>${ash}<div class="more">${more(it.emMore,u)}${it.ashMore.length?`<h3>${u.ash}</h3>`+it.ashMore.map(x=>`<div class="item">${line(x,u,"line ash",null)}</div>`).join(""):""}</div></div>
+  </div></div></article>`;
+}
+function render(){
+  const u=UI[lang], h=DATA.topics.find(x=>x.id===cur);
+  document.documentElement.lang=lang;document.documentElement.dir=u.dir;
+  $("brand").textContent=u.brand;$("crumbs").textContent=u.crumbs;$("title").textContent=u.title;$("lead").textContent=u.lead;$("foot").textContent=u.foot;
+  $("gentle").textContent=DATA.meta.gentle[lang];
+  $("legend").innerHTML=`<span>${u.legendText}</span><span class="status ok">${u.ok}</span><span class="status ask">${u.ask}</span><span>${u.ro}</span>`;
+  $("langHe").setAttribute("aria-pressed",lang==="he");$("langEn").setAttribute("aria-pressed",lang==="en");$("langEs").setAttribute("aria-pressed",lang==="es");
+  $("fontDown").textContent=lang==="he"?"א-":"A-";$("fontUp").textContent=lang==="he"?"א+":"A+";
+  $("nav").innerHTML=DATA.topics.map(x=>`<button class="chip" role="tab" data-id="${x.id}" aria-selected="${x.id===cur}">${esc(x[lang])}</button>`).join("");
+  $("intro").textContent=h.intro[lang];
+  const openIds=[...document.querySelectorAll(".card.open")].map(e=>e.dataset.id);
+  $("cards").innerHTML=h.items.map((it,i)=>card(it,i,openIds.includes(it.id))).join("");
+}
+$("nav").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;cur=c.dataset.id;store("avtopic",cur);render();window.scrollTo({top:0});});
+$("cards").addEventListener("click",e=>{
+  const t=e.target.closest(".toggle");if(!t)return;
+  const art=t.closest(".card"),open=!art.classList.contains("open");
+  art.classList.toggle("open",open);art.querySelector(".det").hidden=!open;
+  t.setAttribute("aria-expanded",open);t.querySelector("span").textContent=open?UI[lang].close:UI[lang].open;
+});
+function setFs(v){fs=Math.min(1.5,Math.max(.9,v));document.documentElement.style.setProperty("--fs",fs);store("fs",fs)}
+$("fontUp").onclick=()=>setFs(fs+.1);$("fontDown").onclick=()=>setFs(fs-.1);
+$("langHe").onclick=()=>{lang="he";store("lang",lang);render()};
+$("langEn").onclick=()=>{lang="en";store("lang",lang);render()};
+$("langEs").onclick=()=>{lang="es";store("lang",lang);render()};
+$("theme").onclick=()=>{const dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);theme=dark?"light":"dark";document.documentElement.dataset.theme=theme;store("theme",theme)};
+{const l0=load("lang");lang=(l0==="en"||l0==="es")?l0:"he";}
+const sv=load("avtopic");if(sv&&DATA.topics.some(x=>x.id===sv))cur=sv;
+const f=parseFloat(load("fs"));if(f)setFs(f);
+const th=load("theme");if(th)document.documentElement.dataset.theme=th;
+render();
+</script>
+</body>
+</html>
