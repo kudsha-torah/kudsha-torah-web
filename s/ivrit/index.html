@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>לימוד עברית</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@400;500;700&display=swap">
+<style>
+:root{--stone:#ECE6DA;--paper:#FFFDF8;--ink:#1F1B16;--muted:#6B6256;--rule:#D9CCB0;--gold:#A67A1E;--techelet:#1B4A7A;--techelet-ink:#FFFDF8;--accent:#1B4A7A;--wash:#F4EEE1;--ok:#2F6B3B;--ok-bg:#E5F0E3;--bad:#8E2F2F;--bad-bg:#F6E1DE;--f-display:"Frank Ruhl Libre","Times New Roman",serif;--f-ui:"Heebo","Segoe UI",Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--stone:#0D1522;--paper:#141E2E;--ink:#EDE6D6;--muted:#A9A08F;--rule:#3A4458;--gold:#D9AE55;--techelet:#24578C;--techelet-ink:#F3ECDD;--accent:#D9AE55;--wash:#1A2638;--ok:#9CCF9F;--ok-bg:#1C2E22;--bad:#F2A39A;--bad-bg:#3A1F1F;color-scheme:dark}}
+:root[data-theme="dark"]{--stone:#0D1522;--paper:#141E2E;--ink:#EDE6D6;--muted:#A9A08F;--rule:#3A4458;--gold:#D9AE55;--techelet:#24578C;--techelet-ink:#F3ECDD;--accent:#D9AE55;--wash:#1A2638;--ok:#9CCF9F;--ok-bg:#1C2E22;--bad:#F2A39A;--bad-bg:#3A1F1F;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--stone);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.6}
+.app{max-width:640px;margin:0 auto;padding:20px 16px 70px}
+.ark{position:relative;background:var(--techelet);color:var(--techelet-ink);border-radius:999px 999px 0 0/180px 180px 0 0;padding:44px 24px 22px;text-align:center;overflow:hidden}
+.ark::before{content:"";position:absolute;inset:8px 8px 0;border:1.5px solid var(--gold);border-bottom:0;border-radius:999px 999px 0 0/172px 172px 0 0;pointer-events:none}
+.ark .crumbs{font-size:.8rem;letter-spacing:.12em;color:var(--gold);font-weight:500}
+.ark h1{font-family:var(--f-display);font-weight:900;font-size:2.2rem;line-height:1.1;margin:6px 0 8px}
+.ark .lead{margin:0 auto;max-width:38ch;font-size:.95rem;opacity:.92}
+.sill{height:10px;background:var(--gold);border-radius:0 0 4px 4px;margin-bottom:14px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;position:sticky;top:0;background:var(--stone);padding-block:8px;z-index:3}
+.tabs button{flex:1;font:inherit;font-size:.95rem;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:8px;padding:6px 8px;cursor:pointer;min-height:42px}
+.tabs button[aria-selected="true"]{background:var(--techelet);border-color:var(--techelet);color:var(--techelet-ink)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select,.btn{font:inherit;font-size:.92rem;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:8px;padding:6px 12px;min-height:40px;cursor:pointer}
+.btn.pri{background:var(--techelet);color:var(--techelet-ink);border-color:var(--techelet);font-weight:700}
+.btn.on{background:var(--wash);border-color:var(--gold)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chips .btn{font-size:.82rem;min-height:34px;padding:2px 10px}
+.heb{font-family:var(--f-display);font-size:1.6rem;line-height:2.1}
+.v{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--rule)}
+.v:last-child{border:0}
+.vn{flex:none;min-width:2em;font-size:.78rem;color:var(--gold);padding-top:14px;font-weight:700}
+.vt{flex:1}
+.w{cursor:pointer;border-radius:5px;padding:0 1px}
+.w:hover,.w.sel{background:var(--wash);outline:1px solid var(--gold)}
+.play{flex:none;border:1px solid var(--rule);background:var(--paper);color:var(--accent);border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:1rem}
+.nonik .heb{font-feature-settings:normal}
+.sheet{position:fixed;inset:auto 0 0 0;max-width:640px;margin:0 auto;background:var(--paper);border:1.5px solid var(--gold);border-bottom:0;border-radius:18px 18px 0 0;padding:16px 18px 24px;box-shadow:0 -8px 30px rgba(0,0,0,.25);z-index:9;max-height:70vh;overflow:auto}
+.sheet[hidden]{display:none}
+.sheet .big{font-family:var(--f-display);font-size:2.2rem;line-height:1.3;font-weight:700}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.92rem;margin-top:8px}
+.kv dt{color:var(--muted)}.kv dd{margin:0}
+.muted{color:var(--muted);font-size:.85rem}
+.bar{height:8px;background:var(--wash);border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:12px}
+.stats b{display:block;font-family:var(--f-display);font-size:1.6rem}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opts button{font:inherit;text-align:center;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px;min-height:48px;cursor:pointer}
+.opts button.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.opts button.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.q{text-align:center;padding:10px 0}
+.q .heb{font-size:2.6rem}
+.vl{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--rule);cursor:pointer}
+.vl b{font-family:var(--f-display);font-size:1.4rem;font-weight:500}
+.vl span{font-size:.9rem;color:var(--muted);text-align:start;flex:1;padding-inline:10px}
+.vl i{font-style:normal;font-size:.75rem;color:var(--gold)}
+.credit{font-size:.75rem;color:var(--muted);margin-top:18px;line-height:1.5}
+.note{background:var(--wash);border-radius:8px;padding:8px 12px;font-size:.85rem;margin-bottom:12px}
+</style></head><body><div class="app" id="app"></div><div class="sheet" id="sheet" hidden></div>
+<script>
+(function(){
+var LANG='he';try{LANG=localStorage.getItem('lang')||'he'}catch(e){}
+var ESL=LANG==='es',EN=LANG==='en'||ESL;if(EN){document.documentElement.lang=LANG;document.documentElement.dir='ltr'}
+var T={he:{crumb:'לימוד עברית',title:'עברית של התורה והתפילה',lead:'לחצו על מילה לפירוש ושורש, למדו אוצר מילים, ותרגלו כל יום.',read:'קריאה',vocab:'אוצר מילים',daily:'תרגול יומי',book:'ספר',chap:'פרק',nik:'ניקוד',listen:'הקראה',all:'הקראת הפרק',loading:'טוען…',tap:'לחצו על כל מילה לפירוש.',root:'שורש',lemma:'צורת מילון',mean:'משמעות',form:'צורה דקדוקית',pre:'תחילית',quick:'קטעים נבחרים',tef:'תפילה',tor:'תורה',known:'נלמדו',streak:'ימי רצף',today:'היום',start:'התחל תרגול',nonew:'אין מילים לתרגול כרגע. חזרו מחר!',done:'סיימתם את תרגול היום!',next:'הבא',correct:'נכון!',wrong:'לא מדויק. התשובה:',trk:'מסלול',lessonw:'מילים בשיעור',credit:'מקור הניתוח הדקדוקי: Open Scriptures Hebrew Bible (CC BY 4.0, מבוסס על כתב היד לנינגרד). הגדרות: Strong\'s Hebrew Dictionary (נחלת הכלל), ותיקונים וניסוחים של קודשא. ההקראה משתמשת בקול של המכשיר (הגייה ישראלית מודרנית); הגיית עדות המזרח תתווסף בהקלטות.',what:'מה פירוש המילה?',how:'איך אומרים?',due:'לחזרה',newl:'חדשות',reset:'אפס התקדמות',w:'מילים',rootnone:'אין שורש (מילת יחס/כינוי/מספר)',from:'מקור'},
+en:{crumb:'LEARN HEBREW',title:'The Hebrew of Torah and Prayer',lead:'Tap any word for its meaning and root, learn core vocabulary, and practice daily.',read:'Read',vocab:'Vocabulary',daily:'Daily practice',book:'Book',chap:'Chapter',nik:'Nikud',listen:'Listen',all:'Read chapter aloud',loading:'Loading…',tap:'Tap any word for its meaning.',root:'Root',lemma:'Dictionary form',mean:'Meaning',form:'Grammar',pre:'Prefix',quick:'Selected passages',tef:'Prayer',tor:'Torah',known:'Learned',streak:'Day streak',today:'Today',start:'Start practice',nonew:'Nothing to practice right now. Come back tomorrow!',done:'Today\'s practice is complete!',next:'Next',correct:'Correct!',wrong:'Not quite. Answer:',trk:'Track',lessonw:'Words in lesson',credit:'Grammatical analysis: Open Scriptures Hebrew Bible (CC BY 4.0, based on the Leningrad Codex). Definitions: Strong\'s Hebrew Dictionary (public domain), with Kudsha edits. Audio uses your device voice (modern Israeli pronunciation); Edot HaMizrach recordings to follow.',what:'What does this word mean?',how:'How do you say…?',due:'Review',newl:'New',reset:'Reset progress',w:'words',rootnone:'No root (preposition/pronoun/number)',from:'From'}};
+T.es={crumb:'APRENDER HEBREO',title:'El hebreo de la Torá y la oración',lead:'Toca cualquier palabra para ver su significado y su raíz, aprende vocabulario básico y practica cada día.',read:'Lectura',vocab:'Vocabulario',daily:'Práctica diaria',book:'Libro',chap:'Capítulo',nik:'Nikud',listen:'Escuchar',all:'Leer el capítulo en voz alta',loading:'Cargando…',tap:'Toca cualquier palabra para ver su significado.',root:'Raíz',lemma:'Forma de diccionario',mean:'Significado',form:'Gramática',pre:'Prefijo',quick:'Pasajes seleccionados',tef:'Oración',tor:'Torá',known:'Aprendidas',streak:'Días seguidos',today:'Hoy',start:'Comenzar práctica',nonew:'No hay nada para practicar por ahora. ¡Vuelve mañana!',done:'¡Terminaste la práctica de hoy!',next:'Siguiente',correct:'¡Correcto!',wrong:'No exactamente. Respuesta:',trk:'Ruta',lessonw:'Palabras de la lección',credit:'Análisis gramatical: Open Scriptures Hebrew Bible (CC BY 4.0, basado en el Códice de Leningrado). Definiciones: Strong\'s Hebrew Dictionary (dominio público), con ediciones de Kudsha. El audio usa la voz de tu dispositivo (pronunciación israelí moderna); las grabaciones de las comunidades orientales se añadirán más adelante.',what:'¿Qué significa esta palabra?',how:'¿Cómo se dice…?',due:'Repaso',newl:'Nuevas',reset:'Reiniciar progreso',w:'palabras',rootnone:'Sin raíz (preposición/pronombre/número)',from:'Origen'};
+var BKES={Gen:'Génesis',Exod:'Éxodo',Lev:'Levítico',Num:'Números',Deut:'Deuteronomio',Ps:'Salmos',Prov:'Proverbios',Josh:'Josué',Judg:'Jueces','1Sam':'1 Samuel','2Sam':'2 Samuel','1Kgs':'1 Reyes','2Kgs':'2 Reyes',Isa:'Isaías',Jer:'Jeremías',Ezek:'Ezequiel',Hos:'Oseas',Joel:'Joel',Amos:'Amós',Obad:'Abdías',Jonah:'Jonás',Mic:'Miqueas',Nah:'Nahúm',Hab:'Habacuc',Zeph:'Sofonías',Hag:'Hageo',Zech:'Zacarías',Mal:'Malaquías',Job:'Job',Song:'Cantar de los Cantares',Ruth:'Rut',Lam:'Lamentaciones',Eccl:'Eclesiastés',Esth:'Ester',Dan:'Daniel',Ezra:'Esdras',Neh:'Nehemías','1Chr':'1 Crónicas','2Chr':'2 Crónicas'};
+var QES=['Shemá (1)','Shemá (2)','Tzitzit','Bendición sacerdotal','Ashrei','Salmo 23','Salmo 121','Génesis 1'];
+var PES={'in, with':'en, con','and':'y','the':'el, la','like, as':'como','to, for':'a, para','from':'de, desde','that, which':'que'};
+var ESM=[[/masc\.\/fem\./g,'masc./fem.'],[/masc\./g,'masc.'],[/fem\./g,'fem.'],[/common/g,'común'],[/sing\./g,'sing.'],[/plural/g,'plural'],[/dual/g,'dual'],[/perfect \(past\)/g,'perfecto (pasado)'],[/consecutive perfect/g,'perfecto consecutivo'],[/imperfect \(future\)/g,'imperfecto (futuro)'],[/consecutive imperfect/g,'imperfecto consecutivo'],[/cohortative/g,'cohortativo'],[/jussive/g,'yusivo'],[/imperative/g,'imperativo'],[/active participle/g,'participio activo'],[/passive participle/g,'participio pasivo'],[/infinitive absolute/g,'infinitivo absoluto'],[/infinitive construct/g,'infinitivo constructo'],[/([123])rd person/g,'$1.ª persona'],[/Verb: /g,'Verbo: '],[/Noun: /g,'Sustantivo: '],[/absolute/g,'absoluto'],[/construct/g,'constructo'],[/definite/g,'determinado'],[/Adjective/g,'Adjetivo'],[/Preposition/g,'Preposición'],[/Conjunction/g,'Conjunción'],[/Pronoun/g,'Pronombre'],[/Object marker/g,'Marca de objeto'],[/Relative particle/g,'Partícula relativa'],[/Negation/g,'Negación'],[/Interrogative/g,'Interrogativo'],[/Definite article/g,'Artículo determinado'],[/Demonstrative/g,'Demostrativo'],[/Affirmation/g,'Afirmación'],[/Exhortation/g,'Exhortación'],[/Interjection/g,'Interjección'],[/Particle/g,'Partícula'],[/ \+ pronominal suffix/g,' + sufijo pronominal']];
+function esm(s){if(!ESL)return s;ESM.forEach(function(r){s=s.replace(r[0],r[1])});return s}
+function bn(b){return ESL?(BKES[b[0]]||b[2]):EN?b[2]:b[1]}
+function qn(q,i){return ESL?QES[i]:EN?q[5]:q[4]}
+function pe(x){return ESL?(PES[x]||x):x}
+var t=function(k){return T[ESL?'es':EN?'en':'he'][k]||T.en[k]};
+var BK=[['Gen','בראשית','Genesis'],['Exod','שמות','Exodus'],['Lev','ויקרא','Leviticus'],['Num','במדבר','Numbers'],['Deut','דברים','Deuteronomy'],['Ps','תהלים','Psalms'],['Prov','משלי','Proverbs'],['Josh','יהושע','Joshua'],['Judg','שופטים','Judges'],['1Sam','שמואל א','1 Samuel'],['2Sam','שמואל ב','2 Samuel'],['1Kgs','מלכים א','1 Kings'],['2Kgs','מלכים ב','2 Kings'],['Isa','ישעיהו','Isaiah'],['Jer','ירמיהו','Jeremiah'],['Ezek','יחזקאל','Ezekiel'],['Hos','הושע','Hosea'],['Joel','יואל','Joel'],['Amos','עמוס','Amos'],['Obad','עובדיה','Obadiah'],['Jonah','יונה','Jonah'],['Mic','מיכה','Micah'],['Nah','נחום','Nahum'],['Hab','חבקוק','Habakkuk'],['Zeph','צפניה','Zephaniah'],['Hag','חגי','Haggai'],['Zech','זכריה','Zechariah'],['Mal','מלאכי','Malachi'],['Job','איוב','Job'],['Song','שיר השירים','Song of Songs'],['Ruth','רות','Ruth'],['Lam','איכה','Lamentations'],['Eccl','קהלת','Ecclesiastes'],['Esth','אסתר','Esther'],['Dan','דניאל','Daniel'],['Ezra','עזרא','Ezra'],['Neh','נחמיה','Nehemiah'],['1Chr','דברי הימים א','1 Chronicles'],['2Chr','דברי הימים ב','2 Chronicles']];
+var QUICK=[['Deut',6,4,9,'שמע ישראל','Shema (1)'],['Deut',11,13,21,'והיה אם שמע','Shema (2)'],['Num',15,37,41,'פרשת ציצית','Tzitzit'],['Num',6,22,27,'ברכת כהנים','Priestly Blessing'],['Ps',145,1,21,'אשרי','Ashrei'],['Ps',23,1,6,'מזמור כ״ג','Psalm 23'],['Ps',121,1,8,'שיר למעלות','Psalm 121'],['Gen',1,1,13,'בראשית א','Genesis 1']];
+var PRE={b:['בְּ','in, with'],c:['וְ','and'],d:['הַ','the'],k:['כְּ','like, as'],l:['לְ','to, for'],m:['מִ','from'],s:['שֶׁ','that, which']};
+var cache={},LEM=null,VOC=null;
+function get(u){return cache[u]||(cache[u]=fetch(u).then(function(r){return r.json()}))}
+function $(s,r){return (r||document).querySelector(s)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function noNik(s){return s.replace(/[֑-ׇ]/g,'')}
+function gl(i){var e=LEM[i];return e[5]==='c'?e[1]:(e[5]||e[1])}
+function bkName(b){for(var i=0;i<BK.length;i++)if(BK[i][0]===b)return bn(BK[i]);return b}
+/* audio */
+function speak(txt){try{var s=window.speechSynthesis;if(!s)return;s.cancel();var u=new SpeechSynthesisUtterance(txt);u.lang='he-IL';u.rate=.8;var vs=s.getVoices().filter(function(v){return /^he/i.test(v.lang)});if(vs[0])u.voice=vs[0];s.speak(u)}catch(e){}}
+/* grammar decoding */
+function morph(m){
+  if(!m)return'';var suf='';var p=m.split('/');m=p[0];if(p[1])suf=EN?' + pronominal suffix':' + כינוי חבור';
+  var c=m[0],o='';
+  var G={m:EN?'masc.':'זכר',f:EN?'fem.':'נקבה',b:EN?'masc./fem.':'זכר/נקבה',c:EN?'common':'משותף'},N={s:EN?'sing.':'יחיד',p:EN?'plural':'רבים',d:EN?'dual':'זוגי'};
+  if(c==='V'){
+    var st={q:'Qal',N:'Niphal',p:'Piel',P:'Pual',h:'Hiphil',H:'Hophal',t:'Hithpael'}[m[1]]||'';
+    var ty={p:EN?'perfect (past)':'עבר',q:EN?'consecutive perfect':'עבר (ו׳ החיבור)',i:EN?'imperfect (future)':'עתיד',w:EN?'consecutive imperfect':'עתיד (ו׳ ההפוכה)',h:EN?'cohortative':'עתיד מוארך',j:EN?'jussive':'ציווי עקיף',v:EN?'imperative':'ציווי',r:EN?'active participle':'בינוני פעול',s:EN?'passive participle':'בינוני סביל',a:EN?'infinitive absolute':'מקור מוחלט',c:EN?'infinitive construct':'מקור נטוי'}[m[2]]||'';
+    var r=m.slice(3);var pr=r.length===3?r[0]:'';var g=r.length===3?r[1]:r[0],n=r.length===3?r[2]:r[1];
+    o=[st,ty,pr?(EN?pr+'rd person':{1:'גוף ראשון',2:'גוף שני',3:'גוף שלישי'}[pr]):'',G[g]||'',N[n]||''].filter(Boolean).join(' · ');
+    return (EN?'Verb: ':'פועל: ')+o+suf}
+  if(c==='N'){var g2=m[2],n2=m[3],s2=m[4];o=[G[g2]||'',N[n2]||'',{a:EN?'absolute':'סמיכות לא',c:EN?'construct':'נסמך',d:EN?'definite':'ידוע'}[s2]||''].filter(Boolean).join(' · ');return (EN?'Noun: ':'שם עצם: ')+o+suf}
+  if(c==='A')return (EN?'Adjective':'שם תואר')+suf;
+  if(c==='R')return (EN?'Preposition':'מילת יחס')+suf;
+  if(c==='C')return EN?'Conjunction':'מילת חיבור';
+  if(c==='P')return (EN?'Pronoun':'כינוי')+suf;
+  if(c==='T')return {o:EN?'Object marker':'סימן מושא',r:EN?'Relative particle':'מילת זיקה',n:EN?'Negation':'שלילה',i:EN?'Interrogative':'שאלה',d:EN?'Definite article':'ה״א הידיעה',m:EN?'Demonstrative':'הצבעה',a:EN?'Affirmation':'חיזוק',e:EN?'Exhortation':'עידוד',j:EN?'Interjection':'קריאה'}[m[1]]||(EN?'Particle':'מילית');
+  return''}
+var app=$('#app'),sheet=$('#sheet');
+var S={tab:'read',book:'Gen',ch:1,r1:null,r2:null,nik:true,track:'tef'};
+/* progress */
+var PK='ivrit.v1';
+function load(){try{return JSON.parse(localStorage.getItem(PK))||{}}catch(e){return{}}}
+function save(p){try{localStorage.setItem(PK,JSON.stringify(p))}catch(e){}}
+function dayN(){return Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5)}
+var P=load();P.box=P.box||{};P.due=P.due||{};P.days=P.days||{};
+function streak(){var d=dayN(),n=0;if(!P.days[d])d--;while(P.days[d]){n++;d--}return n}
+/* shell */
+function shell(){return '<div class="ark"><div class="crumbs">'+t('crumb')+'</div><h1>'+t('title')+'</h1><p class="lead">'+t('lead')+'</p></div><div class="sill"></div>'+
+ '<div class="tabs" role="tablist">'+[['read','read'],['vocab','vocab'],['daily','daily']].map(function(x){return '<button role="tab" data-t="'+x[0]+'" aria-selected="'+(S.tab===x[0])+'">'+t(x[1])+'</button>'}).join('')+'</div><div id="main"></div><p class="credit">'+t('credit')+'</p>'}
+function render(){sheet.hidden=true;app.innerHTML=shell();app.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){S.tab=b.dataset.t;render()}});
+ if(S.tab==='read')readView();else if(S.tab==='vocab')vocabView();else dailyView()}
+/* READ */
+function readView(){
+  var m=$('#main');
+  m.innerHTML='<div class="card"><div class="row"><label>'+t('book')+' <select id="bk">'+BK.map(function(b){return '<option value="'+b[0]+'"'+(b[0]===S.book?' selected':'')+'>'+bn(b)+'</option>'}).join('')+'</select></label><label>'+t('chap')+' <select id="chs"></select></label><button class="btn'+(S.nik?' on':'')+'" id="nk">'+t('nik')+'</button><button class="btn" id="all">🔊 '+t('all')+'</button></div><div class="chips">'+QUICK.map(function(q,i){return '<button class="btn" data-q="'+i+'">'+qn(q,i)+'</button>'}).join('')+'</div><div class="muted">'+t('tap')+'</div></div><div id="txt" class="card '+(S.nik?'':'nonik')+'">'+t('loading')+'</div>';
+  var n=BK.filter(function(b){return b[0]===S.book})[0];
+  get('d/lemmas.json').then(function(l){LEM=l;return get('d/'+S.book+'.json')}).then(function(bk){
+    var cs=$('#chs');cs.innerHTML=bk.map(function(_,i){return '<option value="'+(i+1)+'"'+(i+1===S.ch?' selected':'')+'>'+(i+1)+'</option>'}).join('');
+    cs.onchange=function(){S.ch=+cs.value;S.r1=S.r2=null;readView()};
+    var ch=bk[S.ch-1]||bk[0],h='';
+    ch.forEach(function(v,i){var vn=i+1;if(S.r1&&(vn<S.r1||vn>S.r2))return;
+      h+='<div class="v"><div class="vn">'+vn+'</div><div class="vt heb" data-v="'+vn+'">'+v.map(function(w,j){var tx=S.nik?w[0]:noNik(w[0]);return '<span class="w" data-v="'+vn+'" data-i="'+j+'">'+esc(tx)+'</span>'}).join(' ')+'</div><button class="play" data-v="'+vn+'" aria-label="'+t('listen')+'">🔊</button></div>'});
+    var tx=$('#txt');tx.innerHTML=h;
+    tx.onclick=function(e){var w=e.target.closest('.w'),p=e.target.closest('.play');
+      if(p){speak(ch[p.dataset.v-1].map(function(x){return x[0]}).join(' '));return}
+      if(w){tx.querySelectorAll('.sel').forEach(function(x){x.classList.remove('sel')});w.classList.add('sel');showWord(ch[w.dataset.v-1][w.dataset.i])}};
+    $('#all').onclick=function(){speak(ch.filter(function(_,i){return !S.r1||(i+1>=S.r1&&i+1<=S.r2)}).map(function(v){return v.map(function(x){return x[0]}).join(' ')}).join(' '))};
+  });
+  $('#bk').onchange=function(){S.book=this.value;S.ch=1;S.r1=S.r2=null;readView()};
+  $('#nk').onclick=function(){S.nik=!S.nik;readView()};
+  m.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){var q=QUICK[b.dataset.q];S.book=q[0];S.ch=q[1];S.r1=q[2];S.r2=q[3];readView()}});
+}
+function showWord(w){
+  var tx=w[0],id=w[1],pre=w[2]||'',mo=w[3];var e=LEM[id];
+  var h='<div class="row" style="justify-content:space-between"><div class="big heb" style="line-height:1.3">'+esc(tx)+'</div><button class="play" id="pw" aria-label="'+t('listen')+'">🔊</button></div><dl class="kv">';
+  if(pre)h+='<dt>'+t('pre')+'</dt><dd>'+pre.split('').map(function(c){return PRE[c]?'<b class="heb" style="font-size:1.2rem">'+PRE[c][0]+'</b> = '+pe(PRE[c][1]):''}).join(' · ')+'</dd>';
+  h+='<dt>'+t('mean')+'</dt><dd><b>'+esc(gl(id))+'</b></dd><dt>'+t('lemma')+'</dt><dd class="heb" style="font-size:1.3rem;line-height:1.4">'+esc(e[0])+'</dd>';
+  h+='<dt>'+t('root')+'</dt><dd>'+(e[3]?'<span class="heb" style="font-size:1.3rem;line-height:1.4">'+esc(e[3].split('').join(' - '))+'</span>':'<span class="muted">'+t('rootnone')+'</span>')+'</dd>';
+  var g=esm(morph(mo));if(g)h+='<dt>'+t('form')+'</dt><dd>'+esc(g)+'</dd>';
+  h+='</dl><div class="row" style="margin-top:12px"><button class="btn" id="cl">✕</button></div>';
+  sheet.innerHTML=h;sheet.hidden=false;$('#cl').onclick=function(){sheet.hidden=true};$('#pw').onclick=function(){speak(tx)}}
+/* VOCAB */
+function vocabLoad(){return Promise.all([get('d/lemmas.json'),get('d/vocab.json')]).then(function(a){LEM=a[0];VOC=a[1]})}
+function vocabView(){
+  var m=$('#main');m.innerHTML='<div class="card">'+t('loading')+'</div>';
+  vocabLoad().then(function(){
+    var lst=VOC[S.track],known=lst.filter(function(x){return (P.box[x[0]]||0)>=3}).length,seen=lst.filter(function(x){return P.box[x[0]]!==undefined}).length;
+    var h='<div class="card"><div class="row"><button class="btn'+(S.track==='tef'?' on':'')+'" data-k="tef">'+t('tef')+'</button><button class="btn'+(S.track==='tor'?' on':'')+'" data-k="tor">'+t('tor')+'</button></div><div class="bar"><i style="width:'+Math.round(seen/lst.length*100)+'%"></i></div><div class="muted">'+t('known')+': '+known+' · '+seen+' / '+lst.length+' '+t('w')+'</div></div><div class="card">';
+    lst.forEach(function(x,i){var e=LEM[x[0]];h+='<div class="vl" data-i="'+i+'"><b>'+esc(e[0])+'</b><span>'+esc(e[1])+(e[3]?' <i>('+esc(e[3])+')</i>':'')+'</span><i>'+x[1]+'×</i></div>'});
+    m.innerHTML=h+'</div>';
+    m.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){S.track=b.dataset.k;vocabView()}});
+    m.querySelectorAll('.vl').forEach(function(r){r.onclick=function(){var e=LEM[lst[r.dataset.i][0]];speak(e[0]);sheet.innerHTML='<div class="big heb">'+esc(e[0])+'</div><dl class="kv"><dt>'+t('mean')+'</dt><dd><b>'+esc(e[1])+'</b></dd><dt>'+t('root')+'</dt><dd class="heb" style="font-size:1.3rem;line-height:1.4">'+(e[3]?esc(e[3].split('').join(' - ')):'—')+'</dd></dl><div class="row" style="margin-top:12px"><button class="btn" id="cl">✕</button><button class="btn" id="pw">🔊</button></div>';sheet.hidden=false;$('#cl').onclick=function(){sheet.hidden=true};$('#pw').onclick=function(){speak(e[0])}}});
+  })}
+/* DAILY */
+var INT=[1,2,4,8,16,32];
+function dailyView(){
+  var m=$('#main');m.innerHTML='<div class="card">'+t('loading')+'</div>';
+  vocabLoad().then(function(){
+    var d=dayN(),all=VOC.tef.concat(VOC.tor),due=all.filter(function(x){return P.box[x[0]]!==undefined&&(P.due[x[0]]||0)<=d}).slice(0,15);
+    var fresh=VOC[S.track].filter(function(x){return P.box[x[0]]===undefined}).slice(0,5);
+    var known=all.filter(function(x){return (P.box[x[0]]||0)>=3}).length;
+    m.innerHTML='<div class="stats card"><div><b>'+streak()+'</b>'+t('streak')+'</div><div><b>'+(P.days[d]||0)+'</b>'+t('today')+'</div><div><b>'+known+'</b>'+t('known')+'</div></div><div class="card"><div class="row"><span>'+t('trk')+':</span><button class="btn'+(S.track==='tef'?' on':'')+'" data-k="tef">'+t('tef')+'</button><button class="btn'+(S.track==='tor'?' on':'')+'" data-k="tor">'+t('tor')+'</button></div><p>'+t('newl')+': <b>'+fresh.length+'</b> · '+t('due')+': <b>'+due.length+'</b></p>'+((fresh.length+due.length)?'<button class="btn pri" id="go">'+t('start')+'</button>':'<p class="muted">'+t('nonew')+'</p>')+'</div><div class="row"><button class="btn" id="rs">'+t('reset')+'</button></div>';
+    m.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){S.track=b.dataset.k;dailyView()}});
+    $('#rs').onclick=function(){if(confirm(t('reset')+'?')){P={box:{},due:{},days:{}};save(P);dailyView()}};
+    var g=$('#go');if(g)g.onclick=function(){session(due.concat(fresh))};
+  })}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function session(items){
+  var q=shuffle(items.map(function(x){return x[0]})),pool=VOC.tef.concat(VOC.tor).map(function(x){return x[0]}),i=0,m=$('#main'),first={};
+  function ask(){
+    if(i>=q.length){m.innerHTML='<div class="card q"><h2>'+t('done')+'</h2><button class="btn pri" id="bk2">OK</button></div>';$('#bk2').onclick=dailyView;return}
+    var id=q[i],e=LEM[id],mode=(i%2===0)?'he':'en';
+    var dis=shuffle(pool.filter(function(x){return x!==id&&LEM[x][1]!==e[1]})).slice(0,3),opts=shuffle([id].concat(dis));
+    if(mode==='en')speak(e[0]);
+    m.innerHTML='<div class="card"><div class="muted">'+(i+1)+' / '+q.length+'</div><div class="q">'+(mode==='he'?'<div class="heb">'+esc(e[0])+'</div><button class="play" id="sp">🔊</button><p class="muted">'+t('what')+'</p>':'<div style="font-size:1.4rem;font-weight:700">'+esc(e[1])+'</div><p class="muted">'+t('how')+'</p>')+'</div><div class="opts">'+opts.map(function(o){return '<button data-o="'+o+'">'+(mode==='he'?esc(LEM[o][1]):'<span class="heb" style="font-size:1.7rem;line-height:1.5">'+esc(LEM[o][0])+'</span>')+'</button>'}).join('')+'</div><div id="fb"></div></div>';
+    var sp=$('#sp');if(sp)sp.onclick=function(){speak(e[0])};
+    m.querySelectorAll('[data-o]').forEach(function(b){b.onclick=function(){
+      var ok=+b.dataset.o===id;m.querySelectorAll('[data-o]').forEach(function(x){x.disabled=true;if(+x.dataset.o===id)x.classList.add('ok')});
+      if(!ok)b.classList.add('bad');
+      var bx=P.box[id]||0;
+      if(ok&&!first[id]){P.box[id]=Math.min(5,bx+1);P.due[id]=dayN()+INT[Math.min(5,bx)]}
+      if(!ok){first[id]=1;P.box[id]=0;P.due[id]=dayN();q.push(id)}
+      if(P.box[id]===undefined)P.box[id]=0;
+      P.days[dayN()]=(P.days[dayN()]||0)+1;save(P);
+      $('#fb').innerHTML='<p>'+(ok?'✓ '+t('correct'):t('wrong')+' '+esc(e[0])+' — '+esc(e[1]))+(e[3]?'<br><span class="muted">'+t('root')+': '+esc(e[3])+'</span>':'')+'</p><button class="btn pri" id="nx">'+t('next')+'</button>';
+      $('#nx').onclick=function(){i++;ask()}}});
+  }
+  ask()}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')sheet.hidden=true});
+if(window.speechSynthesis)speechSynthesis.getVoices();
+render();
+})();
+</script></body></html>
