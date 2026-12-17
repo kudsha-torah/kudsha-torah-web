@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בנה שיעור וקונטרס</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --f-d:"Frank Ruhl Libre","David Libre","David","Times New Roman","Noto Serif Hebrew",serif;
+  --f-u:"Heebo","Segoe UI","Noto Sans Hebrew",Arial,sans-serif;
+  --gold:#E3BC6A;--gold-d:#8A6414;--tek:#1B4A7A;--wine:#8E3140;
+  --bg:#FBF7EC;--ink:#1F1B16;--mut:#5A4E3A;--line:#C9B27A;--card:#FFFDF8;--soft:#E9E0CB;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-u);font-size:17px;line-height:1.55;min-height:100vh;
+  background-image:radial-gradient(circle at 50% -10%,#fff8e2 0,transparent 55%)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--tek)}
+:focus-visible{outline:3px solid var(--tek);outline-offset:2px;border-radius:6px}
+.ui{max-width:760px;margin:0 auto;padding:12px 14px 120px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px}
+.home{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink);font-weight:700;font-size:.95rem}
+.restart{min-height:44px;padding:0 12px;background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font-size:.9rem}
+.hero{margin:6px 0 10px;border:2px solid var(--gold-d);border-radius:16px;padding:3px;background:linear-gradient(135deg,#1B3558,#0C1626)}
+.hero>div{border:1px solid var(--gold);border-radius:12px;padding:16px 12px;text-align:center;color:#FFF8E7}
+.hero h1{margin:0;font:900 1.9rem/1.1 var(--f-d);text-shadow:0 2px 3px rgba(0,0,0,.5)}
+.hero p{margin:4px 0 0;color:#F6EBCF;font-size:.95rem}
+.steps{display:flex;gap:6px;justify-content:center;margin:10px 0 14px;padding:0;list-style:none}
+.steps li{flex:1;max-width:90px;text-align:center;font-size:.72rem;color:var(--mut)}
+.steps li i{display:block;height:6px;border-radius:3px;background:var(--soft);margin-bottom:3px}
+.steps li.done i{background:var(--gold)}
+.steps li.cur i{background:var(--tek)}
+.steps li.cur{color:var(--ink);font-weight:700}
+h2.q{font:900 1.5rem/1.2 var(--f-d);margin:8px 0 6px}
+.lead{color:var(--mut);margin:0 0 14px}
+.big{display:flex;align-items:center;gap:14px;width:100%;min-height:96px;margin:0 0 14px;padding:16px;text-align:right;cursor:pointer;
+  border-radius:20px;border:1.5px solid #FBEBC0;color:#FFF8E7;background:linear-gradient(135deg,#8E3140,#4E1220);
+  box-shadow:inset 0 0 0 4px rgba(0,0,0,.2),inset 0 0 0 5px rgba(241,213,142,.55),0 5px 0 #7A5C18,0 12px 22px rgba(60,20,10,.28)}
+.big.b2{background:linear-gradient(135deg,#2A6AA8,#12365C)}
+.big svg{flex:none;width:56px;height:56px}
+.big b{display:block;font:900 1.35rem var(--f-d)}
+.big small{display:block;font-size:.9rem;color:#FBF1D8}
+.big:active{transform:translateY(3px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:16px;cursor:pointer;
+  background:linear-gradient(#F8E2A6,#D7AA4C);color:#1A1206;border:1.5px solid #FBEBC0;font-weight:700;font-size:1.05rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 4px 0 #7A5C18;text-decoration:none}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #7A5C18}
+.btn.sec{background:var(--card);border-color:var(--line);box-shadow:0 3px 0 var(--line)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.bar{position:fixed;inset:auto 0 0 0;z-index:5;background:rgba(251,247,236,.96);border-top:1px solid var(--line);padding:10px 14px;box-shadow:0 -6px 16px rgba(0,0,0,.08)}
+.bar>div{max-width:760px;margin:0 auto;display:flex;gap:10px;justify-content:space-between}
+.bar .btn{flex:1}
+.field{display:block;margin:0 0 14px}
+.field>span{display:block;font-weight:700;margin-bottom:4px}
+.field small{display:block;color:var(--mut);font-size:.82rem;margin-top:3px}
+input[type=text],input[type=time],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chip{min-height:44px;min-width:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.chip[aria-pressed=true]{background:var(--tek);color:#fff;border-color:var(--tek)}
+.tpls{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:620px){.tpls{grid-template-columns:repeat(3,1fr)}}
+.tp{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px 12px;border-radius:16px;border:2px solid var(--line);background:var(--card);cursor:pointer;text-align:center;min-height:44px}
+.tp[aria-pressed=true]{border-color:var(--tek);box-shadow:0 0 0 3px rgba(27,74,122,.25)}
+.tp b{font:900 1.1rem var(--f-d)}
+.tp small{font-size:.8rem;color:var(--mut);line-height:1.35}
+.tp .bd{font-size:.72rem;background:var(--gold);color:#3A2A08;border-radius:10px;padding:1px 8px;font-weight:700}
+.thumb{width:132px;height:186px;overflow:hidden;border:1px solid #bbb;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.2);pointer-events:none;position:relative}
+.thumb .sheet{zoom:.166;margin:0;box-shadow:none}
+.card{border:1.5px solid var(--line);background:var(--card);border-radius:16px;margin:0 0 12px;overflow:hidden}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:var(--soft)}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;flex:1;font-weight:700}
+.ck input{width:24px;height:24px;flex:none;accent-color:var(--tek)}
+.mv{display:flex;gap:6px}
+.mv button,.del{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:1rem}
+.mv button[disabled]{opacity:.35}
+.cb{padding:12px}
+.cb[hidden]{display:none}
+.vrow{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 4px;border-bottom:1px dashed var(--line);cursor:pointer}
+.vrow input{width:24px;height:24px;flex:none;margin-top:4px;accent-color:var(--tek)}
+.vrow b{font-size:.85rem;color:var(--gold-d)}
+.vrow span.vtx{display:block;font:1.05rem/1.7 var(--f-d)}
+.hint{font-size:.85rem;color:var(--mut);margin:6px 0}
+.cnt{font-weight:700;color:var(--tek)}
+.note{background:#FFF6DC;border:1px solid var(--gold);border-radius:12px;padding:10px 12px;font-size:.9rem;margin:10px 0}
+.err{background:#fde8e8;border:1px solid #c33;border-radius:12px;padding:10px 12px;margin:10px 0}
+.pv{margin:10px 0 0;overflow:hidden}
+.pvbox{display:block;margin:0 auto}
+.pvtools{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pgs{font-size:.85rem;color:var(--mut);text-align:center;margin:6px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.big:active,.btn:active{transform:none}}
+
+
+/* ===== KUDSHA REGAL UI (navy, gold, cream) ===== */
+:root{--f-d:"Frank Ruhl Libre","David Libre","Noto Serif Hebrew","David","Times New Roman",serif;--f-u:"Assistant","Heebo","Segoe UI","Noto Sans Hebrew",Arial,sans-serif;
+ --navy:#13294B;--navy-d:#0B1830;--gold:#D4AE5A;--gold-d:#8A6414;--gold-l:#F3DDA0;--cream:#FBF4E1;--cream-d:#EFE3C2;--tek:#1B3A6B;--line:#C9A95E;--soft:#EADDB9;--card:#FFFBF0;--ink:#1B1710;--mut:#5C4C2E;--bg:#0B1830}
+body{background:var(--navy-d) url(ui/leather.jpg) center/480px 360px;color:var(--ink);font-family:var(--f-u)}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 0,rgba(212,174,90,.14),transparent 60%),linear-gradient(rgba(5,12,28,.35),rgba(5,12,28,.6));pointer-events:none;z-index:0}
+.ui{position:relative;z-index:1;max-width:780px;margin:18px auto 130px;padding:34px 22px 30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .2  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"),linear-gradient(180deg,#FFF9E8,#F6EACB);
+ border:1px solid #E8D39A;border-radius:6px;box-shadow:0 0 0 5px var(--navy-d),0 0 0 6px var(--gold),0 0 0 10px var(--navy-d),0 0 0 11px rgba(212,174,90,.6),0 24px 50px rgba(0,0,0,.55)}
+.ui::before,.ui::after{content:"";position:absolute;inset:6px;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23C9A24B' stroke-width='1.6' stroke-linecap='round'%3E%3Cg transform='translate%2864 0%29 scale%28-1 1%29'%3E%3Cpath d='M3 61V14C3 8 8 3 14 3H61'/%3E%3Cpath d='M9 61V20C9 14 14 9 20 9H61' opacity='.55'/%3E%3Cpath d='M15 15c11 0 19 6 19 14s-9 12-15 8-1-11 4-9'/%3E%3Cpath d='M34 6c7 4 7 11 0 13M6 34c4 7 11 7 13 0'/%3E%3Ccircle cx='15' cy='15' r='3' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='44' cy='6' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='6' cy='44' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3C/g%3E%3C/svg%3E") top right/58px 58px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23C9A24B' stroke-width='1.6' stroke-linecap='round'%3E%3Cg transform=''%3E%3Cpath d='M3 61V14C3 8 8 3 14 3H61'/%3E%3Cpath d='M9 61V20C9 14 14 9 20 9H61' opacity='.55'/%3E%3Cpath d='M15 15c11 0 19 6 19 14s-9 12-15 8-1-11 4-9'/%3E%3Cpath d='M34 6c7 4 7 11 0 13M6 34c4 7 11 7 13 0'/%3E%3Ccircle cx='15' cy='15' r='3' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='44' cy='6' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='6' cy='44' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3C/g%3E%3C/svg%3E") top left/58px 58px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23C9A24B' stroke-width='1.6' stroke-linecap='round'%3E%3Cg transform='translate%2864 64%29 scale%28-1 -1%29'%3E%3Cpath d='M3 61V14C3 8 8 3 14 3H61'/%3E%3Cpath d='M9 61V20C9 14 14 9 20 9H61' opacity='.55'/%3E%3Cpath d='M15 15c11 0 19 6 19 14s-9 12-15 8-1-11 4-9'/%3E%3Cpath d='M34 6c7 4 7 11 0 13M6 34c4 7 11 7 13 0'/%3E%3Ccircle cx='15' cy='15' r='3' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='44' cy='6' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='6' cy='44' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3C/g%3E%3C/svg%3E") bottom right/58px 58px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23C9A24B' stroke-width='1.6' stroke-linecap='round'%3E%3Cg transform='translate%280 64%29 scale%281 -1%29'%3E%3Cpath d='M3 61V14C3 8 8 3 14 3H61'/%3E%3Cpath d='M9 61V20C9 14 14 9 20 9H61' opacity='.55'/%3E%3Cpath d='M15 15c11 0 19 6 19 14s-9 12-15 8-1-11 4-9'/%3E%3Cpath d='M34 6c7 4 7 11 0 13M6 34c4 7 11 7 13 0'/%3E%3Ccircle cx='15' cy='15' r='3' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='44' cy='6' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='6' cy='44' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3C/g%3E%3C/svg%3E") bottom left/58px 58px no-repeat}
+.ui::after{inset:0;background:none;border:1px solid rgba(138,100,20,.35);border-radius:6px;inset:5px}
+@media(max-width:520px){.ui{margin:10px 10px 130px;padding:30px 14px 24px}.ui::before{background-size:40px 40px,40px 40px,40px 40px,40px 40px}}
+.top{position:relative;z-index:2}
+.home{background:linear-gradient(var(--navy),var(--navy-d));color:var(--gold-l);border:1px solid var(--gold);font-family:var(--f-d);font-weight:700;letter-spacing:.02em;box-shadow:inset 0 0 0 2px var(--navy-d),inset 0 0 0 3px rgba(212,174,90,.5)}
+.restart{color:var(--mut);font-family:var(--f-d)}
+.hero{container-type:inline-size;position:relative;margin:4px -4px 6px;padding:0;border:0;border-radius:0;background:url(ui/hero.jpg) center/100% 100% no-repeat;aspect-ratio:756/260;outline:1px solid #B8913A;outline-offset:-1px;filter:drop-shadow(0 6px 10px rgba(11,24,48,.35))}
+.hero>div{position:absolute;inset:33% 14% 26% 14%;border:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;overflow:hidden}
+.hero h1{font:900 clamp(18px,6.4cqw,44px)/1.05 var(--f-d);margin:0;color:transparent;background:linear-gradient(180deg,#FFF3C4,#E3BD6A 55%,#B88A2E);-webkit-background-clip:text;background-clip:text;text-shadow:none;filter:drop-shadow(0 2px 1px rgba(0,0,0,.5));white-space:nowrap}
+.hero p{margin:2px 0 0;font:700 clamp(10px,3.4cqw,20px)/1.2 var(--f-d);color:var(--gold-l);white-space:nowrap;opacity:.95}
+.steps{margin:6px 0 16px;gap:0;position:relative}
+.steps li{max-width:none;position:relative;font:700 .74rem var(--f-d);color:var(--mut)}
+.steps li::before{content:"";position:absolute;top:7px;right:50%;left:-50%;height:2px;background:linear-gradient(90deg,var(--line),var(--line))}
+.steps li:first-child::before{display:none}
+.steps li i{position:relative;z-index:1;width:15px;height:15px;border-radius:2px;transform:rotate(45deg);border:2px solid var(--gold-d);background:var(--cream);margin:0 auto 8px}
+.steps li.done i{background:var(--gold)}
+.steps li.cur i{background:var(--navy);border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,174,90,.4)}
+.steps li.cur{color:var(--navy);font-size:.82rem}
+h2.q{font:900 clamp(1.5rem,5.5vw,2rem)/1.15 var(--f-d);color:var(--navy);text-align:center;margin:10px 0 4px}
+h2.q::after{content:"";display:block;height:20px;margin:6px auto 2px;width:230px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 20' fill='none' stroke='%23B8913A' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M4 10H92M148 10H236' /%3E%3Cpath d='M104 10c6-8 12-8 16 0 4 8 10 8 16 0' /%3E%3Cpath d='M96 10l8-5 8 5-8 5z' fill='%23B8913A'/%3E%3Cpath d='M136 10l-8-5-8 5 8 5z' fill='%23B8913A'/%3E%3Ccircle cx='120' cy='10' r='2.4' fill='%23B8913A' stroke='none'/%3E%3C/svg%3E") center/contain no-repeat}
+.lead{font:500 1.06rem/1.6 var(--f-d);color:var(--mut);text-align:center;margin:0 auto 18px;max-width:34em}
+.big{position:relative;min-height:112px;padding:22px 26px;border:1px solid var(--gold);border-radius:4px;color:#FFF6DC;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23C9A24B' stroke-width='1.6' stroke-linecap='round'%3E%3Cg transform='translate%2864 0%29 scale%28-1 1%29'%3E%3Cpath d='M3 61V14C3 8 8 3 14 3H61'/%3E%3Cpath d='M9 61V20C9 14 14 9 20 9H61' opacity='.55'/%3E%3Cpath d='M15 15c11 0 19 6 19 14s-9 12-15 8-1-11 4-9'/%3E%3Cpath d='M34 6c7 4 7 11 0 13M6 34c4 7 11 7 13 0'/%3E%3Ccircle cx='15' cy='15' r='3' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='44' cy='6' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='6' cy='44' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3C/g%3E%3C/svg%3E") top 6px right 6px/34px 34px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23C9A24B' stroke-width='1.6' stroke-linecap='round'%3E%3Cg transform=''%3E%3Cpath d='M3 61V14C3 8 8 3 14 3H61'/%3E%3Cpath d='M9 61V20C9 14 14 9 20 9H61' opacity='.55'/%3E%3Cpath d='M15 15c11 0 19 6 19 14s-9 12-15 8-1-11 4-9'/%3E%3Cpath d='M34 6c7 4 7 11 0 13M6 34c4 7 11 7 13 0'/%3E%3Ccircle cx='15' cy='15' r='3' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='44' cy='6' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='6' cy='44' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3C/g%3E%3C/svg%3E") top 6px left 6px/34px 34px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23C9A24B' stroke-width='1.6' stroke-linecap='round'%3E%3Cg transform='translate%2864 64%29 scale%28-1 -1%29'%3E%3Cpath d='M3 61V14C3 8 8 3 14 3H61'/%3E%3Cpath d='M9 61V20C9 14 14 9 20 9H61' opacity='.55'/%3E%3Cpath d='M15 15c11 0 19 6 19 14s-9 12-15 8-1-11 4-9'/%3E%3Cpath d='M34 6c7 4 7 11 0 13M6 34c4 7 11 7 13 0'/%3E%3Ccircle cx='15' cy='15' r='3' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='44' cy='6' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='6' cy='44' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3C/g%3E%3C/svg%3E") bottom 6px right 6px/34px 34px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23C9A24B' stroke-width='1.6' stroke-linecap='round'%3E%3Cg transform='translate%280 64%29 scale%281 -1%29'%3E%3Cpath d='M3 61V14C3 8 8 3 14 3H61'/%3E%3Cpath d='M9 61V20C9 14 14 9 20 9H61' opacity='.55'/%3E%3Cpath d='M15 15c11 0 19 6 19 14s-9 12-15 8-1-11 4-9'/%3E%3Cpath d='M34 6c7 4 7 11 0 13M6 34c4 7 11 7 13 0'/%3E%3Ccircle cx='15' cy='15' r='3' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='44' cy='6' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='6' cy='44' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3C/g%3E%3C/svg%3E") bottom 6px left 6px/34px 34px no-repeat,linear-gradient(rgba(19,41,75,.82),rgba(8,17,38,.9)),url(ui/leather.jpg) center/cover;
+ box-shadow:inset 0 0 0 3px var(--navy-d),inset 0 0 0 4px rgba(212,174,90,.75),0 10px 22px rgba(11,24,48,.4);transition:transform .15s,box-shadow .15s}
+.big.b2{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23C9A24B' stroke-width='1.6' stroke-linecap='round'%3E%3Cg transform='translate%2864 0%29 scale%28-1 1%29'%3E%3Cpath d='M3 61V14C3 8 8 3 14 3H61'/%3E%3Cpath d='M9 61V20C9 14 14 9 20 9H61' opacity='.55'/%3E%3Cpath d='M15 15c11 0 19 6 19 14s-9 12-15 8-1-11 4-9'/%3E%3Cpath d='M34 6c7 4 7 11 0 13M6 34c4 7 11 7 13 0'/%3E%3Ccircle cx='15' cy='15' r='3' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='44' cy='6' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='6' cy='44' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3C/g%3E%3C/svg%3E") top 6px right 6px/34px 34px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23C9A24B' stroke-width='1.6' stroke-linecap='round'%3E%3Cg transform=''%3E%3Cpath d='M3 61V14C3 8 8 3 14 3H61'/%3E%3Cpath d='M9 61V20C9 14 14 9 20 9H61' opacity='.55'/%3E%3Cpath d='M15 15c11 0 19 6 19 14s-9 12-15 8-1-11 4-9'/%3E%3Cpath d='M34 6c7 4 7 11 0 13M6 34c4 7 11 7 13 0'/%3E%3Ccircle cx='15' cy='15' r='3' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='44' cy='6' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='6' cy='44' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3C/g%3E%3C/svg%3E") top 6px left 6px/34px 34px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23C9A24B' stroke-width='1.6' stroke-linecap='round'%3E%3Cg transform='translate%2864 64%29 scale%28-1 -1%29'%3E%3Cpath d='M3 61V14C3 8 8 3 14 3H61'/%3E%3Cpath d='M9 61V20C9 14 14 9 20 9H61' opacity='.55'/%3E%3Cpath d='M15 15c11 0 19 6 19 14s-9 12-15 8-1-11 4-9'/%3E%3Cpath d='M34 6c7 4 7 11 0 13M6 34c4 7 11 7 13 0'/%3E%3Ccircle cx='15' cy='15' r='3' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='44' cy='6' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='6' cy='44' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3C/g%3E%3C/svg%3E") bottom 6px right 6px/34px 34px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23C9A24B' stroke-width='1.6' stroke-linecap='round'%3E%3Cg transform='translate%280 64%29 scale%281 -1%29'%3E%3Cpath d='M3 61V14C3 8 8 3 14 3H61'/%3E%3Cpath d='M9 61V20C9 14 14 9 20 9H61' opacity='.55'/%3E%3Cpath d='M15 15c11 0 19 6 19 14s-9 12-15 8-1-11 4-9'/%3E%3Cpath d='M34 6c7 4 7 11 0 13M6 34c4 7 11 7 13 0'/%3E%3Ccircle cx='15' cy='15' r='3' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='44' cy='6' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3Ccircle cx='6' cy='44' r='1.6' fill='%23C9A24B' stroke='none'/%3E%3C/g%3E%3C/svg%3E") bottom 6px left 6px/34px 34px no-repeat,linear-gradient(rgba(60,16,28,.78),rgba(30,6,14,.9)),url(ui/leather.jpg) center/cover}
+.big:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 3px var(--navy-d),inset 0 0 0 4px var(--gold),0 14px 26px rgba(11,24,48,.5)}
+.big svg{width:54px;height:54px;padding:10px;border:1px solid var(--gold);border-radius:50%;background:rgba(212,174,90,.08)}
+.big b{font:900 1.5rem/1.15 var(--f-d);color:transparent;background:linear-gradient(180deg,#FFF3C4,#E3BD6A 60%,#C09432);-webkit-background-clip:text;background-clip:text;margin-bottom:4px}
+.big small{font:500 .98rem/1.5 var(--f-d);color:#F0E3C0}
+.btn{border-radius:3px;border:1px solid #8A6414;background:linear-gradient(180deg,#F6DE9C,#D8B05A 55%,#C09432);color:#1B1305;font:900 1.1rem var(--f-d);letter-spacing:.02em;
+ box-shadow:inset 0 0 0 2px rgba(255,247,215,.7),0 3px 0 #6C4E10,0 8px 14px rgba(0,0,0,.25)}
+.btn.sec{background:linear-gradient(180deg,#FFFDF4,#F0E5C6);color:var(--navy);border:1px solid var(--gold-d);box-shadow:inset 0 0 0 2px rgba(255,255,255,.8),0 3px 0 var(--line)}
+.bar{background:linear-gradient(180deg,var(--navy),var(--navy-d));border-top:2px solid var(--gold);box-shadow:0 -10px 24px rgba(0,0,0,.45)}
+.bar::before{content:"";position:absolute;inset:3px 0 auto;height:1px;background:rgba(212,174,90,.5)}
+.field>span{font:900 1.05rem var(--f-d);color:var(--navy)}
+.field small{font-family:var(--f-d)}
+input[type=text],input[type=time],select,textarea{border:1px solid var(--gold-d);border-radius:3px;background:#FFFEF8;box-shadow:inset 0 2px 5px rgba(120,90,30,.18),0 0 0 3px rgba(212,174,90,.18);font-family:var(--f-u)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:inset 0 2px 5px rgba(120,90,30,.18),0 0 0 3px rgba(19,41,75,.35)}
+.chip{border-radius:3px;border:1px solid var(--gold-d);background:linear-gradient(180deg,#FFFDF4,#F1E6C8);color:var(--navy);font:700 1rem var(--f-d);box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
+.chip[aria-pressed=true]{background:linear-gradient(180deg,var(--navy),var(--navy-d));color:var(--gold-l);border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--navy-d),inset 0 0 0 3px rgba(212,174,90,.65)}
+.tp{border:1px solid var(--gold-d);border-radius:3px;background:linear-gradient(180deg,#FFFDF6,#F3E8CB);box-shadow:inset 0 0 0 3px rgba(255,255,255,.7),inset 0 0 0 4px rgba(184,145,58,.45),0 5px 12px rgba(60,40,10,.2)}
+.tp[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px var(--gold),0 0 0 3px var(--navy),0 8px 16px rgba(11,24,48,.35)}
+.tp b{font:900 1.15rem var(--f-d);color:var(--navy)}.tp small{font-family:var(--f-d);font-size:.86rem}
+.tp .bd{background:linear-gradient(var(--navy),var(--navy-d));color:var(--gold-l);border:1px solid var(--gold);border-radius:2px;font-family:var(--f-d)}
+.tp .bd2{background:linear-gradient(#F6DE9C,#C9A04A);color:#2A1C05;border-radius:2px;font-family:var(--f-d)}
+.thumb{border:1px solid var(--gold-d);box-shadow:0 6px 12px rgba(0,0,0,.35)}
+.card{border:1px solid var(--gold-d);border-radius:3px;background:var(--card);box-shadow:inset 0 0 0 3px rgba(255,255,255,.7),inset 0 0 0 4px rgba(184,145,58,.4),0 6px 14px rgba(60,40,10,.15)}
+.ch{background:linear-gradient(180deg,var(--navy),var(--navy-d));color:var(--gold-l);border-bottom:2px solid var(--gold);font-family:var(--f-d);padding:9px 14px}
+.ch b{font:900 1.1rem var(--f-d);color:var(--gold-l)}
+.ch .ck{color:var(--gold-l);font-family:var(--f-d)}.ch .ck input{accent-color:var(--gold)}
+.mv button,.del{border-radius:3px;border:1px solid var(--gold);background:rgba(255,255,255,.08);color:var(--gold-l)}
+.vrow b{color:var(--gold-d);font-family:var(--f-d)}
+.hint{font-family:var(--f-d);font-size:.92rem}.cnt{color:var(--navy);font-family:var(--f-d)}
+.note{background:#FFF3D0;border:1px solid var(--gold-d);border-radius:3px;font-family:var(--f-d)}
+.kit{font-family:var(--f-d)}
+.pv{background:rgba(11,24,48,.06);padding:10px;border:1px solid var(--line);border-radius:3px}
+
+
+.pvov{position:fixed;inset:0;z-index:60;background:linear-gradient(rgba(8,16,34,.97),rgba(8,16,34,.97)),url(ui/leather.jpg) center/480px;overflow:auto;padding:12px 12px 30px}
+.pvh{display:flex;align-items:center;gap:12px;max-width:820px;margin:0 auto 8px;color:var(--gold-l)}
+.pvh b{font:900 1.3rem var(--f-d);flex:1}.pvh .pvc{font:600 .9rem var(--f-d);opacity:.85}
+.pvch{max-width:820px;margin:0 auto 10px}
+.pvm{max-width:820px;margin:0 auto;padding:6px;background:rgba(255,255,255,.06);border:1px solid rgba(212,174,90,.5);border-radius:3px}
+.pvm .sheet{margin:0 auto}
+
+
+.ui .ipl{background:linear-gradient(180deg,#FFFDF5,#F6EBCF);border:1px solid var(--gold-d);border-radius:3px;box-shadow:inset 0 2px 6px rgba(120,90,30,.15)}
+.vrow details.px{margin:2px 0 0}
+.vrow details.px summary{list-style:none;cursor:pointer;display:block;font:1rem/1.65 var(--f-d);color:var(--ink)}
+.vrow details.px summary::-webkit-details-marker{display:none}
+.vrow details.px summary .pt{display:block}
+.vrow details.px summary u{display:inline-block;margin-top:2px;color:var(--navy);font:700 .85rem var(--f-d);text-decoration:underline;text-decoration-color:var(--gold)}
+.vrow details.px[open] summary u{display:none}
+.vrow details.px .full{margin-top:6px;padding:8px 10px;border-inline-start:3px solid var(--gold);background:rgba(255,255,255,.55);max-height:280px;overflow:auto;font:1rem/1.75 var(--f-d)}
+.vrow details.px .full p{margin:0 0 8px}
+.ipl .vrow{align-items:flex-start}
+
+/* ===== SHEET (the output) ===== */
+.sheet{width:794px;min-height:1123px;margin:0 auto;padding:56px 60px;background:#fff;color:#111;position:relative;
+  font-family:var(--f-d);font-size:17px;line-height:1.7;box-shadow:0 6px 24px rgba(0,0,0,.25);direction:rtl;text-align:right;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sheet *{box-sizing:border-box}
+.sheet .bsd{font:700 13px var(--f-u);opacity:.8;margin:0 0 6px}
+.sheet header{text-align:center;margin-bottom:22px}
+.sheet .orn{margin:0 auto 6px;display:block;max-width:100%}
+.sheet .ded{font-size:16px;margin:4px 0 6px;font-weight:700}
+.sheet h1{margin:4px 0 4px;font-size:40px;line-height:1.15;font-weight:900}
+.sheet .sub{font-size:16px;opacity:.85}
+.sheet .byl{font-size:15px;margin-top:6px;opacity:.9}
+.sheet .blk{margin:0 0 20px}
+.sheet .blk>h3{break-after:avoid}
+.sheet .free,.sheet .tm,.sheet .qbox{break-inside:avoid-page}
+.sheet .blk>h3{margin:0 0 8px;font-size:21px;font-weight:900}
+.sheet .verse{margin:0 0 16px;break-inside:avoid-page}
+.sheet .vref{font:700 14px var(--f-u);margin-bottom:2px}
+.sheet .vt{font-size:23px;line-height:1.85;font-weight:600}
+.sheet .tg,.sheet .rs{font-size:15.5px;line-height:1.65}
+.sheet .tg{margin-top:4px;opacity:.9}
+.sheet .lb{display:inline-block;font:700 12px var(--f-u);padding:0 7px;margin-inline-start:0;margin-inline-end:6px;border-radius:9px;background:rgba(0,0,0,.08);vertical-align:1px}
+.sheet .rs p{margin:0 0 4px}
+.sheet .src{font:12px/1.4 var(--f-u);opacity:.7;margin-top:4px}
+.sheet .free p{margin:0 0 8px;white-space:pre-wrap}
+.sheet .qs{margin:0;padding-inline-start:26px}
+.sheet .qs li{margin-bottom:6px}
+.sheet .tm{display:flex;flex-wrap:wrap;gap:6px 22px;font:700 16px var(--f-u)}
+.sheet .mus .mt p{margin:0 0 8px;font-size:17px;line-height:1.8;text-align:justify}
+.sheet .mus .mt p.me{direction:ltr;text-align:left;font-family:Georgia,"Times New Roman",serif;font-size:14.5px;line-height:1.6;opacity:.88;margin:-4px 0 12px}
+.sheet .bxk{border-inline-start:3px solid currentColor;padding:8px 14px;margin:0 0 12px;background:rgba(0,0,0,.035);font-size:15px;line-height:1.65;break-inside:avoid-page}
+.sheet .bxk b{display:block;font:700 13px var(--f-u);margin:6px 0 2px}
+.sheet .bxk p{margin:0 0 4px}.sheet .bxk ul{margin:0 0 4px;padding-inline-start:20px}
+.sheet .empty{opacity:.55;text-align:center;padding:30px 0;font-family:var(--f-u)}
+
+/* --- 1 classic --- */
+.t-classic{--accent:#222;--orn:#222;border:4px double #1F1B16;outline:1px solid #1F1B16;outline-offset:-14px;padding:62px 70px;font-family:"Frank Ruhl Libre","David","Times New Roman",serif}
+.t-classic h1{letter-spacing:.5px}
+.t-classic .blk>h3{text-align:center;border-top:1px solid #333;border-bottom:1px solid #333;padding:3px 0;font-size:19px}
+.t-classic .vt{text-align:justify}
+.t-classic .rs{margin-top:6px;margin-inline-start:22px;padding-inline-start:12px;border-inline-start:2px solid #333}
+.t-classic .tg{margin-inline-start:22px}
+.t-classic .vref{text-align:center;font-family:var(--f-d);font-size:15px;font-style:italic}
+.t-classic .lb{background:none;border:1px solid #444}
+
+/* --- 2 yeshivish (tzurat hadaf) --- */
+.t-yesh{--accent:#000;--orn:#000;border:2px solid #000;padding:40px 38px;font-family:"Frank Ruhl Libre","David","Times New Roman",serif;line-height:1.5}
+.t-yesh h1{font-size:34px;font-family:var(--f-u);font-weight:900;letter-spacing:1px;border-bottom:3px solid #000;padding-bottom:6px;display:inline-block}
+.t-yesh .blk>h3{font:900 13px var(--f-u);letter-spacing:2px;text-transform:uppercase;background:#000;color:#fff;display:inline-block;padding:2px 12px;border-radius:2px}
+.t-yesh .verse{display:grid;gap:0 14px;grid-template-columns:1fr 1.45fr 1fr;border-top:1px solid #000;border-bottom:1px solid #000;padding:10px 0;margin-bottom:14px}
+.t-yesh .verse.n-rs.n-tg{grid-template-columns:1fr}
+.t-yesh .verse.h-rs.n-tg{grid-template-columns:1fr 1.5fr}
+.t-yesh .verse.n-rs.h-tg{grid-template-columns:1.5fr 1fr}
+.t-yesh .verse .vref{grid-column:1/-1;text-align:center;font:900 12px var(--f-u);letter-spacing:2px;border-bottom:1px dotted #000;padding-bottom:3px;margin-bottom:6px}
+.t-yesh .verse .src{grid-column:1/-1;text-align:center}
+.t-yesh .vt{font-size:20px;line-height:1.7;text-align:center;font-weight:700;order:2;padding:0 4px;border-inline:1px solid #000}
+.t-yesh .rs{order:1;font-size:13px;line-height:1.35;text-align:justify;margin:0}
+.t-yesh .tg{order:3;font-size:13px;line-height:1.35;text-align:justify;margin:0;opacity:1}
+.t-yesh .verse.n-rs .vt{border-inline-start:0}
+.t-yesh .verse.n-tg .vt{border-inline-end:0}
+.t-yesh .verse .src{order:4}
+.t-yesh .lb{display:block;background:none;font:900 10px var(--f-u);letter-spacing:1.5px;padding:0;margin:0 0 2px;text-decoration:underline}
+.t-yesh .rs b{font-weight:900}
+.t-yesh .free,.t-yesh .qbox{column-count:1;font-size:16px;text-align:justify}
+
+/* --- 3 chasidic --- */
+.t-chas{--accent:#7A2A1C;--orn:#8A5A2B;background:#FBF1DC;color:#3A2412;padding:70px 96px;border:1px solid #8A5A2B;box-shadow:inset 0 0 0 9px #FBF1DC,inset 0 0 0 10px #8A5A2B,0 6px 24px rgba(0,0,0,.25);text-align:center;font-family:"Frank Ruhl Libre","David","Times New Roman",serif;line-height:1.85}
+.t-chas h1{color:#7A2A1C;font-size:42px}
+.t-chas .bsd,.t-chas .ded{color:#7A2A1C}
+.t-chas .blk>h3{color:#7A2A1C;font-size:23px}
+.t-chas .blk>h3::after{content:"";display:block;width:120px;height:10px;margin:6px auto 0;background:radial-gradient(circle,#8A5A2B 3px,transparent 3.5px) center/20px 10px repeat-x}
+.t-chas .vt{font-size:25px;color:#3A2412}
+.t-chas .vref{color:#7A2A1C}
+.t-chas .rs,.t-chas .tg{text-align:center}
+.t-chas .rs{margin:8px 20px 0;font-size:16px}
+.t-chas .lb{background:#7A2A1C;color:#FBF1DC}
+.t-chas .verse{padding-bottom:14px;border-bottom:1px solid rgba(138,90,43,.35)}
+.t-chas .free p,.t-chas .qs{text-align:center;list-style-position:inside;padding:0}
+.t-chas .tm{justify-content:center}
+.t-chas .src{color:#6a4a2a}
+
+/* --- 4 breslov --- */
+.t-bres{--accent:#2F6DB5;--orn:#2F6DB5;background:#fff;padding:60px 64px;font-family:"Heebo","Segoe UI","Noto Sans Hebrew",Arial,sans-serif;line-height:1.85;color:#1d2b3a;border-top:10px solid #2F6DB5;border-radius:6px;box-shadow:0 6px 24px rgba(30,60,110,.25)}
+.t-bres h1{font-family:"Heebo","Segoe UI",Arial,sans-serif;font-weight:800;font-size:38px;color:#1f4f8f}
+.t-bres .blk>h3{font-weight:800;font-size:20px;color:#2F6DB5;display:flex;align-items:center;gap:10px}
+.t-bres .blk>h3::after{content:"";flex:1;height:2px;background:linear-gradient(to left,#2F6DB5,rgba(47,109,181,0));border-radius:2px}
+.t-bres .vt{font-family:"Frank Ruhl Libre","David","Times New Roman",serif;background:#EAF2FB;border-radius:18px;padding:18px 26px 14px;position:relative;font-size:22px;font-weight:500}
+.t-bres .vt::before{content:"\201D";position:absolute;top:-8px;inset-inline-start:12px;font:900 54px/1 Georgia,serif;color:#9CC0E8}
+.t-bres .vref{color:#2F6DB5;margin:0 14px 4px}
+.t-bres .rs,.t-bres .tg{font-size:15.5px;margin:8px 14px 0;color:#2c3f55}
+.t-bres .lb{background:#DCE9F8;color:#1f4f8f}
+.t-bres .free p{font-size:17px}
+.t-bres .free,.t-bres .qbox{border-inline-start:5px solid #7FB0E6;background:#F5F9FE;padding:10px 18px;border-radius:0 14px 14px 0}
+.t-bres .tm{background:#F5F9FE;border-radius:14px;padding:10px 16px}
+.t-bres .src{color:#5a7a9c}
+
+/* --- 5 edot hamizrach (default) --- */
+.t-edot{--accent:#1B4A7A;--orn:#1B4A7A;background:#FFFDF6;padding:150px 66px 70px;border:5px solid #1B4A7A;border-radius:397px 397px 14px 14px/190px 190px 14px 14px;
+  box-shadow:inset 0 0 0 7px #FFFDF6,inset 0 0 0 9px #C79A2E,inset 0 0 0 16px #FFFDF6,inset 0 0 0 17px #1B4A7A,0 6px 24px rgba(0,0,0,.25);font-family:"Frank Ruhl Libre","David","Times New Roman",serif;color:#142437}
+.t-edot header{margin-top:-30px}
+.t-edot .bsd{margin-bottom:2px}
+.t-edot h1{color:#1B4A7A;font-size:42px}
+.t-edot .ded{color:#8A6414}
+.t-edot .sub{color:#8A6414;font-weight:700}
+.t-edot .blk>h3{color:#fff;background:linear-gradient(to left,#1B4A7A,#2A6AA8);border-radius:20px;display:inline-block;padding:2px 22px;font-size:19px;border:2px solid #C79A2E}
+.t-edot .verse{background:#F5F8FC;border:1px solid #BCCBDD;border-inline-start:6px solid #C79A2E;border-radius:10px;padding:10px 18px 10px;margin-bottom:14px}
+.t-edot .vref{color:#8A6414}
+.t-edot .vt{color:#0f2f52}
+.t-edot .rs,.t-edot .tg{border-top:1px dotted #8aa3c2;margin-top:6px;padding-top:6px}
+.t-edot .lb{background:#1B4A7A;color:#fff}
+.t-edot .free{border:2px solid #C79A2E;border-radius:12px;padding:10px 18px;background:#fff}
+.t-edot .tm{border:1.5px solid #1B4A7A;border-radius:12px;padding:8px 16px;background:#fff}
+.t-edot .src{color:#4a6585}
+
+
+/* ===== Kudsha designed templates (from Daniel's booklet designs) ===== */
+.sheet .cover{min-height:960px;display:flex;flex-direction:column;justify-content:center;break-after:page;page-break-after:always;margin-bottom:30px}
+.sheet .cover header{margin:0}.sheet .cover h1{font-size:58px;margin:26px 0}
+.t-hweek{--accent:#B3282D;padding:0 0 0;background:#fff;font-family:"Frank Ruhl Libre","David","Times New Roman",serif}
+.t-hweek header{background:#B3282D;color:#fff;margin:0 0 26px;padding:30px 50px 18px}
+.t-hweek h1{color:#fff;font-size:48px}.t-hweek .sub,.t-hweek .byl,.t-hweek .ded,.t-hweek .bsd{color:#fff}
+.t-hweek .cover header{padding:60px 50px}
+.t-hweek>.blk{margin-inline:56px}
+.t-hweek .blk>h3{color:#B3282D;border-bottom:3px solid #B3282D;padding-bottom:2px}
+.t-hweek .verse{border-top:1px solid #ccc;padding-top:10px}.t-hweek .vref{color:#B3282D}
+.t-hweek .lb{background:#B3282D;color:#fff}
+.t-hweek .free,.t-hweek .qbox,.t-hweek .tm{background:#FBEDEE;padding:10px 18px;border-radius:4px}
+.t-hweek::after{content:"";display:block;height:16px;background:#B3282D;margin-top:34px}
+.t-hgold{--accent:#7A3B1D;background:#F3E7C6;border-inline-start:38px solid #7A3B1D;padding:56px 52px 56px 56px;color:#2B1A0C;font-family:"Frank Ruhl Libre","David","Times New Roman",serif;box-shadow:inset 0 0 0 2px #C9A24B,0 6px 24px rgba(0,0,0,.25)}
+.t-hgold h1{color:#5A2410;font-size:44px;border-bottom:3px double #7A3B1D;padding-bottom:8px}
+.t-hgold .blk>h3{background:#7A3B1D;color:#F3E7C6;padding:3px 16px;display:inline-block;border-radius:3px}
+.t-hgold .verse{background:#FBF5E2;border:1px solid #B08A4A;padding:10px 16px}.t-hgold .vref{color:#7A3B1D}
+.t-hgold .lb{background:#7A3B1D;color:#F3E7C6}
+.t-hgold .free,.t-hgold .qbox,.t-hgold .tm{background:#FBF5E2;border:1px solid #B08A4A;padding:10px 18px}
+.t-hmaroon{--accent:#4A1219;background:#FBF3DF;border:16px solid #4A1219;padding:56px 58px;color:#2A1208;font-family:"Frank Ruhl Libre","David","Times New Roman",serif;box-shadow:inset 0 0 0 3px #C9A24B,inset 0 0 0 7px #FBF3DF,inset 0 0 0 9px #4A1219,0 6px 24px rgba(0,0,0,.25)}
+.t-hmaroon h1{color:#4A1219;font-size:46px}.t-hmaroon .ded,.t-hmaroon .sub{color:#8A6414}
+.t-hmaroon header{border-bottom:3px double #C9A24B;padding-bottom:12px}
+.t-hmaroon .blk>h3{color:#4A1219;text-align:center;border-top:1px solid #C9A24B;border-bottom:1px solid #C9A24B;padding:4px 0;background:linear-gradient(#F3E2B3,#FBF3DF)}
+.t-hmaroon .verse{border-inline-start:5px solid #4A1219;padding:6px 16px}.t-hmaroon .vref{color:#8A6414}
+.t-hmaroon .lb{background:#4A1219;color:#E9CF8B}
+.t-hmaroon .free,.t-hmaroon .qbox,.t-hmaroon .tm{border:1.5px solid #C9A24B;padding:10px 18px;background:#fffaf0}
+.t-hnavy{--accent:#1E3F73;background:#F7F1DF;border:12px solid #1E3F73;padding:50px 54px;color:#14213A;font-family:"Frank Ruhl Libre","David","Times New Roman",serif;box-shadow:inset 0 0 0 3px #C9A24B,0 6px 24px rgba(0,0,0,.25)}
+.t-hnavy header{background:linear-gradient(#25497F,#162F58);color:#F1D58E;padding:22px 20px;border:3px double #C9A24B;border-radius:6px}
+.t-hnavy h1,.t-hnavy .sub,.t-hnavy .ded,.t-hnavy .bsd,.t-hnavy .byl{color:#F1D58E}.t-hnavy h1{font-size:44px}
+.t-hnavy .blk>h3{color:#1E3F73;border-bottom:2px solid #C9A24B}
+.t-hnavy .verse{background:#fff;border:1px solid #BCCBDD;border-inline-start:6px solid #1E3F73;padding:10px 16px}.t-hnavy .vref{color:#8A6414}
+.t-hnavy .lb{background:#1E3F73;color:#fff}
+.t-hnavy .free,.t-hnavy .qbox,.t-hnavy .tm{background:#fff;border:1.5px solid #C9A24B;padding:10px 18px}
+.t-hgreen{--accent:#4F6B3A;background:#FBFAF0;border:4px solid #5E7B45;padding:56px 58px;color:#1E2B16;font-family:"Frank Ruhl Libre","David","Times New Roman",serif;box-shadow:inset 0 0 0 8px #FBFAF0,inset 0 0 0 10px #5E7B45,0 6px 24px rgba(0,0,0,.25)}
+.t-hgreen h1{color:#3F5A2C;font-size:44px}.t-hgreen .ded,.t-hgreen .sub{color:#6B7F3A}
+.t-hgreen .blk>h3{background:#5E7B45;color:#fff;padding:3px 18px;display:inline-block;border-radius:18px 4px 18px 4px}
+.t-hgreen .verse{background:#F1F5E6;border-inline-start:5px solid #5E7B45;padding:10px 16px;border-radius:0 8px 8px 0}.t-hgreen .vref{color:#4F6B3A}
+.t-hgreen .lb{background:#5E7B45;color:#fff}
+.t-hgreen .free,.t-hgreen .qbox,.t-hgreen .tm{background:#F1F5E6;border:1.5px solid #5E7B45;border-radius:10px;padding:10px 18px}
+.t-hpar{--accent:#6B4A22;background:#F6EEDA;padding:0;color:#2A1D0E;font-family:"Frank Ruhl Libre","David","Times New Roman",serif}
+.t-hpar header{background:linear-gradient(135deg,#3B2A14,#6B4A22);color:#F4E2B0;margin:0 0 26px;padding:34px 50px 22px}
+.t-hpar h1,.t-hpar .sub,.t-hpar .ded,.t-hpar .bsd,.t-hpar .byl{color:#F4E2B0}.t-hpar h1{font-size:46px}
+.t-hpar>.blk{margin-inline:56px}
+.t-hpar .blk>h3{color:#6B4A22;border-bottom:2px solid #6B4A22}
+.t-hpar .verse{background:#FBF6E8;border:1px solid #C9B27A;padding:10px 16px}.t-hpar .vref{color:#6B4A22}
+.t-hpar .lb{background:#6B4A22;color:#F4E2B0}
+.t-hpar .free,.t-hpar .qbox,.t-hpar .tm{background:#FBF6E8;border:1px solid #C9B27A;padding:10px 18px}
+.t-hpar::after{content:"";display:block;height:20px;background:linear-gradient(#A9C4E0,#7FA6CE);margin-top:34px}
+.tp .bd2{font-size:.72rem;background:#8E3140;color:#fff;border-radius:10px;padding:1px 8px;font-weight:700}
+.bk-card .chips .chip{min-height:44px}
+.sheet.a5{width:640px;min-height:905px}
+.kit{width:100%;margin:6px 0 10px}
+@page{size:A4;margin:12mm}
+
+.sheet.im{width:794px;min-height:0;padding:0;background:none;box-shadow:none;color:#111}
+.sheet.im .ipg{position:relative;width:794px;height:1123px;margin:0 0 14px;background-size:100% 100%;background-repeat:no-repeat;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.25);color:var(--tc,#1a1a1a)}
+.sheet.im .ic{position:absolute;overflow:hidden;direction:rtl;text-align:right;font-size:16.5px;line-height:1.65}
+.sheet.im .it{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;overflow:hidden;font-weight:900;line-height:1.15;font-family:var(--f-d)}
+.sheet.im .it.cvt{text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.sheet.im .cvs{font-size:18px;font-weight:700;line-height:1.5;justify-content:flex-start}
+.sheet.im .ibsd{position:absolute;top:1.6%;right:6.5%;font:700 14px var(--f-u)}
+.sheet.im .blk{margin:0 0 16px}
+.sheet.im .blk>h3{margin:0 0 6px;font-size:20px;font-weight:900;color:var(--hc);border-bottom:2px solid currentColor;display:block;padding-bottom:1px}
+.sheet.im .imeta{text-align:center;margin:0 0 12px}
+.sheet.im .imeta h1{margin:0 0 4px;font-size:34px;line-height:1.15;color:var(--hc)}
+.sheet.im .imeta .sub{font-size:17px;font-weight:700;opacity:.9}
+.sheet.im .imeta .ded,.sheet.im .imeta .byl{font-size:14px;opacity:.85}
+.sheet.im .dk{position:absolute;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 35% 30%,#fff7e0,#e8d4a0);color:#5A3A12;font:800 14px/1.2 var(--f-d);padding:6px}
+.sheet.im .dk img{width:100%;height:100%;object-fit:cover}
+.sheet.im .pcr{position:absolute;bottom:1%;left:6%;font:600 9px var(--f-u);opacity:.75}
+.sheet.im .sidebox{font-size:14.5px;line-height:1.55;text-align:center;color:#3a2410;display:flex;flex-direction:column;justify-content:center}
+.sheet.im .sidebox .blk{margin:0}.sheet.im .sidebox .src{display:none}
+.sheet.im .sidebox .tm span{display:block;font-weight:700;margin:4px 0}
+.sheet.im .sidebox .qs{padding-inline-start:20px;text-align:right}
+.sheet.im .kst,.sheet.im .kri,.sheet.im .ktm{color:#3b2a18}
+.sheet.im .kst{font-size:15px;line-height:1.55}.sheet.im .kst p{margin:0 0 8px}
+.sheet.im .kri{font-size:13px;line-height:1.4}.sheet.im .kri p{margin:0 0 3px}
+.sheet.im .ktm{font-size:16px;line-height:1.75;text-align:center}
+.sheet.im.a5{width:559px}.sheet.im.a5 .ipg{zoom:.704}
+.tp .bd2{white-space:nowrap}
+@media print{
+  .sheet.im .ipg{margin:0!important;box-shadow:none!important;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet.im .ipg:last-child{break-after:auto;page-break-after:auto}
+  .sheet.a5.im{zoom:1!important;width:auto!important}
+}
+@media print{
+  html,body{background:#fff!important}
+  h2.q{display:none!important}
+  .ui .pvwrap>*:not(.pv){display:none!important}
+  .bar,.top,.hero,.steps{display:none!important}
+  .ui{padding:0;max-width:none}
+  .pv{margin:0;overflow:visible;height:auto!important}
+  .pvbox{margin:0}
+  .sheet{zoom:1!important;width:auto!important;min-height:0!important;box-shadow:none!important;margin:0!important;transform:none!important}
+  .t-classic,.t-yesh,.t-chas,.t-bres,.t-edot{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .t-bres{border-radius:0}
+  .sheet{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet .cover{height:250mm;min-height:0;margin:0}
+  .sheet.a5{zoom:.8!important}.sheet.a5 .cover{height:190mm}
+  .t-hweek,.t-hpar{-webkit-box-decoration-break:slice;box-decoration-break:slice}
+  .t-edot,.t-bres{-webkit-box-decoration-break:slice;box-decoration-break:slice}
+}
+.srow{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding:8px 0}
+.srow small{display:block;color:var(--mut);font-size:.85rem}
+.srow .btn{min-height:44px;padding:0 16px;font-size:.95rem}
+.ipl{margin:4px 0 10px;padding:0 4px;max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.ipl .vrow{align-items:center}.ipl .vrow .tg2{flex:none;min-width:84px;min-height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.ipl .vrow .tg2[aria-pressed="true"]{background:var(--tek);color:#fff;border-color:var(--tek)}
+.ipl .vrow>span{flex:1}
+.sheet .iref{font:700 14px var(--f-u);opacity:.8;margin:0 0 6px}
+.sheet .idt{font-size:17px;line-height:1.75}.sheet .idt p{margin:0 0 8px}.sheet .idt b{font-weight:800}
+.t-classic .idt{text-align:justify}.t-classic .iref{text-align:center;font-style:italic}
+.t-yesh .idt{column-count:2;column-gap:20px;column-rule:1px solid #000;font-size:14.5px;line-height:1.45;text-align:justify}.t-yesh .iref{font:900 12px var(--f-u);letter-spacing:1.5px}
+.t-chas .idt{text-align:justify;padding:0 8px}.t-chas .iref{color:#7A2A1C;text-align:center}
+.t-bres .idt{border-inline-start:5px solid #7FB0E6;background:#F5F9FE;padding:10px 18px;border-radius:0 14px 14px 0;font-size:16.5px}.t-bres .iref{color:#2F6DB5}
+.t-edot .idt{border:2px solid #C79A2E;border-radius:12px;padding:10px 18px;background:#fff}.t-edot .iref{color:#8A6414}
+.sheet .idea .src{break-before:avoid}
+/* kd-desktop */@media(min-width:1000px){.ui{max-width:1020px}.tpls{grid-template-columns:repeat(4,1fr)}.bar>div{max-width:1020px}}
+</style>
+</head>
+<body>
+<div class="ui" id="ui">
+  <div class="top">
+    <a class="home" href="#" onclick="try{if(parent!==window){parent.postMessage('kd-home','*')}else{location.href='https://kudsha-torah.github.io/kudsha-torah-web/?a=682c47d0-0e5b-4413-a3ae-1b6d23251cc1'}}catch(e){}return false">⌂ דף הבית</a>
+    <button type="button" class="restart" id="restart">התחל מחדש</button>
+  </div>
+  <div class="hero"><div><h1>בנה שיעור וקונטרס</h1><p>תוכן שמור במקורו, בעיצוב קודשא</p></div></div>
+  <ol class="steps" id="steps" aria-label="שלבים"></ol>
+  <main id="main" aria-live="polite"></main>
+</div>
+<div class="bar" id="bar"><div id="barin"></div></div>
+
+<script>/*kd-pack shim v2*/(function(){try{
+var of=window.fetch;if(!of)return;
+var base=new URL('./',document.baseURI),root=base.pathname,IDX=null,BP={};
+/*gzip inflate (pure JS fallback), puff-style*/
+var LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],
+LE=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],
+DB=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],
+DE=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13],
+CO=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+function huff(l,n){var c=new Uint16Array(16),s=new Uint16Array(n),o=new Uint16Array(16),i;
+for(i=0;i<n;i++)c[l[i]]++;c[0]=0;for(i=1;i<15;i++)o[i+1]=o[i]+c[i];
+for(i=0;i<n;i++)if(l[i])s[o[l[i]]++]=i;return{c:c,s:s}}
+function inflate(u8){var p=10,f=u8[3],out=new Uint8Array(1<<21),q=0,bb=0,bc=0,i,fl,fd;
+if(u8[0]!==31||u8[1]!==139)throw new Error('not gzip');
+if(f&4)p+=2+(u8[p]|u8[p+1]<<8);
+if(f&8){while(u8[p++]);}if(f&16){while(u8[p++]);}if(f&2)p+=2;
+function bits(n){while(bc<n){bb|=u8[p++]<<bc;bc+=8}var v=bb&((1<<n)-1);bb>>>=n;bc-=n;return v}
+function dec(h){var code=0,first=0,idx=0,len,cnt;for(len=1;len<16;len++){code|=bits(1);cnt=h.c[len];
+if(code-cnt<first)return h.s[idx+(code-first)];idx+=cnt;first=(first+cnt)<<1;code<<=1}throw new Error('bad code')}
+function grow(n){if(q+n>out.length){var t=new Uint8Array(Math.max(out.length*2,q+n));t.set(out);out=t}}
+function codes(lh,dh){for(;;){var s=dec(lh);if(s<256){grow(1);out[q++]=s}else if(s===256)return;else{
+s-=257;if(s>28)throw new Error('bad len');var len=LB[s]+bits(LE[s]),d=dec(dh);if(d>29)throw new Error('bad dist');
+var dist=DB[d]+bits(DE[d]);if(dist>q)throw new Error('far');grow(len);while(len--){out[q]=out[q-dist];q++}}}}
+for(var last=0;!last;){last=bits(1);var t=bits(2);
+if(t===0){bb=0;bc=0;var n=u8[p]|u8[p+1]<<8;p+=4;grow(n);out.set(u8.subarray(p,p+n),q);q+=n;p+=n}
+else if(t===1){if(!fl){var l=new Uint8Array(288);for(i=0;i<288;i++)l[i]=i<144?8:i<256?9:i<280?7:8;fl=huff(l,288);
+var d5=new Uint8Array(30).fill(5);fd=huff(d5,30)}codes(fl,fd)}
+else if(t===2){var nl=bits(5)+257,nd=bits(5)+1,nc=bits(4)+4,ls=new Uint8Array(320);
+for(i=0;i<nc;i++)ls[CO[i]]=bits(3);var ch=huff(ls.subarray(0,19),19),k=0;ls=new Uint8Array(320);
+while(k<nl+nd){var sy=dec(ch),v,r;if(sy<16)ls[k++]=sy;else{v=0;if(sy===16){v=ls[k-1];r=3+bits(2)}else if(sy===17)r=3+bits(3);else r=11+bits(7);
+while(r--)ls[k++]=v}}
+codes(huff(ls.subarray(0,nl),nl),huff(ls.subarray(nl,nl+nd),nd))}
+else throw new Error('bad block')}
+return out.subarray(0,q)}
+function utf8(b){if(window.TextDecoder)return new TextDecoder('utf-8').decode(b);
+var s='',i=0,c;for(;i<b.length;){c=b[i++];if(c<128)s+=String.fromCharCode(c);else if(c<224)s+=String.fromCharCode((c&31)<<6|b[i++]&63);
+else if(c<240)s+=String.fromCharCode((c&15)<<12|(b[i++]&63)<<6|b[i++]&63);
+else{c=((c&7)<<18|(b[i++]&63)<<12|(b[i++]&63)<<6|b[i++]&63)-65536;s+=String.fromCharCode(55296+(c>>10),56320+(c&1023))}}return s}
+function gjs(ab){return new Promise(function(ok){ok(utf8(inflate(new Uint8Array(ab))))})}
+function gnat(ab){return new Response(new Blob([ab]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
+function gunz(ab){if(window.DecompressionStream&&window.Blob&&window.Response){try{return gnat(ab).catch(function(){return gjs(ab)})}catch(e){}}return gjs(ab)}
+window.__kdgz={native:gnat,js:gjs};
+function rel(u){try{var x=new URL(u,document.baseURI);if(x.origin!==base.origin||x.pathname.indexOf(root)!==0)return null;
+return decodeURIComponent(x.pathname.slice(root.length))}catch(e){return null}}
+function idx(){if(!IDX){IDX=of.call(window,new URL('b/index.json',base).href).then(function(r){if(!r.ok)throw new Error('idx '+r.status);return r.json()}).catch(function(e){IDX=null;throw e})}return IDX}
+function bun(v){var u=typeof v==='number'?new URL('b/'+v+'.wasm',base).href:new URL(v,base).href;
+if(!BP[u]){BP[u]=of.call(window,u).then(function(r){if(!r.ok)throw new Error('bundle '+r.status);return r.arrayBuffer()}).then(gunz).then(function(t){return JSON.parse(t)}).catch(function(e){delete BP[u];throw e})}return BP[u]}
+function mt(p){return /\.json$/i.test(p)?'application/json':/\.html?$/i.test(p)?'text/html':'text/plain'}
+window.fetch=function(input,init){var a=arguments,self=this;
+try{var m=((init&&init.method)||(input&&input.method)||'GET').toUpperCase();
+var u=typeof input==='string'?input:(input&&input.url!==undefined?input.url:String(input));
+var p=m==='GET'?rel(u):null;
+if(p!==null&&p.indexOf('b/')!==0){
+return idx().then(function(ix){if(!Object.prototype.hasOwnProperty.call(ix,p))return of.apply(window,a);
+return bun(ix[p]).then(function(b){return new Response(b[p],{status:200,headers:{'Content-Type':mt(p)}})})},
+function(){return of.apply(window,a)})}}catch(e){}
+return of.apply(window,a)}
+}catch(e){}})();</script>
+<script>
+const PIDX=[["בראשית", "בראשית", "1:1-6:8"], ["נח", "בראשית", "6:9-11:32"], ["לך לך", "בראשית", "12:1-17:27"], ["וירא", "בראשית", "18:1-22:24"], ["חיי שרה", "בראשית", "23:1-25:18"], ["תולדות", "בראשית", "25:19-28:9"], ["ויצא", "בראשית", "28:10-32:3"], ["וישלח", "בראשית", "32:4-36:43"], ["וישב", "בראשית", "37:1-40:23"], ["מקץ", "בראשית", "41:1-44:17"], ["ויגש", "בראשית", "44:18-47:27"], ["ויחי", "בראשית", "47:28-50:26"], ["שמות", "שמות", "1:1-6:1"], ["וארא", "שמות", "6:2-9:35"], ["בא", "שמות", "10:1-13:16"], ["בשלח", "שמות", "13:17-17:16"], ["יתרו", "שמות", "18:1-20:23"], ["משפטים", "שמות", "21:1-24:18"], ["תרומה", "שמות", "25:1-27:19"], ["תצוה", "שמות", "27:20-30:10"], ["כי תשא", "שמות", "30:11-34:35"], ["ויקהל", "שמות", "35:1-38:20"], ["פקודי", "שמות", "38:21-40:38"], ["ויקרא", "ויקרא", "1:1-5:26"], ["צו", "ויקרא", "6:1-8:36"], ["שמיני", "ויקרא", "9:1-11:47"], ["תזריע", "ויקרא", "12:1-13:59"], ["מצורע", "ויקרא", "14:1-15:33"], ["אחרי מות", "ויקרא", "16:1-18:30"], ["קדושים", "ויקרא", "19:1-20:27"], ["אמור", "ויקרא", "21:1-24:23"], ["בהר", "ויקרא", "25:1-26:2"], ["בחוקתי", "ויקרא", "26:3-27:34"], ["במדבר", "במדבר", "1:1-4:20"], ["נשא", "במדבר", "4:21-7:89"], ["בהעלותך", "במדבר", "8:1-12:16"], ["שלח", "במדבר", "13:1-15:41"], ["קרח", "במדבר", "16:1-18:32"], ["חקת", "במדבר", "19:1-22:1"], ["בלק", "במדבר", "22:2-25:9"], ["פנחס", "במדבר", "25:10-30:1"], ["מטות", "במדבר", "30:2-32:42"], ["מסעי", "במדבר", "33:1-36:13"], ["דברים", "דברים", "1:1-3:22"], ["ואתחנן", "דברים", "3:23-7:11"], ["עקב", "דברים", "7:12-11:25"], ["ראה", "דברים", "11:26-16:17"], ["שופטים", "דברים", "16:18-21:9"], ["כי תצא", "דברים", "21:10-25:19"], ["כי תבוא", "דברים", "26:1-29:8"], ["נצבים", "דברים", "29:9-30:20"], ["וילך", "דברים", "31:1-30"], ["האזינו", "דברים", "32:1-52"], ["וזאת הברכה", "דברים", "33:1-34:12"]];
+
+const SW={"s": "2026-01-03", "il": "<=>?@ABCDEgHI0JhiOjRSTUVWXYl\\]^_`abm0e00123456789:;<=>?@ABCDEFGHIJKL0MNOPQRSTUVWXYl\\]^_`abm0e00123456789:;<=>?@ABCDEgHI0JhiOjRSTUVWXYl\\]^_`abme00123456789:;<=>?@ABCDEgHI0JhiOPQRSTUVWXYl\\]^_`abcde0123456789:;<=>?@ABCDEFGHIJKL0MNOPQRSTUVWXYl\\]^_`abm0e00123456789:", "di": "<=>?@ABCDEgHI0JhiOjR0STUVkYl\\]^_`abm0e00123456789:;<=>?@ABCDEFGHIJKL0MNOPQR0STUVkYl\\]^_`abm0e00123456789:;<=>?@ABCDEgHI0JhiOjRSTUVWXYl\\]^_`abme00123456789:;<=>?@ABCDEgHI00JhiOjRSTUVWXYl\\]^_`abcde0123456789:;<=>?@ABCDEFGHIJKL0MNOPQR0STUVkYl\\]^_`abm0e00123456789:"},PDB=[22,27,29,32,39,42,51];
+
+const KEY="kud_kuntres_v1";
+const ALN=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שביעי"];
+const TPLS=[
+ ["imkud","t-im","דברי קודש (כריכת אריה)","כריכת הלוגו של קודשא עם כותרת כחולה ודפי פנים שמנת, בדיוק כמו שתכננת","im"],
+ ["imnavy","t-im","כריכה כחולה וזהב","כריכה כחולה עם לוח זהב לכותרת ודפי פנים כחולים מעוטרים","im"],
+ ["imcream","t-im","מסגרת שמנת וזהב","דף שמנת נקי עם מסגרת קו זהב ופינות מעוטרות","im"],
+ ["imnavgold","t-im","כחול עם לוח שמנת","מסגרת כחולה עם לוח שמנת מעוגל ופינות זהב","im"],
+ ["imburg","t-im","בורדו עם כתר ודמות","מסגרת בורדו וזהב, כתר, לוח כותרת ועיגול לדמות המקור","im"],
+ ["imcrown","t-im","כחול עם כתר ותיבת ציטוט","כתר, לוח כותרת, עיגול דמות ותיבה מעוטרת בצד לזמנים או שאלות","im"],
+ ["imkids","t-im","דף ילדים: תיבת נח","סיפור, חידה, מבוך, צביעה וזמני שבת, בעיצוב ילדים","im"],
+ ["hweek","t-hweek","עלון שבועי","כותרת אדומה רחבה ועמוד נקי, כמו עלון שבת","hf"],
+ ["hgold","t-hgold","ספר זהב","רקע בז׳ חם עם פס בורדו בצד וכותרת עמוקה","hf"],
+ ["hmaroon","t-hmaroon","בורדו וזהב","מסגרת בורדו עם עיטור זהב, כמו שער של ספר","hf"],
+ ["hnavy","t-hnavy","כחול מעוטר","כותרת כחולה כהה ומסגרת זהב","hf"],
+ ["hgreen","t-hgreen","ירוק קלאסי","מסגרת ירוקה רכה על רקע שמנת","hf"],
+ ["hpar","t-hpar","דף פרשה","כותרת כהה רחבה ורצועת תחתית כחולה","hf"],
+ ["classic","t-classic","קלאסי","סדר נקי, גופן סריף, מסגרת קו כפול"],
+ ["yesh","t-yesh","ישיבתי","צורת הדף: הפסוק במרכז, רש״י מימין ותרגום משמאל"],
+ ["chas","t-chas","חסידי","חם ומעוטר, שוליים רחבים וכתר בכותרת"],
+ ["bres","t-bres","ברסלבי","קליל וזורם, תיבות הדגשה בכחול רך"],
+ ["edot","t-edot","ספרדי / עדות המזרח","מסגרת קשת מזרחית, כחול וזהב"]
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sb=s=>esc(s).replace(/&lt;(\/?)b&gt;/g,"<$1b>");
+const strip=s=>s.replace(/[֑-ֽ֯׀׃]/g,"");
+function gem(n){if(n===15)return"טו";if(n===16)return"טז";const o=["","א","ב","ג","ד","ה","ו","ז","ח","ט"],t=["","י","כ","ל","מ","נ","ס","ע","פ","צ"],h=["","ק","ר","ש","ת"];return(h[Math.floor(n/100)]||"")+t[Math.floor(n%100/10)]+o[n%10]}
+
+function weekPI(loc){const n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate(),12),sat=new Date(d);sat.setDate(d.getDate()+(6-d.getDay()));
+  let i=Math.round((sat-new Date(2026,0,3,12))/6048e5);const str=SW[loc];if(i<0||i>=str.length)return null;let c=str.charCodeAt(i)-48;while(!c&&i<str.length-1){i++;c=str.charCodeAt(i)-48}if(!c)return null;return c>54?{p:PDB[c-55]-1,dbl:1}:{p:c-1}}
+
+function fresh(){return{v:1,step:1,mode:null,pi:null,loc:"il",topic:"",tpl:"imkud",bar:false,cover:false,bt:"",size:"a4",title:"",titleAuto:true,author:"",dedT:"לעילוי נשמת",dedX:"",bsd:true,
+  order:["verses","summary","f1","times","questions"],on:{verses:true,summary:false,f1:true,times:false,questions:false},
+  idea:{},ni:0,picks:[],al:0,rashi:true,targum:false,sumAl:[],free:{f1:{t:"",x:""}},nf:1,times:{city:"",cin:"",cout:""},q:"",mus:{},nm:0}}
+let S=fresh();
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.v===1)S=Object.assign(fresh(),o)}}catch(e){}}
+let st=null;function save(){clearTimeout(st);st=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},120)}
+let PVO=null,PVT=null;
+function saveNow(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(typeof pvQ==="function")pvQ()}
+
+const KC={},XC={},CC={};let loadErr="";
+async function ensureData(){loadErr="";if(S.pi==null)return;const i=S.pi;
+  try{if(!KC[i]){const r=await fetch("k/"+i+".json");if(!r.ok)throw 0;KC[i]=await r.json()}
+      if(!XC[i]){try{const r=await fetch("x/"+i+".json");if(r.ok)XC[i]=await r.json()}catch(e){}}
+      if(!CC[i]){try{const r=await fetch("c/"+i+".json");if(r.ok)CC[i]=await r.json()}catch(e){}}}
+  catch(e){loadErr="לא הצלחתי לטעון את הפרשה. בדקו חיבור ונסו שוב."}}
+const K=()=>S.pi!=null?KC[S.pi]:null;
+
+/* ---------- ornaments (inline SVG) ---------- */
+const ORN={
+ classic:'<svg class="orn" width="260" height="26" viewBox="0 0 260 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 13H104M156 13H256"/><path d="M4 9H92M168 9H256" opacity=".5"/><path d="M130 2l10 11-10 11-10-11z" fill="currentColor"/><circle cx="110" cy="13" r="2.5" fill="currentColor"/><circle cx="150" cy="13" r="2.5" fill="currentColor"/></svg>',
+ yesh:'<svg class="orn" width="300" height="18" viewBox="0 0 300 18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M0 9H300"/></g><g fill="currentColor"><rect x="104" y="1" width="92" height="16"/></g><g fill="#fff"><rect x="110" y="5" width="8" height="8"/><rect x="126" y="5" width="8" height="8"/><rect x="142" y="5" width="8" height="8"/><rect x="158" y="5" width="8" height="8"/><rect x="174" y="5" width="8" height="8"/></g></svg>',
+ chas:'<svg class="orn" width="330" height="86" viewBox="0 0 330 86" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M110 56 100 22l32 22 33-38 33 38 32-22-10 34z" fill="#8A5A2B" stroke="#5a3a18"/><rect x="110" y="58" width="110" height="8" rx="3" fill="#C79A2E" stroke="#5a3a18"/><circle cx="100" cy="20" r="5" fill="#C79A2E" stroke="none"/><circle cx="230" cy="20" r="5" fill="#C79A2E" stroke="none"/><circle cx="165" cy="7" r="6" fill="#C79A2E" stroke="none"/><path d="M96 74C70 74 60 60 40 62 22 64 18 76 28 80 38 83 44 74 36 70M234 74c26 0 36-14 56-12 18 2 22 14 12 18-10 3-16-6-8-10"/><path d="M96 80C60 82 40 78 6 82M234 80c36 2 56-2 90 2" opacity=".6"/></svg>',
+ bres:'<svg class="orn" width="300" height="40" viewBox="0 0 300 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 24c20-18 36 18 56 0s36 18 56 0 36 18 56 0 36 18 56 0 36 18 56 0" opacity=".55"/><path d="M6 30c20-18 36 18 56 0s36 18 56 0 36 18 56 0 36 18 56 0 36 18 56 0" opacity=".3"/><path d="M150 3l2.6 6 6.4.6-4.9 4.2 1.6 6.3-5.7-3.4-5.7 3.4 1.6-6.3-4.9-4.2 6.4-.6z" fill="currentColor" stroke="none"/></svg>',
+ edot:'<svg class="orn" width="260" height="62" viewBox="0 0 260 62" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M8 31H92M168 31H252" stroke="#1B4A7A" stroke-width="1.6"/><path d="M8 36H80M180 36H252" stroke="#C79A2E" stroke-width="1.2"/><circle cx="100" cy="31" r="3" fill="#C79A2E"/><circle cx="160" cy="31" r="3" fill="#C79A2E"/><g transform="translate(130 31)" fill="#C79A2E" stroke="#1B4A7A" stroke-width="1.3"><path d="M0-28 6-10 25-18 14-2 30 8 10 10 10 28 0 14-10 28-10 10-30 8-14-2-25-18-6-10z"/><circle r="7" fill="#1B4A7A"/></g></svg>'
+};
+ORN.hgold=ORN.hmaroon=ORN.hnavy=ORN.hgreen=ORN.classic;ORN.hweek="";ORN.hpar="";
+
+
+/* ---------- ready-made ideas (stored commentary from the parasha section, shown as-is) ---------- */
+const IDS=[["noam","נועם אלימלך","bold"],["kedushat","קדושת לוי","each"],["degel","דגל מחנה אפרים","bold"],["sefat","שפת אמת","year"],["shiloach","מי השילוח","bold"],["shem","שם משמואל","year"],["bih","בן איש חי · דרשה","bold"],["bihhal","בן איש חי · הלכות הפרשה","each"],["ari","האריז״ל · שער הפסוקים","year"]];
+const IDV=[["ramban","רמב״ן"],["ibnezra","אבן עזרא"],["sforno","ספורנו"],["orhachaim","אור החיים"],["kliyakar","כלי יקר"],["baalhaturim","בעל הטורים"],["rashbam","רשב״ם"],["radak","רד״ק"],["daatzekenim","דעת זקנים"],["chizkuni","חזקוני"],["siftei","שפתי חכמים"],["malbim","מלבי״ם"],["haamek","העמק דבר"]];
+const srcName=k=>{const a=IDS.concat(IDV).find(x=>x[0]===k);return a?a[1]:k};
+const plain=s=>String(s).replace(/<[^>]*>/g,"").replace(/[‎‏]/g,"").replace(/\s+/g," ").trim();
+const PC={};
+function pieceList(pi,key){const ck=pi+"|"+key;if(PC[ck])return PC[ck];const c=CC[pi];if(!c)return[];let out=[];
+  const d=IDS.find(x=>x[0]===key);
+  if(d){const ps=(c.d&&c.d[key])||[];const hd=p=>/^<b>[^<]{1,40}<\/b>\.?$/.test(p.trim());let cur=null;
+    ps.forEach((p,i)=>{const nw=d[2]==="each"||!cur||(d[2]==="bold"&&p.indexOf("<b>")===0)||(d[2]==="year"&&hd(p));
+      if(nw){cur={k:"p"+i,ref:"",paras:[]};out.push(cur)}
+      if(d[2]==="year"&&hd(p)&&!cur.paras.length){cur.ref=plain(p);return}
+      cur.paras.push(p)});out=out.filter(x=>x.paras.length)}
+  else if(c.c&&c.c[key]){const bk=KC[pi]?KC[pi].book:"";
+    out=Object.keys(c.c[key]).sort((a,b)=>{const x=a.split(":").map(Number),y=b.split(":").map(Number);return x[0]-y[0]||x[1]-y[1]}).map(k=>{const q=k.split(":").map(Number);return{k:k,ref:(bk?bk+" ":"")+gem(q[0])+", "+gem(q[1]),paras:c.c[key][k]}}).filter(x=>x.paras&&x.paras.length)}
+  return PC[ck]=out}
+const firstWords=(pc,n)=>{const w=strip(plain(pc.paras.join(" "))).split(" ");return w.slice(0,n).join(" ")+(w.length>n?"…":"")};
+function ideaSources(pi){if(pi==null||!CC[pi])return[];return IDS.concat(IDV).map(x=>({k:x[0],n:x[1],c:pieceList(pi,x[0]).length})).filter(x=>x.c>0)}
+function ideaHtml(s,id){const m=s.idea&&s.idea[id];if(!m||s.pi==null||!CC[s.pi])return"";const pc=pieceList(s.pi,m.s).find(p=>p.k===m.k);if(!pc)return"";
+  const nm=srcName(m.s);
+  return'<section class="blk idea"><h3>'+esc(nm)+"</h3>"+(pc.ref?'<div class="iref">'+esc(pc.ref)+"</div>":"")+'<div class="idt">'+pc.paras.map(p=>"<p>"+sb(p)+"</p>").join("")+'</div><div class="src">מקור: '+esc(nm)+", פרשת "+esc(parName(s.pi))+(pc.ref?", "+esc(pc.ref):"")+" (נוסח ספריא, כלשונו)</div></section>"}
+function clearIdeas(){S.idea={};S.order=S.order.filter(id=>id[0]!=="i");for(const k of Object.keys(S.on))if(k[0]==="i")delete S.on[k]}
+function estPages(){const d=document.createElement("div");d.style.cssText="position:absolute;left:-12000px;top:0;width:794px;visibility:hidden";d.innerHTML=sheetHtml(S,S.tpl);document.body.appendChild(d);const sh=d.firstChild;if(sh&&sh.classList.contains("im")){const n=sh.querySelectorAll(".ipg").length;document.body.removeChild(d);return n}const h=sh?sh.offsetHeight:0;document.body.removeChild(d);return Math.max(1,Math.ceil((h-100)/1000))}
+function ideaCard(open){
+  if(S.pi==null)return'<div class="card"><div class="ch"><b>רעיונות מוכנים על הפרשה</b></div><div class="cb"><p class="hint">בחרו פרשה בשלב 2 כדי לראות רעיונות מוכנים מתוך מקורות שמורים.</p></div></div>';
+  if(!CC[S.pi])return'<div class="card"><div class="ch"><b>רעיונות מוכנים על הפרשה</b></div><div class="cb"><p class="hint">לא הצלחתי לטעון את הרעיונות לפרשה הזאת. בדקו חיבור ונסו שוב.</p></div></div>';
+  const srcs=ideaSources(S.pi);const sel=k=>Object.keys(S.idea).filter(i=>S.idea[i].s===k).length;
+  let h='<div class="card" id="ideas"><div class="ch"><b>רעיונות מוכנים על הפרשה</b></div><div class="cb"><p class="hint">דברי מפרשים וחסידות על פרשת '+esc(parName(S.pi))+', כלשונם מספריא, בלי עריכה. בחרו קטעים והם יצטרפו לדף כקטעים רגילים (אפשר לסדר ולהסיר אותם למטה).</p>';
+  h+=srcs.map(x=>{const o=open===x.k;return'<div class="srow"><span><b>'+esc(x.n)+"</b><small>"+x.c+" קטעים"+(sel(x.k)?" · נבחרו "+sel(x.k):"")+'</small></span><button type="button" class="btn'+(o?" sec":"")+'" data-open="'+x.k+'" aria-expanded="'+o+'">'+(o?"סגור רשימה":"הוסף "+esc(x.n))+"</button></div>"+
+    (o?'<div class="ipl" role="group" aria-label="'+esc(x.n)+'">'+pieceList(S.pi,x.k).map(pc=>{const on=Object.keys(S.idea).some(i=>S.idea[i].s===x.k&&S.idea[i].k===pc.k);return'<div class="vrow"><span><b>'+esc(x.n)+(pc.ref?" · "+esc(pc.ref):"")+'</b>'+pxHtml(firstWords(pc,34),pc.paras.map(p=>"<p>"+sb(p)+"</p>").join(""))+'</span><button type="button" class="tg2" data-ip="'+x.k+"|"+pc.k+'" aria-pressed="'+on+'">'+(on?"✓ נוסף":"הוסף")+"</button></div>"}).join("")+"</div>":"")}).join("");
+  if(!srcs.length)h+='<p class="hint">אין רעיונות שמורים לפרשה הזאת.</p>';
+  return h+"</div></div>"}
+
+
+/* ---------- mussar sources: read from the middot section's library (../middot/b bundles) ---------- */
+
+function pxHtml(ex,full){return'<details class="px"><summary><span class="pt">'+esc(ex)+'</span><u>הצג הכל</u></summary><div class="full">'+full+"</div></details>"}
+async function fillPv(el){const q=el.dataset.pv.split("|"),m={b:q[0],c:+q[1]};try{await mEnsure(m);const d=mData(m);if(!d||!d.he.length){el.querySelector(".pt").textContent="אין תצוגה מקדימה לפרק הזה.";return}
+  const all=d.he.join(" ");const w=strip(all).split(" ");el.querySelector(".pt").textContent=w.slice(0,34).join(" ")+(w.length>34?"…":"");
+  el.querySelector("summary").insertAdjacentHTML("beforeend","<u>הצג הכל</u>");el.querySelector(".full").innerHTML=d.he.map(p=>"<p>"+esc(p)+"</p>").join("")}catch(e){el.querySelector(".pt").textContent="לא הצלחתי לטעון תצוגה מקדימה."}}
+const MBASE="../middot/";let MIDX=null,MLIB=null,MOPEN="",MLERR="";const MBP={},MF={};
+const MBK={chc:"חפץ חיים",my:"מסילת ישרים",ot:"אורחות צדיקים",chl:"חובות הלבבות",dh:"דרך ה׳",td:"תומר דבורה",py:"פלא יועץ",shm:"ספר המידות",rc:"ראשית חכמה",sht:"שערי תשובה",deot:"רמב״ם, הלכות דעות",shp:"שמונה פרקים",chn:"חשבון הנפש",shk:"שערי קדושה",sc:"ספר חרדים",sm:"שבט מוסר",ky:"קב הישר",by:"בני יששכר"};
+const MENC={my:"Path of the Just, trans. R. Yosef Sebag (CC-BY)",ot:"trans. Seymour J. Cohen (CC-BY)",td:"Sefaria Community Translation (CC0)",dh:"trans. R. Francis Nataf (CC-BY)",chl:"trans. R. Yosef Sebag (CC-BY) / R. Moses Hyamson",py:"Sefaria Community Translation (CC0)",chc:"trans. R. Shraga Silverstein (CC-BY)"};
+/* topic -> [book, chapter index]; every entry points at a chapter whose subject is that topic */
+const MTOP=[
+ ["yira","יראה ואהבה",["יראה","יראת","אהבת ה","אהבה"],[["my",24],["ot",28],["dh",21],["chl",82],["py",159],["py",1]]],
+ ["midot","עבודת מידות",["מדות","מידות","מדה","כעס","ענוה","גאוה","שמחה"],[["deot",0],["deot",1],["my",22],["ot",12],["ot",9],["ot",14],["ot",15],["ot",23]]],
+ ["shabbat","שמירת שבת",["שבת","שבתות"],[["py",343],["py",255],["py",388],["shm",153],["by",1],["by",2]]],
+ ["emuna","אמונה",["אמונה","בורא","השגחה"],[["dh",1],["dh",2],["dh",6],["chl",1],["chl",2],["py",8],["my",1]]],
+ ["bitachon","ביטחון",["ביטחון","בטחון","דאגה"],[["chl",30],["chl",31],["chl",33],["ot",10],["py",70]]],
+ ["lashon","לשון הרע ושמירת הלשון",["לשון","רכילות","דיבור","דבור","שתיקה"],[["chc",1],["chc",5],["chc",10],["chc",13],["chc",15],["ot",25],["ot",21],["py",201],["py",62],["py",349]]],
+ ["anava","ענווה וגאווה",["ענוה","ענווה","גאוה","גאווה","כבוד"],[["my",22],["my",23],["ot",1],["ot",2],["td",1],["chl",45],["py",43],["py",271]]],
+ ["kaas","כעס",["כעס","סבלנות"],[["ot",12],["py",182],["py",256]]],
+ ["simcha","שמחה",["שמחה","עצבות"],[["ot",9],["py",350],["py",277]]],
+ ["kina","קנאה, תאווה וכבוד",["קנאה","תאוה","תאווה"],[["ot",14],["py",314],["my",11]]],
+ ["chesed","חסד, רחמים ואהבת הבריות",["חסד","רחמים","אהבת","כבוד הבריות","שלום"],[["td",0],["td",2],["ot",5],["ot",7],["py",6],["py",133],["py",181],["py",341]]],
+ ["emet","אמת ושקר",["אמת","שקר"],[["ot",23],["ot",22],["py",10],["py",346]]],
+ ["teshuva","תשובה",["תשובה","חרטה","ודוי"],[["chl",56],["chl",57],["ot",26],["ot",11],["py",381]]],
+ ["zerizut","זריזות וזהירות",["זריזות","עצלות","זהירות"],[["my",2],["my",6],["ot",15],["ot",16],["py",107]]],
+ ["torah","תורה ותפילה",["תורה","לימוד","תפילה","תפלה"],[["dh",20],["dh",23],["ot",27],["py",377],["py",199]]],
+ ["cheshbon","חשבון הנפש",["חשבון","בחינה"],[["chl",67],["chl",68],["py",138],["my",3]]]
+];
+const MSHOW=["chc","my","ot","chl","dh","td","py"];
+function mGz(ab){const k=window.__kdgz;return k.native(ab).catch(()=>k.js(ab))}
+async function mFile(p){if(MF[p]!==undefined)return MF[p];
+  if(!MIDX){const r=await fetch(MBASE+"b/index.json");if(!r.ok)throw 0;MIDX=await r.json()}
+  const n=MIDX[p];if(n===undefined){MF[p]=null;return null}
+  if(!MBP[n])MBP[n]=fetch(MBASE+"b/"+n+".wasm").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(mGz).then(t=>JSON.parse(t)).catch(e=>{delete MBP[n];throw e});
+  const b=await MBP[n];MF[p]=JSON.parse(b[p]);return MF[p]}
+async function mLib(){if(MLIB)return MLIB;try{const l=await mFile("lib/index.json");MLIB={};l.forEach(b=>MLIB[b.id]=b);MLERR=""}catch(e){MLERR="לא הצלחתי לטעון את ספריית המוסר. בדקו חיבור ונסו שוב."}return MLIB}
+const mTitle=(b,c)=>MLIB&&MLIB[b]&&MLIB[b].toc[c]?strip(MLIB[b].toc[c][0]):"";
+const mName=(b,c)=>(MBK[b]||b)+" · "+mTitle(b,c);
+async function mEnsure(m){if(!m)return;await mLib();if(!MLIB||!MLIB[m.b])return;const t=MLIB[m.b].toc[m.c];
+  await Promise.all([mFile("lib/"+m.b+"-"+t[1]+".json"),mFile("bx/"+m.b+".json").catch(()=>null),mFile("en/"+m.b+".json").catch(()=>null)])}
+async function mEnsureAll(){try{await mLib();await Promise.all(Object.values(S.mus||{}).map(mEnsure))}catch(e){}}
+function mData(m){if(!MLIB||!MLIB[m.b])return null;const t=MLIB[m.b].toc[m.c];const ch=MF["lib/"+m.b+"-"+t[1]+".json"];if(!ch)return null;
+  const bx=MF["bx/"+m.b+".json"],en=MF["en/"+m.b+".json"];
+  return{he:ch[t[2]]||[],bx:bx&&bx[m.c]?bx[m.c]:"",en:en&&en[m.c]&&en[m.c].some(x=>x)?en[m.c]:null}}
+const mPs=(m,d)=>m.ps&&m.ps.length?m.ps.filter(i=>i>=0&&i<d.he.length):d.he.map((_,i)=>i).slice(0,d.he.length<=5?5:3);
+function mBx(t){let h="",ul=false;String(t).split("\n").forEach(l=>{l=l.trim();if(!l)return;
+  if(l.indexOf("• ")===0){if(!ul){h+="<ul>";ul=true}h+="<li>"+esc(l.slice(2))+"</li>";return}
+  if(ul){h+="</ul>";ul=false}const k=/^(מה הפרק אומר:|איך עובדים על זה:|הנקודה:)/.exec(l);
+  if(k){h+="<b>"+esc(k[1].slice(0,-1))+"</b>";if(l.slice(k[1].length).trim())h+="<p>"+esc(l.slice(k[1].length).trim())+"</p>"}else h+="<p>"+esc(l)+"</p>"});
+  if(ul)h+="</ul>";return h}
+function musHtml(s,id){const m=s.mus&&s.mus[id];if(!m)return"";const d=mData(m);if(!d)return"";
+  const ps=mPs(m,d),useEn=m.en&&d.en,useHe=m.he!==false;let h='<section class="blk mus"><h3>'+esc(mName(m.b,m.c))+"</h3>";
+  if(m.bx&&d.bx)h+='<div class="bxk">'+mBx(d.bx)+"</div>";
+  if(useHe||useEn){h+='<div class="mt">';ps.forEach(i=>{if(useHe)h+="<p>"+esc(d.he[i])+"</p>";if(useEn&&d.en[i])h+='<p class="me" dir="ltr" lang="en">'+esc(d.en[i])+"</p>"});h+="</div>"}
+  const src=[(MBK[m.b]||m.b)+", "+mTitle(m.b,m.c)+" (נוסח ספריא"+(m.b==="chc"?", ויקיטקסט":"")+")"];
+  if(useEn)src.push("English: "+(MENC[m.b]||"Sefaria"));if(m.bx&&d.bx)src.push("ביאור פשוט לפי דברי המפרשים");
+  return h+'<div class="src">מקור: '+esc(src.join(" · "))+"</div></section>"}
+function mAdd(b,c){S.mus=S.mus||{};const ex=Object.keys(S.mus).find(i=>S.mus[i].b===b&&S.mus[i].c===c);
+  if(ex){delete S.mus[ex];delete S.on[ex];S.order=S.order.filter(z=>z!==ex);return null}
+  S.nm=(S.nm||0)+1;const id="m"+S.nm;S.mus[id]={b:b,c:c,ps:null,he:true,bx:true,en:false};S.on[id]=true;S.order.push(id);return id}
+function mAutoTopic(){const t=strip(S.topic||"");if(!t)return"";const x=MTOP.find(z=>z[2].some(w=>t.indexOf(w)>=0));return x?x[0]:""}
+function musCard(){
+  let h='<div class="card" id="mus"><div class="ch"><b>מקורות מספרי מוסר</b></div><div class="cb"><p class="hint">בחרו נושא או ספר והוסיפו פרק לדף. לכל פרק אפשר לצרף את המקור, ביאור פשוט ותרגום לאנגלית, ולבחור אילו פסקאות להכניס.</p>';
+  if(MLERR)return h+'<p class="hint">'+esc(MLERR)+"</p></div></div>";
+  if(!MLIB)return h+'<p class="hint">טוען את ספריית המוסר…</p></div></div>';
+  const has=(b,c)=>Object.keys(S.mus||{}).some(i=>S.mus[i].b===b&&S.mus[i].c===c);
+  const row=(b,c)=>MLIB[b]&&MLIB[b].toc[c]?'<div class="vrow"><span><b>'+esc(MBK[b]||b)+' · '+esc(mTitle(b,c))+'</b><details class="px" data-pv="'+b+'|'+c+'"><summary><span class="pt">טוען תצוגה מקדימה…</span></summary><div class="full"></div></details></span><button type="button" class="tg2" data-ma="'+b+"|"+c+'" aria-pressed="'+has(b,c)+'">'+(has(b,c)?"✓ נוסף":"הוסף")+"</button></div>":"";
+  h+='<div class="chips" role="group" aria-label="נושאים">'+MTOP.map(t=>'<button type="button" class="chip" data-mt="'+t[0]+'" aria-pressed="'+(MOPEN===t[0])+'">'+esc(t[1])+"</button>").join("")+'<button type="button" class="chip" data-mt="book" aria-pressed="'+(MOPEN==="book"||MOPEN.indexOf("b:")===0)+'">לפי ספר</button></div>';
+  const tp=MTOP.find(t=>t[0]===MOPEN);
+  if(tp)h+='<div class="ipl" role="group" aria-label="'+esc(tp[1])+'">'+tp[3].map(x=>row(x[0],x[1])).join("")+"</div>";
+  if(MOPEN==="book"||MOPEN.indexOf("b:")===0){const cur=MOPEN.indexOf("b:")===0?MOPEN.slice(2):"";const ids=MSHOW.concat(Object.keys(MLIB).filter(k=>MSHOW.indexOf(k)<0)).filter(k=>MLIB[k]);
+    h+='<label class="field"><span>ספר</span><select id="mbk"><option value="">בחרו ספר</option>'+ids.map(k=>'<option value="'+k+'"'+(cur===k?" selected":"")+">"+esc(MBK[k]||MLIB[k].he)+"</option>").join("")+"</select></label>";
+    if(cur){h+='<label class="field"><span>חיפוש פרק</span><input type="search" id="mq" maxlength="40" placeholder="למשל: כלל ג, ענוה" value="'+esc(MQ)+'"></label><div class="ipl">'+MLIB[cur].toc.map((t,i)=>{const q=strip(MQ.trim());return !q||strip(t[0]).indexOf(q)>=0?row(cur,i):""}).join("")+"</div>"}}
+  return h+"</div></div>"}
+let MQ="";
+
+/* ---------- image templates (Daniel's Higgsfield designs) ---------- */
+const IMD="tpl/";
+const PORT={"bih": ["https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Benishchai.jpg/250px-Benishchai.jpg", "ויקישיתוף, נחלת הכלל (הבן איש חי)"], "bihhal": ["https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Benishchai.jpg/250px-Benishchai.jpg", "ויקישיתוף, נחלת הכלל (הבן איש חי)"], "shem": ["https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Shmuel_Bornsztain%2C_Shem_Mishmuel.jpg/250px-Shmuel_Bornsztain%2C_Shem_Mishmuel.jpg", "ויקישיתוף, נחלת הכלל (שם משמואל)"], "malbim": ["https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Malbim.jpg/250px-Malbim.jpg", "ויקישיתוף, נחלת הכלל (המלבי״ם)"], "haamek": ["https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Naftali_Zvi_Yehuda_Berlin%2C_ca._5652-5653_AM_%28crop%29.jpg/250px-Naftali_Zvi_Yehuda_Berlin%2C_ca._5652-5653_AM_%28crop%29.jpg", "ויקישיתוף, נחלת הכלל (הנצי״ב)"], "ovadia": ["https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Ovadya_Yosef.jpg/250px-Ovadya_Yosef.jpg", "מיכאלי, ויקישיתוף, CC BY-SA 3.0 (הרב עובדיה יוסף)"]}; /* מפתח מקור -> [כתובת צילום מורשה, קרדיט]. ריק: אין עדיין צילום מורשה, מוצג שלט שם */
+const IMT={
+ imkud:{f:"kud_first",n:"kud_inner",tc:"#1c2340",hc:"#1F2F5C",bcol:"#F1D58E",ti:[23,44.3,53.5,8.7],tcol:"#F1D58E",fs:40,c1:[7,56.5,86,39.5],c:[7,6.5,86,88]},
+ imnavy:{cv:"navy_cover",f:"navy_inner",n:"navy_inner",tc:"#F3E6C4",hc:"#F1D58E",bcol:"#E9D39A",ct:[17,34,66,29],ccol:"#2B1D06",cfs:56,cs:[16,68,68,14],cscol:"#E9D39A",pt:[13,12.8,74,7.8],pcol:"#E9D39A",pfs:24,c1:[8,27,84,67],c:[8,27,84,67]},
+ imcream:{f:"cream_inner",n:"cream_inner",tc:"#1f1a10",hc:"#6B4A22",bcol:"#6B4A22",h1:1,c1:[10,7,80,86],c:[10,7,80,86]},
+ imnavgold:{f:"navgold_inner",n:"navgold_inner",tc:"#1a1a1a",hc:"#1E3F73",bcol:"#F1D58E",ti:[10,3.4,80,8],tcol:"#F1D58E",fs:34,c1:[9.5,15,81,78],c:[9.5,15,81,78]},
+ imburg:{f:"burg_page",n:"burg_page",tc:"#2a1a14",hc:"#5A1A22",bcol:"#F1D58E",ti:[30,13.2,41,6.8],tcol:"#4A1219",fs:30,tiN:1,dk:[72,9.6,15,11],c1:[13.5,22.5,73,70],c:[13.5,22.5,73,70]},
+ imcrown:{f:"crown_nobox",fb:"crown_page",n:"crown_nobox",tc:"#2a1a14",hc:"#1E2F5C",bcol:"#6B4A22",ti:[28.5,12.6,43,7.4],tcol:"#1E2F5C",fs:30,tiN:1,dk:[73,10.2,16,12],c1:[11.5,22.5,77,75],c:[11.5,22.5,77,75],side:[66.8,37.2,22.2,50.6]}
+};
+function imFit(t,w,h,fs){const n=t.length||1;while(fs>13){const per=Math.max(1,Math.floor(w/(fs*.5))),lines=Math.ceil(n/per);if(lines*fs*1.18<=h)break;fs-=2}return fs}
+const imR=r=>"left:"+(r[0]*7.94).toFixed(1)+"px;top:"+(r[1]*11.23).toFixed(1)+"px;width:"+(r[2]*7.94).toFixed(1)+"px;height:"+(r[3]*11.23).toFixed(1)+"px";
+function imTitle(r,txt,col,fs,cls){const f=imFit(txt,r[2]*7.94*.92,r[3]*11.23,fs);return'<div class="it '+(cls||"")+'" style="'+imR(r)+";color:"+col+";font-size:"+f+'px">'+esc(txt)+"</div>"}
+function imDisk(s,r){
+  const ids=(s.order||[]).filter(k=>k[0]==="i"&&s.on[k]&&s.idea&&s.idea[k]);const m=ids.length?s.idea[ids[0]]:null;
+  const nm=m?srcName(m.s):"";const P=m?PORT[m.s]:null;
+  if(P)return'<div class="dk" style="'+imR(r)+'"><img src="'+esc(P[0])+'" alt="'+esc(nm)+'" referrerpolicy="no-referrer" style="object-position:50% 12%" onerror="var d=this.parentNode;d.classList.add(\'plate\');d.innerHTML=\'<span>\'+this.alt+\'</span>\'"></div>';
+  return'<div class="dk plate" style="'+imR(r)+'"><span>'+(nm?esc(nm):"קודשא")+"</span></div>"}
+function imCredits(s){const ids=(s.order||[]).filter(k=>k[0]==="i"&&s.on[k]&&s.idea&&s.idea[k]);const m=ids.length?s.idea[ids[0]]:null;const P=m?PORT[m.s]:null;return P?'<div class="pcr">צילום: '+esc(P[1])+"</div>":""}
+function imSideId(s){const t=s.times;if(s.on.times&&t&&(t.city||t.cin||t.cout))return"times";if(s.on.questions&&s.q.trim())return"questions";return""}
+function imAtoms(s,skip,pre){
+  const out=[];if(pre)out.push({b:-1,h:pre});let bi=0;
+  s.order.filter(id=>s.on[id]&&id!==skip).forEach(id=>{const h=blockHtml(s,id);if(!h)return;const d=document.createElement("div");d.innerHTML=h;const sec=d.firstElementChild;if(!sec)return;bi++;
+    const parts=[];
+    [...sec.children].forEach(k=>{
+      if(k.matches(".idt,.free")&&k.children.length>1)[...k.children].forEach(p=>{const w=k.cloneNode(false);w.appendChild(p.cloneNode(true));parts.push({h:w.outerHTML})});
+      else parts.push({h:k.outerHTML,t:k.tagName==="H3"?"h":k.classList.contains("src")?"s":""})});
+    const arr=[];let hold="";
+    parts.forEach(p=>{if(p.t==="h"){hold+=p.h;return}if(p.t==="s"&&arr.length){arr[arr.length-1]+=p.h;return}arr.push(hold+p.h);hold=""});
+    if(hold)arr.push(hold);
+    arr.forEach(x=>out.push({b:bi,cls:sec.className.replace(/^blk\s*/,""),h:x}))});
+  if(!out.some(a=>a.b>0))out.push({b:-2,h:'<div class="empty">כאן יופיע התוכן שבחרתם</div>'});
+  return out}
+function imPaginate(atoms,c,side){
+  const host=document.createElement("div");host.className="sheet im";host.style.cssText="position:absolute;left:-12000px;top:0;visibility:hidden";
+  const pg=document.createElement("div");pg.className="ipg";const ic=document.createElement("div");ic.className="ic";pg.appendChild(ic);host.appendChild(pg);document.body.appendChild(host);
+  const pages=[];let first=true,sec=null,lastB=null;
+  const start=()=>{const r=first?c.c1:c.c;ic.style.cssText=imR(r);ic.innerHTML=first&&side?'<div class="spc" style="float:right;width:206px;height:'+(.57*1123)+"px;margin-top:"+((34-c.c1[1])/100*1123)+'px"></div>':"";sec=null;lastB=null};
+  const flush=()=>{pages.push({first,html:ic.innerHTML});first=false;start()};
+  const put=a=>{let made=null;if(a.b<0){made=document.createElement("div");made.innerHTML=a.h;ic.appendChild(made);return[made,null]}
+    let ns=null;if(!sec||lastB!==a.b){sec=document.createElement("section");sec.className="blk "+(a.cls||"");ic.appendChild(sec);lastB=a.b;ns=sec}
+    const t=document.createElement("div");t.innerHTML=a.h;const nodes=[...t.childNodes];nodes.forEach(n=>sec.appendChild(n));return[nodes,ns]};
+  start();let cnt=0;
+  atoms.forEach(a=>{const r=put(a);const over=()=>ic.scrollHeight>ic.clientHeight+2;
+    if(over()&&cnt>0){const nodes=Array.isArray(r[0])?r[0]:[r[0]];nodes.forEach(n=>n.parentNode&&n.parentNode.removeChild(n));if(r[1]&&r[1].parentNode&&!r[1].firstChild)r[1].parentNode.removeChild(r[1]);
+      flush();cnt=0;put(a)}
+    cnt++});
+  flush();document.body.removeChild(host);return pages}
+function imKids(s){
+  const title=(s.title.trim()||defTitle(s));
+  const k=s.order.filter(id=>s.on[id]&&id!=="times"&&id!=="questions");let story="";
+  for(const id of k){const h=blockHtml(s,id);if(!h)continue;const d=document.createElement("div");d.innerHTML=h;const ps=[...d.querySelectorAll(".idt p,.free p,.vt")].map(p=>"<p>"+esc(p.textContent)+"</p>");if(ps.length){story=ps.join("");break}}
+  const qs=s.q.split(/\n+/).map(x=>x.trim()).filter(Boolean).slice(0,3);const t=s.times||{};
+  const tm=[t.city?"<div>"+esc(t.city)+"</div>":"",t.cin?"<div>הדלקת נרות: "+esc(t.cin)+"</div>":"",t.cout?"<div>צאת השבת: "+esc(t.cout)+"</div>":""].join("");
+  return'<article class="sheet im'+(s.size==="a5"?" a5":"")+'" data-tpl="imkids"><div class="ipg" style="background-image:url('+IMD+'kids_page.jpg);--tc:#3b2a18">'+
+   imTitle([30,3.3,41,9.4],title,"#7A5326",30)+
+   '<div class="ic kst" style="'+imR([53,38.2,38.6,33])+'">'+(story||'<p class="empty">כאן יופיע הסיפור או הרעיון שבחרתם</p>')+"</div>"+
+   '<div class="ic kri" style="'+imR([19.5,37.3,27.5,8.6])+'">'+(qs.length?qs.map(x=>"<p>"+esc(x)+"</p>").join(""):"")+"</div>"+
+   '<div class="ic ktm" style="'+imR([53,83.6,38.6,10.4])+'">'+tm+"</div></div></article>"}
+function imSheet(s,key){
+  if(key==="imkids")return imKids(s);
+  const c=IMT[key],title=(s.title.trim()||defTitle(s));
+  const sub=(s.mode==="kuntres"||s.mode==="bar")?(s.pi!=null?"פרשת "+parName(s.pi):""):(s.pi!=null?"על פרשת "+parName(s.pi):"");
+  const sid=c.side?imSideId(s):"";
+  let meta="";if(sub.trim()||dedLine(s)||s.author.trim()||c.h1)meta='<div class="imeta">'+(c.h1?"<h1>"+esc(title)+"</h1>":"")+(sub.trim()?'<div class="sub">'+esc(sub)+"</div>":"")+(dedLine(s)?'<div class="ded">'+dedLine(s)+"</div>":"")+(s.author.trim()?'<div class="byl">נערך על ידי '+esc(s.author.trim())+"</div>":"")+"</div>";
+  if(c.cv)meta="";
+  const pages=imPaginate(imAtoms(s,sid,meta),c,!!sid);
+  const bsd=s.bsd?'<div class="ibsd" style="color:'+c.bcol+'">בס״ד</div>':"";
+  let h='<article class="sheet im'+(s.size==="a5"?" a5":"")+'" data-tpl="'+key+'">';
+  const sty=bg=>'style="background-image:url('+IMD+bg+".jpg);--tc:"+c.tc+";--hc:"+c.hc+'"';
+  if(c.cv){h+='<div class="ipg" '+sty(c.cv)+">"+imTitle(c.ct,title,c.ccol,c.cfs,"cvt")+
+    '<div class="it cvs" style="'+imR(c.cs)+";color:"+c.cscol+'">'+(sub.trim()?"<div>"+esc(sub)+"</div>":"")+(dedLine(s)?"<div>"+dedLine(s)+"</div>":"")+(s.author.trim()?"<div>נערך על ידי "+esc(s.author.trim())+"</div>":"")+"</div>"+bsd+"</div>"}
+  pages.forEach((p,i)=>{const bg=(i===0&&!c.cv)?(sid&&c.fb?c.fb:c.f):c.n;const useBox=i===0&&sid&&c.fb;
+    h+='<div class="ipg" '+sty(useBox?c.fb:bg)+">";
+    if(i===0&&!c.cv)h+=bsd;
+    if(c.ti){h+=imTitle(c.ti,(i===0||!c.tiN)?title:(sub||title),c.tcol,c.fs)}
+    if(c.pt)h+=imTitle(c.pt,title,c.pcol,c.pfs);
+    if(c.dk&&i===0)h+=imDisk(s,c.dk);
+    if(useBox)h+='<div class="ic sidebox" style="'+imR(c.side)+'">'+blockHtml(s,sid).replace(/<h3>[^<]*<\/h3>/,"")+"</div>";
+    h+='<div class="ic" style="'+imR(i===0?c.c1:c.c)+'">'+p.html+"</div>";
+    if(i===0)h+=imCredits(s);
+    h+="</div>"});
+  return h+"</article>"}
+
+/* ---------- sheet renderer ---------- */
+function parName(pi){return pi!=null?PIDX[pi][0]:""}
+function dedLine(s){return s.dedX.trim()?esc(s.dedT)+" "+esc(s.dedX.trim()):""}
+function defTitle(s){if(s.mode==="bar")return s.pi!=null?"קונטרס לשבת פרשת "+parName(s.pi):"קונטרס";if(s.mode==="kuntres")return"קונטרס שבת פרשת "+parName(s.pi);return s.topic.trim()||"שיעור"}
+function verseHtml(s,k,a,i){const v=k.al[a][i];if(!v)return"";const ref=k.book+" "+gem(v[0])+", "+gem(v[1]);
+  const hasR=s.rashi&&v[4]&&v[4].length,hasT=s.targum&&v[3];
+  let h='<div class="verse '+(hasR?"h-rs":"n-rs")+" "+(hasT?"h-tg":"n-tg")+'"><div class="vref">'+esc(ref)+'</div><div class="vt">'+esc(v[2])+"</div>";
+  if(hasT)h+='<div class="tg"><span class="lb">אונקלוס</span>'+esc(v[3])+"</div>";
+  if(hasR)h+='<div class="rs"><span class="lb">רש״י</span>'+v[4].map(p=>"<p>"+sb(p)+"</p>").join("")+"</div>";
+  h+='<div class="src">מקור: '+esc(k.book)+" "+gem(v[0])+", "+gem(v[1])+" (מקרא בטעמים)"+(hasT?", תרגום אונקלוס":"")+(hasR?", רש״י על התורה":"")+"</div></div>";return h}
+function blockHtml(s,id,opt){
+  const k=s.pi!=null?KC[s.pi]:null;
+  if(id==="verses"){if(!k)return"";const ks=s.picks.map(p=>p.split(".").map(Number)).filter(p=>k.al[p[0]]&&k.al[p[0]][p[1]]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
+    if(!ks.length)return"";return'<section class="blk"><h3>פסוקים נבחרים</h3>'+ks.map(p=>verseHtml(s,k,p[0],p[1])).join("")+"</section>"}
+  if(id==="summary"){const x=s.pi!=null?XC[s.pi]:null;if(!x||!s.sumAl.length)return"";
+    return'<section class="blk"><h3>ביאור פשוט</h3>'+s.sumAl.slice().sort((a,b)=>a-b).map(a=>x.he[a]?'<div class="verse" style="display:block"><div class="vref">עלייה '+ALN[a]+'</div><div class="free"><p>'+esc(x.he[a])+'</p></div><div class="src">מקור: ביאור פשוט לעלייה '+ALN[a]+" של פרשת "+esc(parName(s.pi))+", נכתב מראש לפי פשט ורש״י. אינו מחליף לימוד עם רב.</div></div>":"").join("")+"</section>"}
+  if(id==="times"){const t=s.times;if(!(t.city||t.cin||t.cout))return"";
+    return'<section class="blk"><h3>זמני שבת</h3><div class="tm">'+(t.city?"<span>"+esc(t.city)+"</span>":"")+(t.cin?"<span>הדלקת נרות: "+esc(t.cin)+"</span>":"")+(t.cout?"<span>צאת השבת: "+esc(t.cout)+"</span>":"")+'</div><div class="src">הזמנים הוזנו ביד על ידי העורך.</div></section>'}
+  if(id==="questions"){const ls=s.q.split(/\n+/).map(x=>x.trim()).filter(Boolean);if(!ls.length)return"";
+    return'<section class="blk"><h3>שאלות לשולחן השבת</h3><div class="qbox"><ol class="qs">'+ls.map(x=>"<li>"+esc(x)+"</li>").join("")+'</ol></div><div class="src">מאת העורך.</div></section>'}
+  if(id[0]==="i")return ideaHtml(s,id);
+  if(id[0]==="m")return musHtml(s,id);
+  if(id[0]==="f"){const f=s.free[id];if(!f||!(f.t.trim()||f.x.trim()))return"";
+    return'<section class="blk"><h3>'+esc(f.t.trim()||"קטע")+'</h3><div class="free">'+f.x.split(/\n{2,}/).map(p=>"<p>"+esc(p)+"</p>").join("")+'</div><div class="src">מאת העורך.</div></section>'}
+  return""}
+function sheetHtml(s,tplKey,sample){
+  const t=TPLS.find(x=>x[0]===tplKey)||TPLS[0];
+  if(t[4]==="im")return imSheet(s,t[0]);
+  const title=(s.title.trim()||defTitle(s));
+  const sub=(s.mode==="kuntres"||s.mode==="bar")?(s.pi!=null?"פרשת "+parName(s.pi):""):(s.pi!=null?"על פרשת "+parName(s.pi):"");
+  let body=s.order.filter(id=>s.on[id]).map(id=>blockHtml(s,id)).join("");
+  if(!body.trim())body='<div class="empty">כאן יופיע התוכן שבחרתם</div>';
+  return'<article class="sheet '+t[1]+(s.size==="a5"?" a5":"")+'" data-tpl="'+t[0]+'">'+(s.cover?'<div class="cover">':"")+'<header>'+(s.bsd?'<div class="bsd">בס״ד</div>':"")+ORN[t[0]]+(dedLine(s)?'<div class="ded">'+dedLine(s)+"</div>":"")+"<h1>"+esc(title)+"</h1>"+(sub.trim()?'<div class="sub">'+esc(sub)+"</div>":"")+(s.author.trim()?'<div class="byl">נערך על ידי '+esc(s.author.trim())+"</div>":"")+"</header>"+(s.cover?"</div>":"")+body+"</article>"}
+
+
+
+function loadJs(u){return new Promise((ok,no)=>{const e=document.createElement("script");e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
+async function makePdf(){
+  if(!window.html2canvas)await loadJs("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+  if(!window.jspdf)await loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+  const host=document.createElement("div");host.style.cssText="position:fixed;left:-12000px;top:0;width:794px";host.innerHTML=sheetHtml(Object.assign({},S,{size:"a4"}),S.tpl);document.body.appendChild(host);
+  host.querySelectorAll("img").forEach(i=>i.setAttribute("crossorigin","anonymous"));
+  try{const sh=host.firstChild;let els=[...sh.querySelectorAll(".ipg")];const paged=els.length>0;if(!paged)els=[sh];
+    const a5=S.size==="a5",W=a5?148:210,H=a5?210:297;const pdf=new window.jspdf.jsPDF({unit:"mm",format:a5?"a5":"a4"});let first=true;
+    for(const el of els){const c=await window.html2canvas(el,{scale:1.6,useCORS:true,backgroundColor:"#ffffff"});
+      if(paged){if(!first)pdf.addPage();first=false;pdf.addImage(c.toDataURL("image/jpeg",.9),"JPEG",0,0,W,H)}
+      else{const ph=Math.floor(c.width*H/W);for(let y=0;y<c.height;y+=ph){const p=document.createElement("canvas");p.width=c.width;p.height=Math.min(ph,c.height-y);const g=p.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,p.width,p.height);g.drawImage(c,0,y,c.width,p.height,0,0,c.width,p.height);if(!first)pdf.addPage();first=false;pdf.addImage(p.toDataURL("image/jpeg",.9),"JPEG",0,0,W,p.height*W/c.width)}}}
+    return pdf.output("blob")}finally{host.remove()}}
+/* ---------- in-app live preview ---------- */
+function pvDraw(){if(!PVO)return;const box=PVO.querySelector(".pvm");if(!box)return;box.innerHTML=sheetHtml(S,S.tpl);const sh=box.querySelector(".sheet");if(sh){const SW=sh.classList.contains("a5")?559:794;const z=Math.min(1,(box.clientWidth-4)/SW);sh.style.zoom=z;const n=sh.querySelectorAll(".ipg").length;const c=PVO.querySelector(".pvc");if(c)c.textContent=(n?n+" עמודים":"")+" · "+(S.size==="a5"?"A5":"A4")}}
+function pvQ(){if(!PVO)return;clearTimeout(PVT);PVT=setTimeout(pvDraw,250)}
+function closePv(){if(PVO){PVO.remove();PVO=null;document.body.style.overflow=""}}
+function openPv(){closePv();const t=TPLS.find(x=>x[0]===S.tpl)||TPLS[0];
+  PVO=document.createElement("div");PVO.className="pvov";PVO.setAttribute("role","dialog");PVO.setAttribute("aria-label","תצוגה מקדימה");
+  PVO.innerHTML='<div class="pvh"><b>תצוגה מקדימה</b><span class="pvc"></span><button type="button" class="btn sec" id="pvx">סגור ✕</button></div><div class="chips pvch" role="group" aria-label="תבנית">'+TPLS.map(x=>'<button type="button" class="chip" data-pt="'+x[0]+'" aria-pressed="'+(S.tpl===x[0])+'">'+x[2]+"</button>").join("")+'</div><div class="pvm"></div>';
+  document.body.appendChild(PVO);document.body.style.overflow="hidden";
+  PVO.querySelector("#pvx").onclick=closePv;
+  PVO.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{S.tpl=b.dataset.pt;saveNow();PVO.querySelectorAll("[data-pt]").forEach(x=>x.setAttribute("aria-pressed",x===b));pvDraw()});
+  document.addEventListener("keydown",pvKey);pvDraw()}
+function pvKey(e){if(e.key==="Escape"){closePv();document.removeEventListener("keydown",pvKey)}}
+/* ---------- UI ---------- */
+const STEPN=["בחירה","נושא","תבנית","תוכן","תצוגה"];
+function steps(){if(S.bar){$("#steps").innerHTML="";return}$("#steps").innerHTML=STEPN.map((n,i)=>'<li class="'+(i+1<S.step?"done":i+1===S.step?"cur":"")+'"'+(i+1===S.step?' aria-current="step"':"")+"><i></i>"+n+"</li>").join("")}
+async function setStep(n){S.step=n;saveNow();if(n>=4)await mEnsureAll();render();window.scrollTo(0,0)}
+const ICON_S='<svg viewBox="0 0 56 56" fill="none" stroke="#F1D58E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 14C22 9 12 9 6 11v31c6-2 16-2 22 3 6-5 16-5 22-3V11c-6-2-16-2-22 3zM28 14v31"/><path d="M33 22h11M33 29h11M12 22h11M12 29h11" opacity=".7"/></svg>';
+const ICON_K='<svg viewBox="0 0 56 56" fill="none" stroke="#F1D58E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="6" width="36" height="44" rx="3"/><path d="M17 16h22M17 23h22M17 30h14"/><path d="M33 40l3 3 7-8" /></svg>';
+
+function bar(back,nextLbl,nextOk,nextAct){
+  $("#barin").innerHTML=((S.step>=3&&S.step<5)||(S.bar&&S.step===4)?'<button type="button" class="btn sec" id="bPv">👁 תצוגה</button>':"")+(back?'<button type="button" class="btn sec" id="bBack">› הקודם</button>':"")+(nextLbl?'<button type="button" class="btn" id="bNext"'+(nextOk?"":" disabled")+">"+nextLbl+" ‹</button>":"");
+  const b=$("#bBack");if(b)b.onclick=()=>setStep(S.bar&&S.step===4?1:S.step-1);const nx=$("#bNext");if(nx)nx.onclick=nextAct;const pv=$("#bPv");if(pv)pv.onclick=openPv}
+let IOPEN="",UT=null;
+function render(){steps();const m=$("#main");m.onchange=null;m.oninput=null;m.onclick=null;$("#bar").style.display="";
+  if(S.step===1)r1(m);else if(S.step===2)r2(m);else if(S.step===3)r3(m);else if(S.step===4)r4(m);else r5(m)}
+
+function r1(m){$("#bar").style.display="none";
+  m.innerHTML='<h2 class="q">מה בונים היום?</h2><p class="lead">בחרו אחת משלוש הדרכים, והמערכת תוביל אתכם צעד אחר צעד. אפשר לחזור בכל רגע, ומה שעשיתם נשמר.</p>'+
+  '<button type="button" class="big" data-mode="kuntres">'+ICON_K+'<span><b>פרשת השבוע</b><small>בוחרים פרשה, ומקבלים שלב אחרי שלב: פסוקים נבחרים עם רש״י, שאלות לשולחן השבת וזמני שבת, בעיצוב מוכן להדפסה</small></span></button>'+
+  '<button type="button" class="big b2" data-mode="shiur">'+ICON_S+'<span><b>בנה שיעור</b><small>נושא חופשי, קטעים משלכם, מקורות מספרי מוסר (אמונה, לשון הרע, מידות), ואם רוצים גם פסוקים ורש״י מהפרשה</small></span></button>'+
+  '<button type="button" class="big" data-mode="bar">'+ICON_K+'<span><b>קונטרס לשבת</b><small>בוחרים נושא, ומוסיפים פסוקים עם רש״י, ביאור פשוט ורעיונות על הפרשה מפי הרבנים שאתם אוהבים. הקונטרס מתעצב לבד בתבנית קודשא</small></span></button>'+
+  '<a class="big b2" href="https://kudsha-torah.github.io/kudsha-torah-web/?a=kd-print" style="text-decoration:none">'+ICON_S+'<span><b>עלונים ודפים מוכנים להדפסה</b><small>עלון שבת אישי, הלכות השבוע, סיפורי צדיקים ופינת הילדים: בוחרים, רואים תצוגה ומדפיסים בלחיצה</small></span></a>'+
+  (S.mode?'<p class="hint" style="text-align:center">יש עבודה שמורה ('+(S.mode==="kuntres"?"פרשת השבוע":S.mode==="bar"?"קונטרס לשבת":"בנה שיעור")+'). בחירה באותו סוג תמשיך אותה.</p>':"");
+  m.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>pickMode(b.dataset.mode,false))}
+async function pickMode(md,fromHash){
+  const same=S.mode===md;S.mode=md;S.bar=(md==="bar");
+  if(!same){S.order=md!=="shiur"?["verses","summary","f1","questions","times"]:["f1","verses","summary"];S.on=md==="kuntres"?{verses:true,summary:false,f1:false,times:false,questions:true}:md==="bar"?{verses:false,summary:false,f1:false,times:false,questions:false}:{verses:false,summary:false,f1:true,times:false,questions:false};S.titleAuto=true;S.title="";S.idea={};S.ni=0;
+    if(S.free.f1===undefined)S.free.f1={t:"",x:""};}
+  if(md!=="shiur"&&S.pi==null){const w=weekPI(S.loc);S.pi=w?w.p:0}
+  if(!same||S.step===1)S.step=md==="bar"?4:2;
+  saveNow();if(md==="bar"){if(S.pi!=null)await ensureData();await mEnsureAll()}render();window.scrollTo(0,0)}
+
+function r2(m){
+  const kun=S.mode==="kuntres",w=weekPI(S.loc);
+  const books=[...new Set(PIDX.map(p=>p[1]))];
+  const sel='<select id="par" aria-label="פרשה">'+(kun?"":'<option value="">ללא פרשה</option>')+books.map(b=>'<optgroup label="'+b+'">'+PIDX.map((p,i)=>p[1]===b?'<option value="'+i+'"'+(S.pi===i?" selected":"")+">"+p[0]+"</option>":"").join("")+"</optgroup>").join("")+"</select>";
+  let h='<h2 class="q">'+(kun?"איזו פרשה?":"על מה השיעור?")+"</h2>";
+  if(!kun)h+='<div class="field"><span>בחרו נושא</span></div><div class="chips" role="group" aria-label="נושאי שיעור">'+MTOP.map(t=>'<button type="button" class="chip" data-tp="'+esc(t[1])+'" aria-pressed="'+(S.topic===t[1])+'">'+esc(t[1])+"</button>").join("")+'</div><label class="field"><span>או נושא אחר (לא חובה)</span><input type="text" id="topic" value="'+esc(S.topic)+'" placeholder="למשל: כבוד הבריות" maxlength="90"><small>הנושא שנבחר יהיה הכותרת. אפשר לשנות אחר כך.</small></label>';
+  h+='<label class="field"><span>'+(kun?"פרשה":"פרשה קשורה (לא חובה)")+"</span>"+sel+(kun?"":"<small>בחירת פרשה תאפשר לצרף פסוקים ורש״י מתוכן שמור.</small>")+"</label>";
+  if(w){const nm=PIDX[w.p][0]+(w.dbl?" ו"+PIDX[w.p+1][0]:"");h+='<div class="chips"><button type="button" class="chip" id="wk">פרשת השבוע: '+nm+'</button><button type="button" class="chip" id="loc" aria-pressed="'+(S.loc==="il")+'">'+(S.loc==="il"?"לפי ארץ ישראל":"לפי חוץ לארץ")+"</button></div>"}
+  m.innerHTML=h;
+  const ok=()=>kun||S.topic.trim().length>0;
+  bar(true,"לתבניות",ok(),async()=>{if(!ok())return;await ensureData();setStep(3)});
+  const par=$("#par");par.onchange=()=>{S.pi=par.value===""?null:+par.value;clearIdeas();S.picks=[];S.sumAl=[];S.al=0;saveNow()};
+  const tp=$("#topic");if(tp)tp.oninput=()=>{S.topic=tp.value;save();bar(true,"לתבניות",ok(),async()=>{if(!ok())return;await ensureData();setStep(3)})};
+  m.querySelectorAll("[data-tp]").forEach(c=>c.onclick=()=>{S.topic=c.dataset.tp;if(tp)tp.value=S.topic;m.querySelectorAll("[data-tp]").forEach(x=>x.setAttribute("aria-pressed",x===c));save();bar(true,"לתבניות",ok(),async()=>{if(!ok())return;await ensureData();setStep(3)})});
+  const wk=$("#wk");if(wk){wk.onclick=()=>{S.pi=w.p;par.value=w.p;clearIdeas();S.picks=[];S.sumAl=[];saveNow()};$("#loc").onclick=()=>{S.loc=S.loc==="il"?"di":"il";saveNow();r2(m)}}}
+
+function thumbState(){const s=JSON.parse(JSON.stringify(S));s.title=S.title;s.on={verses:false,summary:false,f1:false,times:false,questions:false};
+  const k=K();
+  if(k){s.picks=["0.0"];s.rashi=true;s.targum=true;s.on.verses=true;s.order=["verses"]}
+  else{s.free={f1:{t:"קטע לדוגמה",x:"כאן יופיע הטקסט שתכתבו, בעיצוב התבנית שבחרתם."}};s.on.f1=true;s.order=["f1"]}
+  if(!s.title.trim()&&!defTitle(s).trim())s.title="כותרת";return s}
+function r3(m){
+  const ts=thumbState();
+  m.innerHTML='<h2 class="q">איך זה ייראה?</h2><p class="lead">שמונה עשרה תבניות: שבע התבניות שעיצבת, ועוד שש תבניות קודשא וחמש קלאסיות. כל אחת משנה מסגרת, כותרת, גופנים ותיבות. אפשר להחליף גם אחר כך.</p><div class="tpls">'+
+  TPLS.map(t=>'<button type="button" class="tp" data-t="'+t[0]+'" aria-pressed="'+(S.tpl===t[0])+'" aria-label="'+t[2]+'"><div class="thumb" aria-hidden="true">'+sheetHtml(ts,t[0])+"</div><b>"+t[2]+"</b>"+(t[0]==="imkud"?'<span class="bd">ברירת מחדל</span>':t[4]?'<span class="bd2">עיצוב קודשא</span>':"")+"<small>"+t[3]+"</small></button>").join("")+"</div>";
+  m.querySelectorAll(".tp").forEach(b=>b.onclick=()=>{S.tpl=b.dataset.t;saveNow();m.querySelectorAll(".tp").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  bar(true,"לתוכן",true,async()=>{await ensureData();setStep(4)})}
+
+const BN={verses:"פסוקים נבחרים (עם תרגום ורש״י)",summary:"ביאור פשוט לפי עלייה",times:"זמני שבת (מה שתקלידו)",questions:"שאלות לשולחן השבת"};
+function allowed(id){if(id==="times"||id==="questions")return S.mode==="kuntres"||S.mode==="bar";return true}
+function topicIdeas(key){const tp=MTOP.find(t=>t[0]===key);if(!tp||S.pi==null||!CC[S.pi])return[];
+  const kw=tp[2].map(strip);const out=[];
+  IDS.concat(IDV).forEach(x=>{pieceList(S.pi,x[0]).forEach(pc=>{const tx=strip(plain(pc.paras.join(" ")));let n=0;kw.forEach(w=>{let i=-1;while((i=tx.indexOf(w,i+1))>-1)n++});
+    if(n>=2)out.push({k:x[0],n:x[1],pc:pc,sc:n/Math.sqrt(tx.length/500+1)})})});
+  return out.sort((a,b)=>b.sc-a.sc).slice(0,6)}
+function resetBasket(){clearIdeas();S.mus={};S.nm=0;S.picks=[];S.sumAl=[];S.order=["verses","summary","f1","questions","times"];S.on={verses:false,summary:false,f1:false,times:false,questions:false}}
+function addIdea(sc,kk){S.ni++;const id="i"+S.ni;S.idea[id]={s:sc,k:kk};S.on[id]=true;S.order.push(id)}
+async function kitParasha(){if(S.pi==null)return;await ensureData();resetBasket();const k=K();
+  if(k){k.al.forEach((a,i)=>{if(a&&a.length)S.picks.push(i+".0")});S.rashi=true;S.targum=false;S.on.verses=S.picks.length>0}
+  if(XC[S.pi]){S.sumAl=[0,1,2,3,4,5,6];S.on.summary=true}
+  let n=0;["noam","sefat","kedushat","shem","degel","shiloach"].forEach(src=>{if(n>=3)return;const ps=pieceList(S.pi,src);if(!ps.length)return;
+    const pc=ps.find(p=>{const L=plain(p.paras.join(" ")).length;return L>=150&&L<=1500})||ps[0];addIdea(src,pc.k);n++});
+  S.titleAuto=true;S.title="";saveNow()}
+async function kitTopic(){if(!S.bt)return;const tp=MTOP.find(t=>t[0]===S.bt);if(!tp)return;await mLib();resetBasket();
+  tp[3].slice(0,3).forEach(x=>{if(MLIB&&MLIB[x[0]])mAdd(x[0],x[1])});
+  if(S.pi!=null){await ensureData();topicIdeas(S.bt).slice(0,2).forEach(z=>addIdea(z.k,z.pc.k))}
+  S.title=tp[1];S.titleAuto=false;saveNow();await mEnsureAll()}
+function topicCard(){
+  const tp=MTOP.find(t=>t[0]===S.bt);
+  let h='<div class="card bk-card"><div class="ch"><b>שלב 2 · נושא (לא חובה)</b></div><div class="cb"><p class="hint">בחרו נושא ואציע מתוך המקורות שבאפליקציה: ספרי מוסר ומחשבה, ורעיונות הרבנים על הפרשה שעוסקים בנושא.</p><div class="chips" role="group" aria-label="נושא">'+MTOP.map(t=>'<button type="button" class="chip" data-bs="'+t[0]+'" aria-pressed="'+(S.bt===t[0])+'">'+esc(t[1])+"</button>").join("")+"</div>";
+  if(tp){
+    h+='<button type="button" class="btn kit" id="kitt">⭐ הרכב לי קונטרס בנושא '+esc(tp[1])+'</button><p class="hint"><b>מקורות מוסר בנושא '+esc(tp[1])+'</b> נפתחו למטה, בכרטיס "מקורות מספרי מוסר". סמנו את מה שמתאים.</p>';
+    if(S.pi==null)h+='<p class="hint">בחרו פרשה בשלב 1 כדי לראות גם רעיונות של הרבנים על הפרשה בנושא הזה.</p>';
+    else{const ti=topicIdeas(S.bt);
+      h+='<p class="hint"><b>רעיונות על פרשת '+esc(parName(S.pi))+' בנושא '+esc(tp[1])+'</b> (קטעים שמזכירים את הנושא, כלשונם, בלי עריכה):</p>';
+      if(!ti.length)h+='<p class="hint">לא נמצאו בפרשה הזאת קטעים שמוקדשים לנושא. אפשר לבחור פרשה אחרת, או להשתמש במקורות המוסר.</p>';
+      else h+='<div class="ipl">'+ti.map(z=>{const on=Object.keys(S.idea).some(i=>S.idea[i].s===z.k&&S.idea[i].k===z.pc.k);return'<div class="vrow"><span><b>'+esc(z.n)+(z.pc.ref?" · "+esc(z.pc.ref):"")+'</b><span class="vtx">'+esc(firstWords(z.pc,12))+'</span></span><button type="button" class="tg2" data-ip="'+z.k+"|"+z.pc.k+'" aria-pressed="'+on+'">'+(on?"✓ נוסף":"הוסף")+"</button></div>"}).join("")+"</div>"}}
+  return h+"</div></div>"}
+function barHead(){
+  const w=weekPI(S.loc),books=[...new Set(PIDX.map(p=>p[1]))];
+  const sel='<select id="par" aria-label="פרשה"><option value="">ללא פרשה (נושא חופשי)</option>'+books.map(b=>'<optgroup label="'+b+'">'+PIDX.map((p,i)=>p[1]===b?'<option value="'+i+'"'+(S.pi===i?" selected":"")+">"+p[0]+"</option>":"").join("")+"</optgroup>").join("")+"</select>";
+  return'<h2 class="q">קונטרס לשבת</h2><p class="lead">בחרו נושא, ואז פסוקים, ביאור ורעיונות על הפרשה מפי הרבנים שאתם אוהבים. כל מה שמסמנים נכנס לקונטרס, ובסוף מקבלים עמודים מוכנים להדפסה.</p>'+
+  '<div class="card bk-card"><div class="ch"><b>שלב 1 · פרשה ותבנית</b></div><div class="cb"><label class="field"><span>פרשה</span>'+sel+'</label>'+(w?'<div class="chips"><button type="button" class="chip" id="wkb">פרשת השבוע: '+PIDX[w.p][0]+(w.dbl?" ו"+PIDX[w.p+1][0]:"")+"</button></div>":"")+
+  '<div class="field"><span>תבנית קודשא</span></div><div class="chips" role="group" aria-label="תבנית">'+TPLS.map(t=>'<button type="button" class="chip" data-bt="'+t[0]+'" aria-pressed="'+(S.tpl===t[0])+'">'+t[2]+"</button>").join("")+'</div><p class="hint">אפשר להחליף תבנית גם בתצוגה המקדימה.</p>'+(S.pi!=null?'<button type="button" class="btn kit" id="kitp">⭐ מומלצי קודשא לפרשת '+esc(parName(S.pi))+'</button><p class="hint">מרכיב קונטרס מוכן מהמקורות שבאפליקציה: פסוק מכל עלייה עם רש״י, ביאור פשוט ורעיונות נבחרים מהרבנים. אפשר לשנות הכול אחר כך.</p>':"")+'</div></div>'+
+  ''+topicCard()+'<p class="lead">עכשיו בחרו מהמדפים שלמטה. בסוף לוחצים "לקונטרס שלי" ומדפיסים.</p><div class="pgs" id="pgest" aria-live="polite"></div>'}
+function r4(m){
+  const k=K(),x=S.pi!=null?XC[S.pi]:null,kun=S.mode==="kuntres"||S.mode==="bar";
+  const ids=S.order.filter(allowed);
+  let h='<h2 class="q">התוכן</h2><p class="lead">סמנו מה לכלול, וסדרו בעזרת החצים. '+(kun?"קונטרס טוב הוא 2 עד 4 עמודים, אז בחרו בחוכמה.":"")+'</p><div class="pgs" id="pgest" aria-live="polite"></div>';
+  let det='<div class="card"><div class="ch"><b>פרטי הדף</b></div><div class="cb">'+
+  '<label class="field"><span>כותרת</span><input type="text" id="ttl" maxlength="100" value="'+esc(S.title)+'" placeholder="'+esc(defTitle(S))+'"></label>'+
+  '<label class="field"><span>נערך על ידי</span><input type="text" id="aut" maxlength="60" value="'+esc(S.author)+'"></label>'+
+  '<div class="row2"><label class="field"><span>הקדשה</span><select id="dt">'+["לעילוי נשמת","לרפואת","לזכות"].map(o=>"<option"+(S.dedT===o?" selected":"")+">"+o+"</option>").join("")+'</select></label><label class="field"><span>שם</span><input type="text" id="dx" maxlength="80" value="'+esc(S.dedX)+'"></label></div>'+
+  '<label class="ck"><input type="checkbox" id="bsd"'+(S.bsd?" checked":"")+'> <span>הוסף בס״ד בראש הדף</span></label><label class="ck"><input type="checkbox" id="cvr"'+(S.cover?" checked":"")+'> <span>הוסף עמוד שער</span></label></div></div>';
+  if(S.bar)h=barHead();
+  if(!MLIB&&!MLERR){mLib().then(()=>{if(S.step===4){const y=window.scrollY;r4(m);window.scrollTo(0,y)}})}
+  if(MOPEN===""&&!kun){MOPEN=mAutoTopic()||""}
+  if(!S.bar)h+=det;
+  h+=musCard();
+  h+=ideaCard(IOPEN);
+  ids.forEach((id,ix)=>{
+    const on=!!S.on[id],isF=id[0]==="f",isI=id[0]==="i";
+    const im=isI?S.idea[id]:null,ipc=im&&S.pi!=null?pieceList(S.pi,im.s).find(q=>q.k===im.k):null;
+    if(isI&&!ipc)return;
+    const isM=id[0]==="m",mm=isM?S.mus[id]:null,md=mm?mData(mm):null;
+    if(isM&&(!mm||!MLIB))return;
+    let title=isF?"קטע משלי":isI?srcName(im.s)+(ipc.ref?" · "+ipc.ref:""):isM?mName(mm.b,mm.c):BN[id];
+    h+='<div class="card" data-id="'+id+'"><div class="ch"><label class="ck"><input type="checkbox" data-on="'+id+'"'+(on?" checked":"")+"><span>"+title+'</span></label><span class="mv"><button type="button" data-mv="'+id+'" data-d="-1" aria-label="הזז למעלה"'+(ix===0?" disabled":"")+'>▲</button><button type="button" data-mv="'+id+'" data-d="1" aria-label="הזז למטה"'+(ix===ids.length-1?" disabled":"")+">▼</button>"+((isF||isI||isM)?'<button type="button" class="del" data-del="'+id+'" aria-label="הסר קטע">✕</button>':"")+'</span></div><div class="cb"'+(on?"":" hidden")+">";
+    if(isI)h+='<p class="hint">'+esc(firstWords(ipc,14))+'</p><p class="hint">הטקסט יופיע כלשונו, בלי עריכה.</p>';
+    else if(isM){if(!md){h+='<p class="hint">טוען את הפרק…</p>';mEnsure(mm).then(()=>{if(S.step===4){const y=window.scrollY;r4(m);window.scrollTo(0,y)}}).catch(()=>{})}
+      else{const ps=mPs(mm,md);
+        h+='<div class="chips"><label class="ck"><input type="checkbox" data-mo="'+id+'|he"'+(mm.he!==false?" checked":"")+'> <span>המקור</span></label>'+(md.bx?'<label class="ck"><input type="checkbox" data-mo="'+id+'|bx"'+(mm.bx?" checked":"")+'> <span>ביאור פשוט</span></label>':"")+(md.en?'<label class="ck"><input type="checkbox" data-mo="'+id+'|en"'+(mm.en?" checked":"")+'> <span>תרגום לאנגלית</span></label>':'<span class="hint">אין עדיין תרגום לאנגלית לפרק זה</span>')+"</div>";
+        h+='<p class="hint">בחרו פסקאות ('+md.he.length+' בפרק). פרקים ארוכים: עדיף לבחור כמה פסקאות.</p><div class="chips"><button type="button" class="chip" data-mall="'+id+'">סמן הכול</button><button type="button" class="chip" data-mnone="'+id+'">נקה</button></div><div class="ipl">';
+        md.he.forEach((p,i)=>{const w=strip(p).split(" ");h+='<label class="vrow"><input type="checkbox" data-mp="'+id+"|"+i+'"'+(ps.includes(i)?" checked":"")+'><span><b>'+(i+1)+'</b><span class="vtx">'+esc(w.slice(0,12).join(" ")+(w.length>12?"…":""))+"</span></span></label>"});h+="</div>"}}
+    else if(id==="verses"){
+      if(!k)h+='<p class="hint">כדי לצרף פסוקים, בחרו פרשה בשלב 2.</p>';
+      else{h+='<p class="hint">פרשת '+esc(parName(S.pi))+". בחרו עלייה ואז סמנו את הפסוקים.</p><div class=\"chips\" role=\"group\" aria-label=\"עליות\">"+ALN.map((n,a)=>{const c=S.picks.filter(p=>p.split(".")[0]==a).length;return'<button type="button" class="chip" data-al="'+a+'" aria-pressed="'+(S.al===a)+'">'+n+(c?" ("+c+")":"")+"</button>"}).join("")+"</div>";
+        h+='<div class="chips"><button type="button" class="chip" data-all="1">סמן את כל העלייה</button><button type="button" class="chip" data-none="1">נקה את העלייה</button></div>';
+        const vs=k.al[S.al]||[];h+=vs.map((v,i)=>'<label class="vrow"><input type="checkbox" data-pk="'+S.al+"."+i+'"'+(S.picks.includes(S.al+"."+i)?" checked":"")+"><span><b>"+esc(k.book)+" "+gem(v[0])+", "+gem(v[1])+'</b><span class="vtx">'+esc(strip(v[2]))+"</span></span></label>").join("");
+        h+='<div class="chips"><label class="ck"><input type="checkbox" id="rs"'+(S.rashi?" checked":"")+"> <span>הוסף רש״י</span></label><label class=\"ck\"><input type=\"checkbox\" id=\"tg\""+(S.targum?" checked":"")+"> <span>הוסף תרגום אונקלוס</span></label></div>";
+        h+='<p class="hint">נבחרו <span class="cnt" id="cnt">'+S.picks.length+'</span> פסוקים. לקונטרס של 2 עד 4 עמודים מומלץ עד כ-12 פסוקים עם רש״י.</p>'}}
+    else if(id==="summary"){
+      if(!x)h+='<p class="hint">'+(k?"אין ביאור שמור לפרשה הזאת.":"כדי לצרף ביאור, בחרו פרשה בשלב 2.")+'</p>';
+      else h+='<p class="hint">ביאור קצר שנכתב מראש לפי פשט ורש״י, לכל עלייה. אינו מחליף לימוד עם רב.</p><div class="chips">'+ALN.map((n,a)=>'<button type="button" class="chip" data-sa="'+a+'" aria-pressed="'+S.sumAl.includes(a)+'">'+n+"</button>").join("")+"</div>"}
+    else if(id==="times")h+='<label class="field"><span>עיר</span><input type="text" id="tc" maxlength="40" value="'+esc(S.times.city)+'"></label><div class="row2"><label class="field"><span>הדלקת נרות</span><input type="text" id="ti" maxlength="20" value="'+esc(S.times.cin)+'" placeholder="16:25"></label><label class="field"><span>צאת השבת</span><input type="text" id="to" maxlength="20" value="'+esc(S.times.cout)+'" placeholder="17:30"></label></div><p class="hint">הקלידו את הזמנים בעצמכם, מלוח מקומי מוסמך. הקונטרס לא מחשב זמנים.</p>';
+    else if(id==="questions")h+='<label class="field"><span>שאלות לשולחן השבת, שאלה בכל שורה</span><textarea id="qq" maxlength="2000">'+esc(S.q)+"</textarea></label>";
+    else{const f=S.free[id]||{t:"",x:""};h+='<label class="field"><span>כותרת הקטע</span><input type="text" data-ft="'+id+'" maxlength="80" value="'+esc(f.t)+'"></label><label class="field"><span>הטקסט שלכם</span><textarea data-fx="'+id+'" maxlength="6000">'+esc(f.x)+"</textarea><small>שורה ריקה מפרידה בין פסקאות.</small></label>"}
+    h+="</div></div>"});
+  h+='<button type="button" class="btn sec" id="addf" style="width:100%;margin-bottom:10px">+ הוסף קטע משלי</button>';
+  if(S.bar)h+=det;
+  m.innerHTML=h;
+  bar(true,S.bar?"לקונטרס שלי":"לתצוגה",true,()=>setStep(5));
+  const ue=()=>{const e=$("#pgest");if(e)e.textContent=(S.bar?"בסל: "+S.order.filter(id=>S.on[id]&&allowed(id)).length+" פריטים · ":"")+"הערכה: כ-"+estPages()+" עמודי A4 (הערכה בלבד, ההדפסה עשויה להשתנות)"};ue();
+  m.onchange=ue;m.onclick=()=>setTimeout(ue,0);m.oninput=()=>{clearTimeout(UT);UT=setTimeout(ue,400)};
+  m.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{IOPEN=IOPEN===b.dataset.open?"":b.dataset.open;const y=window.scrollY;r4(m);window.scrollTo(0,y);const nb=document.querySelector('[data-open="'+b.dataset.open+'"]');if(nb)nb.focus()});
+  m.querySelectorAll("[data-ip]").forEach(b=>b.onclick=()=>{const q=b.dataset.ip,j=q.indexOf("|"),sc=q.slice(0,j),kk=q.slice(j+1);const ex=Object.keys(S.idea).find(i=>S.idea[i].s===sc&&S.idea[i].k===kk);
+    if(ex){delete S.idea[ex];delete S.on[ex];S.order=S.order.filter(z=>z!==ex)}else{S.ni++;const id="i"+S.ni;S.idea[id]={s:sc,k:kk};S.on[id]=true;S.order.push(id)}
+    saveNow();const y=window.scrollY;r4(m);window.scrollTo(0,y);const nb=document.querySelector('[data-ip="'+q+'"]');if(nb)nb.focus()});
+  const bindT=(sel,fn)=>{const e=$(sel);if(e){e.oninput=()=>{fn(e.value);save()}}};
+  bindT("#ttl",v=>{S.title=v});bindT("#aut",v=>{S.author=v});bindT("#dx",v=>{S.dedX=v});bindT("#tc",v=>{S.times.city=v});bindT("#ti",v=>{S.times.cin=v});bindT("#to",v=>{S.times.cout=v});bindT("#qq",v=>{S.q=v});
+  $("#dt").onchange=e=>{S.dedT=e.target.value;saveNow()};$("#bsd").onchange=e=>{S.bsd=e.target.checked;saveNow()};$("#cvr").onchange=e=>{S.cover=e.target.checked;saveNow()};
+  const kp=$("#kitp");if(kp)kp.onclick=async()=>{kp.disabled=true;await kitParasha();await mEnsureAll();window.scrollTo(0,0);r4(m)};
+  const kt=$("#kitt");if(kt)kt.onclick=async()=>{kt.disabled=true;await kitTopic();window.scrollTo(0,0);r4(m)};
+  const pr=$("#par");if(pr)pr.onchange=async()=>{S.pi=pr.value===""?null:+pr.value;clearIdeas();S.picks=[];S.sumAl=[];S.al=0;saveNow();await ensureData();const y=window.scrollY;r4(m);window.scrollTo(0,y)};
+  const wkb=$("#wkb");if(wkb)wkb.onclick=async()=>{const w=weekPI(S.loc);if(!w)return;S.pi=w.p;clearIdeas();S.picks=[];S.sumAl=[];S.al=0;saveNow();await ensureData();r4(m)};
+  m.querySelectorAll("[data-bs]").forEach(b=>b.onclick=()=>{S.bt=S.bt===b.dataset.bs?"":b.dataset.bs;MOPEN=S.bt||"-";saveNow();const y=window.scrollY;r4(m);window.scrollTo(0,y)});
+  m.querySelectorAll("[data-bt]").forEach(b=>b.onclick=()=>{S.tpl=b.dataset.bt;saveNow();m.querySelectorAll("[data-bt]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  m.querySelectorAll("[data-ft]").forEach(e=>e.oninput=()=>{(S.free[e.dataset.ft]=S.free[e.dataset.ft]||{t:"",x:""}).t=e.value;save()});
+  m.querySelectorAll("[data-fx]").forEach(e=>e.oninput=()=>{(S.free[e.dataset.fx]=S.free[e.dataset.fx]||{t:"",x:""}).x=e.value;save()});
+  m.querySelectorAll("[data-on]").forEach(e=>e.onchange=()=>{S.on[e.dataset.on]=e.checked;saveNow();e.closest(".card").querySelector(".cb").hidden=!e.checked});
+  const rr=()=>{const y=window.scrollY;r4(m);window.scrollTo(0,y)};
+  m.querySelectorAll("[data-mt]").forEach(b=>b.onclick=()=>{const k=b.dataset.mt;MOPEN=MOPEN===k||(k==="book"&&MOPEN.indexOf("b:")===0)?"-":k;rr()});
+  const mbk=$("#mbk");if(mbk)mbk.onchange=()=>{MOPEN=mbk.value?"b:"+mbk.value:"book";MQ="";rr()};
+  const mq=$("#mq");if(mq)mq.oninput=()=>{MQ=mq.value;clearTimeout(UT);UT=setTimeout(()=>{rr();const e=$("#mq");if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}},300)};
+  m.querySelectorAll("details[data-pv]").forEach(fillPv);
+  m.querySelectorAll("[data-ma]").forEach(b=>b.onclick=()=>{const q=b.dataset.ma.split("|");const id=mAdd(q[0],+q[1]);saveNow();if(id)mEnsure(S.mus[id]).then(rr).catch(rr);else rr()});
+  m.querySelectorAll("[data-mo]").forEach(e=>e.onchange=()=>{const q=e.dataset.mo.split("|");S.mus[q[0]][q[1]]=e.checked;saveNow()});
+  m.querySelectorAll("[data-mp]").forEach(e=>e.onchange=()=>{const q=e.dataset.mp.split("|"),mm=S.mus[q[0]],d=mData(mm);if(!d)return;let ps=mPs(mm,d).filter(i=>i!==+q[1]);if(e.checked)ps.push(+q[1]);mm.ps=ps.sort((a,b)=>a-b);if(!mm.ps.length)mm.ps=[-1];saveNow()});
+  m.querySelectorAll("[data-mall]").forEach(b=>b.onclick=()=>{const mm=S.mus[b.dataset.mall],d=mData(mm);if(d){mm.ps=d.he.map((_,i)=>i);saveNow();rr()}});
+  m.querySelectorAll("[data-mnone]").forEach(b=>b.onclick=()=>{S.mus[b.dataset.mnone].ps=[-1];saveNow();rr()});
+  m.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{const id=b.dataset.mv,d=+b.dataset.d;const vis=S.order.filter(allowed);const j=vis.indexOf(id)+d;if(j<0||j>=vis.length)return;const other=vis[j];const a=S.order.indexOf(id),c=S.order.indexOf(other);S.order[a]=other;S.order[c]=id;saveNow();const y=window.scrollY;r4(m);window.scrollTo(0,y);const nb=document.querySelector('[data-mv="'+id+'"][data-d="'+d+'"]');if(nb&&!nb.disabled)nb.focus()});
+  m.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const id=b.dataset.del;S.order=S.order.filter(z=>z!==id);delete S.on[id];delete S.free[id];delete S.idea[id];if(S.mus)delete S.mus[id];saveNow();r4(m)});
+  $("#addf").onclick=()=>{S.nf++;const id="f"+S.nf;S.free[id]={t:"",x:""};S.on[id]=true;S.order.push(id);saveNow();r4(m);const e=document.querySelector('[data-ft="'+id+'"]');if(e)e.focus()};
+  m.querySelectorAll("[data-al]").forEach(b=>b.onclick=()=>{S.al=+b.dataset.al;saveNow();const y=window.scrollY;r4(m);window.scrollTo(0,y)});
+  m.querySelectorAll("[data-pk]").forEach(e=>e.onchange=()=>{const key=e.dataset.pk;S.picks=S.picks.filter(p=>p!==key);if(e.checked)S.picks.push(key);saveNow();const c=$("#cnt");if(c)c.textContent=S.picks.length});
+  const all=m.querySelector("[data-all]");if(all){all.onclick=()=>{const vs=k.al[S.al]||[];vs.forEach((v,i)=>{const key=S.al+"."+i;if(!S.picks.includes(key))S.picks.push(key)});saveNow();const y=window.scrollY;r4(m);window.scrollTo(0,y)};
+    m.querySelector("[data-none]").onclick=()=>{S.picks=S.picks.filter(p=>p.split(".")[0]!=S.al);saveNow();const y=window.scrollY;r4(m);window.scrollTo(0,y)}}
+  const rs=$("#rs");if(rs){rs.onchange=()=>{S.rashi=rs.checked;saveNow()};$("#tg").onchange=e=>{S.targum=e.target.checked;saveNow()}}
+  m.querySelectorAll("[data-sa]").forEach(b=>b.onclick=()=>{const a=+b.dataset.sa;S.sumAl=S.sumAl.includes(a)?S.sumAl.filter(z=>z!==a):S.sumAl.concat(a);saveNow();b.setAttribute("aria-pressed",S.sumAl.includes(a))})}
+
+function fit(){const w=$(".pv");if(!w)return;const sh=w.querySelector(".sheet");if(!sh)return;const SW=sh.classList.contains("a5")?640:794;const avail=Math.min(w.clientWidth||360,SW);const z=Math.min(1,avail/SW);sh.style.zoom=z;
+  const pg=$("#pgs");if(pg){const h=sh.offsetHeight/z;const ni=sh.querySelectorAll(".ipg").length;pg.textContent=(ni?ni:"בערך "+Math.max(1,Math.ceil((h-100)/(sh.classList.contains("a5")?820:1000))))+" עמודי "+(sh.classList.contains("a5")?"A5":"A4")+(ni?"":" (הערכה, ההדפסה עשויה להשתנות מעט)")}}
+function r5(m){
+  m.innerHTML='<h2 class="q">התצוגה המוכנה</h2><div class="pvwrap"><div class="chips" id="tchips" role="group" aria-label="החלפת תבנית">'+TPLS.map(t=>'<button type="button" class="chip" data-t="'+t[0]+'" aria-pressed="'+(S.tpl===t[0])+'">'+t[2]+"</button>").join("")+'</div><div class="pvtools"><button type="button" class="btn" id="prt">הדפס / שמור PDF</button><button type="button" class="btn sec" id="edt">ערוך</button><button type="button" class="btn sec" id="chg">שנה תבנית</button></div><div class="chips" role="group" aria-label="גודל דף"><button type="button" class="chip" data-sz="a4" aria-pressed="'+(S.size!=="a5")+'">דף A4</button><button type="button" class="chip" data-sz="a5" aria-pressed="'+(S.size==="a5")+'">קונטרס A5 (לבית כנסת)</button></div><div class="pvtools"><button type="button" class="btn sec" id="shr">שתף: וואטסאפ, מייל…</button><button type="button" class="btn sec" id="pdf">שתף / הורד PDF</button><button type="button" class="btn sec" id="cp">העתק טקסט</button></div><div class="hint" id="sznote"></div><div id="pnote"></div><div class="pgs" id="pgs"></div><div class="pv"><div class="pvbox" id="pvb"></div></div></div>';
+  const draw=()=>{$("#pvb").innerHTML=sheetHtml(S,S.tpl);fit();const nt=$("#sznote");if(nt)nt.textContent=S.size==="a5"?"A5: בחלון ההדפסה בחרו נייר A5. להדפסה כחוברת מקופלת בחרו בהגדרות המדפסת חוברת, או שני עמודים בגיליון A4, והדפיסו דו-צדדי.":"";
+    const tx=()=>{const e=document.querySelector(".pv .sheet");const t=(e?e.innerText:"").replace(/\n{3,}/g,"\n\n").trim();return t+"\n\n— קודשא · https://kudsha-torah.github.io/kudsha-torah-web/?a=Ds6ZdimvQZassDh65wyACY"};
+    const ttl=(S.title.trim()||defTitle(S));const sh1=tx().slice(0,1800)+(tx().length>1800?"…":"");
+    $("#shr").onclick=async()=>{const nt=$("#pnote");
+      try{if(navigator.canShare&&typeof File==="function"){nt.innerHTML='<div class="note">מכין את הקובץ לשיתוף…</div>';
+          const blob=await makePdf();const f=new File([blob],(ttl||"kuntres")+".pdf",{type:"application/pdf"});
+          if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:ttl,text:ttl});nt.innerHTML="";return}catch(e){if(e&&e.name==="AbortError"){nt.innerHTML="";return}
+            nt.innerHTML='<div class="note">הקובץ מוכן. <button type="button" class="btn" id="shgo">שתף עכשיו</button></div>';$("#shgo").onclick=async()=>{try{await navigator.share({files:[f],title:ttl,text:ttl});nt.innerHTML=""}catch(x){}};return}}}}
+      catch(e){if(e&&e.name==="AbortError"){nt.innerHTML="";return}}
+      try{if(navigator.share){await navigator.share({title:ttl,text:tx()});nt.innerHTML="";return}}catch(e){if(e&&e.name==="AbortError"){nt.innerHTML="";return}}
+      nt.innerHTML='<div class="note">חלון השיתוף (וואטסאפ, מייל ועוד) לא זמין בדפדפן הזה. אפשר להעתיק את הטקסט או ללחוץ ״שתף / הורד PDF״.</div>'};
+    $("#pdf").onclick=async()=>{const nt=$("#pnote");nt.innerHTML='<div class="note">מכין את ה-PDF…</div>';
+      try{const blob=await makePdf();const f=new File([blob],(ttl||"kuntres")+".pdf",{type:"application/pdf"});
+        if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:ttl});nt.innerHTML='<div class="note">הקובץ מוכן לשיתוף.</div>';return}catch(e){if(e&&e.name==="AbortError"){nt.innerHTML="";return}}}
+        const u=URL.createObjectURL(blob);closePv();PVO=document.createElement("div");PVO.className="pvov";PVO.innerHTML='<div class="pvh"><b>ה-PDF מוכן</b><button type="button" class="btn sec" id="pvx">סגור ✕</button></div><iframe title="PDF" src="'+u+'" style="display:block;width:100%;max-width:820px;height:80vh;margin:0 auto;border:1px solid #D4AE5A;background:#fff"></iframe>';document.body.appendChild(PVO);PVO.querySelector("#pvx").onclick=closePv;nt.innerHTML=""}
+      catch(e){nt.innerHTML='<div class="note">לא הצלחתי להכין PDF כאן. אפשר ללחוץ ״הדפס / שמור PDF״.</div>'}};
+    $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(tx());$("#pnote").innerHTML='<div class="note">הטקסט הועתק.</div>'}catch(e){$("#pnote").innerHTML='<div class="note">ההעתקה לא זמינה בדפדפן הזה.</div>'}};
+  };draw();
+  m.querySelectorAll("[data-sz]").forEach(b=>b.onclick=()=>{S.size=b.dataset.sz;saveNow();m.querySelectorAll("[data-sz]").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+  m.querySelectorAll("#tchips [data-t]").forEach(b=>b.onclick=()=>{S.tpl=b.dataset.t;saveNow();m.querySelectorAll("#tchips [data-t]").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+  $("#edt").onclick=()=>setStep(4);$("#chg").onclick=()=>setStep(S.bar?4:3);
+  $("#prt").onclick=()=>{let bad=false;try{let pg=document.getElementById("pgsz");if(!pg){pg=document.createElement("style");pg.id="pgsz";document.head.appendChild(pg)}const imt=(TPLS.find(x=>x[0]===S.tpl)||[])[4]==="im";pg.textContent=imt?(S.size==="a5"?"@page{size:A5;margin:0}":"@page{size:A4;margin:0}"):(S.size==="a5"?"@page{size:A5;margin:9mm}":"@page{size:A4;margin:12mm}");window.print()}catch(e){bad=true}$("#pnote").innerHTML='<div class="note">'+(bad?"ההדפסה אינה זמינה בדפדפן הזה. ":"אם חלון ההדפסה לא נפתח, ")+'לחצו על ״תצוגה מקדימה״ כדי לראות את הדפים, ועל ״שתף״ או ״העתק טקסט״ כדי לשלוח.</div>'};
+  bar(true,"",true,null);$("#barin").innerHTML='<button type="button" class="btn sec" id="bBack">› ערוך את התוכן</button>';$("#bBack").onclick=()=>setStep(4)}
+window.addEventListener("resize",()=>{if(S.step===5)fit()});
+
+$("#restart").onclick=()=>{if(!confirm("להתחיל מחדש ולמחוק את מה שנשמר?"))return;const l=S.loc;S=fresh();S.loc=l;saveNow();location.hash="";render();window.scrollTo(0,0)};
+
+(async function init(){
+  load();
+  const h=(location.hash||"").replace("#","");
+  if(S.pi!=null)await ensureData();
+  if(h==="shiur"||h==="kuntres"||h==="bar"||h==="parasha"){await pickMode(h==="kuntres"?"bar":h==="parasha"?"kuntres":h,true);if(S.pi!=null)await ensureData();render();return}
+  if(S.mode&&S.step>1&&S.step<=5){if(S.pi!=null)await ensureData();await mEnsureAll();render()}else{S.step=1;render()}
+})();
+window.addEventListener("hashchange",async()=>{const h=(location.hash||"").replace("#","");if(h==="shiur"||h==="kuntres"||h==="bar"||h==="parasha"){S.step=1;await pickMode(h==="kuntres"?"bar":h==="parasha"?"kuntres":h,true);if(S.pi!=null)await ensureData();render()}});
+</script>
+<script>/*kd-ltr*/(function(){
+var st=document.createElement('style');st.textContent='.sheet p,.sheet li,.sheet h1,.sheet h3,.sheet .vref,.sheet .vt,.sheet .src,.sheet .sub,.sheet .ded,.sheet .byl,.sheet .iref,.sheet .it,.sheet .it>div,.sheet .tm span,.sheet .ktm>div,.sheet .empty,.sheet .ve,.sheet .lb{unicode-bidi:plaintext}.sheet.im .ic,.sheet.im .sidebox .qs{text-align:start}html:not([dir=ltr]) .steps li::before{right:-50%;left:50%}';document.head.appendChild(st);
+var oB0=blockHtml;blockHtml=function(){return String(oB0.apply(this,arguments)).replace('<ol class="qs">','<ol class="qs" dir="auto">').replace('<div class="tm">','<div class="tm" dir="auto">')};
+var oP=imPaginate;imPaginate=function(a,c,sd){var k=Object.assign({},c);['c1','c'].forEach(function(n){if(k[n])k[n]=[k[n][0],k[n][1],k[n][2],k[n][3]*0.985]});return oP(a,k,sd)};
+var o=imFit;imFit=function(t,w,h,fs){if(!/[A-Za-z\u00C0-\u024F]/.test(String(t)))return o(t,w,h,fs);
+ var host=document.createElement('div');host.className='sheet im';host.style.cssText='position:absolute;left:-12000px;top:0;visibility:hidden;width:auto;height:auto;padding:0;margin:0';
+ var d=document.createElement('div');d.className='it';d.style.cssText='position:static;display:block;width:'+w+'px;height:auto;overflow:visible';d.textContent=t;host.appendChild(d);document.body.appendChild(host);
+ while(fs>11){d.style.fontSize=fs+'px';if(d.scrollHeight<=h&&d.scrollWidth<=w+1)break;fs-=1}
+ document.body.removeChild(host);return fs};
+})();</script>
+<script>/*kd-i18n es*/(function(){var L='';try{L=localStorage.getItem('lang')||''}catch(e){}try{var q=new URLSearchParams(location.search).get('lang');if(q)L=q}catch(e){}if(L!=='es'&&L!=='en')return;
+var D={"⌂ דף הבית":"⌂ Inicio","דף הבית":"Inicio","התחל מחדש":"Empezar de nuevo","בנה שיעור וקונטרס":"Crear clase y cuadernillo","תוכן שמור במקורו, בעיצוב קודשא":"Fuentes fieles, diseño Kudsha","שלבים":"Pasos","מה בונים היום?":"¿Qué creamos hoy?","בחרו אחת משלוש הדרכים, והמערכת תוביל אתכם צעד אחר צעד. אפשר לחזור בכל רגע, ומה שעשיתם נשמר.":"Elige una de las tres vías y el sistema te guiará paso a paso. Puedes volver en cualquier momento y lo que hiciste se guarda.","בנה שיעור":"Crear clase","קונטרס":"Cuadernillo","קונטרס לשבת":"Cuadernillo para Shabat","קונטרס שבת פרשת":"Cuadernillo de Shabat, Parashá","קונטרס לשבת פרשת":"Cuadernillo para Shabat, Parashá","בוחרים נושא, ומוסיפים פסוקים עם רש״י, ביאור פשוט ורעיונות על הפרשה מפי הרבנים שאתם אוהבים. הקונטרס מתעצב לבד בתבנית קודשא":"Eliges un tema y agregas versículos con Rashi, una explicación sencilla e ideas sobre la parashá de los rabinos que amas. El cuadernillo se diseña solo con la plantilla de Kudsha","בוחרים פרשה, ומקבלים שלב אחרי שלב: פסוקים נבחרים עם רש״י, שאלות לשולחן השבת וזמני שבת, בעיצוב מוכן להדפסה":"Eliges una parashá y avanzas paso a paso: versículos seleccionados con Rashi, preguntas para la mesa de Shabat y horarios de Shabat, con un diseño listo para imprimir","שלב 1 · פרשה ותבנית":"Paso 1 · Parashá y plantilla","שלב 2 · נושא (לא חובה)":"Paso 2 · Tema (opcional)","איזו פרשה?":"¿Qué parashá?","ללא פרשה":"Sin parashá","ללא פרשה (נושא חופשי)":"Sin parashá (tema libre)","פרשה":"Parashá","פרשת":"Parashá","פרשת השבוע":"Parashá de la semana","פרשת השבוע:":"Parashá de la semana:","על פרשת":"Sobre la parashá","של פרשת":"De la parashá","רעיונות על פרשת":"Ideas sobre la parashá","מומלצי קודשא לפרשת":"Recomendados de Kudsha para la parashá","דברי מפרשים וחסידות על פרשת":"Comentaristas y jasidut sobre la parashá","פרשה קשורה (לא חובה)":"Parashá relacionada (opcional)","בחרו נושא":"Elige un tema","בחרו ספר":"Elige un libro","נושא":"Tema","נושאים":"Temas","נושאי שיעור":"Temas de la clase","על מה השיעור?":"¿Sobre qué es la clase?","או נושא אחר (לא חובה)":"U otro tema (opcional)","למשל: כבוד הבריות":"Por ejemplo: respeto al prójimo","למשל: כלל ג, ענוה":"Por ejemplo: regla 3, humildad","בנושא":"Sobre el tema","הנושא שנבחר יהיה הכותרת. אפשר לשנות אחר כך.":"El tema elegido será el título. Se puede cambiar después.","הרכב לי קונטרס בנושא":"Armar un cuadernillo sobre el tema","בחרו נושא ואציע מתוך המקורות שבאפליקציה: ספרי מוסר ומחשבה, ורעיונות הרבנים על הפרשה שעוסקים בנושא.":"Elige un tema y propondré fuentes de la aplicación: libros de ética y pensamiento, e ideas de los rabinos sobre la parashá relacionadas con el tema.","בחרו נושא, ואז פסוקים, ביאור ורעיונות על הפרשה מפי הרבנים שאתם אוהבים. כל מה שמסמנים נכנס לקונטרס, ובסוף מקבלים עמודים מוכנים להדפסה.":"Elige un tema y luego versículos, explicación e ideas sobre la parashá de los rabinos que amas. Todo lo que marques entra en el cuadernillo y al final recibes páginas listas para imprimir.","בחרו נושא או ספר והוסיפו פרק לדף. לכל פרק אפשר לצרף את המקור, ביאור פשוט ותרגום לאנגלית, ולבחור אילו פסקאות להכניס.":"Elige un tema o libro y agrega un capítulo a la hoja. A cada capítulo puedes añadir la fuente, una explicación sencilla y la traducción al inglés, y elegir qué párrafos incluir.","מרכיב קונטרס מוכן מהמקורות שבאפליקציה: פסוק מכל עלייה עם רש״י, ביאור פשוט ורעיונות נבחרים מהרבנים. אפשר לשנות הכול אחר כך.":"Arma un cuadernillo listo con las fuentes de la aplicación: un versículo de cada aliá con Rashi, explicación sencilla e ideas seleccionadas de los rabinos. Todo se puede cambiar después.","בחירת פרשה תאפשר לצרף פסוקים ורש״י מתוכן שמור.":"Al elegir una parashá podrás agregar versículos y Rashi de contenido guardado.","בחרו פרשה בשלב 1 כדי לראות גם רעיונות של הרבנים על הפרשה בנושא הזה.":"Elige una parashá en el paso 1 para ver también ideas de los rabinos sobre la parashá en este tema.","בחרו פרשה בשלב 2 כדי לראות רעיונות מוכנים מתוך מקורות שמורים.":"Elige una parashá en el paso 2 para ver ideas listas de fuentes guardadas.","כדי לצרף ביאור, בחרו פרשה בשלב 2.":"Para agregar la explicación, elige una parashá en el paso 2.","כדי לצרף פסוקים, בחרו פרשה בשלב 2.":"Para agregar versículos, elige una parashá en el paso 2.","פסוקים נבחרים":"Versículos seleccionados","פסוקים נבחרים (עם תרגום ורש״י)":"Versículos seleccionados (con traducción y Rashi)","בחרו עלייה ואז סמנו את הפסוקים.":"Elige una aliá y luego marca los versículos.","עלייה":"Aliá","סמן הכול":"Marcar todo","סמן את כל העלייה":"Marcar toda la aliá","נקה":"Limpiar","נקה את העלייה":"Limpiar la aliá","סמנו את מה שמתאים.":"Marca lo que corresponda.","סמנו מה לכלול, וסדרו בעזרת החצים.":"Marca qué incluir y ordena con las flechas.","ביאור פשוט":"Explicación sencilla","ביאור פשוט לפי עלייה":"Explicación sencilla por aliá","ביאור פשוט לפי דברי המפרשים":"Explicación sencilla según los comentaristas","מקור: ביאור פשוט לעלייה":"Fuente: explicación sencilla de la aliá","ביאור קצר שנכתב מראש לפי פשט ורש״י, לכל עלייה. אינו מחליף לימוד עם רב.":"Una explicación breve, redactada de antemano según el sentido literal y Rashi, para cada aliá. No sustituye el estudio con un rabino.","נכתב מראש לפי פשט ורש״י. אינו מחליף לימוד עם רב.":"Redactado de antemano según el sentido literal y Rashi. No sustituye el estudio con un rabino.","אין ביאור שמור לפרשה הזאת.":"No hay explicación guardada para esta parashá.","אין רעיונות שמורים לפרשה הזאת.":"No hay ideas guardadas para esta parashá.","רעיונות מוכנים על הפרשה":"Ideas listas sobre la parashá","הוסף":"Agregar","הוסף רש״י":"Agregar Rashi","הוסף תרגום אונקלוס":"Agregar el Targum Onkelos","תרגום אונקלוס":"Targum Onkelos","תרגום לאנגלית":"Traducción al inglés","אין עדיין תרגום לאנגלית לפרק זה":"Aún no hay traducción al inglés para este capítulo","הוסף בס״ד בראש הדף":"Agregar «Con la ayuda de Dios» al inicio de la hoja","הוסף עמוד שער":"Agregar portada","הוסף קטע משלי":"Agregar un fragmento propio","קטע משלי":"Fragmento propio","הסר קטע":"Quitar fragmento","הזז למטה":"Mover hacia abajo","הזז למעלה":"Mover hacia arriba","קטע":"Fragmento","קטעים":"Fragmentos","כותרת הקטע":"Título del fragmento","הטקסט שלכם":"Tu texto","הטקסט יופיע כלשונו, בלי עריכה.":"El texto aparecerá tal cual, sin edición.","שורה ריקה מפרידה בין פסקאות.":"Una línea en blanco separa los párrafos.","הקדשה":"Dedicatoria","לעילוי נשמת":"Para elevación del alma de","לרפואת":"Para la pronta recuperación de","לזכות":"Para el mérito de","נערך על ידי":"Editado por","מאת העורך.":"Del editor.","כותרת":"Título","שם":"Nombre","עיר":"Ciudad","פסוקים. לקונטרס של 2 עד 4 עמודים מומלץ עד כ-12 פסוקים עם רש״י.":"versículos. Para un cuadernillo de 2 a 4 páginas se recomiendan hasta unos 12 versículos con Rashi.","קונטרס טוב הוא 2 עד 4 עמודים, אז בחרו בחוכמה.":"Un buen cuadernillo tiene de 2 a 4 páginas, así que elige con sabiduría.","הערכה: כ-":"Estimación: aprox. ","עמודים":"páginas","עמודי A4 (הערכה בלבד, ההדפסה עשויה להשתנות)":"páginas A4 (solo estimación, la impresión puede variar)","בערך":"Aprox.","זמני שבת":"Horarios de Shabat","זמני שבת (מה שתקלידו)":"Horarios de Shabat (lo que escribas)","הזמנים הוזנו ביד על ידי העורך.":"Los horarios fueron ingresados a mano por el editor.","הקלידו את הזמנים בעצמכם, מלוח מקומי מוסמך. הקונטרס לא מחשב זמנים.":"Escribe tú mismo los horarios, de un calendario local confiable. El cuadernillo no calcula horarios.","הדלקת נרות":"Encendido de velas","הדלקת נרות:":"Encendido de velas:","צאת השבת":"Salida de Shabat","צאת השבת:":"Salida de Shabat:","שאלות לשולחן השבת":"Preguntas para la mesa de Shabat","שאלות לשולחן השבת, שאלה בכל שורה":"Preguntas para la mesa de Shabat, una pregunta por línea","תבנית":"Plantilla","תבנית קודשא":"Plantilla de Kudsha","שנה תבנית":"Cambiar plantilla","החלפת תבנית":"Cambio de plantilla","לתבניות":"A las plantillas","אפשר להחליף תבנית גם בתצוגה המקדימה.":"También se puede cambiar la plantilla en la vista previa.","גודל דף":"Tamaño de hoja","דף A4":"Hoja A4","קונטרס A5 (לבית כנסת)":"Cuadernillo A5 (para la sinagoga)","פרטי הדף":"Datos de la hoja","שמונה עשרה תבניות: שבע התבניות שעיצבת, ועוד שש תבניות קודשא וחמש קלאסיות. כל אחת משנה מסגרת, כותרת, גופנים ותיבות. אפשר להחליף גם אחר כך.":"Dieciocho plantillas: las siete que diseñaste, seis más de Kudsha y cinco clásicas. Cada una cambia el marco, el título, las fuentes y los recuadros. Se puede cambiar también después.","דברי קודש (כריכת אריה)":"Palabras de santidad (portada con león)","כריכת הלוגו של קודשא עם כותרת כחולה ודפי פנים שמנת, בדיוק כמו שתכננת":"Portada con el logotipo de Kudsha, título azul y páginas interiores color crema, tal como lo planeaste","כריכה כחולה וזהב":"Portada azul y dorada","כריכה כחולה עם לוח זהב לכותרת ודפי פנים כחולים מעוטרים":"Portada azul con placa dorada para el título y páginas interiores azules decoradas","מסגרת שמנת וזהב":"Marco crema y dorado","דף שמנת נקי עם מסגרת קו זהב ופינות מעוטרות":"Hoja crema limpia con marco de línea dorada y esquinas decoradas","כחול עם לוח שמנת":"Azul con placa crema","מסגרת כחולה עם לוח שמנת מעוגל ופינות זהב":"Marco azul con placa crema redondeada y esquinas doradas","בורדו עם כתר ודמות":"Burdeos con corona y figura","מסגרת בורדו וזהב, כתר, לוח כותרת ועיגול לדמות המקור":"Marco burdeos y dorado, corona, placa de título y círculo para la figura de la fuente","כחול עם כתר ותיבת ציטוט":"Azul con corona y recuadro de cita","כתר, לוח כותרת, עיגול דמות ותיבה מעוטרת בצד לזמנים או שאלות":"Corona, placa de título, círculo de figura y un recuadro decorado al costado para horarios o preguntas","דף ילדים: תיבת נח":"Hoja infantil: el arca de Noé","סיפור, חידה, מבוך, צביעה וזמני שבת, בעיצוב ילדים":"Cuento, adivinanza, laberinto, colorear y horarios de Shabat, con diseño infantil","עלון שבועי":"Boletín semanal","כותרת אדומה רחבה ועמוד נקי, כמו עלון שבת":"Título rojo ancho y página limpia, como un boletín de Shabat","ספר זהב":"Libro dorado","רקע בז׳ חם עם פס בורדו בצד וכותרת עמוקה":"Fondo beige cálido con franja burdeos al costado y título profundo","בורדו וזהב":"Burdeos y dorado","מסגרת בורדו עם עיטור זהב, כמו שער של ספר":"Marco burdeos con adorno dorado, como la portada de un libro","כחול מעוטר":"Azul decorado","כותרת כחולה כהה ומסגרת זהב":"Título azul oscuro y marco dorado","ירוק קלאסי":"Verde clásico","מסגרת ירוקה רכה על רקע שמנת":"Marco verde suave sobre fondo crema","דף פרשה":"Hoja de parashá","כותרת כהה רחבה ורצועת תחתית כחולה":"Título oscuro ancho y franja inferior azul","קלאסי":"Clásico","סדר נקי, גופן סריף, מסגרת קו כפול":"Diseño limpio, letra con serifa, marco de línea doble","ישיבתי":"Estilo ieshivá","צורת הדף: הפסוק במרכז, רש״י מימין ותרגום משמאל":"Forma de la página: el versículo al centro, Rashi a la derecha y la traducción a la izquierda","חסידי":"Estilo jasídico","חם ומעוטר, שוליים רחבים וכתר בכותרת":"Cálido y decorado, márgenes anchos y una corona en el título","ברסלבי":"Estilo Breslov","קליל וזורם, תיבות הדגשה בכחול רך":"Ligero y fluido, recuadros de énfasis en azul suave","ספרדי / עדות המזרח":"Sefardí / comunidades orientales","מסגרת קשת מזרחית, כחול וזהב":"Marco con arco oriental, azul y dorado","תצוגה":"Vista","תצוגה מקדימה":"Vista previa","איך זה ייראה?":"¿Cómo se verá?","התצוגה המוכנה":"La vista final","התוכן":"El contenido","לתוכן":"Al contenido","לתצוגה":"A la vista previa","תוכן":"Contenido","ערוך":"Editar","ערוך את התוכן":"Editar el contenido","הקודם":"Anterior","סגור ✕":"Cerrar ✕","סגור רשימה":"Cerrar lista","הצג הכל":"Mostrar todo","חיפוש פרק":"Buscar capítulo","ה-PDF מוכן":"El PDF está listo","מכין את ה-PDF…":"Preparando el PDF…","מכין את הקובץ לשיתוף…":"Preparando el archivo para compartir…","הדפס / שמור PDF":"Imprimir / guardar PDF","שתף / הורד PDF":"Compartir / descargar PDF","שתף עכשיו":"Compartir ahora","שתף: וואטסאפ, מייל…":"Compartir: WhatsApp, correo…","העתק טקסט":"Copiar texto","הטקסט הועתק.":"El texto se copió.","הקובץ מוכן.":"El archivo está listo.","הקובץ מוכן לשיתוף.":"El archivo está listo para compartir.","לא הצלחתי להכין PDF כאן. אפשר ללחוץ ״הדפס / שמור PDF״.":"No pude preparar el PDF aquí. Puedes presionar «Imprimir / guardar PDF».","ההדפסה אינה זמינה בדפדפן הזה.":"La impresión no está disponible en este navegador.","ההעתקה לא זמינה בדפדפן הזה.":"Copiar no está disponible en este navegador.","חלון השיתוף (וואטסאפ, מייל ועוד) לא זמין בדפדפן הזה. אפשר להעתיק את הטקסט או ללחוץ ״שתף / הורד PDF״.":"La ventana de compartir (WhatsApp, correo y más) no está disponible en este navegador. Puedes copiar el texto o presionar «Compartir / descargar PDF».","לחצו על ״תצוגה מקדימה״ כדי לראות את הדפים, ועל ״שתף״ או ״העתק טקסט״ כדי לשלוח.":"Presiona «Vista previa» para ver las páginas, y «Compartir» o «Copiar texto» para enviar.","בחלון ההדפסה בחרו נייר A5. להדפסה כחוברת מקופלת בחרו בהגדרות המדפסת חוברת, או שני עמודים בגיליון A4, והדפיסו דו-צדדי.":"En la ventana de impresión elige papel A5. Para imprimir como folleto doblado, elige «folleto» en la configuración de la impresora, o dos páginas por hoja A4, e imprime a doble cara.","טוען את הפרק…":"Cargando el capítulo…","טוען את ספריית המוסר…":"Cargando la biblioteca de ética…","טוען תצוגה מקדימה…":"Cargando vista previa…","לא הצלחתי לטעון את הפרשה. בדקו חיבור ונסו שוב.":"No pude cargar la parashá. Revisa la conexión e inténtalo de nuevo.","לא הצלחתי לטעון את הרעיונות לפרשה הזאת. בדקו חיבור ונסו שוב.":"No pude cargar las ideas de esta parashá. Revisa la conexión e inténtalo de nuevo.","לא הצלחתי לטעון את ספריית המוסר. בדקו חיבור ונסו שוב.":"No pude cargar la biblioteca de ética. Revisa la conexión e inténtalo de nuevo.","לא הצלחתי לטעון תצוגה מקדימה.":"No pude cargar la vista previa.","אין תצוגה מקדימה לפרק הזה.":"No hay vista previa para este capítulo.","לא נמצאו בפרשה הזאת קטעים שמוקדשים לנושא. אפשר לבחור פרשה אחרת, או להשתמש במקורות המוסר.":"No se encontraron en esta parashá fragmentos dedicados al tema. Puedes elegir otra parashá o usar las fuentes de ética.","להתחיל מחדש ולמחוק את מה שנשמר?":"¿Empezar de nuevo y borrar lo guardado?","כאן יופיע הטקסט שתכתבו, בעיצוב התבנית שבחרתם.":"Aquí aparecerá el texto que escribas, con el diseño de la plantilla elegida.","כאן יופיע הסיפור או הרעיון שבחרתם":"Aquí aparecerá el cuento o la idea que elegiste","כאן יופיע התוכן שבחרתם":"Aquí aparecerá el contenido que elegiste","מקורות מספרי מוסר":"Fuentes de libros de ética","מקורות מוסר בנושא":"Fuentes de ética sobre el tema","עכשיו בחרו מהמדפים שלמטה. בסוף לוחצים":"Ahora elige de los estantes de abajo. Al final presiona","ומדפיסים.":"e imprime.","בסל:":"Cesta:","המקור":"La fuente","מקור:":"Fuente:","מפתח מקור -":"Clave de la fuente -","נוסף":"Agregado","נבחרו":"Seleccionados","פריטים ·":"Elementos ·","בחרו פסקאות (":"Elige párrafos (","בפרק). פרקים ארוכים: עדיף לבחור כמה פסקאות.":"en el capítulo). Capítulos largos: conviene elegir algunos párrafos.","נושא חופשי, קטעים משלכם, מקורות מספרי מוסר (אמונה, לשון הרע, מידות), ואם רוצים גם פסוקים ורש״י מהפרשה":"Tema libre, tus propios fragmentos, fuentes de libros de ética (fe, maledicencia, cualidades) y, si quieres, versículos y Rashi de la parashá","בחירה באותו סוג תמשיך אותה.":"Elegir del mismo tipo la continuará.","ברירת מחדל":"Predeterminado","לפי ארץ ישראל":"Según la Tierra de Israel","לפי חוץ לארץ":"Según la diáspora","לפי ספר":"Por libro","ספר":"Libro","שבתות":"Shabatot","שבת":"Shabat","שיעור":"Clase","לימוד":"Estudio","קודשא":"Kudsha","עיצוב קודשא":"Diseño de Kudsha","בס״ד":"Con la ayuda de Dios","ראשון":"Primero","שני":"Segundo","שלישי":"Tercero","רביעי":"Cuarto","חמישי":"Quinto","שישי":"Sexto","שביעי":"Séptimo"};
+if(L==='en'){var EN=["⌂ Home", "Home", "Start over", "Build a lesson and booklet", "Sources kept faithful, in Kudsha design", "Steps", "What are we building today?", "Choose one of three paths and the system will guide you step by step. You can go back at any time, and what you did is saved.", "Build a lesson", "Booklet", "Shabbat booklet", "Shabbat booklet, Parashat", "Shabbat booklet for Parashat", "Choose a topic and add verses with Rashi, a simple explanation and ideas on the parasha from the rabbis you love. The booklet designs itself in the Kudsha template", "Choose a parasha and go step by step: selected verses with Rashi, questions for the Shabbat table and Shabbat times, in a print-ready design", "Step 1 · Parasha and template", "Step 2 · Topic (optional)", "Which parasha?", "No parasha", "No parasha (free topic)", "Parasha", "Parashat", "Parasha of the week", "Parasha of the week:", "On Parashat", "Of Parashat", "Ideas on Parashat", "Kudsha recommendations for Parashat", "Commentators and Chassidut on Parashat", "Related parasha (optional)", "Choose a topic", "Choose a book", "Topic", "Topics", "Lesson topics", "What is the lesson about?", "Or another topic (optional)", "For example: respect for others", "For example: rule 3, humility", "On the topic of", "The chosen topic will be the title. You can change it later.", "Put together a booklet on this topic", "Choose a topic and I will suggest sources from the app: books of mussar and thought, and the rabbis' ideas on the parasha that deal with the topic.", "Choose a topic, then verses, explanation and ideas on the parasha from the rabbis you love. Everything you mark goes into the booklet, and at the end you get print-ready pages.", "Choose a topic or book and add a chapter to the page. For each chapter you can include the source, a simple explanation and an English translation, and choose which paragraphs to include.", "Builds a ready booklet from the app's sources: a verse from each aliyah with Rashi, a simple explanation and selected ideas from the rabbis. You can change everything afterwards.", "Choosing a parasha lets you add verses and Rashi from saved content.", "Choose a parasha in step 1 to also see the rabbis' ideas on the parasha for this topic.", "Choose a parasha in step 2 to see ready ideas from saved sources.", "To add the explanation, choose a parasha in step 2.", "To add verses, choose a parasha in step 2.", "Selected verses", "Selected verses (with translation and Rashi)", "Choose an aliyah, then mark the verses.", "Aliyah", "Select all", "Select the whole aliyah", "Clear", "Clear the aliyah", "Mark what fits.", "Mark what to include, and arrange with the arrows.", "Simple explanation", "Simple explanation by aliyah", "Simple explanation based on the commentators' words", "Source: simple explanation of the aliyah", "A short explanation written in advance, following the plain meaning and Rashi, for each aliyah. It does not replace learning with a rabbi.", "Written in advance following the plain meaning and Rashi. It does not replace learning with a rabbi.", "There is no saved explanation for this parasha.", "There are no saved ideas for this parasha.", "Ready ideas on the parasha", "Add", "Add Rashi", "Add Targum Onkelos", "Targum Onkelos", "English translation", "There is no English translation for this chapter yet", "Add \"B'siyata Dishmaya\" at the top of the page", "Add a title page", "Add a passage of my own", "My own passage", "Remove passage", "Move down", "Move up", "Passage", "Passages", "Passage title", "Your text", "The text will appear exactly as written, without editing.", "A blank line separates paragraphs.", "Dedication", "In memory of", "For the healing of", "In the merit of", "Edited by", "From the editor.", "Title", "Name", "City", "verses. For a booklet of 2 to 4 pages, up to about 12 verses with Rashi is recommended.", "A good booklet is 2 to 4 pages, so choose wisely.", "Estimate: about ", "pages", "A4 pages (estimate only, printing may vary)", "About", "Shabbat times", "Shabbat times (what you type)", "The times were entered by hand by the editor.", "Type the times yourself, from a reliable local calendar. The booklet does not calculate times.", "Candle lighting", "Candle lighting:", "End of Shabbat", "End of Shabbat:", "Questions for the Shabbat table", "Questions for the Shabbat table, one question per line", "Template", "Kudsha template", "Change template", "Changing template", "To the templates", "You can also change the template in the preview.", "Page size", "A4 page", "A5 booklet (for the synagogue)", "Page details", "Eighteen templates: the seven you designed, six more Kudsha templates and five classic ones. Each changes the frame, title, fonts and boxes. You can also change it later.", "Words of holiness (lion cover)", "The Kudsha logo cover with a blue title and cream inner pages, exactly as you planned", "Blue and gold cover", "Blue cover with a gold plaque for the title and decorated blue inner pages", "Cream and gold frame", "A clean cream page with a gold line frame and decorated corners", "Blue with a cream plaque", "Blue frame with a rounded cream plaque and gold corners", "Burgundy with crown and figure", "Burgundy and gold frame, crown, title plaque and a circle for the figure of the source", "Blue with crown and quote box", "Crown, title plaque, figure circle and a decorated box at the side for times or questions", "Children's page: Noah's ark", "Story, riddle, maze, coloring and Shabbat times, in a children's design", "Weekly bulletin", "Wide red title and a clean page, like a Shabbat bulletin", "Golden book", "Warm beige background with a burgundy stripe at the side and a deep title", "Burgundy and gold", "Burgundy frame with a gold ornament, like a book's title page", "Decorated blue", "Dark blue title and a gold frame", "Classic green", "Soft green frame on a cream background", "Parasha page", "Wide dark title and a blue bottom band", "Classic", "Clean layout, serif font, double-line frame", "Yeshivish", "Page layout: the verse in the center, Rashi on the right and translation on the left", "Chassidic", "Warm and decorated, wide margins and a crown in the title", "Breslov", "Light and flowing, emphasis boxes in soft blue", "Sephardic / Eastern communities", "Eastern arch frame, blue and gold", "View", "Preview", "How will it look?", "The finished view", "The content", "To the content", "To the view", "Content", "Edit", "Edit the content", "Previous", "Close ✕", "Close list", "Show all", "Search chapter", "The PDF is ready", "Preparing the PDF…", "Preparing the file for sharing…", "Print / save PDF", "Share / download PDF", "Share now", "Share: WhatsApp, email…", "Copy text", "The text was copied.", "The file is ready.", "The file is ready for sharing.", "I could not prepare a PDF here. You can press \"Print / save PDF\".", "Printing is not available in this browser.", "Copying is not available in this browser.", "The share window (WhatsApp, email and more) is not available in this browser. You can copy the text or press \"Share / download PDF\".", "Press \"Preview\" to see the pages, and \"Share\" or \"Copy text\" to send.", "In the print window choose A5 paper. To print as a folded booklet, choose booklet in the printer settings, or two pages per A4 sheet, and print double-sided.", "Loading the chapter…", "Loading the mussar library…", "Loading the preview…", "I could not load the parasha. Check your connection and try again.", "I could not load the ideas for this parasha. Check your connection and try again.", "I could not load the mussar library. Check your connection and try again.", "I could not load the preview.", "There is no preview for this chapter.", "No passages dedicated to the topic were found in this parasha. You can choose another parasha or use the mussar sources.", "Start over and delete what was saved?", "Here will appear the text you write, in the design of the template you chose.", "Here will appear the story or idea you chose", "Here will appear the content you chose", "Sources from mussar books", "Mussar sources on the topic", "Now choose from the shelves below. At the end press", "and print.", "Basket:", "The source", "Source:", "Source key -", "Added", "Selected", "items ·", "Choose paragraphs (", "in the chapter). Long chapters: better to choose a few paragraphs.", "Free topic, your own passages, sources from mussar books (faith, lashon hara, middot), and if you want also verses and Rashi from the parasha", "Choosing the same type will continue it.", "Default", "According to the Land of Israel", "According to the diaspora", "By book", "Book", "Shabbatot", "Shabbat", "Lesson", "Study", "Kudsha", "Kudsha design", "B'siyata Dishmaya", "First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh"];var KK=Object.keys(D);D={};KK.forEach(function(k,i){D[k]=EN[i]})}
+var X={"בראשית": ["Bereshit", "Bereshit"], "נח": ["Noach", "Noaj"], "לך לך": ["Lech Lecha", "Lej Lejá"], "וירא": ["Vayera", "Vayerá"], "חיי שרה": ["Chayei Sarah", "Jayé Sará"], "תולדות": ["Toldot", "Toldot"], "ויצא": ["Vayetze", "Vayetsé"], "וישלח": ["Vayishlach", "Vayishlaj"], "וישב": ["Vayeshev", "Vayeshev"], "מקץ": ["Miketz", "Mikets"], "ויגש": ["Vayigash", "Vayigash"], "ויחי": ["Vayechi", "Vayejí"], "שמות": ["Shemot", "Shemot"], "וארא": ["Vaera", "Vaerá"], "בא": ["Bo", "Bo"], "בשלח": ["Beshalach", "Beshalaj"], "יתרו": ["Yitro", "Itró"], "משפטים": ["Mishpatim", "Mishpatim"], "תרומה": ["Terumah", "Terumá"], "תצוה": ["Tetzaveh", "Tetsavé"], "כי תשא": ["Ki Tisa", "Ki Tisá"], "ויקהל": ["Vayakhel", "Vayakhel"], "פקודי": ["Pekudei", "Pekudé"], "ויקרא": ["Vayikra", "Vayikrá"], "צו": ["Tzav", "Tsav"], "שמיני": ["Shemini", "Sheminí"], "תזריע": ["Tazria", "Tazría"], "מצורע": ["Metzora", "Metsorá"], "אחרי מות": ["Acharei Mot", "Ajaré Mot"], "קדושים": ["Kedoshim", "Kedoshim"], "אמור": ["Emor", "Emor"], "בהר": ["Behar", "Behar"], "בחוקתי": ["Bechukotai", "Bejukotai"], "במדבר": ["Bamidbar", "Bamidbar"], "נשא": ["Nasso", "Nasó"], "בהעלותך": ["Behaalotecha", "Behaalotejá"], "שלח": ["Shelach", "Shelaj"], "קרח": ["Korach", "Kóraj"], "חקת": ["Chukat", "Jukat"], "בלק": ["Balak", "Balak"], "פנחס": ["Pinchas", "Pinjás"], "מטות": ["Matot", "Matot"], "מסעי": ["Masei", "Masé"], "דברים": ["Devarim", "Devarim"], "ואתחנן": ["Vaetchanan", "Vaetjanán"], "עקב": ["Eikev", "Ekev"], "ראה": ["Re'eh", "Reé"], "שופטים": ["Shoftim", "Shoftim"], "כי תצא": ["Ki Teitzei", "Ki Tetsé"], "כי תבוא": ["Ki Tavo", "Ki Tavó"], "נצבים": ["Nitzavim", "Nitsavim"], "וילך": ["Vayelech", "Vayélej"], "האזינו": ["Haazinu", "Haazinu"], "וזאת הברכה": ["Vezot Haberachah", "Vezot Haberajá"], "בחוקותי": ["Bechukotai", "Bejukotai"], "תצווה": ["Tetzaveh", "Tetsavé"], "פינחס": ["Pinchas", "Pinjás"], "יראה ואהבה": ["Awe and love of God", "Temor y amor a Dios"], "עבודת מידות": ["Refining character traits", "Trabajo de los rasgos de carácter"], "שמירת שבת": ["Keeping Shabbat", "Cuidar el Shabat"], "אמונה": ["Faith", "Fe"], "ביטחון": ["Trust in God", "Confianza en Dios"], "בטחון": ["Trust in God", "Confianza en Dios"], "לשון הרע ושמירת הלשון": ["Lashon hara and guarding one's speech", "Lashón hará y cuidar el habla"], "ענווה וגאווה": ["Humility and pride", "Humildad y orgullo"], "כעס": ["Anger", "Ira"], "שמחה": ["Joy", "Alegría"], "קנאה, תאווה וכבוד": ["Envy, desire and honor", "Envidia, deseo y honor"], "חסד, רחמים ואהבת הבריות": ["Kindness, compassion and love of people", "Bondad, compasión y amor al prójimo"], "אמת ושקר": ["Truth and falsehood", "Verdad y mentira"], "תשובה": ["Teshuvah (repentance)", "Teshuvá (arrepentimiento)"], "זריזות וזהירות": ["Zeal and caution", "Diligencia y cautela"], "תורה ותפילה": ["Torah and prayer", "Torá y oración"], "חשבון הנפש": ["Cheshbon HaNefesh (self-examination)", "Jeshbón Hanéfesh (introspección)"], "יראה": ["Awe of Heaven", "Temor del Cielo"], "אהבה": ["Love", "Amor"], "אהבת ה": ["Love of God", "Amor a Dios"], "אמת": ["Truth", "Verdad"], "שקר": ["Falsehood", "Mentira"], "גאוה": ["Pride", "Orgullo"], "גאווה": ["Pride", "Orgullo"], "ענוה": ["Humility", "Humildad"], "ענווה": ["Humility", "Humildad"], "דאגה": ["Worry", "Preocupación"], "דבור": ["Speech", "Habla"], "דיבור": ["Speech", "Habla"], "השגחה": ["Divine providence", "Providencia divina"], "בורא": ["The Creator", "El Creador"], "זהירות": ["Caution", "Cautela"], "זריזות": ["Zeal", "Diligencia"], "עצלות": ["Laziness", "Pereza"], "חסד": ["Kindness", "Bondad"], "רחמים": ["Compassion", "Compasión"], "חרטה": ["Regret", "Arrepentimiento"], "ודוי": ["Confession", "Confesión"], "כבוד": ["Honor", "Honor"], "כבוד הבריות": ["Respect for others", "Respeto al prójimo"], "מדות": ["Character traits", "Rasgos de carácter"], "מידות": ["Character traits", "Rasgos de carácter"], "מדה": ["Character trait", "Rasgo de carácter"], "סבלנות": ["Patience", "Paciencia"], "עצבות": ["Sadness", "Tristeza"], "קנאה": ["Envy", "Envidia"], "רכילות": ["Gossip", "Chisme"], "שלום": ["Peace", "Paz"], "שתיקה": ["Silence", "Silencio"], "תאוה": ["Desire", "Deseo"], "תאווה": ["Desire", "Deseo"], "תורה": ["Torah", "Torá"], "לימוד": ["Study", "Estudio"], "תפילה": ["Prayer", "Oración"], "תפלה": ["Prayer", "Oración"], "לשון": ["Speech", "Habla"], "שבתות": ["Shabbatot", "Shabatot"], "חפץ חיים": ["Chafetz Chaim", "Jafets Jaim"], "מסילת ישרים": ["Mesillat Yesharim", "Mesilat Yesharim"], "אורחות צדיקים": ["Orchot Tzaddikim", "Orjot Tsadikim"], "חובות הלבבות": ["Chovot HaLevavot", "Jovot Halevavot"], "דרך ה׳": ["Derech Hashem", "Dérej Hashem"], "תומר דבורה": ["Tomer Devorah", "Tomer Debora"], "פלא יועץ": ["Pele Yoetz", "Pele Yoets"], "ספר המידות": ["Sefer HaMiddot", "Séfer Hamidot"], "ראשית חכמה": ["Reshit Chochmah", "Reshit Jojmá"], "שערי תשובה": ["Shaarei Teshuvah", "Shaaré Teshuvá"], "רמב״ם, הלכות דעות": ["Rambam, Hilchot De'ot", "Rambam, Hiljot Deot"], "הלכות דעות": ["Hilchot De'ot", "Hiljot Deot"], "רמב״ם": ["Rambam", "Rambam"], "שמונה פרקים": ["Shemonah Perakim", "Shemoná Perakim"], "שערי קדושה": ["Shaarei Kedushah", "Shaaré Kedushá"], "ספר חרדים": ["Sefer Charedim", "Séfer Jaredim"], "שבט מוסר": ["Shevet Mussar", "Shevet Musar"], "קב הישר": ["Kav HaYashar", "Kav Hayashar"], "בני יששכר": ["Bnei Yissaschar", "Bné Isajar"], "רש״י": ["Rashi", "Rashi"], "רמב״ן": ["Ramban", "Ramban"], "אבן עזרא": ["Ibn Ezra", "Ibn Ezra"], "ספורנו": ["Sforno", "Sforno"], "אור החיים": ["Or HaChaim", "Or Hajaim"], "כלי יקר": ["Kli Yakar", "Kli Yakar"], "בעל הטורים": ["Baal HaTurim", "Baal Haturim"], "רשב״ם": ["Rashbam", "Rashbam"], "רד״ק": ["Radak", "Radak"], "דעת זקנים": ["Daat Zekenim", "Daat Zekenim"], "חזקוני": ["Chizkuni", "Jizkuni"], "שפתי חכמים": ["Siftei Chachamim", "Siftei Jajamim"], "מלבי״ם": ["Malbim", "Malbim"], "העמק דבר": ["Haamek Davar", "Haamek Davar"], "אונקלוס": ["Onkelos", "Onkelos"], "נועם אלימלך": ["Noam Elimelech", "Noam Elimélej"], "קדושת לוי": ["Kedushat Levi", "Kedushat Leví"], "דגל מחנה אפרים": ["Degel Machaneh Ephraim", "Dégel Majané Efraim"], "שפת אמת": ["Sfat Emet", "Sfat Emet"], "מי השילוח": ["Mei HaShiloach", "Mei Hashilóaj"], "שם משמואל": ["Shem MiShmuel", "Shem Mishmuel"], "בן איש חי · דרשה": ["Ben Ish Chai · Derashah", "Ben Ish Jai · Derashá"], "בן איש חי · הלכות הפרשה": ["Ben Ish Chai · Halachot of the parasha", "Ben Ish Jai · Halajot de la parashá"], "בן איש חי": ["Ben Ish Chai", "Ben Ish Jai"], "האריז״ל · שער הפסוקים": ["The Arizal · Shaar HaPesukim", "El Arizal · Shaar Hapesukim"], "ויקישיתוף": ["Wikimedia Commons", "Wikimedia Commons"], "נחלת הכלל": ["public domain", "dominio público"], "הבן איש חי": ["the Ben Ish Chai", "el Ben Ish Jai"], "המלבי״ם": ["the Malbim", "el Malbim"], "הנצי״ב": ["the Netziv", "el Netziv"], "מיכאלי": ["Michaeli", "Michaeli"], "הרב עובדיה יוסף": ["Rabbi Ovadia Yosef", "Rabí Ovadia Yosef"], "צילום:": ["Photo:", "Foto:"], "צילום": ["Photo", "Foto"], "(קטעים שמזכירים את הנושא, כלשונם, בלי עריכה):": ["(passages that mention the topic, verbatim, unedited):", "(pasajes que mencionan el tema, textuales, sin edición):"], "כלשונם מספריא, בלי עריכה. בחרו קטעים והם יצטרפו לדף כקטעים רגילים (אפשר לסדר ולהסיר אותם למטה).": ["verbatim from Sefaria, unedited. Choose passages and they will join the page as regular passages (you can arrange and remove them below).", "textuales de Sefaria, sin edición. Elige pasajes y se sumarán a la hoja como pasajes normales (puedes ordenarlos y quitarlos abajo)."], "(הערכה, ההדפסה עשויה להשתנות מעט)": ["(estimate, printing may vary slightly)", "(estimación, la impresión puede variar un poco)"], "מקרא בטעמים": ["Tanach text with cantillation", "texto bíblico con cantilación"], "נוסח ספריא": ["Sefaria text", "texto de Sefaria"], "כלשונו": ["verbatim", "textual"], "ויקיטקסט": ["Wikisource", "Wikisource"], "רש״י על התורה": ["Rashi on the Torah", "Rashi sobre la Torá"], "תרגום אונקלוס": ["Targum Onkelos", "Targum Onkelos"], "נפתחו למטה, בכרטיס \"מקורות מספרי מוסר\". סמנו את מה שמתאים.": ["opened below, in the \"Sources from mussar books\" card. Mark what fits.", "se abrieron abajo, en la tarjeta \"Fuentes de libros de musar\". Marca lo que corresponda."], "עכשיו בחרו מהמדפים שלמטה. בסוף לוחצים \"לקונטרס שלי\" ומדפיסים.": ["Now choose from the shelves below. At the end press \"My booklet\" and print.", "Ahora elige de los estantes de abajo. Al final pulsa \"Mi cuadernillo\" e imprime."], "לקונטרס שלי": ["My booklet", "Mi cuadernillo"], "עלון שבת אישי, הלכות השבוע, סיפורי צדיקים ופינת הילדים: בוחרים, רואים תצוגה ומדפיסים בלחיצה": ["Personal Shabbat leaflet, the week's halachot, stories of tzaddikim and a kids' corner: choose, preview and print in one click", "Hoja personal de Shabat, halajot de la semana, historias de tsadikim y rincón infantil: eliges, ves la vista previa e imprimes con un clic"], "עלונים ודפים מוכנים להדפסה": ["Leaflets and print-ready pages", "Hojas y páginas listas para imprimir"], "יש עבודה שמורה": ["You have saved work", "Tienes un trabajo guardado"], "בחירה באותו סוג תמשיך אותה.": ["Choosing the same type will continue it.", "Elegir el mismo tipo lo continuará."], "בחירה באותו סוג תמשיך אותה": ["Choosing the same type will continue it", "Elegir el mismo tipo lo continuará"], "קטע לדוגמה": ["Sample passage", "Pasaje de ejemplo"], "בחירה": ["Choose", "Elegir"], "פרק": ["Chapter", "Capítulo"], "פרקים": ["Chapters", "Capítulos"], "שער": ["Gate", "Puerta"], "סימן": ["Section", "Sección"], "כלל": ["Rule", "Regla"], "הקדמה": ["Introduction", "Introducción"], "מה הפרק אומר": ["What the chapter says", "Qué dice el capítulo"], "איך עובדים על זה": ["How to work on it", "Cómo trabajarlo"], "הנקודה": ["The point", "El punto"], "ביאור פשוט לפי דברי המפרשים": ["Simple explanation based on the commentators' words", "Explicación sencilla según los comentaristas"], "עלייה": ["Aliyah", "Aliá"], "מקור:": ["Source:", "Fuente:"], "עלייה ראשון": ["First aliyah", "Primera aliá"], "עליה ראשון": ["First aliyah", "Primera aliá"], "עלייה שני": ["Second aliyah", "Segunda aliá"], "עליה שני": ["Second aliyah", "Segunda aliá"], "עלייה שלישי": ["Third aliyah", "Tercera aliá"], "עליה שלישי": ["Third aliyah", "Tercera aliá"], "עלייה רביעי": ["Fourth aliyah", "Cuarta aliá"], "עליה רביעי": ["Fourth aliyah", "Cuarta aliá"], "עלייה חמישי": ["Fifth aliyah", "Quinta aliá"], "עליה חמישי": ["Fifth aliyah", "Quinta aliá"], "עלייה שישי": ["Sixth aliyah", "Sexta aliá"], "עליה שישי": ["Sixth aliyah", "Sexta aliá"], "עלייה שביעי": ["Seventh aliyah", "Séptima aliá"], "עליה שביעי": ["Seventh aliyah", "Séptima aliá"], "בערך": ["About", "Aprox."]};var LI=L==='en'?0:1;Object.keys(X).forEach(function(k){if(!D.hasOwnProperty(k))D[k]=X[k][LI]});
+var HB=/[\u0590-\u05FF]/,DT={};Object.keys(D).forEach(function(k){var t=k.trim();if(t&&!DT.hasOwnProperty(t))DT[t]=String(D[k])});
+var LONG=Object.keys(DT).filter(function(x){return x.length>=14&&x.indexOf(' ')>0}).sort(function(a,b){return b.length-a.length});
+function rq(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+var KS=Object.keys(DT).filter(function(k){return HB.test(k)}).sort(function(a,b){return b.length-a.length});
+var RX=new RegExp('(^|[^\\u0590-\\u05FF])('+KS.map(rq).join('|')+')(?=$|[^\\u0590-\\u05FF])','g');
+var G0=gem,GV={};for(var gi=1;gi<500;gi++)GV[G0(gi)]=gi;
+gem=function(n){return String(+n)};
+/* whole-string translation: every Hebrew word must be covered, or the text stays as it was (source texts are never touched) */
+function trW(s){if(!HB.test(s))return s;var o=s.replace(RX,function(m,a,k){return a+DT[k]});
+ o=o.replace(/[\u05D0-\u05EA\u05F3\u05F4]+/g,function(t){var c=t.replace(/[\u05F3\u05F4]/g,'');return GV[c]?String(GV[c]):t});
+ return HB.test(o)?s:o}
+function sw(o,s){return o!==s?o.replace(/[‹›]/g,function(c){return c==='‹'?'›':'‹'}):o}
+function tr(s){var k=s.trim();if(!k||!HB.test(k))return s;if(DT.hasOwnProperty(k))return sw(s.replace(k,DT[k]),s);
+ var m=k.match(/^בסל: (.*)$/);if(m)return (L==='en'?'Basket: ':'Cesta: ')+m[1];m=k.match(/^(\d+) עמודים$/);if(m)return m[1]+(L==='en'?' pages':' páginas');
+ m=k.match(/^(בערך )?(\d+) עמודי (A4|A5)(.*)$/);if(m)return (m[1]?(L==='en'?'About ':'Aprox. '):'')+m[2]+(L==='en'?' '+m[3]+' pages':' páginas '+m[3])+(m[4]?tr(m[4]):'');
+ var o=s;for(var i=0;i<LONG.length;i++){if(o.indexOf(LONG[i])>-1)o=o.replace(LONG[i],DT[LONG[i]])}
+ return sw(trW(o),s)}
+function trS(s){var k=String(s).trim();if(!k||!HB.test(k)||k==='בס״ד')return s;var m=k.match(/^מקור: ביאור פשוט לעלייה (\S+) של פרשת (.+?), נכתב מראש/);if(m){var oi=ALN.indexOf(m[1]),pn=trW(m[2]);var oe=['first','second','third','fourth','fifth','sixth','seventh'][oi]||m[1],os=['primera','segunda','tercera','cuarta','quinta','sexta','séptima'][oi]||m[1];return L==='en'?'Source: simple explanation of the '+oe+' aliyah of Parashat '+pn+', written in advance following the plain meaning and Rashi. It does not replace learning with a rabbi.':'Fuente: explicación sencilla de la '+os+' aliá de la parashá '+pn+', escrita de antemano según el sentido literal y Rashi. No reemplaza el estudio con un rabino.'}if(DT.hasOwnProperty(k))return String(s).replace(k,DT[k]);return trW(String(s))}
+function trH(h){return String(h).replace(/>([^<]+)</g,function(m,t){return'>'+trS(t)+'<'})}
+/* booklet pages: translate labels and default titles before layout, so every frame is measured on the final text */
+var oB=blockHtml;blockHtml=function(){return trH(oB.apply(this,arguments))};
+var oS=sheetHtml;sheetHtml=function(){return trH(oS.apply(this,arguments))};
+var oD=defTitle;defTitle=function(){return trS(oD.apply(this,arguments))};
+var oT=imTitle;imTitle=function(r,t,c,f,k){return oT(r,trS(t),c,f,k)};
+var oV=verseHtml;verseHtml=function(s,k,a,i){var h=oV.apply(this,arguments);try{var v=k.al[a][i],c=s.pi!=null&&CC[s.pi],e=L==='en'&&c&&c.en&&c.en[(+v[0])+':'+(+v[1])];
+ if(e){var j=h.indexOf('<div class="vt">'),q=j>-1?h.indexOf('</div>',j):-1;if(q>-1)h=h.slice(0,q+6)+'<div class="ve" dir="ltr" lang="en">'+esc(e)+'</div>'+h.slice(q+6)}}catch(x){}return h};
+var oC=window.confirm;window.confirm=function(m){return oC.call(window,tr(String(m)))};
+var oA=window.alert;window.alert=function(m){return oA.call(window,tr(String(m)))};
+document.documentElement.lang=L;document.documentElement.dir='ltr';
+var st=document.createElement('style');st.textContent='.sheet,.pvbox,.thumb{direction:rtl}'+
+ 'html[dir=ltr] .big{text-align:left}html[dir=ltr] .hero>div{inset:33% 17% 30% 17%}html[dir=ltr] .hero h1{font-size:clamp(13px,5cqw,34px);line-height:1.2;white-space:normal;text-align:center}html[dir=ltr] .hero p{font-size:clamp(9px,2.8cqw,17px);white-space:normal;text-align:center}'+
+ '.sheet .ve{direction:ltr;text-align:left;font-family:Georgia,"Times New Roman",serif;font-size:.86em;line-height:1.55;opacity:.9;margin:2px 0 6px}.t-yesh .verse .ve{grid-column:1/-1;order:4}.vrow .vte{display:block;direction:ltr;text-align:left;font:400 .88em/1.45 Georgia,serif;color:#4a3d2a;margin-top:3px}';
+document.head.appendChild(st);
+function skip(n){return n.closest&&n.closest('.sheet,script,style,textarea')}
+function walk(n){if(n.nodeType===3){var p=n.parentNode;if(p&&skip(p))return;var v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}
+ if(n.nodeType!==1||skip(n))return;
+ ['placeholder','aria-label','title','alt'].forEach(function(a){var x=n.getAttribute(a);if(x){var y=tr(x);if(y!==x)n.setAttribute(a,y)}});
+ if(n.tagName==='INPUT'&&(n.type==='button'||n.type==='submit')&&n.value){var y=tr(n.value);if(y!==n.value)n.value=y}
+ for(var c=n.firstChild;c;c=c.nextSibling)walk(c)}
+function addVe(r){if(L!=='en'||!r.querySelectorAll)return;try{var c=S.pi!=null&&CC[S.pi],k=S.pi!=null&&KC[S.pi];if(!c||!c.en||!k)return;
+ r.querySelectorAll('input[data-pk]').forEach(function(x){var l=x.closest('.vrow');if(!l||l.querySelector('.vte'))return;var q=x.dataset.pk.split('.'),v=k.al[+q[0]]&&k.al[+q[0]][+q[1]];if(!v)return;var e=c.en[(+v[0])+':'+(+v[1])];if(!e)return;
+ var sp=document.createElement('span');sp.className='vte';sp.dir='ltr';sp.lang='en';sp.textContent=e;var t=l.querySelector('.vtx');(t?t.parentNode:l).appendChild(sp)})}catch(e){}}
+function fitHero(){document.querySelectorAll('.hero h1,.hero p').forEach(function(e){var f=parseFloat(getComputedStyle(e).fontSize),g=0;while(g++<30&&f>9&&(e.scrollWidth>e.clientWidth+1||e.parentNode.scrollHeight>e.parentNode.clientHeight+1)){f-=1;e.style.fontSize=f+'px'}})}
+var busy=false;
+new MutationObserver(function(ms){if(busy)return;busy=true;try{ms.forEach(function(m){if(m.type==='characterData')walk(m.target);else m.addedNodes.forEach(function(n){walk(n);addVe(n)})})}finally{busy=false}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+walk(document.body);fitHero();window.addEventListener('resize',function(){document.querySelectorAll('.hero h1,.hero p').forEach(function(e){e.style.fontSize=''});fitHero()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitHero);
+})();</script>
+</body>
+</html>
