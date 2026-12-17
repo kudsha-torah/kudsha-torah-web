@@ -1,0 +1,450 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>הלכות מבוארות</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Noto+Rashi+Hebrew:wght@400;600&family=Heebo:wght@400;500;700&display=swap">
+<style>
+/* Layout: matches the siddur v2 page. A techelet ark-arch crowns each view; the Shulchan Aruch is browsed part, hilchot, siman, seif; each seif sits on paper in a double gold rule with tabs for the text, Mishnah Berurah, explanation and Likutei Halakhot. */
+:root{
+  --stone:#ECE6DA; --paper:#FFFDF8; --ink:#1F1B16; --muted:#6B6256; --rule:#D9CCB0;
+  --gold:#A67A1E; --techelet:#1B4A7A; --techelet-ink:#FFFDF8; --accent:#1B4A7A; --wash:#F4EEE1;
+  --ok:#2F6B3B; --ok-bg:#E5F0E3; --ask:#8A4B0F; --ask-bg:#FBEBD6; --part:#6A5A1E; --part-bg:#F1EAD2;
+  --f-display:"Frank Ruhl Libre","Times New Roman",serif;
+  --f-text:"Frank Ruhl Libre","Times New Roman",serif;
+  --f-rashi:"Noto Rashi Hebrew","Frank Ruhl Libre",serif;
+  --f-ui:"Heebo","Segoe UI",Arial,sans-serif;
+  --text-size:1.12rem;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --stone:#0D1522; --paper:#141E2E; --ink:#EDE6D6; --muted:#A9A08F; --rule:#3A4458;
+  --gold:#D9AE55; --techelet:#24578C; --techelet-ink:#F3ECDD; --accent:#D9AE55; --wash:#1A2638;
+  --ok:#9CCF9F; --ok-bg:#1C2E22; --ask:#F0B46B; --ask-bg:#33240F; --part:#E3CF8E; --part-bg:#2A2716; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --stone:#0D1522; --paper:#141E2E; --ink:#EDE6D6; --muted:#A9A08F; --rule:#3A4458;
+  --gold:#D9AE55; --techelet:#24578C; --techelet-ink:#F3ECDD; --accent:#D9AE55; --wash:#1A2638;
+  --ok:#9CCF9F; --ok-bg:#1C2E22; --ask:#F0B46B; --ask-bg:#33240F; --part:#E3CF8E; --part-bg:#2A2716; color-scheme:dark}
+body{background:var(--stone);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.65}
+.app{max-width:620px;margin:0 auto;padding-inline:16px;padding-block:0 64px}
+a{color:var(--accent)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--stone);padding-block:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule)}
+.brand{font-family:var(--f-display);font-weight:900;font-size:1.25rem;color:var(--accent);display:flex;align-items:center;gap:8px;text-decoration:none}
+.brand svg{width:20px;height:20px;flex:none}
+.controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button,input{font:inherit;color:var(--ink)}
+.pill{border:1px solid var(--rule);background:var(--paper);border-radius:8px;padding:3px 10px;font-size:.88rem;cursor:pointer;text-decoration:none;color:var(--ink)}
+.pill:focus-visible,.chip:focus-visible,.row:focus-visible,.opt:focus-visible,.seg-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.crumbs{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:.85rem;color:var(--muted);margin-top:14px}
+.crumbs a{color:var(--muted)}
+.ark{position:relative;margin-top:14px;background:var(--techelet);color:var(--techelet-ink);border-radius:999px 999px 0 0/180px 180px 0 0;padding:40px 24px 20px;text-align:center;overflow:hidden}
+.ark::before{content:"";position:absolute;inset:8px 8px 0;border:1.5px solid var(--gold);border-bottom:0;border-radius:999px 999px 0 0/172px 172px 0 0;pointer-events:none}
+.ark .eyebrow{font-size:.8rem;letter-spacing:.08em;color:var(--gold);font-weight:500}
+.ark h1{font-family:var(--f-display);font-weight:900;font-size:2.2rem;line-height:1.15;margin:6px 0 6px;text-wrap:balance}
+.ark .lead{margin:0 auto;max-width:38ch;font-size:.95rem;opacity:.9}
+.sill{height:10px;background:var(--gold);border-radius:0 0 4px 4px;margin-bottom:18px}
+.paper{background:var(--paper);padding:6px;border-radius:4px;box-shadow:0 1px 0 var(--rule)}
+.frame{border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-5px;border-radius:2px}
+.list{display:flex;flex-direction:column}
+.row{display:flex;gap:12px;align-items:baseline;padding:12px 16px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);cursor:pointer;background:none;border-inline:0;border-top:0;width:100%;text-align:start}
+.row:last-child{border-bottom:0}
+.row .num{font-family:var(--f-display);font-weight:700;color:var(--gold);min-width:3.2em;flex:none}
+.row .name{flex:1;min-width:0;font-family:var(--f-display);font-size:1.08rem}
+.row .meta{color:var(--muted);font-size:.8rem;flex:none;font-variant-numeric:tabular-nums}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.partcard{display:block;text-decoration:none;color:var(--ink);text-align:center}
+.partcard .in{padding:22px 12px}
+.partcard h2{font-family:var(--f-display);font-weight:900;font-size:1.5rem;margin:0 0 4px}
+.partcard p{margin:0;color:var(--muted);font-size:.82rem}
+.note{font-size:.88rem;color:var(--muted)}
+.notice{background:var(--wash);border-inline-start:3px solid var(--gold);padding:10px 12px;border-radius:2px;font-size:.9rem;margin-block:12px}
+.jump{display:flex;gap:6px;margin-bottom:14px}
+.jump input{flex:1;min-width:0;border:1px solid var(--rule);background:var(--paper);border-radius:8px;padding:6px 10px}
+.sim-head{text-align:center;margin-bottom:14px}
+.sim-head .siman{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:1rem;color:var(--gold);font-weight:700}
+.sim-head .siman::before,.sim-head .siman::after{content:"";height:1px;background:var(--rule);flex:1}
+.pager{display:flex;justify-content:space-between;gap:8px;margin-block:16px}
+.seifs{display:flex;flex-direction:column;gap:14px}
+.seif .in{padding:14px 14px 12px}
+.seif-label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.seif-label b{font-family:var(--f-display);color:var(--gold);font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--rule);margin-bottom:10px}
+.chip{flex:0 0 auto;border:0;background:none;padding:5px 7px;font-size:.86rem;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.chip[aria-selected="true"]{background:linear-gradient(#F8E2A6,#D7AA4C);color:#1A1206;font-weight:700;border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.chip .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-inline-start:4px;vertical-align:middle}
+.satext{font-family:var(--f-text);font-size:var(--text-size);line-height:1.85;text-align:justify}
+.satext small{font-size:.92em;color:var(--ink);background:var(--wash);padding:0 3px;border-radius:2px}
+.satext big{font-size:1.1em;font-weight:700}
+sup.mbk{font-family:var(--f-ui);font-size:.62em;color:var(--accent);font-weight:700;cursor:pointer;padding:0 1px}
+.mb p{font-family:var(--f-rashi);font-size:.98rem;line-height:1.8;margin:0 0 10px;text-align:justify}
+.mb p b{font-family:var(--f-ui);color:var(--gold);font-size:.85em}
+.lhbox .mb p b{font-family:inherit;font-size:1em;color:inherit;font-weight:700}
+.lhbox h4{font-family:var(--f-display);font-size:1.05rem;margin:0 0 4px}
+.lhhal{border-top:1px solid var(--rule);padding-block:8px}
+.lhhal summary{cursor:pointer;font-family:var(--f-display);font-weight:700;color:var(--accent)}
+.lhhal .p{font-family:var(--f-text);font-size:1.02rem;line-height:1.85;margin:8px 0;text-align:justify}
+.lhsec{font-family:var(--f-ui);font-size:.75rem;color:var(--gold);font-weight:700;margin-top:10px}
+.st{display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:1px 8px;font-size:.76rem;font-weight:700;font-family:var(--f-ui)}
+.st.ok{background:var(--ok-bg);color:var(--ok)} .st.part{background:var(--part-bg);color:var(--part)} .st.check{background:var(--ask-bg);color:var(--ask)}
+.ex h3{font-family:var(--f-display);font-size:1.2rem;margin:0 0 4px}
+.bl{background:var(--wash);border:1px solid var(--gold);border-radius:2px;padding:10px 12px;margin-top:10px}
+.bl-t{font-family:var(--f-display);font-size:.9rem;font-weight:700;color:var(--gold);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.bl p{margin:4px 0 0}
+.who{font-family:var(--f-display);font-weight:700;margin-top:12px}
+blockquote{font-family:var(--f-rashi);font-size:.95rem;line-height:1.75;color:var(--muted);background:var(--wash);border-inline-start:3px solid var(--gold);padding:6px 10px;margin:6px 0 0;border-radius:2px}
+.src{color:var(--muted);font-size:.82rem}
+.mrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.segctl{display:flex;background:var(--paper);border:1px solid var(--gold);border-radius:8px;padding:3px;gap:2px;margin-top:8px}
+.seg-btn{flex:1;min-height:40px;border:0;background:none;border-radius:6px;padding:5px 8px;font-size:.88rem;cursor:pointer;color:var(--muted)}
+.seg-btn[aria-pressed="true"]{background:var(--techelet);color:var(--techelet-ink);font-weight:700}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.opt{text-align:start;border:1px solid var(--rule);background:var(--paper);border-radius:4px;padding:8px 12px;cursor:pointer}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)} .opt.wrong{border-color:var(--ask);background:var(--ask-bg)}
+.answer{margin-top:10px;border-inline-start:3px solid var(--gold);background:var(--wash);padding:10px 12px;border-radius:2px}
+.empty{color:var(--muted);text-align:center;padding:14px 6px}
+.loading{color:var(--muted);text-align:center;padding:30px}
+footer{color:var(--muted);font-size:.82rem;margin-top:32px;text-align:center;font-family:var(--f-display)}
+:is([lang=en],[lang=es]) .satext,:is([lang=en],[lang=es]) .mb,:is([lang=en],[lang=es]) .lhbox,:is([lang=en],[lang=es]) .ex,:is([lang=en],[lang=es]) .row .name,:is([lang=en],[lang=es]) .sim-head h1{direction:rtl;text-align:right}
+:is([lang=en],[lang=es]) .lhbox .note,:is([lang=en],[lang=es]) .ennote{direction:ltr;text-align:left}
+.ennote{font-size:.85rem;opacity:.75;margin:6px 0 10px}
+:root{--f-d:var(--f-display);--f-u:var(--f-ui);--tek:var(--techelet)}
+
+/* royal kit v2 */
+:root{--tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='none' stroke-width='1'%3E%3Cg stroke='rgba%28120%2C92%2C36%2C.36%29' transform='translate%28.7 .7%29'%3E%3Cpath d='M24 0 48 24 24 48 0 24z'/%3E%3Ccircle cx='24' cy='24' r='3.2'/%3E%3Cpath d='M24 14v-5M24 34v5M14 24H9M34 24h5'/%3E%3Ccircle cx='0' cy='0' r='2.4'/%3E%3Ccircle cx='48' cy='0' r='2.4'/%3E%3Ccircle cx='0' cy='48' r='2.4'/%3E%3Ccircle cx='48' cy='48' r='2.4'/%3E%3C/g%3E%3Cg stroke='rgba%28255%2C255%2C255%2C.75%29' transform='translate%28-.5 -.5%29'%3E%3Cpath d='M24 0 48 24 24 48 0 24z'/%3E%3Ccircle cx='24' cy='24' r='3.2'/%3E%3Cpath d='M24 14v-5M24 34v5M14 24H9M34 24h5'/%3E%3Ccircle cx='0' cy='0' r='2.4'/%3E%3Ccircle cx='48' cy='0' r='2.4'/%3E%3Ccircle cx='0' cy='48' r='2.4'/%3E%3Ccircle cx='48' cy='48' r='2.4'/%3E%3C/g%3E%3C/svg%3E");--b1:#FFFEF9;--b2:#F1E6CB;--edge:#A67A1E;--gold2:#E3C57A;--kshadow:rgba(70,48,10,.20);--frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23A67A1E' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform=''%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23A67A1E'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23A67A1E'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23A67A1E'/%3E%3C/g%3E%3C/svg%3E") top left/56px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23A67A1E' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%2860 0%29 scale%28-1 1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23A67A1E'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23A67A1E'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23A67A1E'/%3E%3C/g%3E%3C/svg%3E") top right/56px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23A67A1E' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%280 60%29 scale%281 -1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23A67A1E'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23A67A1E'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23A67A1E'/%3E%3C/g%3E%3C/svg%3E") bottom left/56px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23A67A1E' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%2860 60%29 scale%28-1 -1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23A67A1E'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23A67A1E'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23A67A1E'/%3E%3C/g%3E%3C/svg%3E") bottom right/56px no-repeat;--pA:rgba(255,253,248,.88);--p1:#2A6AA8;--p2:#12365C;--pink:#FFF8E7}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='none' stroke-width='1'%3E%3Cg stroke='rgba%280%2C0%2C0%2C.45%29' transform='translate%28.7 .7%29'%3E%3Cpath d='M24 0 48 24 24 48 0 24z'/%3E%3Ccircle cx='24' cy='24' r='3.2'/%3E%3Cpath d='M24 14v-5M24 34v5M14 24H9M34 24h5'/%3E%3Ccircle cx='0' cy='0' r='2.4'/%3E%3Ccircle cx='48' cy='0' r='2.4'/%3E%3Ccircle cx='0' cy='48' r='2.4'/%3E%3Ccircle cx='48' cy='48' r='2.4'/%3E%3C/g%3E%3Cg stroke='rgba%28255%2C255%2C255%2C.045%29' transform='translate%28-.5 -.5%29'%3E%3Cpath d='M24 0 48 24 24 48 0 24z'/%3E%3Ccircle cx='24' cy='24' r='3.2'/%3E%3Cpath d='M24 14v-5M24 34v5M14 24H9M34 24h5'/%3E%3Ccircle cx='0' cy='0' r='2.4'/%3E%3Ccircle cx='48' cy='0' r='2.4'/%3E%3Ccircle cx='0' cy='48' r='2.4'/%3E%3Ccircle cx='48' cy='48' r='2.4'/%3E%3C/g%3E%3C/svg%3E");--b1:#2E281F;--b2:#1D1913;--edge:#B8923A;--gold2:#7A6230;--kshadow:rgba(0,0,0,.5);--frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23B8923A' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform=''%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23B8923A'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23B8923A'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23B8923A'/%3E%3C/g%3E%3C/svg%3E") top left/56px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23B8923A' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%2860 0%29 scale%28-1 1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23B8923A'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23B8923A'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23B8923A'/%3E%3C/g%3E%3C/svg%3E") top right/56px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23B8923A' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%280 60%29 scale%281 -1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23B8923A'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23B8923A'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23B8923A'/%3E%3C/g%3E%3C/svg%3E") bottom left/56px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23B8923A' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%2860 60%29 scale%28-1 -1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23B8923A'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23B8923A'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23B8923A'/%3E%3C/g%3E%3C/svg%3E") bottom right/56px no-repeat;--pA:rgba(31,28,23,.9);--p1:#2F6FAE;--p2:#143A63;--pink:#FFF8E7}}
+:root[data-theme="dark"]{--tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='none' stroke-width='1'%3E%3Cg stroke='rgba%280%2C0%2C0%2C.45%29' transform='translate%28.7 .7%29'%3E%3Cpath d='M24 0 48 24 24 48 0 24z'/%3E%3Ccircle cx='24' cy='24' r='3.2'/%3E%3Cpath d='M24 14v-5M24 34v5M14 24H9M34 24h5'/%3E%3Ccircle cx='0' cy='0' r='2.4'/%3E%3Ccircle cx='48' cy='0' r='2.4'/%3E%3Ccircle cx='0' cy='48' r='2.4'/%3E%3Ccircle cx='48' cy='48' r='2.4'/%3E%3C/g%3E%3Cg stroke='rgba%28255%2C255%2C255%2C.045%29' transform='translate%28-.5 -.5%29'%3E%3Cpath d='M24 0 48 24 24 48 0 24z'/%3E%3Ccircle cx='24' cy='24' r='3.2'/%3E%3Cpath d='M24 14v-5M24 34v5M14 24H9M34 24h5'/%3E%3Ccircle cx='0' cy='0' r='2.4'/%3E%3Ccircle cx='48' cy='0' r='2.4'/%3E%3Ccircle cx='0' cy='48' r='2.4'/%3E%3Ccircle cx='48' cy='48' r='2.4'/%3E%3C/g%3E%3C/svg%3E");--b1:#2E281F;--b2:#1D1913;--edge:#B8923A;--gold2:#7A6230;--kshadow:rgba(0,0,0,.5);--frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23B8923A' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform=''%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23B8923A'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23B8923A'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23B8923A'/%3E%3C/g%3E%3C/svg%3E") top left/56px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23B8923A' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%2860 0%29 scale%28-1 1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23B8923A'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23B8923A'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23B8923A'/%3E%3C/g%3E%3C/svg%3E") top right/56px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23B8923A' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%280 60%29 scale%281 -1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23B8923A'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23B8923A'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23B8923A'/%3E%3C/g%3E%3C/svg%3E") bottom left/56px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23B8923A' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%2860 60%29 scale%28-1 -1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23B8923A'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23B8923A'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23B8923A'/%3E%3C/g%3E%3C/svg%3E") bottom right/56px no-repeat;--pA:rgba(31,28,23,.9);--p1:#2F6FAE;--p2:#143A63;--pink:#FFF8E7}
+body{background:var(--stone) var(--tex);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.35),transparent 60%),radial-gradient(ellipse at 50% 100%,var(--kshadow),transparent 70%);opacity:.5;z-index:0}
+.app{position:relative;z-index:1;max-width:min(720px,calc(100% - 16px));margin:10px auto 26px;padding:16px 14px 46px;background:var(--frame),linear-gradient(var(--pA),var(--pA));border:1.5px solid var(--edge);border-radius:20px;box-shadow:inset 0 0 0 4px var(--stone),inset 0 0 0 5px var(--gold2),0 2px 0 rgba(255,255,255,.5) inset,0 14px 40px var(--kshadow)}
+.zzhero{min-height:270px;align-items:center;text-align:center;padding:74px 22px 30px;border-radius:14px;border:1.5px solid #D9B45C;box-shadow:inset 0 0 0 3px rgba(0,0,0,.35),0 8px 22px var(--kshadow)}
+.zzhero::after{content:"";position:absolute;inset:8px;border:1px solid rgba(241,213,142,.8);border-radius:9px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23F1D58E' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform=''%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23F1D58E'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23F1D58E'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23F1D58E'/%3E%3C/g%3E%3C/svg%3E") top left/44px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23F1D58E' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%2860 0%29 scale%28-1 1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23F1D58E'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23F1D58E'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23F1D58E'/%3E%3C/g%3E%3C/svg%3E") top right/44px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23F1D58E' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%280 60%29 scale%281 -1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23F1D58E'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23F1D58E'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23F1D58E'/%3E%3C/g%3E%3C/svg%3E") bottom left/44px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23F1D58E' stroke-width='1.4' stroke-linecap='round'%3E%3Cg transform='translate%2860 60%29 scale%28-1 -1%29'%3E%3Cpath d='M6 58V22Q6 6 22 6H58'/%3E%3Cpath d='M12 50V26Q12 12 26 12H50' opacity='.7'/%3E%3Cpath d='M18 40Q18 18 40 18'/%3E%3Cpath d='M18 40q5 0 5-5t-5-4M40 18q0 5-5 5t-4-5'/%3E%3Cpath d='M24 20.5 27.5 24 24 27.5 20.5 24z' fill='%23F1D58E'/%3E%3Ccircle cx='6' cy='58' r='1.5' fill='%23F1D58E'/%3E%3Ccircle cx='58' cy='6' r='1.5' fill='%23F1D58E'/%3E%3C/g%3E%3C/svg%3E") bottom right/44px no-repeat}
+.zzhero h1{font-size:clamp(2.2rem,9vw,3rem);letter-spacing:.01em;text-shadow:0 1px 0 rgba(255,255,255,.25),0 2px 2px rgba(0,0,0,.55),0 4px 18px rgba(0,0,0,.6)}
+.zzhero h1::before{content:"";display:block;width:54px;height:38px;margin:0 auto 6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 34' fill='%23F1D58E'%3E%3Cpath d='M6 28 3 9l10 8L24 3l11 14 10-8-3 19z'/%3E%3Crect x='6' y='29.5' width='36' height='3' rx='1.5'/%3E%3Ccircle cx='3' cy='7' r='2.4'/%3E%3Ccircle cx='45' cy='7' r='2.4'/%3E%3Ccircle cx='24' cy='2.6' r='2.6'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.zzhero h1::after{content:"";display:block;width:min(220px,70%);height:16px;margin:10px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' fill='none' stroke='%23F1D58E' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M4 8H74M126 8H196'/%3E%3Cpath d='M74 8q6-7 12 0t-12 0M126 8q-6-7-12 0t12 0'/%3E%3Cpath d='M100 2 106 8 100 14 94 8z' fill='%23F1D58E'/%3E%3Ccircle cx='4' cy='8' r='1.6' fill='%23F1D58E'/%3E%3Ccircle cx='196' cy='8' r='1.6' fill='%23F1D58E'/%3E%3C/svg%3E") center/contain no-repeat}
+.zzhero p{margin:8px auto 0;font-size:1rem;color:#FBF1D8;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.zzhero .top{top:18px;inset-inline:20px;z-index:2}
+.zzhero .top a,.zzhero .top button{min-height:48px;padding:0 18px;border-radius:24px;border:1.5px solid #F1D58E;background:linear-gradient(#FFF6DC,#E9CF8E);color:#3A2A08;font:700 .95rem var(--f-u);box-shadow:inset 0 1px 0 #fff,0 3px 0 #8E6C1C,0 8px 14px rgba(0,0,0,.4);backdrop-filter:none;-webkit-backdrop-filter:none;gap:8px}
+.zzhero .top a:active,.zzhero .top button:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #fff,0 1px 0 #8E6C1C}
+.orn{margin:18px 10px 10px}.orn::before,.orn::after{height:2px}.orn i{width:12px;height:12px;border-width:2px;box-shadow:0 0 0 4px var(--pA),0 0 0 5px var(--gold)}
+.pill,.btn,.kbtn,.dbtn{min-height:54px;padding:0 20px;border-radius:16px;border:1.5px solid var(--edge);background:linear-gradient(var(--b1),var(--b2));color:var(--ink);font:700 1rem var(--f-u);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 0 var(--edge),0 8px 16px var(--kshadow);transition:transform .08s,box-shadow .08s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.pill:active,.btn:active,.kbtn:active,.dbtn:active,.tile:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 var(--edge)}
+.pill[aria-pressed="true"],.kbtn.pri,a.go{background:linear-gradient(var(--p1),var(--p2));color:var(--pink);border-color:var(--gold2);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 2px rgba(0,0,0,.18),0 3px 0 var(--edge),0 8px 16px var(--kshadow)}
+a.go{min-height:58px;line-height:1.3;display:flex;align-items:center;justify-content:center;padding:8px 18px;border-radius:16px;border:1.5px solid var(--gold2);font-size:1.02rem;margin:22px 0 6px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:14px 0}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-height:158px;padding:16px 10px 14px;border-radius:18px;border:1.5px solid var(--edge);background:linear-gradient(var(--b1),var(--b2));color:var(--ink);cursor:pointer;text-align:center;font-family:var(--f-u);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 0 0 4px var(--b1),inset 0 0 0 5px var(--gold2),0 4px 0 var(--edge),0 12px 22px var(--kshadow);transition:transform .08s,box-shadow .08s}
+.tile .med{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;flex:none;color:#FFF3D2;background:radial-gradient(circle at 35% 28%,var(--p1),var(--p2));border:2px solid var(--gold2);box-shadow:0 0 0 3px var(--b1),0 0 0 4.5px var(--edge),0 5px 10px var(--kshadow),inset 0 2px 3px rgba(255,255,255,.35)}
+.tile .med svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-family:var(--f-d);font-size:1.12rem;line-height:1.25;font-weight:700}.tile small{font-size:.78rem;color:var(--muted);line-height:1.3}
+.tile[aria-pressed="true"]{background:linear-gradient(var(--p1),var(--p2));color:var(--pink);box-shadow:inset 0 0 0 4px rgba(0,0,0,.15),inset 0 0 0 5px var(--gold2),0 4px 0 var(--edge),0 12px 22px var(--kshadow)}
+.tile[aria-pressed="true"] .med{background:linear-gradient(#FFF6DC,#E9CF8E);color:var(--p2)}.tile[aria-pressed="true"] small{color:inherit;opacity:.85}
+.tile .n{position:absolute;top:8px;inset-inline-start:10px;font:700 .8rem var(--f-d);color:var(--gold)}
+.knav{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.knav .kbtn{flex:1 1 140px}.kbtn.back{width:100%;margin:6px 0 4px}
+.era{text-align:center;border-radius:16px;padding:18px 16px 16px;border:1.5px solid var(--gold2);border-bottom-width:1.5px;background:linear-gradient(135deg,var(--p1),var(--p2));color:var(--pink);box-shadow:inset 0 0 0 4px rgba(0,0,0,.2),inset 0 0 0 5px rgba(241,213,142,.55),0 4px 0 var(--edge),0 12px 22px var(--kshadow)}
+.era b{font-size:1.5rem;text-shadow:0 2px 3px rgba(0,0,0,.45)}.era b::after{content:"";display:block;width:150px;height:12px;margin:6px auto 4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' fill='none' stroke='%23F1D58E' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M4 8H74M126 8H196'/%3E%3Cpath d='M74 8q6-7 12 0t-12 0M126 8q-6-7-12 0t12 0'/%3E%3Cpath d='M100 2 106 8 100 14 94 8z' fill='%23F1D58E'/%3E%3Ccircle cx='4' cy='8' r='1.6' fill='%23F1D58E'/%3E%3Ccircle cx='196' cy='8' r='1.6' fill='%23F1D58E'/%3E%3C/svg%3E") center/contain no-repeat}
+.it,.card{border:1px solid var(--edge);border-radius:14px;background:linear-gradient(var(--b1),var(--paper));box-shadow:inset 0 0 0 3px var(--b1),inset 0 0 0 4px var(--gold2),0 6px 14px var(--kshadow)}
+.it{padding:14px 16px}.card{padding:20px 18px}
+.card h2{text-align:center;font-size:1.4rem}.card h2::after{content:"";display:block;width:150px;height:12px;margin:6px auto 8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' fill='none' stroke='%23A67A1E' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M4 8H74M126 8H196'/%3E%3Cpath d='M74 8q6-7 12 0t-12 0M126 8q-6-7-12 0t12 0'/%3E%3Cpath d='M100 2 106 8 100 14 94 8z' fill='%23A67A1E'/%3E%3Ccircle cx='4' cy='8' r='1.6' fill='%23A67A1E'/%3E%3Ccircle cx='196' cy='8' r='1.6' fill='%23A67A1E'/%3E%3C/svg%3E") center/contain no-repeat}
+.lead{text-align:center;font-size:1rem;max-width:56ch;margin:10px auto}
+@media (prefers-reduced-motion:reduce){.tile,.pill,.btn,.kbtn{transition:none}}
+.ark{border:1.5px solid #D9B45C;border-bottom:0;box-shadow:inset 0 0 0 3px rgba(0,0,0,.35),0 8px 22px var(--kshadow);min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:26px}
+.ark::before{border-width:1.5px;border-color:rgba(241,213,142,.85);box-shadow:inset 0 0 0 3px rgba(0,0,0,.18),inset 0 0 0 4px rgba(241,213,142,.35)}
+.ark h1{font-size:clamp(2.2rem,9vw,3rem);color:#FFF8E7;text-shadow:0 1px 0 rgba(255,255,255,.25),0 2px 2px rgba(0,0,0,.55),0 4px 18px rgba(0,0,0,.6)}
+.ark h1::before{content:"";display:block;width:54px;height:38px;margin:0 auto 6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 34' fill='%23F1D58E'%3E%3Cpath d='M6 28 3 9l10 8L24 3l11 14 10-8-3 19z'/%3E%3Crect x='6' y='29.5' width='36' height='3' rx='1.5'/%3E%3Ccircle cx='3' cy='7' r='2.4'/%3E%3Ccircle cx='45' cy='7' r='2.4'/%3E%3Ccircle cx='24' cy='2.6' r='2.6'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.ark h1::after{content:"";display:block;width:min(220px,70%);height:16px;margin:10px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' fill='none' stroke='%23F1D58E' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M4 8H74M126 8H196'/%3E%3Cpath d='M74 8q6-7 12 0t-12 0M126 8q-6-7-12 0t12 0'/%3E%3Cpath d='M100 2 106 8 100 14 94 8z' fill='%23F1D58E'/%3E%3Ccircle cx='4' cy='8' r='1.6' fill='%23F1D58E'/%3E%3Ccircle cx='196' cy='8' r='1.6' fill='%23F1D58E'/%3E%3C/svg%3E") center/contain no-repeat}
+.ark .crumbs{color:#F1D58E;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.7)}.ark .lead{font-size:1rem;color:#FBF1D8;opacity:1}
+.sill{height:14px;background:linear-gradient(#F8E2A6,#C99A3A 60%,#8E6C1C);border-radius:0 0 8px 8px;box-shadow:0 6px 12px var(--kshadow);margin-bottom:18px}
+.top{margin-bottom:12px}
+.top a,.top button,.langbtn,a.homelink{min-height:48px;display:inline-flex !important;align-items:center;padding:0 18px !important;border-radius:24px !important;border:1.5px solid #F1D58E !important;background:linear-gradient(#FFF6DC,#E9CF8E) !important;color:#3A2A08 !important;font:700 .95rem var(--f-u) !important;box-shadow:inset 0 1px 0 #fff,0 3px 0 #8E6C1C,0 8px 14px var(--kshadow);text-decoration:none;cursor:pointer}
+.top a:active,.top button:active,.langbtn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #fff,0 1px 0 #8E6C1C}
+.pick{background:var(--paper);border-radius:14px;padding:10px;gap:10px;box-shadow:0 6px 14px var(--kshadow);border:1px solid var(--gold2)}
+.tabs{gap:10px}
+.tabs button,.prow button,.xbtn,.chip,.parts button,.kpick button,.kpager button,.pager button,.zmodes button,.opts button{min-height:52px;padding:0 18px;border-radius:14px;border:1.5px solid var(--edge);background:linear-gradient(var(--b1),var(--b2));color:var(--ink);font:700 1rem var(--f-u);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 0 var(--edge),0 6px 12px var(--kshadow);transition:transform .08s,box-shadow .08s}
+.tabs button:active,.prow button:active,.xbtn:active,.chip:active,.parts button:active{transform:translateY(3px);box-shadow:none}
+.tabs button[aria-selected="true"],.tabs button[aria-pressed="true"],.parts button[aria-pressed="true"],.chip[aria-pressed="true"],.kpick button[aria-pressed="true"],.zmodes button[aria-pressed="true"]{background:linear-gradient(var(--p1),var(--p2));color:var(--pink);border-color:var(--gold2)}
+.tabs button.today{box-shadow:inset 0 -4px 0 var(--gold),0 3px 0 var(--edge),0 6px 12px var(--kshadow)}
+select{min-height:52px;border:1.5px solid var(--edge) !important;border-radius:14px !important;font-size:1rem !important;padding:0 12px !important;box-shadow:inset 0 2px 4px var(--kshadow)}
+.ch,.note,.intro,.seg,.lesson,.xbox{border:1px solid var(--edge);border-radius:14px;background:linear-gradient(var(--b1),var(--paper));box-shadow:inset 0 0 0 3px var(--b1),inset 0 0 0 4px var(--gold2),0 6px 14px var(--kshadow)}
+.ch{margin-bottom:14px}.ch>summary{padding:16px 18px;min-height:60px;align-items:center}.ch .t{font-size:1.35rem}.note,.intro{padding:14px 16px}
+.dbtn{width:100%;min-height:58px;font-size:1.05rem;background:linear-gradient(#F8E2A6,#D7AA4C);color:#1A1206;border-color:#FBEBC0;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 4px 0 #7A5C18,0 10px 18px var(--kshadow)}
+.dbtn[aria-pressed=true]{background:linear-gradient(var(--p1),var(--p2));color:var(--pink);border-color:var(--gold2)}
+.dayhead h2{font-size:1.7rem}
+.tabs,header.top{background:transparent !important;position:static !important}
+.ark{background:linear-gradient(to bottom,rgba(12,22,38,.12),rgba(12,22,38,.3) 40%,rgba(14,32,60,.92) 74%,rgb(14,32,60)),url(pic/lamp.jpg) center 40%/cover;padding-top:150px;border-radius:22px 22px 0 0/22px 22px 0 0;color:#FFFDF8}.ark::before{border-radius:15px 15px 0 0/15px 15px 0 0}.ark h1,.ark .lead,.ark p{text-shadow:0 1px 10px rgba(8,14,26,.75)}
+/* kd-desktop */@media (min-width:1000px){
+.app{max-width:min(1080px,calc(100% - 24px))}
+.parts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.frame.list{display:block;column-count:2;column-gap:0;column-rule:1px solid var(--gold2,#D9B45C);padding:6px 0}
+.frame.list .row{break-inside:avoid;box-sizing:border-box;padding:13px 22px}
+.frame.list .row:hover{background:rgba(217,180,92,.12)}
+.app:has(.frame.list) .ark,.app:has(.seif) .ark{min-height:0!important;padding-top:34px!important;padding-bottom:18px!important}
+.jump{max-width:560px;margin-inline:auto}
+.seif .in{padding:18px 22px 16px}
+.seif .frame.in.kdw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:30px;align-items:start}
+.kdw>.seif-label{grid-column:1/-1;grid-row:1}
+.kdw>.sa-fix{grid-column:1;grid-row:2/span 2;position:sticky;top:12px}
+.kdw>.sa-fix::before{content:"שולחן ערוך";display:block;font-family:"Frank Ruhl Libre",serif;font-weight:700;color:var(--gold);margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+[lang=en] .kdw>.sa-fix::before{content:"Shulchan Arukh"}
+.kdw>.chips{grid-column:2;grid-row:2}
+.kdw>.chips>.chip[data-t=sa]{display:none}
+.kdw>.panel{grid-column:2;grid-row:3;border-inline-start:1px solid var(--gold2,#D9B45C);padding-inline-start:24px;min-width:0}
+}
+</style>
+
+<div class="app">
+<a class="homelink" href="https://kudsha-torah.github.io/kudsha-torah-web/?a=Ds6ZdimvQZassDh65wyACY" target="_top" onclick="try{if(parent!==window){parent.postMessage('kd-home','*');return false}}catch(e){}" style="display:inline-block;margin:0 0 8px;font:500 .85rem Heebo,Arial,sans-serif;color:var(--accent,#1B4A7A);text-decoration:none">⌂ דף הבית · Home</a>
+  <header class="top">
+    <a class="brand" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V10a8 8 0 0 1 16 0v12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v16" stroke="currentColor" stroke-width="1.5"/></svg><span id="brandT">הלכות מבוארות</span></a>
+    <div class="controls">
+      <button class="pill" id="langbtn" aria-label="English / עברית">EN</button>
+      <button class="pill" id="fontDown" aria-label="הקטנת טקסט">א-</button>
+      <button class="pill" id="fontUp" aria-label="הגדלת טקסט">א+</button>
+    </div>
+  </header>
+  <main id="view"><div class="loading">טוען…</div></main>
+  <footer id="foot">שולחן ערוך עם הגהות הרמ״א, משנה ברורה וליקוטי הלכות · טקסט המקורות מספריא</footer>
+</div>
+
+<script>/*kd-pack shim v2*/(function(){try{
+var of=window.fetch;if(!of)return;
+var base=new URL('./',document.baseURI),root=base.pathname,IDX=null,BP={};
+/*gzip inflate (pure JS fallback), puff-style*/
+var LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],
+LE=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],
+DB=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],
+DE=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13],
+CO=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+function huff(l,n){var c=new Uint16Array(16),s=new Uint16Array(n),o=new Uint16Array(16),i;
+for(i=0;i<n;i++)c[l[i]]++;c[0]=0;for(i=1;i<15;i++)o[i+1]=o[i]+c[i];
+for(i=0;i<n;i++)if(l[i])s[o[l[i]]++]=i;return{c:c,s:s}}
+function inflate(u8){var p=10,f=u8[3],out=new Uint8Array(1<<21),q=0,bb=0,bc=0,i,fl,fd;
+if(u8[0]!==31||u8[1]!==139)throw new Error('not gzip');
+if(f&4)p+=2+(u8[p]|u8[p+1]<<8);
+if(f&8){while(u8[p++]);}if(f&16){while(u8[p++]);}if(f&2)p+=2;
+function bits(n){while(bc<n){bb|=u8[p++]<<bc;bc+=8}var v=bb&((1<<n)-1);bb>>>=n;bc-=n;return v}
+function dec(h){var code=0,first=0,idx=0,len,cnt;for(len=1;len<16;len++){code|=bits(1);cnt=h.c[len];
+if(code-cnt<first)return h.s[idx+(code-first)];idx+=cnt;first=(first+cnt)<<1;code<<=1}throw new Error('bad code')}
+function grow(n){if(q+n>out.length){var t=new Uint8Array(Math.max(out.length*2,q+n));t.set(out);out=t}}
+function codes(lh,dh){for(;;){var s=dec(lh);if(s<256){grow(1);out[q++]=s}else if(s===256)return;else{
+s-=257;if(s>28)throw new Error('bad len');var len=LB[s]+bits(LE[s]),d=dec(dh);if(d>29)throw new Error('bad dist');
+var dist=DB[d]+bits(DE[d]);if(dist>q)throw new Error('far');grow(len);while(len--){out[q]=out[q-dist];q++}}}}
+for(var last=0;!last;){last=bits(1);var t=bits(2);
+if(t===0){bb=0;bc=0;var n=u8[p]|u8[p+1]<<8;p+=4;grow(n);out.set(u8.subarray(p,p+n),q);q+=n;p+=n}
+else if(t===1){if(!fl){var l=new Uint8Array(288);for(i=0;i<288;i++)l[i]=i<144?8:i<256?9:i<280?7:8;fl=huff(l,288);
+var d5=new Uint8Array(30).fill(5);fd=huff(d5,30)}codes(fl,fd)}
+else if(t===2){var nl=bits(5)+257,nd=bits(5)+1,nc=bits(4)+4,ls=new Uint8Array(320);
+for(i=0;i<nc;i++)ls[CO[i]]=bits(3);var ch=huff(ls.subarray(0,19),19),k=0;ls=new Uint8Array(320);
+while(k<nl+nd){var sy=dec(ch),v,r;if(sy<16)ls[k++]=sy;else{v=0;if(sy===16){v=ls[k-1];r=3+bits(2)}else if(sy===17)r=3+bits(3);else r=11+bits(7);
+while(r--)ls[k++]=v}}
+codes(huff(ls.subarray(0,nl),nl),huff(ls.subarray(nl,nl+nd),nd))}
+else throw new Error('bad block')}
+return out.subarray(0,q)}
+function utf8(b){if(window.TextDecoder)return new TextDecoder('utf-8').decode(b);
+var s='',i=0,c;for(;i<b.length;){c=b[i++];if(c<128)s+=String.fromCharCode(c);else if(c<224)s+=String.fromCharCode((c&31)<<6|b[i++]&63);
+else if(c<240)s+=String.fromCharCode((c&15)<<12|(b[i++]&63)<<6|b[i++]&63);
+else{c=((c&7)<<18|(b[i++]&63)<<12|(b[i++]&63)<<6|b[i++]&63)-65536;s+=String.fromCharCode(55296+(c>>10),56320+(c&1023))}}return s}
+function gjs(ab){return new Promise(function(ok){ok(utf8(inflate(new Uint8Array(ab))))})}
+function gnat(ab){return new Response(new Blob([ab]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
+function gunz(ab){if(window.DecompressionStream&&window.Blob&&window.Response){try{return gnat(ab).catch(function(){return gjs(ab)})}catch(e){}}return gjs(ab)}
+window.__kdgz={native:gnat,js:gjs};
+function rel(u){try{var x=new URL(u,document.baseURI);if(x.origin!==base.origin||x.pathname.indexOf(root)!==0)return null;
+return decodeURIComponent(x.pathname.slice(root.length))}catch(e){return null}}
+function idx(){if(!IDX){IDX=of.call(window,new URL('b/index.json',base).href).then(function(r){if(!r.ok)throw new Error('idx '+r.status);return r.json()}).catch(function(e){IDX=null;throw e})}return IDX}
+function bun(v){var u=typeof v==='number'?new URL('b/'+v+'.wasm',base).href:new URL(v,base).href;
+if(!BP[u]){BP[u]=of.call(window,u).then(function(r){if(!r.ok)throw new Error('bundle '+r.status);return r.arrayBuffer()}).then(gunz).then(function(t){return JSON.parse(t)}).catch(function(e){delete BP[u];throw e})}return BP[u]}
+function mt(p){return /\.json$/i.test(p)?'application/json':/\.html?$/i.test(p)?'text/html':'text/plain'}
+window.fetch=function(input,init){var a=arguments,self=this;
+try{var m=((init&&init.method)||(input&&input.method)||'GET').toUpperCase();
+var u=typeof input==='string'?input:(input&&input.url!==undefined?input.url:String(input));
+var p=m==='GET'?rel(u):null;
+if(p!==null&&p.indexOf('b/')!==0){
+return idx().then(function(ix){if(!Object.prototype.hasOwnProperty.call(ix,p))return of.apply(window,a);
+return bun(ix[p]).then(function(b){return new Response(b[p],{status:200,headers:{'Content-Type':mt(p)}})})},
+function(){return of.apply(window,a)})}}catch(e){}
+return of.apply(window,a)}
+}catch(e){}})();</script>
+<script>
+const PARTNAME={oc:"אורח חיים",yd:"יורה דעה",eh:"אבן העזר",cm:"חושן משפט"};
+const EXPLMAP={"oc-58-1":"zman","oc-58-6":"zman","oc-60-5":"kavana","oc-63-4":"kavana","oc-61-3":"emet","oc-61-4":"how","oc-61-5":"how","oc-61-6":"how","oc-61-13":"how"};
+let LANG=(new URLSearchParams(location.search).get("lang"))||(()=>{try{return localStorage.getItem("lang")}catch(e){return null}})()||"he";
+const ESD={" paragraphs":" párrafos","A plain-language explanation of the se’if. For deeper study see the “Commentaries” tab.":"Una explicación del seif en lenguaje sencillo. Para profundizar, vea la pestaña «Comentaristas».","An explanation and bottom line for this se’if have not been written yet.":"Todavía no se escribieron la explicación y la conclusión de este seif.","Both lines one under the other, to see where they differ and where they agree.":"Las dos líneas una debajo de la otra, para ver en qué difieren y en qué coinciden.","Bottom line":"Conclusión práctica","Chassidim who pray in Nusach Sefard generally follow the Ashkenazi rulings of the Rema and the Mishnah Berurah, so the Ashkenazi line is shown here. Chabad chassidim rule according to the Shulchan Arukh HaRav. The bottom line according to the Shulchan Arukh HaRav has not yet been written for this se’if, but you can read the Shulchan Arukh HaRav’s own text for the siman here.":"Los jasidim que rezan en Nusaj Sefarad siguen por lo general los dictámenes ashkenazíes del Ramá y de la Mishná Berurá, por eso aquí se muestra la línea de Ashkenaz. Los jasidim de Jabad dictaminan según el Shulján Aruj HaRav. La conclusión según el Shulján Aruj HaRav aún no se escribió para este seif, pero aquí se puede leer el texto mismo del Shulján Aruj HaRav sobre el simán.","Choose a section, or jump straight to a siman.":"Elija una sección, o vaya directamente a un simán.","Commentaries":"Comentaristas","Could not load Likutei Halakhot. Try again.":"No se pudo cargar Likutei Halajot. Intente de nuevo.","Could not load the Shulchan Arukh.":"No se pudo cargar el Shulján Aruj.","Could not load the commentaries. Try again.":"No se pudieron cargar los comentaristas. Intente de nuevo.","Could not load the page. Try again.":"No se pudo cargar la página. Intente de nuevo.","Could not load. Try again.":"No se pudo cargar. Intente de nuevo.","Differences":"Diferencias","Example":"Ejemplo","Explanation":"Explicación","For an overview of the 39 melakhot: ":"Para una vista general de las 39 melajot:","Four parts":"Cuatro partes","Halakha ":"Halajá","Halakha Explained":"Halajá explicada","Larger text":"Texto más grande","Likutei Halakhot":"Likutei Halajot","Loading Likutei Halakhot…":"Cargando Likutei Halajot…","Loading commentaries…":"Cargando comentaristas…","Loading…":"Cargando…","Mishnah Berurah":"Mishná Berurá","No Mishnah Berurah on this siman.":"No hay Mishná Berurá sobre este simán.","Open":"Abrir","Ot ":"Ot","Rabbi Natan of Breslov wrote several “halakhot” on each topic of the Shulchan Arukh, each based on a teaching from Likutei Moharan. The link follows the topic this siman belongs to.":"Rabí Natán de Breslov escribió varias «halajot» sobre cada tema del Shulján Aruj, cada una basada en una enseñanza de Likutei Moharán. El enlace sigue el tema al que pertenece este simán.","Rema and additions":"Ramá y agregados","Se’if ":"Seif","Sefard / Chabad":"Sefarad / Jabad","Sefaria’s edition has no text for this siman.":"La edición de Sefaria no tiene texto para este simán.","Shulchan Arukh":"Shulján Aruj","Shulchan Arukh with the Rema’s glosses, Mishnah Berurah and Likutei Halakhot · source texts from Sefaria":"Shulján Aruj con las glosas del Ramá, Mishná Berurá y Likutei Halajot · textos fuente de Sefaria","Siman not found.":"No se encontró el simán.","Siman number, e.g. 61":"Número de simán, p. ej. 61","Smaller text":"Texto más pequeño","The Mishnah Berurah does not comment on this se’if.":"La Mishná Berurá no comenta este seif.","The commentaries do not comment on this se’if.":"Los comentaristas no comentan este seif.","The commentaries on the page, in their own words, by se’if. Tap a commentator’s name to open.":"Los comentaristas de la página, en sus propias palabras, seif por seif. Toque el nombre de un comentarista para abrirlo.","The entire Shulchan Arukh from the first siman to the last, with the Rema’s glosses, Mishnah Berurah on Orach Chayim, and Likutei Halakhot for every topic. The source texts are in Hebrew.":"Todo el Shulján Aruj, del primer simán al último, con las glosas del Ramá, la Mishná Berurá sobre Óraj Jaím y Likutei Halajot para cada tema. Los textos fuente están en hebreo.","The se’ifim katanim were not found.":"No se encontraron los seifim ketanim.","This siman has no matching section in Likutei Halakhot.":"Este simán no tiene una sección correspondiente en Likutei Halajot.","in Likutei Halakhot has not been uploaded to Sefaria yet.":"de Likutei Halajot aún no fue subido a Sefaria.","se’if.":"seif.","the 39 melakhot chart":"la tabla de las 39 melajot","Orach Chayim":"Óraj Jaím","Yoreh De'ah":"Yoré Deá","Choshen Mishpat":"Joshen Mishpat","Edot HaMizrach":"Edot HaMizraj","A plain-language explanation and a bottom line for Sephardim and Ashkenazim are being written step by step. They now cover all of Orach Chayim, from beginning to end (simanim 1–697). In all four parts every se’if has a “Commentaries” tab with the classic commentators in their own words: Biur Halakha, Magen Avraham, Shakh, Taz, Sma, Beit Shmuel, Chelkat Mechokek, Ketzot HaChoshen, Netivot HaMishpat, Ba’er Heitev, Pitchei Teshuva and the Biur HaGra. Choshen Mishpat also has a start on a plain-language explanation (simanim 1–427). Yoreh De’ah has one as well (simanim 1–403). Even HaEzer has one as well (simanim 1–178). The other se’ifim show the text and Likutei Halakhot. Explanations are in Hebrew.":"La explicación en lenguaje sencillo y la conclusión práctica para sefardíes y ashkenazíes se escriben de forma gradual. Hoy cubren todo Óraj Jaím, de principio a fin (simanim 1–697). En las cuatro partes cada seif tiene una pestaña «Comentaristas» con los comentaristas clásicos en sus propias palabras: Biur Halajá, Maguén Avraham, Shaj, Taz, Sma, Beit Shmuel, Jelkat Mejokek, Ketzot HaJoshen, Netivot HaMishpat, Beer Heitev, Pitjei Teshuvá y el Biur HaGrá. En Joshen Mishpat también comenzó una explicación en lenguaje sencillo (simanim 1–427). En Yoré Deá también (simanim 1–403). En Even HaEzer también (simanim 1–178). En los demás seifim se muestran el texto y Likutei Halajot. Las explicaciones están en hebreo.","This siman is not in the surviving parts of the Shulchan Arukh HaRav.":"Este simán no está en las partes del Shulján Aruj HaRav que tenemos.","Sephardi poskim":"Poskim sefardíes","Rema":"Ramá"};
+const esx=e=>typeof e==="string"?(ESD[e]||e.replace(/ paragraphs/g," párrafos").replace(/se’ifim/g,"seifim").replace(/se’if/g,"seif").replace(/Shulchan Arukh HaRav, siman /,"Shulján Aruj HaRav, simán ").replace(/Siman /,"Simán ")):e&&typeof e==="object"?Object.fromEntries(Object.entries(e).map(([k,v])=>[k,esx(v)])):e;
+const L=(h,e)=>LANG==="he"?h:LANG==="es"?esx(e):e;
+const PN_EN={oc:"Orach Chayim",yd:"Yoreh De'ah",eh:"Even HaEzer",cm:"Choshen Mishpat"};
+const PN=p=>L(p.he,PN_EN[p.code]);
+const STH={ok:"✓ נבדק מול המקור",part:"≈ נבדק חלקית",check:"? לבדיקת הרב"},STE={ok:"✓ Checked against the source",part:"≈ Partly checked",check:"? For the Rabbi to check"},STS={ok:"✓ Verificado con la fuente",part:"≈ Verificado en parte",check:"? Para revisión del rabino"};
+const ST=new Proxy({},{get:(o,k)=>(LANG==="he"?STH:LANG==="es"?STS:STE)[k]});
+const TNx=()=>L({em:"עדות המזרח",ash:"אשכנז",sf:"ספרד / חב״ד"},{em:"Edot HaMizrach",ash:"Ashkenaz",sf:"Sefard / Chabad"});
+const SFNOTE=()=>`<div class="bl"><div class="bl-t"><span>${L("שורה תחתונה","Bottom line")} · ${L("ספרד / חב״ד","Sefard / Chabad")}</span></div><p>${L("חסידים המתפללים בנוסח ספרד נוהגים בהלכה בדרך כלל כפסקי אשכנז, הרמ״א והמשנה ברורה, ולכן השורה של אשכנז מוצגת כאן. חסידי חב״ד פוסקים לפי שולחן ערוך הרב. סיכום בשורה תחתונה לפי שולחן ערוך הרב עדיין לא נכתב לסעיף זה, אבל אפשר לקרוא כאן את לשון שולחן ערוך הרב עצמו לסימן.","Chassidim who pray in Nusach Sefard generally follow the Ashkenazi rulings of the Rema and the Mishnah Berurah, so the Ashkenazi line is shown here. Chabad chassidim rule according to the Shulchan Arukh HaRav. The bottom line according to the Shulchan Arukh HaRav has not yet been written for this se\u2019if, but you can read the Shulchan Arukh HaRav\u2019s own text for the siman here.")}</p>${CUR.c==="oc"?`<button type="button" class="pill shr-btn">${L("לשון שולחן ערוך הרב, סימן "+gem(CUR.n),"Shulchan Arukh HaRav, siman "+CUR.n)}</button><div class="shr"></div>`:""}</div>`;
+const TRK=()=>trad==="both"?["em","ash"]:trad==="sf"?["ash"]:[trad];
+const ENNOTE=()=>LANG==="en"?'<p class="ennote">The explanation and bottom line are written in Hebrew.</p>':LANG==="es"?'<p class="ennote">La explicación y la conclusión están escritas en hebreo.</p>':"";
+let CUR={c:'',n:0},SHI=null;
+async function shrOpen(btn){const box=btn.nextElementSibling;if(box.innerHTML){box.innerHTML='';return}box.innerHTML='<p class="note">'+L('טוען…','Loading…')+'</p>';try{if(!SHI)SHI=await getJSON('sh/idx.json');const at=SHI[CUR.n];if(!at){box.innerHTML='<p class="note">'+L('סימן זה אינו בחלקי שולחן ערוך הרב שבידינו.','This siman is not in the surviving parts of the Shulchan Arukh HaRav.')+'</p>';return}const f=await getJSON('sh/'+at[0]+'.json');box.innerHTML='<div dir="rtl" lang="he">'+f[at[1]].map((t,i)=>'<p style="margin:10px 0 0"><b>'+gem(i+1)+'.</b> '+t.replace(/</g,'&lt;')+'</p>').join('')+'</div>'}catch(e){box.innerHTML='<p class="note">'+L('לא הצלחתי לטעון. נסה שוב.','Could not load. Try again.')+'</p>'}}
+let IDX=null,EXPL=null;const cache={};
+const $=s=>document.querySelector(s);
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function num(n){return LANG!=="he"?String(n):gem(n)}
+function gem(n){let s="";for(const[v,c]of[[400,"ת"],[300,"ש"],[200,"ר"],[100,"ק"],[90,"צ"],[80,"פ"],[70,"ע"],[60,"ס"],[50,"נ"],[40,"מ"],[30,"ל"],[20,"כ"],[10,"י"],[9,"ט"],[8,"ח"],[7,"ז"],[6,"ו"],[5,"ה"],[4,"ד"],[3,"ג"],[2,"ב"],[1,"א"]])while(n>=v){s+=c;n-=v}return s.replace("יה","טו").replace("יו","טז")}
+async function getJSON(u){if(cache[u])return cache[u];const r=await fetch(u);if(!r.ok)throw new Error(u);return cache[u]=await r.json()}
+function hilOf(part,n){return part.hil.findIndex(h=>!h.seder&&n>=h.a&&n<=h.b)}
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+function crumbs(items){return `<nav class="crumbs">${items.map(([t,h])=>h?`<a href="${h}">${t}</a>`:`<span>${t}</span>`).join("<span>›</span>")}</nav>`}
+function ark(eyebrow,title,lead){return `<section class="ark"><div class="eyebrow">${eyebrow}</div><h1>${title}</h1>${lead?`<p class="lead">${lead}</p>`:""}</section><div class="sill"></div>`}
+
+function viewHome(){
+  const cards=IDX.parts.map(p=>{const sim=p.hil.reduce((a,h)=>a+(h.seder?0:h.titles.length),0),se=p.hil.reduce((a,h)=>a+h.nseif.reduce((x,y)=>x+y,0),0);
+    return `<a class="partcard paper" href="#${p.code}"><div class="frame in"><h2>${PN(p)}</h2><p>${L(sim.toLocaleString("he")+" סימנים · "+se.toLocaleString("he")+" סעיפים",sim.toLocaleString("en")+" simanim · "+se.toLocaleString("en")+" se\u2019ifim")}</p></div></a>`}).join("");
+  return ark(L("ארבעה טורים","Four parts"),L("שולחן ערוך","Shulchan Arukh"),L("כל השולחן ערוך מסימן א׳ ועד הסוף, עם הגהות הרמ״א, משנה ברורה באורח חיים, וליקוטי הלכות לכל הלכה.","The entire Shulchan Arukh from the first siman to the last, with the Rema\u2019s glosses, Mishnah Berurah on Orach Chayim, and Likutei Halakhot for every topic. The source texts are in Hebrew."))+
+   `<div class="parts">${cards}</div>
+   <div class="notice">${L(`ביאור בשפה פשוטה ושורה תחתונה לספרדים ולאשכנזים נכתבים בהדרגה. כרגע הם קיימים בכל אורח חיים, מתחילתו ועד סופו (סימנים א–תרצז). בכל ארבעת החלקים יש לכל סעיף לשונית ״מפרשים״ עם נושאי הכלים כלשונם: ביאור הלכה, מגן אברהם, ש״ך, ט״ז, סמ״ע, בית שמואל, חלקת מחוקק, קצות החושן, נתיבות המשפט, באר היטב, פתחי תשובה וביאור הגר״א. בחושן משפט התחיל גם ביאור בלשון פשוטה (סימנים א–תכז). ביורה דעה התחיל ביאור בלשון פשוטה (סימנים א–תג). באבן העזר התחיל ביאור בלשון פשוטה (סימנים א–קעח). בשאר הסעיפים מוצגים הטקסט וליקוטי הלכות.`,`A plain-language explanation and a bottom line for Sephardim and Ashkenazim are being written step by step. They now cover all of Orach Chayim, from beginning to end (simanim 1–697). In all four parts every se\u2019if has a \u201cCommentaries\u201d tab with the classic commentators in their own words: Biur Halakha, Magen Avraham, Shakh, Taz, Sma, Beit Shmuel, Chelkat Mechokek, Ketzot HaChoshen, Netivot HaMishpat, Ba\u2019er Heitev, Pitchei Teshuva and the Biur HaGra. Choshen Mishpat also has a start on a plain-language explanation (simanim 1–427). Yoreh De\u2019ah has one as well (simanim 1–403). Even HaEzer has one as well (simanim 1–178). The other se\u2019ifim show the text and Likutei Halakhot. Explanations are in Hebrew.`)}</div>`;
+}
+function viewPart(p){
+  const rows=p.hil.map((h,k)=>`<a class="row" href="#${p.code}-h${k}"><span class="num">${h.seder?"":num(h.a)+(h.b>h.a?"–"+num(h.b):"")}</span><span class="name">${h.he}</span><span class="meta">${h.seder?h.nseif[0]+L(" פסקאות"," paragraphs"):h.titles.length+L(" סימנים"," simanim")}</span></a>`).join("");
+  return crumbs([[L("שולחן ערוך","Shulchan Arukh"),"#"],[PN(p)]])+ark(L("שולחן ערוך","Shulchan Arukh"),PN(p),L("בחר הלכות, או קפוץ ישר לסימן.","Choose a section, or jump straight to a siman."))+
+   `<form class="jump" id="jump"><input id="jumpIn" inputmode="numeric" placeholder="${L("מספר סימן, למשל 61 או סא","Siman number, e.g. 61")}"><button class="pill">${L("פתח","Open")}</button></form>
+    <div class="paper"><div class="frame list">${rows}</div></div>`;
+}
+function viewHil(p,k){
+  const h=p.hil[k];
+  if(h.seder)return null;
+  const rows=h.titles.map((t,i)=>{const n=h.a+i;return `<a class="row" href="#${p.code}-${n}"><span class="num">${L("סי׳ ","")+num(n)}</span><span class="name">${t||"&nbsp;"}</span><span class="meta">${h.nseif[i]} ${L("סע׳","se\u2019if.")}</span></a>`}).join("");
+  const shabbat=(p.code==="oc"&&h.a===242)?`<div class="notice">${L("לסקירה של ל״ט אבות מלאכות: ","For an overview of the 39 melakhot: ")}<a href="https://kudsha-torah.github.io/kudsha-torah-web/?a=VCkrEtpQTR1vmLNSA1aoKe" target="_blank" rel="noopener">${L("תרשים ל״ט המלאכות","the 39 melakhot chart")}</a>.</div>`:"";
+  return crumbs([[L("שולחן ערוך","Shulchan Arukh"),"#"],[PN(p),"#"+p.code],[h.he]])+ark(PN(p),h.he,`${L("סימנים","Simanim")} ${num(h.a)}–${num(h.b)}`)+shabbat+`<div class="paper"><div class="frame list">${rows}</div></div>`;
+}
+function lhTitle(p,i){return p.lh[i]}
+function seifCard(p,sim,i,txt){
+  const key=`${p.code}-${sim.n}-${i+1}`, ex=EXPLMAP[key];
+  const mbks=[...txt.matchAll(/data-sk="([^"]+)"/g)].map(m=>m[1]);
+  const tabs=[["sa",L("שולחן ערוך","Shulchan Arukh")]];
+  if(p.code==="oc")tabs.push(["mb",L("משנה ברורה","Mishnah Berurah")]);
+  if(p.cmt&&p.cmt.length&&!(window.CUR&&window.CUR.h&&window.CUR.h.seder))tabs.push(["cm",L("מפרשים","Commentaries")]);
+  tabs.push(["ex",L("ביאור","Explanation")]); const hasEx=!!ex||!!(window.CUR&&window.CUR.ex&&window.CUR.ex.seifim.some(y=>y.seif===i+1)); tabs.push(["lh",L("ליקוטי הלכות","Likutei Halakhot")]);
+  return `<article class="seif paper" id="s-${key}" data-key="${key}" data-mbks="${mbks.join(",")}"><div class="frame in">
+    <div class="seif-label"><b>${sim.s.length>1?L("סעיף ","Se\u2019if ")+num(i+1):(sim.s.length?"":"")}</b></div>
+    <div class="chips" role="tablist">${tabs.map(([k,t],j)=>`<button class="chip" role="tab" data-t="${k}" aria-selected="${j===0}">${t}${k==="ex"&&hasEx?'<span class="dot" aria-hidden="true"></span>':""}</button>`).join("")}</div>
+    <div class="panel" role="tabpanel"><div class="satext">${txt}</div></div></div></article>`;
+}
+async function viewSiman(p,n,focus){
+  CUR={c:p.code,n:n};
+  const k=hilOf(p,n); if(k<0)return `<div class="empty">${L("סימן לא נמצא.","Siman not found.")}</div>`;
+  const h=p.hil[k], data=await getJSON(h.f), sim=data.sim.find(s=>s.n===n);
+  const max=Math.max(...p.hil.filter(x=>!x.seder).map(x=>x.b));
+  const pager=`<div class="pager">${n>1?`<a class="pill" href="#${p.code}-${n-1}">${L("→ סימן "+gem(n-1),"← Siman "+(n-1))}</a>`:"<span></span>"}${n<max?`<a class="pill" href="#${p.code}-${n+1}">${L("סימן "+gem(n+1)+" ←","Siman "+(n+1)+" →")}</a>`:"<span></span>"}</div>`;
+  let ex=null; if((p.code==="oc"?(IDX.expl||[]):((IDX.explp||{})[p.code]||[])).includes(n)){try{ex=(await getJSON(p.code==="oc"?`e/oc-h${k}.json`:`e/${p.code}-g${Math.floor(k/10)}.json`))[n]||null}catch(e){}}
+  window.CUR={p,sim,h,ex};
+  const cards=sim.s.length?sim.s.map((t,i)=>seifCard(p,sim,i,t)).join(""):`<div class="empty">${L("אין טקסט לסימן זה במהדורה שבספריא.","Sefaria\u2019s edition has no text for this siman.")}</div>`;
+  return crumbs([[L("שולחן ערוך","Shulchan Arukh"),"#"],[PN(p),"#"+p.code],[h.he,`#${p.code}-h${k}`],[L("סימן "+gem(n),"Siman "+n)]])+
+   `<div class="sim-head"><div class="siman">${PN(p)} · ${L("סימן "+gem(n),"Siman "+n)}</div><h1 style="font-family:var(--f-display);font-weight:900;font-size:1.6rem;margin:6px 0 0;text-wrap:balance">${sim.t||"סימן "+gem(n)}</h1></div>`+
+   pager+(p.code==="oc"?`<div class="paper" style="margin:10px 0;padding:10px 14px;font-size:.88rem;line-height:1.6"><b>${L("להרחבה בהלכה למעשה (עדות המזרח)","Further reading, Sephardi practice")}</b><br>${L("ילקוט יוסף על שולחן ערוך אורח חיים, סימן "+gem(n)+" (הפניה בלבד).","Yalkut Yosef on Orach Chayim, siman "+n+" (reference only).")}${n>=242&&n<=344?L(" בהלכות שבת: גם שמירת שבת כהלכתה ואור לציון, לפי הנושא בהלכות שבת (הספרים אינם מסודרים לפי סימנים)."," For Shabbat laws also Shemirat Shabbat KeHilchato and Or LeTzion, by topic (not arranged by siman)."):""}<br><small style="color:var(--muted,#6b5e4a)">${L("טעון בדיקת הרב: ההפניה לפי מספר הסימן, והציטוט עצמו טרם הוכנס.","For rabbi review: the reference follows the siman number; no quotation added yet.")}</small></div>`:"")+`<div class="seifs">${cards}</div>`+pager;
+}
+async function viewSeder(p,k){
+  const h=p.hil[k],data=await getJSON(h.f),sim=data.sim[0]; let ex=null; if(((IDX.explseder||{})[p.code]||[]).includes(k)){try{ex=(await getJSON(`e/${p.code}-g${Math.floor(k/10)}.json`))["s"+k]||null}catch(e){}} window.CUR={p,sim,h,ex};
+  return crumbs([[L("שולחן ערוך","Shulchan Arukh"),"#"],[PN(p),"#"+p.code],[h.he]])+ark(PN(p),h.he,"")+`<div class="seifs">${sim.s.map((t,i)=>seifCard(p,sim,i,t)).join("")}</div>`;
+}
+/* tabs */
+function mbHTML(art){
+  const {sim}=window.CUR; const want=art.dataset.mbks?art.dataset.mbks.split(","):[];
+  if(!sim.mb||!sim.mb.length)return `<div class="empty">${L("אין משנה ברורה לסימן זה.","No Mishnah Berurah on this siman.")}</div>`;
+  if(!want.length)return `<div class="empty">${L("המשנה ברורה אינו מעיר על סעיף זה.","The Mishnah Berurah does not comment on this se\u2019if.")}</div>`;
+  const items=sim.mb.filter(x=>{const m=x.match(/^\(([^)]+)\)/);return m&&want.includes(m[1])});
+  return `<div class="mb">${items.map(x=>`<p>${x.replace(/^\(([^)]+)\)\s*([^-–]*?)\s*[-–]/,'<b>($1)</b> <strong>$2</strong> –')}</p>`).join("")||`<div class="empty">${L("לא נמצאו הסעיפים הקטנים.","The se\u2019ifim katanim were not found.")}</div>`}</div>`;
+}
+async function cmHTML(art){
+  const {p,sim,h}=window.CUR, k=p.hil.indexOf(h), i=art.dataset.key.split("-").pop();
+  const d=await getJSON(`c/${p.code}-h${k}.json`), x=(d[sim.n]||{})[i];
+  if(!x)return `<div class="empty">${L("המפרשים אינם מעירים על סעיף זה.","The commentaries do not comment on this se\u2019if.")}</div>`;
+  const rows=p.cmt.filter(([id])=>x[id]);
+  return `<div class="lhbox"><p class="note">${L("דברי המפרשים שעל הדף, כלשונם, לפי הסעיף. לחץ על שם המפרש כדי לפתוח.","The commentaries on the page, in their own words, by se\u2019if. Tap a commentator\u2019s name to open.")}</p>${rows.map(([id,he],j)=>`<details class="lhhal"${j===0?" open":""}><summary>${he} · ${x[id].length}</summary><div class="mb">${x[id].map(t=>`<p>${t}</p>`).join("")}</div></details>`).join("")}</div>`;
+}
+async function lhHTML(art){
+  const {p,sim}=window.CUR;
+  if(sim.lh==null)return `<div class="empty">${L("לסימן זה אין הלכות מקבילות בליקוטי הלכות.","This siman has no matching section in Likutei Halakhot.")}</div>`;
+  if((p.lhmissing||[]).includes(sim.lh))return `<div class="empty">${lhTitle(p,sim.lh)} ${L("בליקוטי הלכות עדיין לא הועלו לספריא.","in Likutei Halakhot has not been uploaded to Sefaria yet.")}</div>`;
+  const d=await getJSON(`lh/${p.code}-${sim.lh}.json`);
+  return `<div class="lhbox"><h4>${L("ליקוטי הלכות","Likutei Halakhot")} · ${PN(p)} · ${d.he}</h4><p class="note">${L("רבי נתן מברסלב כתב על כל ענין בשולחן ערוך כמה ״הלכות״, כל אחת על פי תורה מליקוטי מוהר״ן. הקישור הוא לפי ענין ההלכות שהסימן הזה שייך אליו.","Rabbi Natan of Breslov wrote several \u201chalakhot\u201d on each topic of the Shulchan Arukh, each based on a teaching from Likutei Moharan. The link follows the topic this siman belongs to.")}</p>
+   ${d.hal.map((secs,i)=>`<details class="lhhal"><summary>${L("הלכה ","Halakha ")+num(i+1)}</summary>${secs.map((paras,j)=>(secs.length>1?`<div class="lhsec">${L("אות ","Ot ")+num(j+1)}</div>`:"")+paras.map(x=>`<div class="p">${x}</div>`).join("")).join("")}</details>`).join("")}</div>`;
+}
+let trad=load("trad")||"both";
+function seifExplHTML(x){
+  if(!x.em)return ENNOTE()+`<div class="ex"><h3>${x.q}</h3><p style="margin:0">${x.gist}</p>${x.rema?`<div class="bl"><div class="bl-t"><span>${L("רמ״א והוספות","Rema and additions")}</span></div><p>${x.rema}</p></div>`:""}<p class="note">${L("ביאור בלשון פשוטה של לשון הסעיף. לעיון ראה בלשונית ״מפרשים״.","A plain-language explanation of the se\u2019if. For deeper study see the \u201cCommentaries\u201d tab.")}</p></div>`;
+  const TN=TNx(), keys=TRK();
+  const it=o=>`<div class="mrow"><span class="src">${o.src||""}</span><span class="st ${o.v==="ok"?"ok":"check"}">${o.v==="ok"?ST.ok:ST.check}</span></div>${o.q?`<blockquote>${o.q}</blockquote>`:""}${o.n?`<p class="note">${o.n}</p>`:""}`;
+  return ENNOTE()+`<div class="ex"><h3>${x.q}</h3><p style="margin:0">${x.gist}</p>
+   <div class="segctl">${["both","em","ash","sf"].map(k=>`<button class="seg-btn" data-tr="${k}" aria-pressed="${trad===k}">${k==="both"?L("ההבדלים","Differences"):TN[k]}</button>`).join("")}</div>${trad==="both"?`<p class="note" style="margin:8px 0 0">${L("שתי השורות זו מתחת לזו, כדי לראות במה הן שונות ובמה שוות.","Both lines one under the other, to see where they differ and where they agree.")}</p>`:""}${trad==="sf"?SFNOTE():""}
+   ${keys.map(k=>`<div class="bl"><div class="bl-t"><span>${L("שורה תחתונה","Bottom line")} · ${TN[k]}</span></div><p>${x[k].t}</p>${it(x[k])}</div>`).join("")}
+   ${(x.more||[]).map(m=>`<div class="who">${m.who||""}</div><p style="margin:2px 0">${m.t}</p>${it(m)}`).join("")}</div>`;
+}
+function explHTML(art){
+  const id=EXPLMAP[art.dataset.key];
+  if(!id){const ex=window.CUR.ex, i=+art.dataset.key.split("-").pop(), x=ex&&ex.seifim.find(y=>y.seif===i);
+    return x?seifExplHTML(x):`<div class="empty">${L("ביאור ושורה תחתונה לסעיף זה עדיין לא נכתבו.","An explanation and bottom line for this se\u2019if have not been written yet.")}</div>`}
+  const u=EXPL.find(x=>x.id===id), T=o=>o?o.he:"";
+  const keys=TRK(), TN=TNx();
+  const item=it=>`<div>${it.who?`<div class="who">${T(it.who)}</div>`:""}<p style="margin:2px 0">${T(it)}</p>${it.q?`<blockquote>${it.q}</blockquote>`:""}<div class="mrow">${it.src?`<span class="src">${T(it.src)}</span>`:""}<span class="st ${it.v}">${ST[it.v]}</span></div>${it.n?`<p class="note">${T(it.n)}</p>`:""}</div>`;
+  const LN=L({sa:"שולחן ערוך",rema:"רמ״א",mb:"משנה ברורה",seph:"פוסקי הספרדים"},{sa:"Shulchan Arukh",rema:"Rema",mb:"Mishnah Berurah",seph:"Sephardi poskim"});
+  const ans=art._ans;
+  const ex=u.ex, ri=k=>typeof ex.right==="number"?ex.right:ex.right[k];
+  return ENNOTE()+`<div class="ex"><h3>${T(u.q)}</h3><p style="margin:0">${T(u.gist)}</p>
+   <div class="segctl">${["both","em","ash","sf"].map(k=>`<button class="seg-btn" data-tr="${k}" aria-pressed="${trad===k}">${k==="both"?L("ההבדלים","Differences"):TN[k]}</button>`).join("")}</div>${trad==="both"?`<p class="note" style="margin:8px 0 0">${L("שתי השורות זו מתחת לזו, כדי לראות במה הן שונות ובמה שוות.","Both lines one under the other, to see where they differ and where they agree.")}</p>`:""}${trad==="sf"?SFNOTE():""}
+   ${keys.map(k=>{const b=u.bottom[k];return `<div class="bl"><div class="bl-t"><span>${L("שורה תחתונה","Bottom line")} · ${TN[k]}</span><span class="st ${b.v}">${ST[b.v]}</span></div><p>${T(b)}</p><p class="src">${T(b.src)}</p>${b.n?`<p class="note">${T(b.n)}</p>`:""}</div>`}).join("")}
+   ${Object.entries(u.layers).map(([k,arr])=>`<div class="who" style="color:var(--gold);margin-top:16px">${LN[k]}</div>${arr.map(item).join("")}`).join("")}
+   <div class="who" style="color:var(--gold);margin-top:16px">${L("דוגמה","Example")}</div><p style="margin:2px 0;font-weight:500">${T(ex.q)}</p>
+   <div class="opts">${ex.opts.map((o,i)=>{let c="";if(ans!=null){if(keys.some(k=>ri(k)===i))c=" right";else if(i===ans)c=" wrong"}return `<button class="opt${c}" data-i="${i}">${T(o)}</button>`}).join("")}</div>
+   ${ans!=null?`<div class="answer">${keys.map(k=>`<p style="margin:0 0 6px"><strong>${TN[k]}:</strong> ${T(ex.a[k])}</p>`).join("")}<span class="st ${ex.v}">${ST[ex.v]}</span>${ex.n?`<p class="note">${T(ex.n)}</p>`:""}</div>`:""}
+  </div>`;
+}
+async function showTab(art,t){
+  art.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-selected",c.dataset.t===t));
+  const pnl=art.querySelector(".panel"); art.dataset.tab=t;
+  const {sim}=window.CUR, i=+art.dataset.key.split("-").pop()-1;
+  if(t==="sa")pnl.innerHTML=`<div class="satext">${sim.s[i]}</div>`;
+  if(t==="mb")pnl.innerHTML=mbHTML(art);
+  if(t==="ex")pnl.innerHTML=explHTML(art);
+  if(t==="cm"){pnl.innerHTML=`<div class="loading">${L("טוען מפרשים…","Loading commentaries…")}</div>`;try{pnl.innerHTML=await cmHTML(art)}catch(e){pnl.innerHTML=`<div class="empty">${L("לא הצלחתי לטעון את המפרשים. נסה שוב.","Could not load the commentaries. Try again.")}</div>`}}
+  if(t==="lh"){pnl.innerHTML=`<div class="loading">${L("טוען ליקוטי הלכות…","Loading Likutei Halakhot…")}</div>`;try{pnl.innerHTML=await lhHTML(art)}catch(e){pnl.innerHTML=`<div class="empty">${L("לא הצלחתי לטעון את ליקוטי הלכות. נסה שוב.","Could not load Likutei Halakhot. Try again.")}</div>`}}
+}
+document.addEventListener("click",e=>{
+  const sb=e.target.closest(".shr-btn"); if(sb){shrOpen(sb);return}
+  const art=e.target.closest(".seif"); if(!art)return;
+  const chip=e.target.closest(".chip"); if(chip){showTab(art,chip.dataset.t);return}
+  const sk=e.target.closest("sup.mbk"); if(sk){showTab(art,"mb");return}
+  const tr=e.target.closest(".seg-btn"); if(tr){trad=tr.dataset.tr;store("trad",trad);showTab(art,"ex");return}
+  const opt=e.target.closest(".opt"); if(opt){art._ans=+opt.dataset.i;showTab(art,"ex")}
+});
+document.addEventListener("submit",e=>{
+  if(e.target.id!=="jump")return; e.preventDefault();
+  const v=$("#jumpIn").value.trim(); let n=parseInt(v,10);
+  if(isNaN(n)){const map={א:1,ב:2,ג:3,ד:4,ה:5,ו:6,ז:7,ח:8,ט:9,י:10,כ:20,ך:20,ל:30,מ:40,ם:40,נ:50,ן:50,ס:60,ע:70,פ:80,ף:80,צ:90,ץ:90,ק:100,ר:200,ש:300,ת:400};n=[...v].reduce((a,c)=>a+(map[c]||0),0)}
+  const code=location.hash.slice(1).split("-")[0]; if(n>0)location.hash=`${code}-${n}`;
+});
+async function route(){
+  const h=location.hash.slice(1), v=$("#view");
+  const m=h.match(/^(oc|yd|eh|cm)(?:-(h)?(\d+)(?:-(\d+))?)?$/);
+  try{
+    if(!m){v.innerHTML=viewHome();}
+    else{const p=IDX.parts.find(x=>x.code===m[1]);
+      if(!m[3])v.innerHTML=viewPart(p);
+      else if(m[2]){const k=+m[3];v.innerHTML=p.hil[k].seder?await viewSeder(p,k):viewHil(p,k)}
+      else{v.innerHTML=`<div class="loading">${L("טוען…","Loading…")}</div>`;v.innerHTML=await viewSiman(p,+m[3]);
+        if(m[4]){const el=document.getElementById(`s-${m[1]}-${m[3]}-${m[4]}`);if(el){el.scrollIntoView();return}}}
+    }
+  }catch(e){v.innerHTML=`<div class="empty">${L("לא הצלחתי לטעון את הדף. נסה שוב.","Could not load the page. Try again.")}</div>`}
+  window.scrollTo(0,0);
+}
+let size=parseFloat(load("ts"))||1.12;
+function setSize(x){size=Math.min(1.7,Math.max(.95,x));document.documentElement.style.setProperty("--text-size",size+"rem");store("ts",size)}
+function setLang(l){LANG=l==="en"||l==="es"?l:"he";const ap=document.documentElement;ap.lang=LANG;ap.dir=LANG==="he"?"rtl":"ltr";
+  $("#langbtn").textContent={he:"EN",en:"ES",es:"עב"}[LANG];$("#brandT").textContent=L("הלכות מבוארות","Halakha Explained");
+  $("#foot").textContent=L("שולחן ערוך עם הגהות הרמ״א, משנה ברורה וליקוטי הלכות · טקסט המקורות מספריא","Shulchan Arukh with the Rema\u2019s glosses, Mishnah Berurah and Likutei Halakhot · source texts from Sefaria");
+  $("#fontDown").setAttribute("aria-label",L("הקטנת טקסט","Smaller text"));$("#fontUp").setAttribute("aria-label",L("הגדלת טקסט","Larger text"));
+  document.title=L("הלכות מבוארות","Halakha Explained");store("lang",LANG)}
+$("#langbtn").onclick=()=>{setLang({he:"en",en:"es",es:"he"}[LANG]);if(IDX)route()};setLang(LANG);
+$("#fontUp").onclick=()=>setSize(size+.08);$("#fontDown").onclick=()=>setSize(size-.08);setSize(size);
+window.addEventListener("hashchange",route);
+(async()=>{try{[IDX,EXPL]=await Promise.all([getJSON("index.json"),getJSON("expl.json")]);route()}catch(e){$("#view").innerHTML=`<div class="empty">${L("לא הצלחתי לטעון את השולחן ערוך.","Could not load the Shulchan Arukh.")}</div>`}})();
+</script>
+
+<script>/* kd-desktop: Shulchan Arukh fixed beside the chosen commentary on wide screens */
+(function(){var mq=window.matchMedia&&matchMedia('(min-width:1000px)');var v=document.getElementById('view');if(!mq||!v||!window.MutationObserver)return;
+function fix(){if(!mq.matches)return;[].forEach.call(v.querySelectorAll('.seif .frame.in:not(.kdw)'),function(f){var p=f.querySelector('.panel'),s=p&&p.querySelector('.satext');if(!s)return;var d=document.createElement('div');d.className='sa-fix';d.appendChild(s.cloneNode(true));f.insertBefore(d,p);f.classList.add('kdw');var a=f.closest('.seif'),c=(a&&a.dataset.mbks?f.querySelector('.chip[data-t=mb]'):null)||f.querySelector('.chip[data-t=ex]')||f.querySelector('.chip:not([data-t=sa])');if(c)c.click();else f.classList.remove('kdw'),d.remove()})}
+new MutationObserver(function(){fix()}).observe(v,{childList:true,subtree:true});fix()})();
+</script>
+</body></html>
