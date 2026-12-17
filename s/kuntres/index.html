@@ -417,7 +417,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);bo
 <body>
 <div class="ui" id="ui">
   <div class="top">
-    <a class="home" href="#" onclick="try{if(parent!==window){parent.postMessage('kd-home','*')}else{location.href='https://kudsha-torah.github.io/kudsha-torah-web/?a=682c47d0-0e5b-4413-a3ae-1b6d23251cc1'}}catch(e){}return false">⌂ דף הבית</a>
+    <a class="home" href="#" onclick="try{if(parent!==window){parent.postMessage('kd-home','*')}else{location.href='https://kudshatorah.com/?a=682c47d0-0e5b-4413-a3ae-1b6d23251cc1'}}catch(e){}return false">⌂ דף הבית</a>
     <button type="button" class="restart" id="restart">התחל מחדש</button>
   </div>
   <div class="hero"><div><h1>בנה שיעור וקונטרס</h1><p>תוכן שמור במקורו, בעיצוב קודשא</p></div></div>
@@ -822,7 +822,7 @@ function r1(m){$("#bar").style.display="none";
   '<button type="button" class="big" data-mode="kuntres">'+ICON_K+'<span><b>פרשת השבוע</b><small>בוחרים פרשה, ומקבלים שלב אחרי שלב: פסוקים נבחרים עם רש״י, שאלות לשולחן השבת וזמני שבת, בעיצוב מוכן להדפסה</small></span></button>'+
   '<button type="button" class="big b2" data-mode="shiur">'+ICON_S+'<span><b>בנה שיעור</b><small>נושא חופשי, קטעים משלכם, מקורות מספרי מוסר (אמונה, לשון הרע, מידות), ואם רוצים גם פסוקים ורש״י מהפרשה</small></span></button>'+
   '<button type="button" class="big" data-mode="bar">'+ICON_K+'<span><b>קונטרס לשבת</b><small>בוחרים נושא, ומוסיפים פסוקים עם רש״י, ביאור פשוט ורעיונות על הפרשה מפי הרבנים שאתם אוהבים. הקונטרס מתעצב לבד בתבנית קודשא</small></span></button>'+
-  '<a class="big b2" href="https://kudsha-torah.github.io/kudsha-torah-web/?a=kd-print" style="text-decoration:none">'+ICON_S+'<span><b>עלונים ודפים מוכנים להדפסה</b><small>עלון שבת אישי, הלכות השבוע, סיפורי צדיקים ופינת הילדים: בוחרים, רואים תצוגה ומדפיסים בלחיצה</small></span></a>'+
+  '<a class="big b2" href="https://kudshatorah.com/?a=kd-print" style="text-decoration:none">'+ICON_S+'<span><b>עלונים ודפים מוכנים להדפסה</b><small>עלון שבת אישי, הלכות השבוע, סיפורי צדיקים ופינת הילדים: בוחרים, רואים תצוגה ומדפיסים בלחיצה</small></span></a>'+
   (S.mode?'<p class="hint" style="text-align:center">יש עבודה שמורה ('+(S.mode==="kuntres"?"פרשת השבוע":S.mode==="bar"?"קונטרס לשבת":"בנה שיעור")+'). בחירה באותו סוג תמשיך אותה.</p>':"");
   m.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>pickMode(b.dataset.mode,false))}
 async function pickMode(md,fromHash){
@@ -988,7 +988,7 @@ function fit(){const w=$(".pv");if(!w)return;const sh=w.querySelector(".sheet");
 function r5(m){
   m.innerHTML='<h2 class="q">התצוגה המוכנה</h2><div class="pvwrap"><div class="chips" id="tchips" role="group" aria-label="החלפת תבנית">'+TPLS.map(t=>'<button type="button" class="chip" data-t="'+t[0]+'" aria-pressed="'+(S.tpl===t[0])+'">'+t[2]+"</button>").join("")+'</div><div class="pvtools"><button type="button" class="btn" id="prt">הדפס / שמור PDF</button><button type="button" class="btn sec" id="edt">ערוך</button><button type="button" class="btn sec" id="chg">שנה תבנית</button></div><div class="chips" role="group" aria-label="גודל דף"><button type="button" class="chip" data-sz="a4" aria-pressed="'+(S.size!=="a5")+'">דף A4</button><button type="button" class="chip" data-sz="a5" aria-pressed="'+(S.size==="a5")+'">קונטרס A5 (לבית כנסת)</button></div><div class="pvtools"><button type="button" class="btn sec" id="shr">שתף: וואטסאפ, מייל…</button><button type="button" class="btn sec" id="pdf">שתף / הורד PDF</button><button type="button" class="btn sec" id="cp">העתק טקסט</button></div><div class="hint" id="sznote"></div><div id="pnote"></div><div class="pgs" id="pgs"></div><div class="pv"><div class="pvbox" id="pvb"></div></div></div>';
   const draw=()=>{$("#pvb").innerHTML=sheetHtml(S,S.tpl);fit();const nt=$("#sznote");if(nt)nt.textContent=S.size==="a5"?"A5: בחלון ההדפסה בחרו נייר A5. להדפסה כחוברת מקופלת בחרו בהגדרות המדפסת חוברת, או שני עמודים בגיליון A4, והדפיסו דו-צדדי.":"";
-    const tx=()=>{const e=document.querySelector(".pv .sheet");const t=(e?e.innerText:"").replace(/\n{3,}/g,"\n\n").trim();return t+"\n\n— קודשא · https://kudsha-torah.github.io/kudsha-torah-web/?a=Ds6ZdimvQZassDh65wyACY"};
+    const tx=()=>{const e=document.querySelector(".pv .sheet");const t=(e?e.innerText:"").replace(/\n{3,}/g,"\n\n").trim();return t+"\n\n— קודשא · https://kudshatorah.com/?a=Ds6ZdimvQZassDh65wyACY"};
     const ttl=(S.title.trim()||defTitle(S));const sh1=tx().slice(0,1800)+(tx().length>1800?"…":"");
     $("#shr").onclick=async()=>{const nt=$("#pnote");
       try{if(navigator.canShare&&typeof File==="function"){nt.innerHTML='<div class="note">מכין את הקובץ לשיתוף…</div>';

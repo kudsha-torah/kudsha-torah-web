@@ -87,7 +87,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 @media (prefers-reduced-motion:reduce){.tile,.pill,.btn,.kbtn{transition:none}}
 </style>
 <div class="app">
-  <div class="hero"><div class="top"><a href="https://kudsha-torah.github.io/kudsha-torah-web/?a=Ds6ZdimvQZassDh65wyACY" target="_top" onclick="try{if(parent!==window){parent.postMessage('kd-home','*');return false}}catch(e){}">⌂ דף הבית</a><button id="lang">EN</button></div><h1 id="ttl">סדר הדורות</h1><p id="sub"></p></div>
+  <div class="hero"><div class="top"><a href="https://kudshatorah.com/?a=Ds6ZdimvQZassDh65wyACY" target="_top" onclick="try{if(parent!==window){parent.postMessage('kd-home','*');return false}}catch(e){}">⌂ דף הבית</a><button id="lang">EN</button></div><h1 id="ttl">סדר הדורות</h1><p id="sub"></p></div>
   <div class="orn"><i></i></div>
   <main id="v"></main>
 </div>
@@ -140,7 +140,7 @@ function render(){
   h+=era(T('הנביאים','The Prophets'),T('ארבעים ושמונה נביאים ושבע נביאות נתנבאו לישראל (מגילה יד ע״א)','Forty-eight prophets and seven prophetesses prophesied to Israel (Megillah 14a)'),'<p class="note">'+T('כאן הנביאים שספריהם בידינו, והזמן כפי שנכתב בפסוק. שבע הנביאות: שרה, מרים, דבורה, חנה, אביגיל, חולדה ואסתר (מגילה יד ע״א).','Here are the prophets whose books we have, with the time as written in the verse. The seven prophetesses: Sarah, Miriam, Devorah, Chanah, Avigayil, Chuldah and Esther (Megillah 14a).')+'</p>'+NEV.map(function(x,i){return item(T(x[0],x[1]),'',T(x[2],x[3])+'.',T(x[4],x[5]),'',0,'','n'+i)}).join(''));
   h+=era(T('אנשי כנסת הגדולה והזוגות','The Great Assembly and the Pairs'),T('סדר הקבלה לפי מסכת אבות פרק א','The order of transmission in Avot ch. 1'),ZUG.map(function(x,i){return item(T(x[0],x[1]),'',T(x[2],x[3]),T(x[4],x[5]),'',0,'','z'+i)}).join(''));
   h+=era(T('מחורבן הבית ועד ימינו','From the destruction until today'),T('תקופות חכמי ישראל','The eras of the sages'),ERAS.map(function(x){var d=x[6]?x[6].split('|'):null;return item(T(x[0],x[1]),T(x[4],x[5]),T(x[2],x[3]),'',d?T(d[0],d[1]):'')}).join(''));
-  h+='<a class="go" href="https://kudsha-torah.github.io/kudsha-torah-web/?a=1CivqGNP52ZCyUrTR8es1g" target="_blank" rel="noopener">'+T('לשלשלת הקבלה: כל חכם וחכם, ממשה ועד הפוסקים ←','To the Chain of Tradition: every sage, from Moshe to the poskim →')+'</a>';
+  h+='<a class="go" href="https://kudshatorah.com/?a=1CivqGNP52ZCyUrTR8es1g" target="_blank" rel="noopener">'+T('לשלשלת הקבלה: כל חכם וחכם, ממשה ועד הפוסקים ←','To the Chain of Tradition: every sage, from Moshe to the poskim →')+'</a>';
   var go=h.slice(h.indexOf('<a class="go"')),lead=h.slice(0,h.indexOf('<a class="go"'));
   if(CUR==null||!ER[CUR]){h=lead+'<div class="tiles">'+ER.map(function(e,i){return '<button class="tile" data-era="'+i+'"><span class="n">'+(L==='he'?HN[i]:i+1)+'</span><span class="med"><svg viewBox="0 0 24 24"><path d="'+IC[i]+'"/></svg></span><b>'+e[0]+'</b><small>'+e[1]+'</small></button>'}).join('')+'</div>'+go}
   else{var e=ER[CUR],bk='<button class="kbtn back" data-back>'+T('→ חזרה לכל התקופות','← Back to all eras')+'</button>';

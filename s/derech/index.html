@@ -168,7 +168,7 @@ function dk(d){d=d||new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1))
 function back(d){var x=new Date();x.setDate(x.getDate()-d);return dk(x)}
 function qt(q){return '<blockquote class="q"><p class="he" lang="he" dir="rtl">'+e(q.he)+'</p>'+(L!=='he'&&q.en?'<p class="en" lang="en" dir="ltr">'+e(q.en)+'</p>':'')+'<cite>'+e(q.ref)+'</cite></blockquote>'}
 function go(id,hash){try{if(window.parent!==window){window.parent.postMessage({kd:'open',id:id,hash:hash||''},'*');return}}catch(x){}
-  if(id.indexOf('kd-')!==0)window.open('https://kudsha-torah.github.io/kudsha-torah-web/?a='+id,'_blank','noopener')}
+  if(id.indexOf('kd-')!==0)window.open('https://kudshatorah.com/?a='+id,'_blank','noopener')}
 var VIEWS={hitbodedut:hb,sargel:sg,yud13:y13,teshuva:ts,einayim:eiV};
 function route(keep){app.onclick=null;var h=(location.hash||'').replace('#','').split('/'),v=h[0];if(!VIEWS[v]){home();return}VIEWS[v](h[1]);if((!h[1]||v==='yud13')&&v!=='einayim')app.insertAdjacentHTML('beforeend',foot(v));if(!keep)window.scrollTo(0,0)}
 function top(b){return '<div class="top">'+(b?'<button class="crumb" data-nav="'+b+'">→ '+T('חזרה','Back')+'</button>':'<span></span>')+'<button class="lang" data-lang>'+(L==='he'?'EN':L==='en'?'ES':'עב')+'</button></div>'}

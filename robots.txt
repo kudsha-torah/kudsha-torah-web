@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://kudsha-torah.github.io/kudsha-torah-web/sitemap.xml
+Sitemap: https://kudshatorah.com/sitemap.xml

@@ -164,7 +164,7 @@ select{min-height:52px;border:1.5px solid var(--edge) !important;border-radius:1
 .mi p.t{font-size:calc(1.3rem*var(--z,1));line-height:1.8;text-align:start}
 </style>
 <div class="app">
-  <a class="homelink" id="home" href="https://kudsha-torah.github.io/kudsha-torah-web/?a=Ds6ZdimvQZassDh65wyACY" target="_top" onclick="try{if(parent!==window){parent.postMessage('kd-home','*');return false}}catch(e){}" style="display:inline-block;margin:0 0 8px">⌂ דף הבית</a>
+  <a class="homelink" id="home" href="https://kudshatorah.com/?a=Ds6ZdimvQZassDh65wyACY" target="_top" onclick="try{if(parent!==window){parent.postMessage('kd-home','*');return false}}catch(e){}" style="display:inline-block;margin:0 0 8px">⌂ דף הבית</a>
   <section class="ark">
     <button type="button" class="langbtn" id="lang" aria-label="Switch language">EN</button>
     <div class="crumbs" id="crumb">תלמוד · ארץ ישראל · ל״ט מסכתות</div>
@@ -274,7 +274,7 @@ function home(){
   if(st.last){var t=TOC[st.last[0]];h+='<br><button data-go="'+st.last[0]+'" data-c="'+st.last[1]+'">'+T('להמשיך: ','Continue: ')+esc(T(t[1],t[2]))+' '+T('פרק ','ch. ')+hn(st.last[1]+1)+'</button>'}
   h+='</div></div><div class="sed">'+seds.map(function(s){return '<button class="pill" data-sed="'+s+'" aria-pressed="'+(view.s===s)+'">'+T('סדר '+s,'Seder '+SEDE[s])+'</button>'}).join('')+'</div><div class="tl">';
   var byEn={};TOC.forEach(function(t,i){byEn[t[2]]=i});
-  (MORD[view.s]||[]).forEach(function(o){var i=byEn[o[1]];if(i===undefined){h+='<a class="tr na" href="https://kudsha-torah.github.io/kudsha-torah-web/?a=MKXZD5QzvLTXJ57FK6BEJr" target="_blank" rel="noopener"><span><b>'+esc(T(o[0],o[1]))+'</b><small>'+T('אין תלמוד ירושלמי על מסכת זו. למשנה ←','No Yerushalmi on this tractate. To the Mishnah →')+'</small></span></a>';return}var t=TOC[i];var mm=t[3].reduce(function(x,y){return x+y},0);h+='<button class="tr" data-go="'+i+'"><span><b>'+esc(T(t[1],t[2]))+'</b><small>'+t[3].length+' '+T('פרקים','chapters')+' · '+mm+' '+T('הלכות','halakhot')+'</small></span>'+ring(tpct(i))+'</button>'});
+  (MORD[view.s]||[]).forEach(function(o){var i=byEn[o[1]];if(i===undefined){h+='<a class="tr na" href="https://kudshatorah.com/?a=MKXZD5QzvLTXJ57FK6BEJr" target="_blank" rel="noopener"><span><b>'+esc(T(o[0],o[1]))+'</b><small>'+T('אין תלמוד ירושלמי על מסכת זו. למשנה ←','No Yerushalmi on this tractate. To the Mishnah →')+'</small></span></a>';return}var t=TOC[i];var mm=t[3].reduce(function(x,y){return x+y},0);h+='<button class="tr" data-go="'+i+'"><span><b>'+esc(T(t[1],t[2]))+'</b><small>'+t[3].length+' '+T('פרקים','chapters')+' · '+mm+' '+T('הלכות','halakhot')+'</small></span>'+ring(tpct(i))+'</button>'});
   h+='</div><p class="note">'+T('כל התלמוד הירושלמי, 39 מסכתות, 297 פרקים ו-2,211 הלכות, בנוסח המנוקד שבספריית ספריא. בכל הלכה מופיעה המשנה ואחריה דברי התלמוד. ביאור פשוט עדיין אינו כאן.','The whole Jerusalem Talmud, 39 tractates, 297 chapters and 2,211 halakhot, in the vocalized text of the Sefaria library. Each halakhah shows the mishnah followed by the Talmud. A plain explanation is not here yet.')+'</p>';
   document.getElementById('v').innerHTML=h;
 }
