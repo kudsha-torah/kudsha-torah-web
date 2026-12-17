@@ -1,0 +1,73 @@
+/* Kudsha tools: tracks, zmanim, calendar, ask, family, offline, notes. Own file so the home page code is untouched. */
+#kx-home{margin:18px 0 6px}
+.kxb{position:relative}
+.kxcont{font-style:normal;margin-inline-start:auto;flex:none;border:1px solid var(--gold);color:var(--gold);border-radius:3px;padding:3px 10px;font:600 .78rem var(--f-ui);cursor:pointer}
+#kx-shiur{margin:16px 0 4px;border:1px solid rgba(227,188,106,.5);border-radius:4px;background:rgba(12,22,38,.55);overflow:hidden}
+#kx-shiur .kxs-h{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid rgba(227,188,106,.25)}
+#kx-shiur .kxs-h b{font:700 .98rem var(--f-display);color:#E3BC6A}
+#kx-shiur .kxs-h span{flex:1;font-size:.8rem;opacity:.75}
+#kx-shiur .kxs-h button{min-height:32px;border:1px solid #E3BC6A;background:transparent;color:#E3BC6A;border-radius:3px;font:600 .78rem var(--f-ui);padding:0 10px;cursor:pointer}
+#kx-shiur .kxs-v{overflow:hidden;cursor:pointer;padding:10px 0}
+#kx-shiur .kxs-t{display:flex;width:max-content;animation:kxsr var(--kd,30s) linear infinite}
+#kx-shiur[dir=ltr] .kxs-t{animation-name:kxsl}
+#kx-shiur .kxs-v.p .kxs-t{animation-play-state:paused}
+#kx-shiur .kxs-i{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:0 18px;font:500 .95rem var(--f-display)}
+#kx-shiur .kxs-i b{color:#E3BC6A;font-variant-numeric:tabular-nums}
+#kx-shiur .kxs-i em{font:600 .62rem var(--f-ui);font-style:normal;border:1px dashed rgba(227,188,106,.7);border-radius:3px;padding:0 5px;opacity:.8}
+#kx-shiur .kxs-i u{text-decoration:none;color:#E3BC6A;font-size:.55rem;margin-inline-start:10px}
+#kx-shiur small{display:block;padding:0 12px 8px;font-size:.7rem;opacity:.6}
+@keyframes kxsr{to{transform:translateX(50%)}}
+@keyframes kxsl{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){#kx-shiur .kxs-t{animation:none}#kx-shiur .kxs-v{overflow-x:auto}#kx-shiur .dup{display:none}}
+#kx-home h3{font:900 1.35rem var(--f-display);text-align:center;margin:0 0 10px;color:#FFF3D2}
+#kx-home .kxg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kxb{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--gold);background:linear-gradient(var(--t1,#1B3156),var(--t2,#0E1B30));color:#FFF3D2;font:700 .95rem var(--f-ui);cursor:pointer;text-align:start;box-shadow:0 3px 0 rgba(0,0,0,.45)}
+.kxb:active{transform:translateY(2px)}
+.kxb svg{flex:none;color:var(--gold)}
+.kxb small{display:block;font-weight:500;font-size:.72rem;color:var(--h-mut)}
+#kx{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;background:var(--h-bg,#0C1626);color:var(--h-ink,#F1EADB);font-family:var(--f-ui);padding-top:env(safe-area-inset-top,0px)}
+#kx[hidden]{display:none}
+#kx .kxbar{flex:none;display:flex;align-items:center;gap:10px;padding:6px 12px;background:var(--t1,#14305A);border-bottom:1px solid var(--gold)}
+#kx .kxbar button{min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid var(--gold);background:rgba(0,0,0,.25);color:#FBEBC0;font:700 .95rem var(--f-ui);cursor:pointer}
+#kx .kxbar h2{margin:0;font:900 1.15rem var(--f-display);flex:1}
+#kx .kxbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px 14px calc(30px + env(safe-area-inset-bottom,0px))}
+#kx .kxin{max-width:760px;margin:0 auto}
+#kx .kxc{background:var(--h-card,#13233B);border:1px solid var(--h-line,#2A3D5C);border-radius:14px;padding:14px;margin:0 0 12px}
+#kx .kxc h3{margin:0 0 6px;font:900 1.1rem var(--f-display);color:#FFF3D2}
+#kx p{margin:6px 0;line-height:1.6}
+#kx .kxn{font-size:.78rem;color:var(--h-mut,#C9D3E3);opacity:.9}
+#kx .kxrev{display:inline-block;font-size:.72rem;border:1px dashed var(--gold);border-radius:8px;padding:1px 8px;color:var(--gold);margin-top:4px}
+#kx .kxbtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid #FBEBC0;background:linear-gradient(#F8E2A6,#D7AA4C);color:#1A1206;font:700 .95rem var(--f-ui);cursor:pointer;box-shadow:0 3px 0 #7A5C18;text-decoration:none}
+#kx .kxbtn.s{background:transparent;color:var(--gold);border-color:var(--gold);box-shadow:none}
+#kx .kxbtn[disabled]{opacity:.5}
+#kx .kxrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}
+#kx .kxchips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+#kx .kxchips button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--h-line);background:transparent;color:var(--h-ink);font:700 .88rem var(--f-ui);cursor:pointer}
+#kx .kxchips button[aria-pressed=true]{background:var(--gold);color:#14233A;border-color:var(--gold)}
+#kx select,#kx input,#kx textarea{font:inherit;color:var(--h-ink);background:rgba(0,0,0,.25);border:1px solid var(--h-line);border-radius:10px;padding:8px 10px;min-height:44px;max-width:100%}
+#kx textarea{width:100%;min-height:90px}
+#kx label{display:grid;gap:4px;font-size:.88rem;margin:8px 0}
+#kx .kxwk{display:flex;gap:4px;justify-content:space-between;margin:10px 0}
+#kx .kxwk span{flex:1;text-align:center;font-size:.72rem;color:var(--h-mut)}
+#kx .kxwk i{display:block;width:30px;height:30px;margin:0 auto 3px;border-radius:50%;border:2px solid var(--h-line)}
+#kx .kxwk .y i{background:radial-gradient(circle at 35% 28%,#FFF0BE,#D2A244 60%,#9A7420);border-color:#FBEBC0}
+#kx .kxwk .t i{outline:2px solid var(--gold);outline-offset:2px}
+#kx .kxst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+#kx .kxst div{text-align:center;border:1px solid var(--h-line);border-radius:12px;padding:8px 4px}
+#kx .kxst b{display:block;font:900 1.6rem var(--f-display);color:var(--gold)}
+#kx .kxst span{font-size:.72rem;color:var(--h-mut)}
+#kx dl.kxz{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px;margin:8px 0}
+#kx dl.kxz div{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--h-line);border-radius:10px;padding:6px 10px}
+#kx dl.kxz div.now{border-color:var(--gold);background:rgba(227,188,106,.14)}
+#kx dt{font-size:.84rem}#kx dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+#kx .kxev{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:start}
+#kx .kxev .dd{text-align:center;border:1.5px solid var(--gold);border-radius:12px;padding:6px 2px;font-size:.72rem}
+#kx .kxev .dd b{display:block;font:900 1.4rem var(--f-display);color:var(--gold);line-height:1.1}
+#kx .kxev h4{margin:0;font:900 1.05rem var(--f-display)}
+#kx .kxlk{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#kx .kxlk button{min-height:40px;padding:0 12px;border-radius:18px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:700 .82rem var(--f-ui);cursor:pointer}
+#kx .kxq{border-inline-start:3px solid var(--gold);padding-inline-start:10px;margin:8px 0;font-size:1.02rem}
+#kx .kxok{color:#8FD39A}#kx .kxno{color:#F3A0A0}
+.kxask{display:block;width:100%;margin:0;padding:12px 14px;min-height:46px;border:0;border-top:1px solid var(--h-line);background:none;color:var(--gold);font:700 .9rem var(--f-ui);text-align:start;cursor:pointer}
+#shell .sh-bm{min-height:44px;min-width:44px;margin-inline-start:auto;border-radius:10px;border:1px solid #D2A244;background:#1F3B66;color:#FBEBC0;font:700 .9rem Heebo,Arial,sans-serif;cursor:pointer;padding:0 12px}
+@media (min-width:700px){#kx .kxbody{padding-top:22px}}
