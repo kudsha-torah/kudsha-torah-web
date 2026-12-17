@@ -1,0 +1,13 @@
+# Sync: live app -> kudshatorah.com
+
+The live Kudsha app (claude.ai artifact 682c47d0, public) is the only source of truth.
+This repo is a generated copy. Never edit site files here by hand.
+
+- `.github/workflows/sync.yml` runs every 15 minutes: it asks the artifact host for the
+  live version id; if it differs from `.github/sync/version`, it downloads every path in
+  `manifest.txt`, strips the host's injected runtime, runs `build.py`, and commits.
+- Run it now: Actions tab -> "Sync from live app" -> Run workflow.
+- If a thread ADDS a new file path to the app, add that path to `manifest.txt`
+  (or regenerate it from list_files), otherwise the new file will be missing here.
+- `build.py` adds the web layer: SEO head, social cards, deep links
+  (`kudshatorah.com/?a=<section id>`), sitemap, robots, CNAME.

@@ -1,6 +1,6 @@
 name: Sync from live app
 on:
-  schedule: [{cron: '17 * * * *'}]
+  schedule: [{cron: '*/15 * * * *'}]
   workflow_dispatch: {}
 permissions: {contents: write}
 concurrency: {group: sync, cancel-in-progress: false}
@@ -13,8 +13,9 @@ jobs:
       - name: Fetch live app and rebuild site
         run: |
           set -e
+          LIVE=$(python3 .github/sync/fetch.py --version)
+          if [ "$LIVE" = "$(cat .github/sync/version 2>/dev/null)" ]; then echo "already at $LIVE"; exit 0; fi
           VER=$(python3 .github/sync/fetch.py /tmp/raw)
-          if [ "$VER" = "$(cat .github/sync/version 2>/dev/null)" ]; then echo "already at $VER"; exit 0; fi
           SITE=$(cat .github/sync/site_url)
           python3 .github/sync/build.py /tmp/raw /tmp/out "$SITE"
           find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
