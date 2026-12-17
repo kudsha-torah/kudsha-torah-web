@@ -1517,7 +1517,7 @@ nav.bar3 button[aria-current=page] svg{color:#2A1C05;background:radial-gradient(
 </script>
 <script id="kd-flow">/* kd-flow: links to other sections inside an open section stay in the app (no external claude.ai tab); home language is applied to sections that keep their own language key */
 (function(){function key(u){var M=window.kdShell&&kdShell.map,k;if(!M||typeof u!=='string')return null;for(k in M){if(u.indexOf(k)>-1)return k}return null}
-function sync(){try{var l=localStorage.getItem('lang')||'he';['chok-lang','ch-lang','anc-lang'].forEach(function(k){localStorage.removeItem(k)});localStorage.setItem('m39-lang',l)}catch(e){}}
+function sync(){try{var l=localStorage.getItem('lang')||'he';['chok-lang','ch-lang','anc-lang'].forEach(function(k){localStorage.removeItem(k)});localStorage.setItem('m39-lang',l);localStorage.setItem('kash-lang',l);localStorage.setItem('dh-lang',l)}catch(e){}}
 function go(f,k,u){sync();var h=u.split('#')[1];try{window.dispatchEvent(new MessageEvent('message',{data:{kd:'open',id:k,hash:h&&/^[\w\-%.]*$/.test(h)?'#'+h:''},source:f.contentWindow}))}catch(e){}}
 document.addEventListener('click',sync,true);
 function flow(f){try{var d=f.contentDocument,w=f.contentWindow;if(!d||f.id!=='shell-f'||d.__kdf)return;d.__kdf=1;
