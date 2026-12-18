@@ -22,13 +22,31 @@ RT = re.compile(rb'<!-- frame-runtime -->.*?<!-- /frame-runtime -->', re.S)
 def get(p):
     url = HOST + '/_f/' + ver + '/' + urllib.parse.quote(p)
     r = curl('--max-time', '300', url)
-    if r.returncode: return p, r.stderr.decode()[:200]
+    if r.returncode:
+        err = r.stderr.decode()[:200]
+        if ' 404' in err: return p, 'GONE'   # removed from the live app: skip
+        return p, err
     b = r.stdout
     if p.endswith('.html'): b = RT.sub(b'', b, count=1)
     d = os.path.join(RAW, p); os.makedirs(os.path.dirname(d), exist_ok=True); open(d, 'wb').write(b)
     return p, None
 with cf.ThreadPoolExecutor(12) as ex:
-    bad = [(p, e) for p, e in ex.map(get, paths) if e]
+    res = list(ex.map(get, paths))
+# Discover literal relative file paths in the fetched pages/scripts that the manifest lacks.
+EXT = rb'(?:jpg|jpeg|png|webp|gif|svg|wasm|json|js|css|mp3|mp4|woff2?|html)'
+REF = re.compile(rb'["\'(]((?:\.\./)*[A-Za-z0-9_][A-Za-z0-9_\-/.]*\.' + EXT + rb')(?:\?[^"\')]*)?["\')]')
+have = set(paths); extra = set()
+for p, e in res:
+    if e or not p.endswith(('.html', '.js', '.css')): continue
+    for m in REF.finditer(open(os.path.join(RAW, p), 'rb').read()):
+        q = os.path.normpath(os.path.join(os.path.dirname(p), m.group(1).decode())).replace(os.sep, '/')
+        if not q.startswith('..') and '//' not in q and q not in have: extra.add(q)
+with cf.ThreadPoolExecutor(12) as ex:
+    found = [p for p, e in ex.map(get, sorted(extra)) if not e]
+for p in found: print('DISCOVERED', p, file=sys.stderr)
+for p, e in res:
+    if e == 'GONE': print('GONE', p, file=sys.stderr)
+bad = [(p, e) for p, e in res if e and e != 'GONE']
 for p, e in bad: print('FAILED', p, e, file=sys.stderr)
 if bad: sys.exit(1)
 print(ver)
