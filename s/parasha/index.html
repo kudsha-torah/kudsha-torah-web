@@ -325,7 +325,7 @@ function wkBar(){const W=weekPI(),el=$('#wk');if(!W){el.hidden=true;return}el.hi
 const firstA=p=>{for(let a=0;a<7;a++)if(!DN[p+':'+a])return a;return 0};
 function selP(){$('#par').innerHTML=[...new Set(PIDX.map(p=>p[1]))].map(b=>`<optgroup label="${L==='en'?BEN[b]:b}">`+PIDX.map((p,i)=>p[1]===b?`<option value="${i}">${L==='en'?PEN[i]:p[0]}</option>`:'').join('')+'</optgroup>').join('');$('#par').value=PI;
   $('#al').innerHTML=ALN.map((a,i)=>`<option value="${i}">${DN[PI+':'+i]?'✓ ':''}${L==='en'?ALE[i]:a}</option>`).join('');$('#al').value=AI}
-const mxc={},bxc={},rbc={},BXH=[0,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24];
+const mxc={},bxc={},rbc={},BXH=[0,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
 function bxHtml(){const b=bxc[PI]&&bxc[PI].aliyot&&bxc[PI].aliyot[AI];if(!b)return'';const lg=ESL()?'es':(L==='en'?'en':'he');
  const T={he:['ביאור פשוט למפרשי העלייה','ביאור פשוט לפי דברי המפרשים'],en:['Simple explanation of the commentators on this aliyah','Simple explanation based on the commentators’ words'],es:['Explicación sencilla de los comentaristas de esta aliyá','Explicación sencilla según las palabras de los comentaristas']}[lg];
  const N=[['ramban','רמב״ן','Ramban','Ramban'],['orhachaim','אור החיים','Or HaChaim','Or HaJaím'],['kliyakar','כלי יקר','Kli Yakar','Kli Yakar']];
@@ -393,7 +393,7 @@ $('#ideas').addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.datase
 $('#ideas').addEventListener('click',e=>{const b=e.target.closest('button[data-im]');if(!b)return;IM=b.dataset.im;st('ps_im',IM);$('#ideas').dataset.im=IM;document.querySelectorAll('#ideas button[data-im]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.im===IM))});
 let SAMPLE;(async()=>{try{SAMPLE=await __xp(null)}catch(e){SAMPLE=null}document.body.classList.toggle('nosample',!SAMPLE)})();
 const XH=[...Array(54).keys()],xc={};
-const IWH=[10,11,12,13,14,15,16,17,18,19,20,21,22,23,24],IWB=['noam','kedushat','degel','shiloach','bih','bihhal'],iwc={};let IM=st('ps_im')||'woven';
+const IWH=[10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25],IWB=['noam','kedushat','degel','shiloach','bih','bihhal'],iwc={};let IM=st('ps_im')||'woven';
 function iwHtml(k){const W=iwc[PI]&&iwc[PI][k];if(!W)return ppHtml(C.d[k]);const lg=ESL()?'es':(L==='en'?'en':'he');
  return `<div class="bmbar iwbar" dir="${lg==='he'?'rtl':'ltr'}">${[['woven',TR('ביאור משולב','Woven')],['src',TR('מקור','Source')]].map(m=>`<button type="button" class="chip" data-im="${m[0]}" aria-pressed="${IM===m[0]}">${m[1]}</button>`).join('')}</div>`+C.d[k].map((p,i)=>{const x=W[i],t=x&&(x[lg]||x.w),dr=(lg==='he'||!(x&&x[lg]))?'rtl':'ltr';return `<div class="iwi${x?' w':''}"><p class="iws">${sb(p)}</p>${x?`<p class="iwv wvx" dir="${dr}">${wvHtml2(t)}</p>`:''}</div>`}).join('')}
 async function showX(btn){const old=btn.nextElementSibling;if(old&&old.classList.contains('xbox')){old.remove();return}
