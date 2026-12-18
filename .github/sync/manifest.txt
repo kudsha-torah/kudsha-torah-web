@@ -301,6 +301,7 @@ s/parasha/b/iw14.wasm
 s/parasha/b/iw15.wasm
 s/parasha/b/iw16.wasm
 s/parasha/b/iw17.wasm
+s/parasha/b/iw18.wasm
 s/parasha/b/iw19.wasm
 s/parasha/b/iw22.wasm
 s/parasha/b/r0.wasm
