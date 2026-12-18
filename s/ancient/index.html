@@ -168,7 +168,7 @@ const BOOKS=[
  {id:'bahir',f:'books/bahir.json',he:'ספר הבהיר',en:'Sefer HaBahir',
   ih:['מיוחס לתנא רבי נחוניא בן הקנה, ונפוץ לראשונה בפרובנס במאה ה־12. זה הספר הראשון שמדבר על הספירות כמידות של ה׳, ובו מקורות לגלגול נשמות, לאילן הספירות ולסוד האותיות. הוא בנוי מ־200 קטעים קצרים בסגנון מדרש: שאלה על פסוק, ומשל של מלך.','ליד כל קטע יש כפתור לביאור פשוט.'],
   ie:['Attributed to the Tanna Rabbi Nechunya ben HaKanah, it first circulated in Provence in the 12th century. It is the first book to speak of the sefirot as divine attributes, and a source for reincarnation, the sefirotic tree and the mystery of the letters. It consists of 200 short midrashic passages: a question on a verse, and a parable of a king.','Each passage has a button for a plain explanation.']},
- {id:'kanah',f:'books/kanah.json',he:'ספר הקנה',en:'Sefer HaKanah',
+ {id:'kanah',f:'books/kanah.wasm',he:'ספר הקנה',en:'Sefer HaKanah',
   ih:['ספר קבלה על טעמי המצוות, שנכתב כנראה בביזנטיון במאה ה־14 ומוצג כתורתו של רבי נחוניא בן הקנה (מכאן שמו). הוא עובר על מצוות התורה, ציצית, תפילין, שבת, קורבנות ועוד, ומסביר את סודן לפי הספירות, לפעמים בחריפות נגד מי שמקיים מצוות בלי להבין.','ליד כל פסקה יש כפתור לביאור פשוט.'],
   ie:['A kabbalistic book on the reasons for the commandments, probably written in Byzantium in the 14th century and presented as the teaching of Rabbi Nechunya ben HaKanah (hence its name). It goes through the mitzvot, tzitzit, tefillin, Shabbat, sacrifices and more, explaining their secrets through the sefirot, sometimes sharply criticizing those who keep mitzvot without understanding.','Each paragraph has a button for a plain explanation.']},
  {id:'temunah',f:null,he:'ספר התמונה',en:'Sefer HaTemunah',
@@ -204,7 +204,7 @@ function renderBooks(){
   $('#books').innerHTML=BOOKS.map((p,i)=>`<button type="button" role="tab" data-p="${i}" aria-selected="${i===CUR}">${esc(p[LANG])}</button>`).join('');
   const p=BOOKS[CUR]; $('#bookIntro').innerHTML=`<h2>${esc(p[LANG])}</h2>`+(LANG==='he'?p.ih:p.ie).map((t,i)=>`<p${i?' class="muted"':''}>${esc(t)}</p>`).join('');
 }
-async function loadBook(i){ if(CACHE[i])return CACHE[i]; const r=await fetch(BOOKS[i].f); const d=await r.json(); if(BOOKS[i].id==='bahir'||BOOKS[i].id==='kanah'){try{const x=await (await fetch('bx/'+BOOKS[i].id+'.json')).json();d.forEach((c,k)=>{if(x[k]&&x[k].length===c.p.length)c.x=x[k]})}catch(e){}} CACHE[i]=d; return d; }
+async function loadBook(i){ if(CACHE[i])return CACHE[i]; const r=await fetch(BOOKS[i].f); const d=/\.wasm$/.test(BOOKS[i].f)?JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text()):await r.json(); if(BOOKS[i].id==='bahir'||BOOKS[i].id==='kanah'){try{const x=await (await fetch('bx/'+BOOKS[i].id+'.json')).json();d.forEach((c,k)=>{if(x[k]&&x[k].length===c.p.length)c.x=x[k]})}catch(e){}} CACHE[i]=d; return d; }
 let DN={};try{DN=JSON.parse(localStorage.getItem('anc-done')||'{}')}catch(e){}
 const dkey=k=>k.replace(/"/g,'');
 const dbtn=k=>`<button type="button" class="dbtn" data-k="${esc(k)}" aria-pressed="${!!DN[k]}">${DN[k]?(LANG==='he'?'✓ השלמתי את הפרק':'✓ Completed'):(LANG==='he'?'השלמתי את הפרק':'I completed this chapter')}</button>`;
