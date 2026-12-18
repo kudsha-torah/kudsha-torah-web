@@ -18,7 +18,7 @@ hy/2027-07.json
 hy/2027-08.json
 hy/2027-09.json
 hy/2027-10.json
-idx.json
+idx.wasm
 index.html
 kx/kx-hill.json
 kx/kx.css
