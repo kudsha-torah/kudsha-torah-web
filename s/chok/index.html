@@ -243,7 +243,7 @@ return of.apply(window,a)}
 (function(){var g=Storage.prototype.getItem,st=Storage.prototype.setItem,K=window.__ESK||'lang',ES=false;
 try{var pv=g.call(localStorage,K);ES=pv==='es'||(pv==null&&g.call(localStorage,'lang')==='es')}catch(e){}
 try{if(/[?&]lang=es\b/.test(location.search)){ES=true;st.call(localStorage,K,'es')}}catch(e){}
-Storage.prototype.getItem=function(k){var v=g.call(this,k);if(this===localStorage&&(k===K||k==='lang')){if(k===K&&ES)return 'en';if(v==='es')return 'en'}return v};
+Storage.prototype.getItem=function(k){var v=g.call(this,k);if(this===localStorage&&(k===K||k==='lang')){if(k===K&&ES)return 'en';if(v==='es')return 'en';if(k===K&&v==null&&K!=='lang'){var hv=g.call(this,'lang');if(hv==='en'||hv==='es')return 'en'}}return v};
 Storage.prototype.setItem=function(k,v){if(k===K&&this===localStorage){if(ES&&v==='en')v='es';else if(v!=='es'){ES=false;mark()}}return st.call(this,k,v)};
 var D=window.__ESD||{},busy=false;
 var RX=/^([\s·•|:;,\-–—✓?()\[\]«»"“”←→]*)([\s\S]*?)([\s·•|:;,.\-–—()\[\]«»"“”←→]*)$/;
