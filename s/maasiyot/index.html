@@ -1167,7 +1167,7 @@ function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
 const chip=st=>`<span class="status ${st}">${UI[lang].st[st]}</span>`;
 const HERO={tzitzit:"tallit-pray",tefillin:"tefillin-head",mezuzah:"mezuzah",shofar:"shofar",arbaminim:"arbaminim",matzah:"matzah",chanukah:"chanukah",chametz:"chametz",sukkah:"sukkah",netilat:"netilat",eruv:"eruv"};
 const VID={tzitzit:["vid/tallit.mp4","tallit-spread"]};
-const PIC={check:"tallit-check",spread:"tallit-spread",wrap:"tallit-wrap",arm:"tefillin-arm",head:"tefillin-head",knot:"tefillin-knot",wrapF:"tallit-pray",door:"mezuzah",lulav:"arbaminim",chanukiya:"chanukah",sukkah:"sukkah",netila:"netilat2",sbuild:"sukkah-build",swalls:"sukkah-ropes",sschach:"sukkah-schach"};
+const PIC={check:"tallit-check",spread:"tallit-spread",wrap:"tallit-wrap",arm:"tefillin-arm",head:"tefillin-head",knot:"tefillin-knot",hand:"tefillin-hand",wrapF:"tallit-pray",door:"mezuzah",lulav:"arbaminim",chanukiya:"chanukah",sukkah:"sukkah",netila:"netilat2",sbuild:"sukkah-build",swalls:"sukkah-ropes",sschach:"sukkah-schach"};
 const SCH=()=>lang==="he"?"סכמה עם סימונים":"Labelled diagram";
 const fig=id=>{const fx=FIG(id,lang);return PIC[id]?`<figure class="fig"><img class="pic" loading="lazy" src="pic/${PIC[id]}.jpg" alt=""><figcaption>${lang==="he"?"איור להמחשה":lang==="es"?"Ilustración":"Illustration"}</figcaption></figure>`:""};
 
