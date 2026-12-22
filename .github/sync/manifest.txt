@@ -23,6 +23,7 @@ index.html
 kx/kx-hill.json
 kx/kx.css
 kx/kx.js
+kx/learn.json
 nig/1.mp3
 nig/10.mp3
 nig/11.mp3
@@ -96,6 +97,8 @@ s/ancient/books/kanah.wasm
 s/ancient/index.html
 s/aveilut/index.html
 s/aveilut/tr.json
+s/basis/d.json
+s/basis/index.html
 s/bavli/b/0.wasm
 s/bavli/b/1.wasm
 s/bavli/b/2.wasm
@@ -327,6 +330,8 @@ s/mishnah/pic/beit.jpg
 s/mitzvot/index.html
 s/moadim/index.html
 s/moadim/tr.json
+s/nashim/d.json
+s/nashim/index.html
 s/nutrition/index.html
 s/nutrition/tr.json
 s/parasha/b/es.wasm
@@ -382,6 +387,8 @@ s/shabbat/pic/candles.jpg
 s/shalom/index.html
 s/shalom/pic/family.jpg
 s/shalom/pic/table.jpg
+s/shiurim/d.json
+s/shiurim/index.html
 s/shmita/index.html
 s/shmita/tr.json
 s/siddur/b/0.wasm
@@ -403,6 +410,11 @@ s/sod/b/17.wasm
 s/sod/b/18.wasm
 s/sod/b/19.wasm
 s/sod/b/2.wasm
+s/sod/b/20.wasm
+s/sod/b/21.wasm
+s/sod/b/22.wasm
+s/sod/b/23.wasm
+s/sod/b/24.wasm
 s/sod/b/3.wasm
 s/sod/b/4.wasm
 s/sod/b/5.wasm
@@ -475,10 +487,3 @@ s/yerushalmi/b/1.wasm
 s/yerushalmi/b/index.json
 s/yerushalmi/index.html
 s/yerushalmi/pic/hills.jpg
-kx/learn.json
-s/nashim/index.html
-s/nashim/d.json
-s/basis/index.html
-s/basis/d.json
-s/shiurim/index.html
-s/shiurim/d.json
