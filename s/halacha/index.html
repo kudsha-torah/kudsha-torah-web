@@ -371,7 +371,7 @@ function seifExplHTML(x){
   return (E?"":ENNOTE())+`<div class="ex${E?" exl":""}"><h3>${E&&E.q||x.q}</h3><p style="margin:0">${E&&E.gist||x.gist}</p>
    <div class="segctl">${["both","em","ash","sf"].map(k=>`<button class="seg-btn" data-tr="${k}" aria-pressed="${trad===k}">${k==="both"?L("ההבדלים","Differences"):TN[k]}</button>`).join("")}</div>${trad==="both"?`<p class="note" style="margin:8px 0 0">${L("שתי השורות זו מתחת לזו, כדי לראות במה הן שונות ובמה שוות.","Both lines one under the other, to see where they differ and where they agree.")}</p>`:""}${trad==="sf"?SFNOTE():""}
    ${keys.map(k=>`<div class="bl"><div class="bl-t"><span>${L("שורה תחתונה","Bottom line")} · ${TN[k]}</span></div><p>${bt(k)}</p>${it(x[k])}</div>`).join("")}
-   ${(x.more||[]).map(m=>`<div class="who" dir="rtl">${m.who||""}</div><p style="margin:2px 0" dir="rtl">${m.t}</p>${it(m)}`).join("")}</div>`;
+   ${(x.more||[]).map(m=>{const M=LANG==="en"?m.en:LANG==="es"?m.es:null;return `<div class="who" dir="${M?"ltr":"rtl"}">${M?M[0]:m.who||""}</div><p style="margin:2px 0" dir="${M?"ltr":"rtl"}">${M?M[1]:m.t}</p>${it(m)}`}).join("")}</div>`;
 }
 function explHTML(art){
   const id=EXPLMAP[art.dataset.key];
