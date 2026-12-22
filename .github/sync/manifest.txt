@@ -312,6 +312,8 @@ s/middot/b/0.wasm
 s/middot/b/1.wasm
 s/middot/b/2.wasm
 s/middot/b/3.wasm
+s/middot/b/4.wasm
+s/middot/b/5.wasm
 s/middot/b/index.json
 s/middot/bg/stairs.jpg
 s/middot/index.html
