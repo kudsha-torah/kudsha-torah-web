@@ -198,7 +198,7 @@ function vSum(){const k=TR;return `<p class="ltr-note">${t('sumlead')}</p><div c
 function render(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='he'?'rtl':'ltr';document.documentElement.style.setProperty('--ts',TS+'rem');
  $('#home').textContent=t('home');$('#lang').textContent={he:'EN',en:'ES',es:'עב'}[LANG];$('#eb').textContent=t('eb');$('#foot').textContent=t('foot');
  if(!D){$('#view').innerHTML=`<p class="ltr-note">${t('load')}</p>`;return}
- $('#h1').textContent=t('sim')+' '+(LANG==='he'?gem(D.n):D.n);$('#lead').textContent=D.title.replace(/\..*$/,'');document.title=(LANG==='he'?'כולל':'Kollel')+' · '+$('#h1').textContent;
+ $('#h1').textContent=t('sim')+' '+(LANG==='he'?gem(D.n):D.n);$('#lead').textContent=(LANG!=='he'&&IX&&IX['oc-'+D.n]&&IX['oc-'+D.n].t)?IX['oc-'+D.n].t[LANG==='es'?1:0]:D.title.replace(/\..*$/,'');document.title=(LANG==='he'?'כולל':'Kollel')+' · '+$('#h1').textContent;
  $('#steps').innerHTML=t('steps').map((s,i)=>`<button class="tile" data-step="${s[0]}" aria-pressed="${s[0]===STEP}"><span class="n">${i+1}</span><span class="med">${IC[s[0]]}</span><b>${s[1]}</b><small>${s[2]}</small></button>`).join('');
  $('#note').textContent=t('note');
  $('#view').innerHTML={src:vSrc,daf:vDaf,ach:vAch,lm:vLm,sum:vSum}[STEP]()}
@@ -206,8 +206,8 @@ document.addEventListener('click',e=>{const s=e.target.closest('[data-step]');if
  const r=e.target.closest('[data-tr]');if(r){TR=r.dataset.tr;render();return}
  const f=e.target.closest('[data-fz]');if(f){TS=Math.min(1.7,Math.max(.95,TS+(+f.dataset.fz)));try{localStorage.setItem('kts',TS)}catch(e){}render()}});
 $('#lang').onclick=()=>{LANG={he:'en',en:'es',es:'he'}[LANG];try{localStorage.setItem('lang',LANG)}catch(e){}render();sims(CUR)};
-let IX=null;function sims(id){const e=$('#sims');if(!IX){e.innerHTML='';return}e.innerHTML=Object.keys(IX).sort((x,y)=>IX[x].n-IX[y].n).map(k=>`<a href="#${k}" aria-current="${k===id}"><b>${t('sim')} ${LANG==='he'?gem(IX[k].n):IX[k].n}</b><span dir="rtl">${IX[k].title.replace(/\..*$/,'')}</span></a>`).join('');const c=e.querySelector('[aria-current=true]');if(c)c.scrollIntoView({block:'nearest',inline:'center'})}
-fetch('d/index.json').then(r=>r.json()).then(j=>{IX=j;sims(CUR)}).catch(()=>{});let CUR='oc-242';
+let IX=null;function sims(id){const e=$('#sims');if(!IX){e.innerHTML='';return}e.innerHTML=Object.keys(IX).sort((x,y)=>IX[x].n-IX[y].n).map(k=>`<a href="#${k}" aria-current="${k===id}"><b>${t('sim')} ${LANG==='he'?gem(IX[k].n):IX[k].n}</b><span dir="${LANG==='he'||!IX[k].t?'rtl':'ltr'}">${LANG!=='he'&&IX[k].t?IX[k].t[LANG==='es'?1:0]:IX[k].title.replace(/\..*$/,'')}</span></a>`).join('');const c=e.querySelector('[aria-current=true]');if(c)c.scrollIntoView({block:'nearest',inline:'center'})}
+fetch('d/index.json').then(r=>r.json()).then(j=>{IX=j;sims(CUR);try{if(D&&LANG!=='he'&&IX['oc-'+D.n]&&IX['oc-'+D.n].t)$('#lead').textContent=IX['oc-'+D.n].t[LANG==='es'?1:0]}catch(e){}}).catch(()=>{});let CUR='oc-242';
 async function load(){const id=(location.hash.slice(1).match(/^oc-\d+$/)||['oc-242'])[0];CUR=id;sims(id);render();try{const r=await fetch('d/'+id+'.json');if(!r.ok)throw 0;D=await r.json();render()}catch(e){$('#view').innerHTML=`<p class="ltr-note">${t('err')}</p>`}}
 addEventListener('hashchange',()=>{D=null;load()});load();
 </script>
