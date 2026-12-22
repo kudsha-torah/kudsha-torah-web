@@ -393,6 +393,7 @@ s/siddur/tr.json
 s/sod/b/0.wasm
 s/sod/b/1.wasm
 s/sod/b/10.wasm
+s/sod/b/11.wasm
 s/sod/b/2.wasm
 s/sod/b/3.wasm
 s/sod/b/4.wasm
