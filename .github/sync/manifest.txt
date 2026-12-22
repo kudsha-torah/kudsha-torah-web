@@ -47,6 +47,7 @@ pd/t-einayim.jpg
 pd/t-giyur.jpg
 pd/t-ivrit.jpg
 pd/t-kav.jpg
+pd/t-quick.jpg
 pd/t-shmita.jpg
 pd/t-tahara.jpg
 pd/t-tehillim.jpg
