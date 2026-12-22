@@ -113,6 +113,7 @@ s/chain/pic/shul.jpg
 s/chassidut/b/0.wasm
 s/chassidut/b/1.wasm
 s/chassidut/b/2.wasm
+s/chassidut/b/20.wasm
 s/chassidut/b/3.wasm
 s/chassidut/b/4.wasm
 s/chassidut/b/5.wasm
@@ -259,11 +260,9 @@ s/library/index.html
 s/maasiyot/bg/tallit.jpg
 s/maasiyot/index.html
 s/maasiyot/pic/arbaminim.jpg
-s/maasiyot/pic/arm.jpg
 s/maasiyot/pic/chametz.jpg
 s/maasiyot/pic/chanukah.jpg
 s/maasiyot/pic/eruv.jpg
-s/maasiyot/pic/head.jpg
 s/maasiyot/pic/matzah.jpg
 s/maasiyot/pic/mezuzah.jpg
 s/maasiyot/pic/netilat.jpg
@@ -273,8 +272,14 @@ s/maasiyot/pic/sukkah-build.jpg
 s/maasiyot/pic/sukkah-ropes.jpg
 s/maasiyot/pic/sukkah-schach.jpg
 s/maasiyot/pic/sukkah.jpg
-s/maasiyot/pic/tallit.jpg
-s/maasiyot/pic/tallit2.jpg
+s/maasiyot/pic/tallit-check.jpg
+s/maasiyot/pic/tallit-pray.jpg
+s/maasiyot/pic/tallit-spread.jpg
+s/maasiyot/pic/tallit-wrap.jpg
+s/maasiyot/pic/tefillin-arm.jpg
+s/maasiyot/pic/tefillin-hand.jpg
+s/maasiyot/pic/tefillin-head.jpg
+s/maasiyot/pic/tefillin-knot.jpg
 s/middot/a/ig.mp3
 s/middot/b/0.wasm
 s/middot/b/1.wasm
@@ -422,4 +427,3 @@ s/yerushalmi/b/1.wasm
 s/yerushalmi/b/index.json
 s/yerushalmi/index.html
 s/yerushalmi/pic/hills.jpg
-s/chassidut/b/20.wasm
