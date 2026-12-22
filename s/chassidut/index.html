@@ -310,8 +310,10 @@ function renderParts(){
   const p=PARTS[CUR]; $('#partIntro').innerHTML=`<h2>${esc(p[LANG])}</h2><p>${esc(LANG==='he'?p.ih:p.ie)}</p>`;
 }
 async function loadF(f){
-  if(CACHE[f])return CACHE[f];
-  const r=await fetch(f); CACHE[f]=await r.json(); return CACHE[f];
+  if(!CACHE[f]){const r=await fetch(f); CACHE[f]=await r.json();}
+  const d=CACHE[f];
+  if(document.documentElement.lang==='es'&&Array.isArray(d)&&!d.__es&&/^(tanya|lm)\//.test(f)){d.__es=1;try{const r=await fetch('es/'+f);if(r.ok){const e=await r.json();e.forEach((x,i)=>{if(x&&d[i]){d[i].ps=x.ps;d[i].wis=x.wis;if(x.t)d[i].en=x.t;if(x.s)d[i].se=x.s}})}}catch(e){}}
+  return d;
 }
 const BOOKCTX={tanya:{he:'התניא',en:'the Tanya',style_he:'כמו ביאור משפט אחר משפט במהדורה מבוארת',style_en:'in the style of an annotated edition'},lh:{he:'ליקוטי הלכות',en:'Likutei Halachot',style_he:'משפט אחר משפט, תוך הסבר הקשר בין ההלכה המעשית לבין התורה מליקוטי מוהר״ן שעליה היא מבוססת',style_en:'sentence by sentence, explaining the link between the practical law and the Likutei Moharan teaching it builds on'},lm:{he:'ליקוטי מוהר״ן',en:'Likutei Moharan',style_he:'כמו ביאור משפט אחר משפט, תוך הסבר הרמזים מהפסוקים ומהגמרא והקשר בין חלקי התורה',style_en:'sentence by sentence, explaining the allusions to verses and Talmud and how the parts of the teaching connect'}};
 function renderLmParts(){
@@ -343,9 +345,10 @@ function modebar(){if(document.querySelector('.modebar'))return;const b=document
 function gw(c,j){if(c.w)return c.w[j];const h=c.wh&&c.wh[j];if(!h||!h.length)return '';const p=c.p[j];let o='',q=0;for(const [k,g] of h){const t=p.slice(q,k).trim();if(t)o+='\ue000'+t+'\ue001 ';o+=g+' ';q=k}const r=p.slice(q).trim();if(r)o+='\ue000'+r+'\ue001';return o}
 function wvE(s,wi){let o='',p=0;for(const [k,g] of wi){if(k>p)o+='<b>'+esc(s.slice(p,k))+'</b> ';o+='<span>'+esc(g)+'</span> ';p=k}if(p<s.length)o+='<b>'+esc(s.slice(p))+'</b>';return o}
 function fillBodyEn(el,c){
-  el.querySelector('.body').innerHTML=c.p.map((t,j)=>{const e=c.pe&&c.pe[j]||'';const n=c.pn&&c.pn[j]||[];const wi=c.wi&&c.wi[j];
-    return `<div class="par en"><div class="src heo" lang="he" dir="rtl">${esc(t)}</div>${e?`<div class="pe" lang="en" dir="ltr">${esc(e)}</div>`:''}${n.length?`<details class="pn" dir="ltr"><summary>Translator’s notes</summary>${n.map(x=>'<p>'+esc(x)+'</p>').join('')}</details>`:''}${wi&&wi.length&&e?`<div class="wve" data-has="1" lang="en" dir="ltr">${wvE(e,wi)}</div>`:''}</div>`}).join('')
-   +(c.ev?`<small class="evsrc">English translation: ${esc(c.ev[0])} (${esc(c.ev[1])}), via Sefaria.</small>`:'')
+  const ES=document.documentElement.lang==='es'&&c.ps,LG=ES?'es':'en';
+  el.querySelector('.body').innerHTML=c.p.map((t,j)=>{const se=ES&&c.ps[j];const e=se||(c.pe&&c.pe[j])||'';const n=se?[]:(c.pn&&c.pn[j]||[]);const wi=se?c.wis&&c.wis[j]:c.wi&&c.wi[j];
+    return `<div class="par en"><div class="src heo" lang="he" dir="rtl">${esc(t)}</div>${e?`<div class="pe" lang="${se?'es':'en'}" dir="ltr">${esc(e)}</div>`:''}${n.length?`<details class="pn" dir="ltr"><summary>Translator’s notes</summary>${n.map(x=>'<p>'+esc(x)+'</p>').join('')}</details>`:''}${wi&&wi.length&&e?`<div class="wve" data-has="1" lang="${se?'es':'en'}" dir="ltr">${wvE(e,wi)}</div>`:''}</div>`}).join('')
+   +(c.ev?(ES?`<small class="evsrc">Traducción al español basada en la traducción inglesa: ${esc(c.ev[0])} (${esc(c.ev[1])}), vía Sefaria.</small>`:`<small class="evsrc">English translation: ${esc(c.ev[0])} (${esc(c.ev[1])}), via Sefaria.</small>`):'')
    +(c.p.length?dbtn(el.dataset.k):'<p class="muted">—</p>');
 }
 function fillBody(el,c,book,where){modebar();

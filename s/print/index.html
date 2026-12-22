@@ -1,6 +1,64 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
+<script>/*kd-pack shim v2*/(function(){try{
+var of=window.fetch;if(!of)return;
+var base=new URL('./',document.baseURI),root=base.pathname,IDX=null,BP={};
+/*gzip inflate (pure JS fallback), puff-style*/
+var LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],
+LE=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],
+DB=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],
+DE=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13],
+CO=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+function huff(l,n){var c=new Uint16Array(16),s=new Uint16Array(n),o=new Uint16Array(16),i;
+for(i=0;i<n;i++)c[l[i]]++;c[0]=0;for(i=1;i<15;i++)o[i+1]=o[i]+c[i];
+for(i=0;i<n;i++)if(l[i])s[o[l[i]]++]=i;return{c:c,s:s}}
+function inflate(u8){var p=10,f=u8[3],out=new Uint8Array(1<<21),q=0,bb=0,bc=0,i,fl,fd;
+if(u8[0]!==31||u8[1]!==139)throw new Error('not gzip');
+if(f&4)p+=2+(u8[p]|u8[p+1]<<8);
+if(f&8){while(u8[p++]);}if(f&16){while(u8[p++]);}if(f&2)p+=2;
+function bits(n){while(bc<n){bb|=u8[p++]<<bc;bc+=8}var v=bb&((1<<n)-1);bb>>>=n;bc-=n;return v}
+function dec(h){var code=0,first=0,idx=0,len,cnt;for(len=1;len<16;len++){code|=bits(1);cnt=h.c[len];
+if(code-cnt<first)return h.s[idx+(code-first)];idx+=cnt;first=(first+cnt)<<1;code<<=1}throw new Error('bad code')}
+function grow(n){if(q+n>out.length){var t=new Uint8Array(Math.max(out.length*2,q+n));t.set(out);out=t}}
+function codes(lh,dh){for(;;){var s=dec(lh);if(s<256){grow(1);out[q++]=s}else if(s===256)return;else{
+s-=257;if(s>28)throw new Error('bad len');var len=LB[s]+bits(LE[s]),d=dec(dh);if(d>29)throw new Error('bad dist');
+var dist=DB[d]+bits(DE[d]);if(dist>q)throw new Error('far');grow(len);while(len--){out[q]=out[q-dist];q++}}}}
+for(var last=0;!last;){last=bits(1);var t=bits(2);
+if(t===0){bb=0;bc=0;var n=u8[p]|u8[p+1]<<8;p+=4;grow(n);out.set(u8.subarray(p,p+n),q);q+=n;p+=n}
+else if(t===1){if(!fl){var l=new Uint8Array(288);for(i=0;i<288;i++)l[i]=i<144?8:i<256?9:i<280?7:8;fl=huff(l,288);
+var d5=new Uint8Array(30).fill(5);fd=huff(d5,30)}codes(fl,fd)}
+else if(t===2){var nl=bits(5)+257,nd=bits(5)+1,nc=bits(4)+4,ls=new Uint8Array(320);
+for(i=0;i<nc;i++)ls[CO[i]]=bits(3);var ch=huff(ls.subarray(0,19),19),k=0;ls=new Uint8Array(320);
+while(k<nl+nd){var sy=dec(ch),v,r;if(sy<16)ls[k++]=sy;else{v=0;if(sy===16){v=ls[k-1];r=3+bits(2)}else if(sy===17)r=3+bits(3);else r=11+bits(7);
+while(r--)ls[k++]=v}}
+codes(huff(ls.subarray(0,nl),nl),huff(ls.subarray(nl,nl+nd),nd))}
+else throw new Error('bad block')}
+return out.subarray(0,q)}
+function utf8(b){if(window.TextDecoder)return new TextDecoder('utf-8').decode(b);
+var s='',i=0,c;for(;i<b.length;){c=b[i++];if(c<128)s+=String.fromCharCode(c);else if(c<224)s+=String.fromCharCode((c&31)<<6|b[i++]&63);
+else if(c<240)s+=String.fromCharCode((c&15)<<12|(b[i++]&63)<<6|b[i++]&63);
+else{c=((c&7)<<18|(b[i++]&63)<<12|(b[i++]&63)<<6|b[i++]&63)-65536;s+=String.fromCharCode(55296+(c>>10),56320+(c&1023))}}return s}
+function gjs(ab){return new Promise(function(ok){ok(utf8(inflate(new Uint8Array(ab))))})}
+function gnat(ab){return new Response(new Blob([ab]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
+function gunz(ab){if(window.DecompressionStream&&window.Blob&&window.Response){try{return gnat(ab).catch(function(){return gjs(ab)})}catch(e){}}return gjs(ab)}
+window.__kdgz={native:gnat,js:gjs};
+function rel(u){try{var x=new URL(u,document.baseURI);if(x.origin!==base.origin||x.pathname.indexOf(root)!==0)return null;
+return decodeURIComponent(x.pathname.slice(root.length))}catch(e){return null}}
+function idx(){if(!IDX){IDX=of.call(window,new URL('b/index.json',base).href).then(function(r){if(!r.ok)throw new Error('idx '+r.status);return r.json()}).catch(function(e){IDX=null;throw e})}return IDX}
+function bun(v){var u=typeof v==='number'?new URL('b/'+v+'.wasm',base).href:new URL(v,base).href;
+if(!BP[u]){BP[u]=of.call(window,u).then(function(r){if(!r.ok)throw new Error('bundle '+r.status);return r.arrayBuffer()}).then(gunz).then(function(t){return JSON.parse(t)}).catch(function(e){delete BP[u];throw e})}return BP[u]}
+function mt(p){return /\.json$/i.test(p)?'application/json':/\.html?$/i.test(p)?'text/html':'text/plain'}
+window.fetch=function(input,init){var a=arguments,self=this;
+try{var m=((init&&init.method)||(input&&input.method)||'GET').toUpperCase();
+var u=typeof input==='string'?input:(input&&input.url!==undefined?input.url:String(input));
+var p=m==='GET'?rel(u):null;
+if(p!==null&&p.indexOf('b/')!==0){
+return idx().then(function(ix){if(!Object.prototype.hasOwnProperty.call(ix,p))return of.apply(window,a);
+return bun(ix[p]).then(function(b){return new Response(b[p],{status:200,headers:{'Content-Type':mt(p)}})})},
+function(){return of.apply(window,a)})}}catch(e){}
+return of.apply(window,a)}
+}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>מדור הדפסות</title>

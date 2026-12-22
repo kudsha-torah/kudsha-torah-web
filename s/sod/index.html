@@ -484,20 +484,22 @@ let DN={};try{DN=JSON.parse(kstore('sod_done')||'{}')}catch(e){}
 const dlab=k=>DN[k]?TR('✓ השלמתי','✓ Completed'):TR('השלמתי את הקטע','I completed this section');
 const dbtn=k=>`<button type="button" class="dbtn" data-k="${k}" aria-pressed="${!!DN[k]}">${dlab(k)}</button>`;
 document.addEventListener('click',e=>{const b=e.target.closest('.dbtn');if(!b)return;const k=b.dataset.k;if(DN[k])delete DN[k];else DN[k]=1;kstore('sod_done',JSON.stringify(DN));b.setAttribute('aria-pressed',!!DN[k]);b.textContent=dlab(k)});
-const KXF=["0-0", "0-1", "0-2", "0-3", "0-4", "0-5", "0-6", "0-7", "0-8", "1-0", "1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "2-0", "2-1", "3-0", "3-1", "3-2", "3-3", "3-4", "4-0", "4-1", "4-2", "5-0", "5-1", "5-2", "5-3", "5-4", "5-5", "5-6", "5-7", "5-8", "5-9", "5-10", "6-0", "6-1", "6-2", "6-3", "7-0", "7-1", "7-2", "7-3", "7-4", "8-0", "8-1", "8-2", "8-3", "8-4", "8-5", "8-6", "8-7", "8-8", "8-9", "8-10", "8-11", "8-12"],kxcache={};let KXU=null;
+const KXF=["0-0", "0-1", "0-2", "0-3", "0-4", "0-5", "0-6", "0-7", "0-8", "1-0", "1-1", "1-2", "1-3", "1-4", "1-5", "1-6", "2-0", "2-1", "3-0", "3-1", "3-2", "3-3", "3-4", "4-0", "4-1", "4-2", "5-0", "5-1", "5-2", "5-3", "5-4", "5-5", "5-6", "5-7", "5-8", "5-9", "5-10", "6-0", "6-1", "6-2", "6-3", "7-0", "7-1", "7-2", "7-3", "7-4", "8-0", "8-1", "8-2", "8-3", "8-4", "8-5", "8-6", "8-7", "8-8", "8-9", "8-10", "8-11", "8-12"],kxcache={},kwcache={};let KXU=null,KWM=kstore('sod_kwm')!=='0';
 async function kload(b,u,scroll){
   if(b!==KB){ku.innerHTML=KIDX[b][2].map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('')}
   KB=b;KU=u;kb.value=b;ku.value=u;kstore("sod_pos",b+":"+u);
   const x=KIDX[b][2][u],f=KIDX[b][1]+"-"+x[1];
   if(!kcache[f]){kt.innerHTML=TR('טוען…','Loading…');try{kcache[f]=await (await fetch(`k/${f}.json`)).json()}catch(e){kt.innerHTML=TR('לא הצלחתי לטעון. נסו שוב.','Could not load. Please try again.');return}}
   if(KXF.includes(f)&&!kxcache[f]){try{kxcache[f]=await (await fetch(`kx/${f}.json`)).json()}catch(e){}}
+  if(/^8-/.test(f)&&kwcache[f]===undefined){try{const r=await fetch(`kw/${f}.json`);kwcache[f]=r.ok?await r.json():null}catch(e){kwcache[f]=null}}
+  const KW=kwcache[f]||null,li=document.documentElement.lang==='es'?2:L==='en'?1:0,kwu=KW&&Object.keys(KW).some(k=>k.startsWith(x[2]+':'));
   if(KB!==b||KU!==u)return;
   KXU=kxcache[f]?kxcache[f][x[2]]:null;
-  kt.innerHTML=`<h3>${KIDX[b][0]} · ${kesc(x[0])}</h3>`+kcache[f][x[2]].map((p,j)=>`<p>${kesc(p)}</p><button type="button" class="xpl" data-j="${j}">${TR('ביאור בעברית פשוטה','Simple explanation')}</button>`).join('')+dbtn('k:'+b+':'+u);
+  kt.innerHTML=`<h3>${KIDX[b][0]} · ${kesc(x[0])}</h3>`+(kwu?`<div class="zmodes" style="display:flex;gap:8px;justify-content:center;margin:6px 0 12px"><button type="button" class="xpl" data-kwm="1" aria-pressed="${KWM}">${['ביאור משולב','Woven commentary','Comentario entretejido'][li]}</button><button type="button" class="xpl" data-kwm="0" aria-pressed="${!KWM}">${['מקור','Original','Original'][li]}</button></div>`:'')+kcache[f][x[2]].map((p,j)=>{const w=kwu&&KWM&&KW[x[2]+':'+j];return (w?`<p class="kwv"${li?' dir="ltr" lang="'+(li===1?'en':'es')+'" style="text-align:left;font-family:var(--f-ui)"':''}>${w.map(g=>`<b>${kesc(g[li*2])}</b> ${kesc(g[li*2+1])}`).join(' ')}</p>`:`<p>${kesc(p)}</p>`)+`<button type="button" class="xpl" data-j="${j}">${TR('ביאור בעברית פשוטה','Simple explanation')}</button>`}).join('')+dbtn('k:'+b+':'+u);
   document.getElementById('k-prev').disabled=b===0&&u===0;document.getElementById('k-next').disabled=b===KIDX.length-1&&u===KIDX[b][2].length-1;
   if(scroll)document.getElementById('p-ktav').scrollIntoView({block:"start"});
 }
-kb.addEventListener('change',()=>kload(+kb.value,0));ku.addEventListener('change',()=>kload(KB,+ku.value));
+kt.addEventListener('click',e=>{const m=e.target.closest('[data-kwm]');if(!m)return;KWM=m.dataset.kwm==='1';kstore('sod_kwm',KWM?'1':'0');kload(KB,KU)});kb.addEventListener('change',()=>kload(+kb.value,0));ku.addEventListener('change',()=>kload(KB,+ku.value));
 document.getElementById('k-prev').onclick=()=>{if(KU>0)kload(KB,KU-1,true);else if(KB>0)kload(KB-1,KIDX[KB-1][2].length-1,true)};
 document.getElementById('k-next').onclick=()=>{if(KU<KIDX[KB][2].length-1)kload(KB,KU+1,true);else if(KB<KIDX.length-1)kload(KB+1,0,true)};
 document.getElementById('t-ktav').addEventListener('click',()=>{if(KB<0){const m=(kstore("sod_pos")||"0:0").split(":");const b=Math.min(KIDX.length-1,+m[0]||0);kload(b,Math.min(KIDX[b][2].length-1,+m[1]||0))}});
