@@ -280,6 +280,7 @@ s/maasiyot/pic/tefillin-arm.jpg
 s/maasiyot/pic/tefillin-hand.jpg
 s/maasiyot/pic/tefillin-head.jpg
 s/maasiyot/pic/tefillin-knot.jpg
+s/maasiyot/vid/tallit.mp4
 s/middot/a/ig.mp3
 s/middot/b/0.wasm
 s/middot/b/1.wasm
@@ -358,16 +359,6 @@ s/siddur/index.html
 s/siddur/pic/kotel.jpg
 s/sod/b/0.wasm
 s/sod/b/1.wasm
-s/sod/b/10.wasm
-s/sod/b/11.wasm
-s/sod/b/12.wasm
-s/sod/b/13.wasm
-s/sod/b/14.wasm
-s/sod/b/15.wasm
-s/sod/b/16.wasm
-s/sod/b/17.wasm
-s/sod/b/18.wasm
-s/sod/b/19.wasm
 s/sod/b/2.wasm
 s/sod/b/3.wasm
 s/sod/b/4.wasm
@@ -375,7 +366,6 @@ s/sod/b/5.wasm
 s/sod/b/6.wasm
 s/sod/b/7.wasm
 s/sod/b/8.wasm
-s/sod/b/9.wasm
 s/sod/b/index.json
 s/sod/bg/meron.jpg
 s/sod/index.html
