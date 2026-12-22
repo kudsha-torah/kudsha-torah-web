@@ -361,6 +361,7 @@ s/sod/b/3.wasm
 s/sod/b/4.wasm
 s/sod/b/5.wasm
 s/sod/b/6.wasm
+s/sod/b/7.wasm
 s/sod/b/index.json
 s/sod/bg/meron.jpg
 s/sod/index.html
