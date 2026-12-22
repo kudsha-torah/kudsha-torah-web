@@ -40,6 +40,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 .legend{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:.82rem;color:var(--muted);margin-bottom:8px;align-items:center}
 .status{display:inline-flex;align-items:center;gap:4px;border-radius:6px;padding:1px 8px;font-size:.74rem;font-weight:700;white-space:nowrap}
+.legend,.status.ok,.status.ask{display:none!important}
 .status.ok{background:var(--ok-bg);color:var(--ok)}
 .status.ask{background:var(--ask-bg);color:var(--ask)}
 
@@ -300,7 +301,7 @@ function openM(id){
   h+=`<h3>${T.tol}</h3>`;
   h+=m.tol.length?`<div class="tree"><div class="troot"><div>${esc(m.he)}</div></div><div class="tstem"></div><div class="tlist">${m.tol.map(t=>`<div class="tol"><b>${esc(he?t[0]:t[1])}</b><span class="ten"${he?'':' dir="rtl"'}>${esc(he?t[1]:t[0])}</span><div class="row">${st('ok')}${refs(t[2])}</div><div class="qs"></div></div>`).join('')}</div></div>`:`<p class="empty">${T.noTol}</p>`;
   if(m.now&&m.now.length)h+=`<h3>${T.now}</h3><ul class="now" dir="rtl" lang="he">${m.now.map(n=>`<li>${esc(n[0])}<div class="row">${st(n[2])}${refs(n[1])}</div><div class="qs"></div></li>`).join('')}</ul>`;
-  if(m.diff)h+=`<h3>${T.diff}</h3>${m.diff.map(n=>`<div class="diff" dir="rtl" lang="he">${esc(n[0])}<div class="row">${st(n[2])}${refs(n[1])}</div><div class="qs"></div></div>`).join('')}`;
+  if(m.diff)h+=`<h3>${T.diff}</h3>${m.diff.map(n=>`<div class="diff" dir="rtl" lang="he">${esc(n[0].replace(/ [^.]*לבדיקת הרב\./,""))}<div class="row">${st(n[2])}${refs(n[1])}</div><div class="qs"></div></div>`).join('')}`;
   h+=dbtn('m:'+id);
   show(h);
 }

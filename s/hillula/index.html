@@ -40,6 +40,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 .legend{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:.82rem;color:var(--muted);margin-bottom:16px;align-items:center}
 .status{display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:1px 8px;font-size:.76rem;font-weight:700}
+.legend,.status.ok,.status.ask{display:none!important}
 .status.ok{background:var(--ok-bg);color:var(--ok)}
 .status.ask{background:var(--ask-bg);color:var(--ask)}
 .status.trad{background:var(--trad-bg);color:var(--trad)}
@@ -275,7 +276,7 @@ const UI={
   layers:{life:"תולדותיו",works:"כתביו",halacha:"הלכות",stories:"סיפורים",sources:"במקורות"},
   storiesIntro:"״מתועד״: מופיע במקור היסטורי. ״מסורת ומעשיות״: נמסר בעל פה או בספרי מעשיות.",
   checks:"בדיקת המקורות לדף הזה",dedicate:"הקדש את הלימוד היום לעילוי נשמתו",soon:"בקרוב",
-  foot:"גרסת הדגמה · התוכן ממתין לאישור הרב",enMissing:""},
+  foot:"",enMissing:""},
  en:{dir:"ltr",brand:"Hillulot",crumbs:"Yahrzeits of the great sages",title:"Hillula of the Tzaddikim",
   lead:"Every day of the year: which great sage passed away, his life, writings, halachot, stories and where the sources mention him.",
   legend:"Every claim is marked:",ok:"✓ Checked against source",ask:"? For the rabbi to review",doc:"Documented",trad:"Tradition and tales",
@@ -286,7 +287,7 @@ const UI={
   layers:{life:"Life",works:"Writings",halacha:"Halacha",stories:"Stories",sources:"In the sources"},
   storiesIntro:"\"Documented\": recorded in a historical source. \"Tradition and tales\": passed down orally or in collections of tales.",
   checks:"Source check for this page",dedicate:"Dedicate today's learning in his memory",soon:"Coming soon",
-  foot:"Demo version · content awaiting the rabbi's approval",enMissing:"Translating this page into English…",enFail:"English translation is not available right now; showing Hebrew."}
+  foot:"",enMissing:"Translating this page into English…",enFail:"English translation is not available right now; showing Hebrew."}
 ,
  es:{dir:"ltr",brand:"Hilulot",crumbs:"Yahrzeits de los grandes sabios",title:"Hilulá de los Tzadikim",
   lead:"Cada día del año: qué gran sabio falleció en él, su vida, sus escritos, sus halajot, historias sobre él y dónde lo mencionan las fuentes.",
@@ -298,7 +299,7 @@ const UI={
   layers:{life:"Vida",works:"Escritos",halacha:"Halajá",stories:"Historias",sources:"En las fuentes"},
   storiesIntro:"\"Documentado\": registrado en una fuente histórica. \"Tradición y relatos\": transmitido oralmente o en colecciones de relatos.",
   checks:"Verificación de fuentes de esta página",dedicate:"Dedica el estudio de hoy a la elevación de su alma",soon:"Próximamente",
-  foot:"Versión de demostración · contenido en espera de la aprobación del rabino",enMissing:"",enFail:""}
+  foot:"",enMissing:"",enFail:""}
 };
 const DATA={}; // month key -> entries array, or null if not ready
 let lang="he", view={v:"home",m:null,d:null,id:null,tab:"life"};
@@ -372,7 +373,6 @@ function tzHTML(e){
     ${missing}
     <div class="layers"><div class="chips" role="tablist">${keys.map(k=>`<button class="chip" role="tab" data-k="${k}" aria-selected="${k===view.tab}">${u.layers[k]}</button>`).join("")}</div>
     <div class="panel" role="tabpanel">${panelHTML(e,view.tab)}</div>
-    ${(e.checks||[]).length?`<div class="checks"><b>${u.checks}</b><ul>${e.checks.map(c=>`<li lang="he">${esc(c)}</li>`).join("")}</ul></div>`:""}
     <div class="dedicate"><span>${u.dedicate}</span><span class="soon">${u.soon}</span></div></div></div></article>`;
 }
 let SAMPLE=null;const EN_FAIL={},EN_BUSY={};

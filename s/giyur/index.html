@@ -54,6 +54,7 @@ button,select{font:inherit;color:var(--ink)}
 
 .legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.82rem;color:var(--muted);margin-bottom:16px}
 .status{display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:1px 8px;font-size:.76rem;font-weight:700}
+.legend,.status.ok,.status.ask{display:none!important}
 .status.ok{background:var(--ok-bg);color:var(--ok)}
 .status.ask{background:var(--ask-bg);color:var(--ask)}
 
@@ -1509,19 +1510,19 @@ const DATA = {
 const UI={
  he:{dir:"rtl",brand:"גיור ואמונה",crumbs:"גיור ויסודות האמונה",title:"גיור ואמונה",
   lead:"הלכות גיור ויסודות האמונה. השורה הראשונה: עדות המזרח. אחריה: ההבדל לאשכנזים.",
-  ok:"✓ נבדק מול המקור",ask:"? לבדיקת הרב",legendText:"אב טיפוס. כל הלכה מסומנת:",
+  ok:"✓ נבדק מול המקור",ask:"? לבדיקת הרב",legendText:"כל הלכה מסומנת:",
   em:"עדות המזרח",ash:"אשכנזים",more:"עוד מקורות",open:"פתח מקורות והבדלים",close:"סגור",same:"אותו דין. ",
-  foot:"עדות המזרח: שו״ע, בן איש חי, סידור עדות המזרח · אשכנזים: ערוך השולחן, סידור אשכנז · מקורות משותפים: ספר החינוך, מכילתא · גרסת הדגמה",
+  foot:"עדות המזרח: שו״ע, בן איש חי, סידור עדות המזרח · אשכנזים: ערוך השולחן, סידור אשכנז · מקורות משותפים: ספר החינוך, מכילתא",
   ro:"דברי הרב עובדיה יוסף אינם בספרייה המקומית, ולכן לא נכללו.",
   src:"מקור"},
  en:{dir:"ltr",brand:"Giyur and Emunah",crumbs:"Conversion and foundations of faith",title:"Conversion and foundations of faith",
   lead:"Halacha of conversion and the foundations of faith. First line: Edot HaMizrach. Then: how Ashkenazim differ.",
-  ok:"✓ Checked against source",ask:"? For the rabbi to review",legendText:"Prototype. Every halacha is marked:",
+  ok:"✓ Checked against source",ask:"? For the rabbi to review",legendText:"Every halacha is marked:",
   em:"Edot HaMizrach",ash:"Ashkenazim",more:"More sources",open:"Open sources and differences",close:"Close",same:"Same ruling. ",
-  foot:"Edot HaMizrach: Shulchan Aruch, Ben Ish Hai, Siddur Edot HaMizrach · Ashkenaz: Arukh HaShulchan, Siddur Ashkenaz · Common: Sefer HaChinukh, Mekhilta · demo version",
+  foot:"Edot HaMizrach: Shulchan Aruch, Ben Ish Hai, Siddur Edot HaMizrach · Ashkenaz: Arukh HaShulchan, Siddur Ashkenaz · Common: Sefer HaChinukh, Mekhilta",
   ro:"Rav Ovadia Yosef’s rulings are not in the local library, so they are not included.",
   src:"Source"},
- es:{dir:"ltr",brand:"Guiur y Emuná",crumbs:"Conversión y fundamentos de la fe",title:"Conversión y fundamentos de la fe",lead:"Halajá de la conversión y de los fundamentos de la fe. Primera línea: Edot HaMizraj. Después: en qué difieren los ashkenazim.",ok:"✓ Verificado con la fuente",ask:"? Para revisión del rabino",legendText:"Prototipo. Cada halajá está marcada:",em:"Edot HaMizraj",ash:"Ashkenazim",more:"Más fuentes",open:"Abrir fuentes y diferencias",close:"Cerrar",same:"Mismo fallo. ",foot:"Edot HaMizraj: Shulján Aruj, Ben Ish Jai, Siddur Edot HaMizraj · Ashkenazim: Aruj HaShulján, Siddur Ashkenaz · Común: Sefer HaJinuj, Mejilta · versión de demostración",ro:"Los fallos del rabino Ovadia Yosef no están en la biblioteca local, por lo que no se incluyeron.",src:"Fuente"}
+ es:{dir:"ltr",brand:"Guiur y Emuná",crumbs:"Conversión y fundamentos de la fe",title:"Conversión y fundamentos de la fe",lead:"Halajá de la conversión y de los fundamentos de la fe. Primera línea: Edot HaMizraj. Después: en qué difieren los ashkenazim.",ok:"✓ Verificado con la fuente",ask:"? Para revisión del rabino",legendText:"Cada halajá está marcada:",em:"Edot HaMizraj",ash:"Ashkenazim",more:"Más fuentes",open:"Abrir fuentes y diferencias",close:"Cerrar",same:"Mismo fallo. ",foot:"Edot HaMizraj: Shulján Aruj, Ben Ish Jai, Siddur Edot HaMizraj · Ashkenazim: Aruj HaShulján, Siddur Ashkenaz · Común: Sefer HaJinuj, Mejilta",ro:"Los fallos del rabino Ovadia Yosef no están en la biblioteca local, por lo que no se incluyeron.",src:"Fuente"}
 };
 let lang="he",cur="g",fs=1,theme=null;
 const $=id=>document.getElementById(id);
@@ -1530,7 +1531,8 @@ const T=o=>o[lang]||o.en||o.he;
 function tq(x){const t=lang!=="he"&&window.TR&&window.TR.q[x.q];return t?`<p class="qtr" dir="ltr" lang="${lang}" style="direction:ltr;text-align:left;font-size:.86em;font-style:italic;opacity:.85;margin:.45em 0 0">${esc(t[lang==="es"?1:0])}</p>`:""}
 function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
-function nt(x){return x.n?(typeof x.n==="string"?x.n:T(x.n)):""}
+const kcl=s=>{const a=(s||"").match(/[^.;,]+[.;,]*\s*/g)||[],b=a.filter(x=>!/לבדיקת הרב|להכרעת הרב|for the rabbi|not checked in|לא נבדק|para (?:el|revisión del|que el|decisión del) rabino|no (?:verificad|comprobad|revisad)/i.test(x));if(a.length===b.length)return s||"";s=b.join("").trim().replace(/[;,]$/,".");return/^(אם |whether |si )/i.test(s)?"":s.charAt(0).toUpperCase()+s.slice(1)};
+function nt(x){return x.n?kcl(typeof x.n==="string"?x.n:T(x.n)):""}
 function line(x,u,cls,who,opts){
   opts=opts||{};
   const dirAttr=lang!=="he"?' dir="ltr"':'';

@@ -280,7 +280,7 @@ function fillBody(el,c){
   el.querySelector('.body').innerHTML=c.p.map((t,j)=>{
     const num=c.n0?`<span class="muted">${L?'סימן':'§'} ${c.n0+j}</span> `:'';
     const x=c.x?`<div class="exp mine" dir="${L?'rtl':'ltr'}">${esc(c.x[j][L?0:(c.x[j][2]&&(()=>{try{return localStorage.getItem('lang')==='es'}catch(e){return false}})()?2:1)])}</div>`:'';
-    return `<div class="par"><div class="src">${num}${esc(t)}</div>${!L&&c.pe&&c.pe[j]?`<div class="pe" lang="en" dir="ltr" style="direction:ltr;text-align:left;margin:.2em 0 .6em;opacity:.9">${esc(c.pe[j])}${c.pc&&c.pc[j]?` <small style="opacity:.65">[AI translation, pending rabbinic review]</small>`:` <small style="opacity:.65">[Sefaria Community Translation, CC0]</small>`}</div>`:''}${x}<div class="row"><button class="xbtn" type="button" data-j="${j}">${c.x?(L?'ביאור מורחב':'Expanded explanation'):(L?'ביאור פשוט':'Explain')}</button></div><div class="exp ai" dir="${L?'rtl':'ltr'}"></div></div>`}).join('')+dbtn(el.dataset.k);
+    return `<div class="par"><div class="src">${num}${esc(t)}</div>${!L&&c.pe&&c.pe[j]?`<div class="pe" lang="en" dir="ltr" style="direction:ltr;text-align:left;margin:.2em 0 .6em;opacity:.9">${esc(c.pe[j])}${c.pc&&c.pc[j]?``:` <small style="opacity:.65">[Sefaria Community Translation, CC0]</small>`}</div>`:''}${x}<div class="row"><button class="xbtn" type="button" data-j="${j}">${c.x?(L?'ביאור מורחב':'Expanded explanation'):(L?'ביאור פשוט':'Explain')}</button></div><div class="exp ai" dir="${L?'rtl':'ltr'}"></div></div>`}).join('')+dbtn(el.dataset.k);
   el.querySelectorAll('.xbtn').forEach(b=>b.addEventListener('click',()=>explain(b,c,+b.dataset.j)));
 }
 async function explain(btn,c,j){

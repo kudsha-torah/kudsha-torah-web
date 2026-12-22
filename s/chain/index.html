@@ -408,7 +408,7 @@ const UI={
   rambamQ:"מתוך הקדמת הרמב״ם",today:"היום",
   psakTitle:"איך פוסקים היום",psakLead:"כל הדרכים יוצאות מן התלמוד הבבלי, עוברות דרך שלושת עמודי ההוראה, ומתכנסות בשולחן ערוך. משם הן מתפצלות לפי הקהילות.",
   rav:"למעשה, שואלים רב מורה הוראה",ravSmall:"התרשים מראה את דרך הפסיקה, ואינו בא במקום שאלת חכם.",
-  foot:"שלשלת הקבלה · גרסת הדגמה",tabs:{life:"תולדותיו",works:"חיבוריו",teach:"מתורתו",stories:"סיפורים",sources:"במקורות"},workTabs:{life:"על החיבור",sources:"במקורות"},storyDot:"נקודה זהובה: יש סיפורים בדף",r40label:"דור",gen:"דור",ofRambam:"לפי מניין הרמב״ם"},
+  foot:"שלשלת הקבלה",tabs:{life:"תולדותיו",works:"חיבוריו",teach:"מתורתו",stories:"סיפורים",sources:"במקורות"},workTabs:{life:"על החיבור",sources:"במקורות"},storyDot:"נקודה זהובה: יש סיפורים בדף",r40label:"דור",gen:"דור",ofRambam:"לפי מניין הרמב״ם"},
  en:{dir:"ltr",brand:"The Chain of Tradition",crumbs:"Tradition · Oral Torah",title:"How the Oral Torah Came Down to Us",
   lead:"From Sinai to the Shulchan Arukh and today's halakhic authorities. Tap any name to open that sage's page: full name, years, works and teachers.",
   q40:"\"From Rav Ashi back to Moshe Rabbeinu there are forty men\" · Rambam",
@@ -420,7 +420,7 @@ const UI={
   rambamQ:"From the Rambam's introduction",today:"Today",
   psakTitle:"How halakha is ruled today",psakLead:"Every path starts from the Babylonian Talmud, passes through the three pillars of halakha, and meets in the Shulchan Arukh. From there it divides by community.",
   rav:"In practice, ask a rabbi",ravSmall:"The chart shows how rulings developed. It does not replace asking a halakhic authority.",
-  foot:"The Chain of Tradition · demo version",tabs:{life:"Life",works:"Works",teach:"Teachings",stories:"Stories",sources:"Sources"},workTabs:{life:"About",sources:"Sources"},storyDot:"Gold dot: the page has stories",r40label:"Gen.",gen:"Generation",ofRambam:"in the Rambam's count"}
+  foot:"The Chain of Tradition",tabs:{life:"Life",works:"Works",teach:"Teachings",stories:"Stories",sources:"Sources"},workTabs:{life:"About",sources:"Sources"},storyDot:"Gold dot: the page has stories",r40label:"Gen.",gen:"Generation",ofRambam:"in the Rambam's count"}
 };
 
 /* ---------- people, groups, works, events ----------
@@ -2249,8 +2249,9 @@ render();spy();
 window.GameEngine=(function(){
 let C={},G,RND=Math.random,root,timer=null,PACKS=[];
 const lg=()=>C.lang?C.lang():"he";
-const tt=(h,e)=>lg()==="he"?h:e;
-const tx=x=>x&&typeof x==="object"&&!Array.isArray(x)?(x[lg()]||x.he||""):Array.isArray(x)?(x[lg()==="he"?0:1]||x[0]):x;
+const GES={" to ":" para ","points":"puntos","pts":"pts","Mini-games":"Minijuegos","Gaon":"Gaón"," stages of “":" etapas de “","Opens after a star in ":"Se abre tras una estrella en ","Level up: ":"Subiste de nivel: ","New badge: ":"Nueva insignia: ","Next level unlocked: ":"Siguiente nivel desbloqueado: ","Combo ":"Racha ","combo +5":"racha +5"," combo bonus!":" ¡bono de racha!","best ":"récord ","Misses: ":"Errores: ","Correct!":"¡Correcto!","Exactly!":"¡Exacto!","Which era does ":"¿A qué época pertenece "," belong to?":"?"," sages":" sabios","Open ":"Abrir ","Test yourself on ":"Ponte a prueba: ","Test yourself: ":"Ponte a prueba: "};Object.assign(window.__ESD,GES);
+const tt=(h,e)=>lg()==="he"?h:ESON&&window.__ESD[e]||e;
+const tx=x=>x&&typeof x==="object"&&!Array.isArray(x)?(x[lg()]||x.he||""):Array.isArray(x)?(tt(x[0],x[1])||x[0]):x;
 const pick=a=>a[Math.floor(RND()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(RND()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
@@ -2369,7 +2370,7 @@ function runQuiz0(o){const qs=o.qs,res=[];let i=0,score=0,combo=0,t0=0;const bac
  function answer(j){stopTimer();const q=qs[i],ok=!!q.opts[j].ok,fast=Date.now()-t0<10000;
   body().querySelectorAll(".gopt").forEach((b,x)=>{b.disabled=true;if(q.opts[x].ok)b.classList.add("r");else if(x===j)b.classList.add("w")});res[i]=ok;let msg;
   if(ok){combo++;let p=10*(o.mult||1);const extra=[];if(fast){p+=3;extra.push(tt("מהיר +3","fast +3"))}if(combo%3===0){p+=5;extra.push(tt("רצף +5","combo +5"))}score+=p;G.right++;
-   msg=`<div class="msg r">${pick(lg()==="he"?["יפה מאוד!","נכון!","יישר כוח!","בדיוק!"]:["Well done!","Correct!","Exactly!"])} +${p}${extra.length?" ("+extra.join(", ")+")":""}</div>`}
+   msg=`<div class="msg r">${pick(lg()==="he"?["יפה מאוד!","נכון!","יישר כוח!","בדיוק!"]:["Well done!","Correct!","Exactly!"].map(x=>tt("",x)))} +${p}${extra.length?" ("+extra.join(", ")+")":""}</div>`}
   else{combo=0;msg=`<div class="msg w">${tt("לא הפעם. התשובה הנכונה מסומנת בירוק.","Not this time. The right answer is marked green.")}</div>`}
   $("gfb").innerHTML=msg+`<div class="grow"><button class="gbtn" id="gnext">${i+1<qs.length?tt("הבא ›","Next ›"):tt("סיום","Finish")}</button>${learnBtn(q,o.pack)}</div>`;
   $("gnext").onclick=()=>{i++;i<qs.length?ask():end()};const lb=$("glearn");if(lb)lb.onclick=()=>q.learn();$("gnext").scrollIntoView({block:"nearest"})}
@@ -2394,7 +2395,7 @@ function endScreen(title,big,rows,again,back){body().innerHTML=`<div class="gend
 
 /* in English: translate the items a mini-game will use, then run it on a pack that serves them */
 function gameTr(g,p,back){const run=x=>({sort:sortGame,mem:memGame,duel:duelGame})[g](x,back);
- if(lg()!=="en")return run(p);show();head(tt("","Translating…"),back);body().innerHTML=`<div class="gq" style="text-align:center">Translating…</div>`;
+ if(lg()!=="en")return run(p);show();head(tt("","Translating…"),back);body().innerHTML=`<div class="gq" style="text-align:center">${tt("","Translating…")}</div>`;
  const strs=[];let mk;
  if(g==="duel"){const qs=p.quiz(null,30);qs.forEach(q=>{strs.push(q.q,q.sub);q.opts.forEach(o=>strs.push(o.t))});
   mk=()=>Object.assign({},p,{quiz:()=>shuffle(qs).map(q=>Object.assign({},q,{q:T(q.q),sub:q.sub?T(q.sub):"",opts:q.opts.map(o=>({t:T(o.t),ok:o.ok}))}))})}

@@ -112,6 +112,7 @@ button,select{font:inherit;color:var(--ink)}
 
 .legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.82rem;color:var(--muted);margin-bottom:16px}
 .status{display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:1px 8px;font-size:.76rem;font-weight:700}
+.legend,.status.ok,.status.ask{display:none!important}
 .status.ok{background:var(--ok-bg);color:var(--ok)}
 .status.ask{background:var(--ask-bg);color:var(--ask)}
 
@@ -227,33 +228,33 @@ const DATA={"meta":{"title":{"he":"תהילים עם רש״י","en":"Tehillim wi
 const UI={
  he:{dir:"rtl",brand:"תהילים עם רש״י",crumbs:"ספר תהילים",title:"תהילים עם רש״י",
   lead:"כל מאה וחמישים הפרקים, חמישה ספרים. לכל פסוק: פירוש רש״י בלשונו.",
-  ok:"✓ נבדק מול הספרייה",ask:"? לבדיקת הרב",legendText:"אב טיפוס. כל חלק מסומן:",
+  ok:"✓ נבדק מול הספרייה",ask:"? לבדיקת הרב",legendText:"כל חלק מסומן:",
   chap:"פרק",book:"ספר",rashi:"רש״י",showR:"ביאור רש״י",hideR:"הסתר ביאור",bi:"ביאור פשוט",rt:"הצג את לשון רש״י",rth:"הסתר את לשון רש״י",showAll:"פתח כל רש״י",hideAll:"סגור כל רש״י",
   prev:"« הקודם",next:"הבא »",month:"לפי ימי החודש",week:"לפי ימות השבוע",days:"חלוקה",
   day:"יום",wd:["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"],
-  planNote:"חלוקת ימי החודש (שלושים יום) וימות השבוע מקובלת בדפוסי תהילים; אינה מופיעה בספרייה המקומית ולכן מסומנת לבדיקת הרב. לא נוספו סגולות ולא כוונות לחולה או להודיה: אין להן מקור בספרייה.",
+  planNote:"חלוקת ימי החודש (שלושים יום) וימות השבוע מקובלת בדפוסי תהילים.",
   noR:"אין פירוש רש״י על פרק זה בספרייה.",enNote:"תרגום אנגלי: JPS 1917 (נחלת הכלל). רש״י מוצג תמיד בלשונו.",
-  foot:"פסוקים: Psalms · רש״י: Rashi on Psalms (סידור/ספריית המקורות) · תרגום: JPS 1917 · גרסת הדגמה",
+  foot:"פסוקים: Psalms · רש״י: Rashi on Psalms (סידור/ספריית המקורות) · תרגום: JPS 1917",
   lk:"אין פירוש רש״י בספרייה לפרק קל״ד; מוצג הטקסט בלבד.",plan:"חלוקות"},
  en:{dir:"ltr",brand:"Tehillim with Rashi",crumbs:"Book of Psalms",title:"Tehillim with Rashi",
   lead:"All 150 chapters in five books. Every verse with Rashi's commentary in his own words.",
-  ok:"✓ Checked against library",ask:"? For the rabbi to review",legendText:"Prototype. Every part is marked:",
+  ok:"✓ Checked against library",ask:"? For the rabbi to review",legendText:"Every part is marked:",
   chap:"Chapter",book:"Book",rashi:"Rashi",showR:"Rashi explained",hideR:"Hide explanation",bi:"Plain explanation",rt:"Show Rashi's own words",rth:"Hide Rashi's own words",showAll:"Open all Rashi",hideAll:"Close all Rashi",
   prev:"« Previous",next:"Next »",month:"By day of the month",week:"By day of the week",days:"Division",
   day:"Day",wd:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Shabbat"],
-  planNote:"The 30-day and weekly divisions are common in printed Tehillim; they are not in the local library, so they are marked for the rabbi. No segulot and no sick-person or thanksgiving selector were added: the library has no source for them.",
+  planNote:"The 30-day and weekly divisions are common in printed Tehillim.",
   noR:"The library has no Rashi on this chapter.",enNote:"English: JPS 1917 (public domain). Rashi is always shown in his own Hebrew words.",
-  foot:"Verses: Psalms · Rashi: Rashi on Psalms (source library) · Translation: JPS 1917 · demo version",
+  foot:"Verses: Psalms · Rashi: Rashi on Psalms (source library) · Translation: JPS 1917",
   lk:"",plan:"Divisions"},
  es:{dir:"ltr",brand:"Tehilám con Rashi",crumbs:"Libro de los Salmos",title:"Tehilám con Rashi",
   lead:"Los 150 capítulos en cinco libros. Cada versículo con el comentario de Rashi en sus propias palabras.",
-  ok:"✓ Verificado con la biblioteca",ask:"? Para revisión del rabino",legendText:"Prototipo. Cada parte está marcada:",
+  ok:"✓ Verificado con la biblioteca",ask:"? Para revisión del rabino",legendText:"Cada parte está marcada:",
   chap:"Capítulo",book:"Libro",rashi:"Rashi",showR:"Rashi explicado",hideR:"Ocultar explicación",bi:"Explicación sencilla",rt:"Mostrar las palabras de Rashi",rth:"Ocultar las palabras de Rashi",showAll:"Abrir todo Rashi",hideAll:"Cerrar todo Rashi",
   prev:"« Anterior",next:"Siguiente »",month:"Por día del mes",week:"Por día de la semana",days:"División",
   day:"Día",wd:["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Shabat"],
-  planNote:"Las divisiones de treinta días y semanal son habituales en los Tehilím impresos; no figuran en la biblioteca local, por eso están marcadas para revisión del rabino. No se añadieron segulót ni selección para enfermos o agradecimiento: la biblioteca no tiene fuente.",
+  planNote:"Las divisiones de treinta días y semanal son habituales en los Tehilím impresos.",
   noR:"La biblioteca no tiene Rashi sobre este capítulo.",enNote:"Traducción de los versículos al inglés: JPS 1917 (dominio público). Rashi se muestra siempre en sus palabras en hebreo.",
-  foot:"Versículos: Salmos · Rashi: Rashi sobre Salmos (biblioteca de fuentes) · Traducción: JPS 1917 · versión de demostración",
+  foot:"Versículos: Salmos · Rashi: Rashi sobre Salmos (biblioteca de fuentes) · Traducción: JPS 1917",
   lk:"",plan:"Divisiones"}
 };
 let lang="he",cur=1,fs=1,view="book",openR=new Set(),allR=false,BI={},BL={},openRT=new Set();
@@ -270,7 +271,7 @@ function planBtn(it,u,kind){
 }
 function verse(c,i,u){
   const key=c.n+":"+(i+1),r=c.r[i+1],show=allR||openR.has(key);
-  const bk=bookOf(c.n).id,bz=BI[bk]||{},rs=r?r.map((t,j)=>{const id=c.n+":"+(i+1)+":"+(j+1),bb=bz[id],bt=bb?(lang==="en"?bb.en:lang==="es"?(bb.es||bb.en):bb.he):"",ro=!bb||openRT.has(id);return `<div class="rashi" lang="${bb?lang:"he"}">`+(bb?`<div style="line-height:1.8"><b style="font-size:.8em;opacity:.8">${u.bi} · ${u.rashi} ${id}</b><br>${esc(bt)}</div><button class="vbtn" data-rt="${id}" style="margin-top:6px">${ro?u.rth:u.rt}</button>`:`<span class="rl">${u.rashi} ${id}</span>`)+(ro?`<div lang="he" dir="rtl" style="margin-top:6px;${bb?"opacity:.85;":""}">${esc(t)}</div>`:"")+`</div>`}).join(""):"";
+  const bk=bookOf(c.n).id,bz=BI[bk]||{},rs=r?r.map((t,j)=>{const id=c.n+":"+(i+1)+":"+(j+1),bb=bz[id],bt=bb?(lang==="en"?bb.en:lang==="es"?(bb.es||bb.en):bb.he):"",ro=!bb||openRT.has(id);return `<div class="rashi" lang="${bb?lang:"he"}">`+(bb?`<div style="line-height:1.8"><b style="font-size:.8em;opacity:.8">${u.bi} · ${u.rashi} ${id}</b><br>${esc(bt.replace(/\s*\[(?:for review|לבדיקה|a revisar)\]/g,""))}</div><button class="vbtn" data-rt="${id}" style="margin-top:6px">${ro?u.rth:u.rt}</button>`:`<span class="rl">${u.rashi} ${id}</span>`)+(ro?`<div lang="he" dir="rtl" style="margin-top:6px;${bb?"opacity:.85;":""}">${esc(t)}</div>`:"")+`</div>`}).join(""):"";
   const btn=r?`<button class="vbtn" data-k="${key}">${show?u.hideR:u.showR} (${r.length})</button>`:"";
   return `<div class="verse"><div class="vtxt" lang="he"><span class="vn">${i+1}</span>${esc(c.v[i][0])}</div>${lang!=="he"?`<div class="ven" dir="ltr">${esc(lang==="es"&&window.TES&&window.TES[c.n]&&window.TES[c.n][i]||c.v[i][1])}</div>`:""}${btn}${show?rs:""}</div>`;
 }

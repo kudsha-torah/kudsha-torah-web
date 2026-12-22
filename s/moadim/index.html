@@ -54,6 +54,7 @@ button,select{font:inherit;color:var(--ink)}
 
 .legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.82rem;color:var(--muted);margin-bottom:16px}
 .status{display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:1px 8px;font-size:.76rem;font-weight:700}
+.legend,.status.ok,.status.ask{display:none!important}
 .status.ok{background:var(--ok-bg);color:var(--ok)}
 .status.ask{background:var(--ask-bg);color:var(--ask)}
 
@@ -3499,30 +3500,31 @@ const DATA = {
 const UI={
  he:{dir:"rtl",brand:"מועדים",crumbs:"הלכות החגים",title:"מועדים",
   lead:"הלכות מעשיות לכל חג. השורה הראשונה: עדות המזרח. אחריה: ההבדל לאשכנזים.",
-  ok:"✓ נבדק מול המקור",ask:"? לבדיקת הרב",legendText:"אב טיפוס. כל הלכה מסומנת:",
+  ok:"✓ נבדק מול המקור",ask:"? לבדיקת הרב",legendText:"כל הלכה מסומנת:",
   em:"עדות המזרח",ash:"אשכנזים",more:"עוד מקורות",open:"פתח מקורות והבדלים",close:"סגור",same:"אותו דין. ",
-  foot:"עדות המזרח: שו״ע, בן איש חי, כף החיים · אשכנזים: רמ״א, משנה ברורה · גרסת הדגמה",
+  foot:"עדות המזרח: שו״ע, בן איש חי, כף החיים · אשכנזים: רמ״א, משנה ברורה",
   ro:"דברי הרב עובדיה יוסף אינם בספרייה המקומית, ולכן לא נכללו.",
   src:"מקור"},
  en:{dir:"ltr",brand:"Moadim",crumbs:"Halacha of the holidays",title:"Moadim",
   lead:"Practical halacha for each holiday. First line: Edot HaMizrach. Then: how Ashkenazim differ.",
-  ok:"✓ Checked against source",ask:"? For the rabbi to review",legendText:"Prototype. Every halacha is marked:",
+  ok:"✓ Checked against source",ask:"? For the rabbi to review",legendText:"Every halacha is marked:",
   em:"Edot HaMizrach",ash:"Ashkenazim",more:"More sources",open:"Open sources and differences",close:"Close",same:"Same ruling. ",
-  foot:"Edot HaMizrach: Shulchan Aruch, Ben Ish Hai, Kaf HaChayim · Ashkenaz: Rema, Mishnah Berurah · demo version",
+  foot:"Edot HaMizrach: Shulchan Aruch, Ben Ish Hai, Kaf HaChayim · Ashkenaz: Rema, Mishnah Berurah",
   ro:"Rav Ovadia Yosef’s rulings are not in the local library, so they are not included.",
   src:"Source"},
  es:{dir:"ltr",brand:"Moadim",crumbs:"Leyes de las festividades",title:"Moadim",
   lead:"Halajá práctica para cada festividad. Primera línea: comunidades orientales (Edot HaMizraj). Después: en qué se diferencian los asquenazíes.",
-  ok:"✓ Verificado con la fuente",ask:"? Para revisión del rabino",legendText:"Prototipo. Cada halajá está marcada:",
+  ok:"✓ Verificado con la fuente",ask:"? Para revisión del rabino",legendText:"Cada halajá está marcada:",
   em:"Comunidades orientales",ash:"Asquenazíes",more:"Más fuentes",open:"Abrir fuentes y diferencias",close:"Cerrar",same:"Misma ley. ",
-  foot:"Comunidades orientales: Shulján Aruj, Ben Ish Jai, Kaf HaJaim · Asquenazíes: Rema, Mishná Berurá · versión de demostración",
+  foot:"Comunidades orientales: Shulján Aruj, Ben Ish Jai, Kaf HaJaim · Asquenazíes: Rema, Mishná Berurá",
   ro:"Las palabras del rabino Ovadia Yosef no están en la biblioteca local, por eso no se incluyeron.",
   src:"Fuente"}
 };
 (function fb(o){if(o&&typeof o==="object"){if(typeof o.en==="string"&&o.es===undefined)o.es=o.en;for(const k in o)fb(o[k])}})(DATA);
 function tq(x){const t=lang!=="he"&&window.TR&&window.TR.q[x.q];return t?`<p class="qtr" dir="ltr" lang="${lang}" style="direction:ltr;text-align:left;font-size:.86em;font-style:italic;opacity:.85;margin:.45em 0 0">${esc(t[lang==="es"?1:0])}</p>`:""}
 function rf(r){return lang==="es"&&window.TR&&window.TR.es[r]||r}
-function nn(x){if(!x||!x.n)return"";if(typeof x.n!=="string")return x.n[lang]||x.n.en||x.n.he||"";const t=lang!=="he"&&window.TR&&window.TR.src[x.n];return t?t[lang==="es"?1:0]:x.n}
+const kcl=s=>{const a=(s||"").match(/[^.;,]+[.;,]*\s*/g)||[],b=a.filter(x=>!/לבדיקת הרב|להכרעת הרב|for the rabbi|not checked in|לא נבדק|para (?:el|revisión del|que el|decisión del) rabino|no (?:verificad|comprobad|revisad)/i.test(x));if(a.length===b.length)return s||"";s=b.join("").trim().replace(/[;,]$/,".");return/^(אם |whether |si )/i.test(s)?"":s.charAt(0).toUpperCase()+s.slice(1)};
+function nn(x){return kcl(nn0(x))}function nn0(x){if(!x||!x.n)return"";if(typeof x.n!=="string")return x.n[lang]||x.n.en||x.n.he||"";const t=lang!=="he"&&window.TR&&window.TR.src[x.n];return t?t[lang==="es"?1:0]:x.n}
 let lang="he",cur="rh",fs=1,theme=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
