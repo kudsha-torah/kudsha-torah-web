@@ -182,7 +182,7 @@ select{min-height:52px;border:1.5px solid var(--edge) !important;border-radius:1
 </style>
 
 <div class="app" id="app">
-<a class="homelink" href="https://kudshatorah.com/?a=Ds6ZdimvQZassDh65wyACY" target="_top" style="display:inline-block;margin:0 0 8px;font:500 .85rem Heebo,Arial,sans-serif;color:var(--accent,#1B4A7A);text-decoration:none" onclick="try{if(parent!==window){parent.postMessage('kd-home','*');return false}}catch(e){}">⌂ דף הבית · Home</a>
+<a class="homelink" href="https://kudshatorah.com/?a=Ds6ZdimvQZassDh65wyACY" target="_top" style="display:inline-block;margin:0 0 8px;font:500 .85rem Heebo,Arial,sans-serif;color:var(--accent,#1B4A7A);text-decoration:none" onclick="try{if(parent!==window){parent.postMessage('kd-home','*');return false}}catch(e){}">⌂ <span id="kdhm">דף הבית</span></a><script>(function(){var e=document.getElementById('kdhm');function u(){try{var l=localStorage.getItem('lang');e.textContent=l==='en'?'Home':l==='es'?'Inicio':'דף הבית'}catch(x){}}u();document.addEventListener('click',function(){setTimeout(u,120)})})()</script>
   <header class="top">
     <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V10a8 8 0 0 1 16 0v12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v16" stroke="currentColor" stroke-width="1.5"/></svg><span id="brand"></span></div>
     <div class="controls">
@@ -1168,7 +1168,7 @@ const chip=st=>`<span class="status ${st}">${UI[lang].st[st]}</span>`;
 const HERO={tzitzit:"tallit",tefillin:"head",mezuzah:"mezuzah",shofar:"shofar",arbaminim:"arbaminim",matzah:"matzah",chanukah:"chanukah",chametz:"chametz",sukkah:"sukkah",netilat:"netilat",eruv:"eruv"};
 const PIC={arm:"arm",head:"head",wrapF:"tallit2",door:"mezuzah",lulav:"arbaminim",chanukiya:"chanukah",sukkah:"sukkah",netila:"netilat2",sbuild:"sukkah-build",swalls:"sukkah-ropes",sschach:"sukkah-schach"};
 const SCH=()=>lang==="he"?"סכמה עם סימונים":"Labelled diagram";
-const fig=id=>{const fx=FIG(id,lang);return `<figure class="fig">${PIC[id]?`<img class="pic" loading="lazy" src="pic/${PIC[id]}.jpg" alt=""><figcaption>${lang==="he"?"איור להמחשה":"Illustration"}</figcaption>`:""}${fx?`<details class="sch"${PIC[id]?"":" open"}>`:""}<summary>${SCH()}</summary>${fx}${fx?`<figcaption>${UI[lang].fig}</figcaption></details>`:""}</figure>`};
+const fig=id=>{const fx=FIG(id,lang);return PIC[id]?`<figure class="fig"><img class="pic" loading="lazy" src="pic/${PIC[id]}.jpg" alt=""><figcaption>${lang==="he"?"איור להמחשה":lang==="es"?"Ilustración":"Illustration"}</figcaption></figure>`:""};
 
 function render(){
  const u=UI[lang], g=G[guide];
@@ -1186,7 +1186,7 @@ function render(){
   <ol class="saylist">${g.steps.map((s,i)=>{const w=s.say?firstWords(s.say.t):s.b?firstWords(s.b):"";return `<li><span class="n">${i+1}</span><span>${s.t[lang]}<br>${w?`<span class="w">${w}</span>`:`<span class="none">${u.none}</span>`}</span></li>`}).join("")}</ol></details>
   <h2>${u.steps}</h2>
   <ol class="steps">${g.steps.map((s,i)=>`<li class="step"><div class="frame"><span class="num">${i+1}</span><h3>${s.t[lang]}</h3><div class="body">
-    <p>${s.d[lang]}</p>${s.say?`<div class="say"><span class="say-l">${UI[lang].say}</span><p class="say-t">${s.say.t}</p><span class="src">${s.say.c[lang]}</span></div>`:""}${s.b?`<div class="say"><span class="say-l">${s.bnote?s.bnote[lang]:UI[lang].bless}</span><p class="blessing">${s.b}</p></div>`:""}${s.fig?[].concat(s.fig).map(fig).join(""):""}${s.anim?animFig(s.anim):""}
+    <p>${s.d[lang]}</p>${s.say?`<div class="say"><span class="say-l">${UI[lang].say}</span><p class="say-t">${s.say.t}</p><span class="src">${s.say.c[lang]}</span></div>`:""}${s.b?`<div class="say"><span class="say-l">${s.bnote?s.bnote[lang]:UI[lang].bless}</span><p class="blessing">${s.b}</p></div>`:""}${s.fig?[].concat(s.fig).map(fig).join(""):""}
     <div class="srcline">${chip(s.st)}<span class="src">${s.s[lang]}</span></div>${s.n?`<div class="note">${s.n[lang]}</div>`:""}
     ${s.go?`<p><button class="pill" data-go="${s.go}">${u.tabs[s.go]} ${lang==="he"?"←":"→"}</button></p>`:""}
   </div></div></li>`).join("")}</ol>

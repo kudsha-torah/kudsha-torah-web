@@ -14,8 +14,15 @@ import subprocess
 def curl(*a): return subprocess.run(['curl', '-sS', '--fail', '--retry', '3', *a], capture_output=True)
 loc = curl('-o', os.devnull, '-w', '%{redirect_url}', HOST + OLD + 'index.html').stdout.decode()
 m = re.search(r'/_f/([0-9a-z-]+)/', loc)
-if not m: sys.exit('no live version in redirect: %r' % loc)
-ver = m.group(1)
+if m: ver = m.group(1)
+else:
+    # Since 18.12 the host no longer redirects old version URLs (403). Fall back to the
+    # version pinned by whoever published last: env LIVE_VERSION or .github/sync/live.
+    pin = os.environ.get('LIVE_VERSION', '').strip()
+    pf = os.path.join(os.path.dirname(__file__), 'live')
+    if not pin and os.path.exists(pf): pin = open(pf).read().strip()
+    if not re.fullmatch(r'[0-9]+-[0-9a-z]+', pin or ''): sys.exit('no live version in redirect: %r and no pin' % loc)
+    ver = pin
 if RAW == '--version': print(ver); sys.exit(0)
 paths = [p.strip() for p in open(MAN, encoding='utf-8') if p.strip()]
 RT = re.compile(rb'<!-- frame-runtime -->.*?<!-- /frame-runtime -->', re.S)
