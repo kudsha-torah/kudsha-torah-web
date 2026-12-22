@@ -11,3 +11,9 @@ This repo is a generated copy. Never edit site files here by hand.
   (or regenerate it from list_files), otherwise the new file will be missing here.
 - `build.py` adds the web layer: SEO head, social cards, deep links
   (`kudshatorah.com/?a=<section id>`), sitemap, robots, CNAME.
+
+## Live version pin (since 2026-12-22)
+The artifact host stopped redirecting old version URLs (they now return 403), so `fetch.py`
+can no longer discover the live version by itself. After publishing a new version of the home
+app (682c47d0), write its version id to `.github/sync/live` on main: the push triggers a sync.
+A manual run can also pass the version as the `version` input of the workflow.

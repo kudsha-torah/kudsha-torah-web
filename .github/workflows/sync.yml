@@ -1,7 +1,12 @@
 name: Sync from live app
 on:
   schedule: [{cron: '*/15 * * * *'}]
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      version: {description: 'Live app version id (e.g. 1797914420-2c96); empty = use .github/sync/live', required: false, default: ''}
+  push:
+    branches: [main]
+    paths: ['.github/sync/live']
 permissions: {contents: write}
 concurrency: {group: sync, cancel-in-progress: false}
 jobs:
@@ -11,6 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with: {fetch-depth: 1}
       - name: Fetch live app and rebuild site
+        env: {LIVE_VERSION: '${{ github.event.inputs.version }}'}
         run: |
           set -e
           LIVE=$(python3 .github/sync/fetch.py --version)
