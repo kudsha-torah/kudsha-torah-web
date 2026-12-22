@@ -188,7 +188,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 function ld(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
 function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 let L=ld('lang','he');if(!U[L])L='he';
-let TAB=ld('pr-tab','alon');if(TAB==='own')TAB='alon',READY=null;
+let TAB=ld('pr-tab','alon');if(TAB==='own')TAB='alon';let READY=null;
 let O={};try{O=JSON.parse(ld('pr-opt2','{}'))||{}}catch(e){O={}}
 O=Object.assign({fam:'',dt:0,dn:'',loc:'il',p:null,len:'short',style:0,size:'a4',parts:{sum:1,cm:1,hal:1,story:1,kids:1,women:0}},O);
 const pn=i=>L==='en'?PEN[i]:L==='es'?PES[i]:PIDX[i];
