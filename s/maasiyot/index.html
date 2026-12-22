@@ -1166,6 +1166,7 @@ function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
 const chip=st=>`<span class="status ${st}">${UI[lang].st[st]}</span>`;
 const HERO={tzitzit:"tallit-pray",tefillin:"tefillin-head",mezuzah:"mezuzah",shofar:"shofar",arbaminim:"arbaminim",matzah:"matzah",chanukah:"chanukah",chametz:"chametz",sukkah:"sukkah",netilat:"netilat",eruv:"eruv"};
+const VID={tzitzit:["vid/tallit.mp4","tallit-spread"]};
 const PIC={check:"tallit-check",spread:"tallit-spread",wrap:"tallit-wrap",arm:"tefillin-arm",head:"tefillin-head",knot:"tefillin-knot",hand:"tefillin-hand",wrapF:"tallit-pray",door:"mezuzah",lulav:"arbaminim",chanukiya:"chanukah",sukkah:"sukkah",netila:"netilat2",sbuild:"sukkah-build",swalls:"sukkah-ropes",sschach:"sukkah-schach"};
 const SCH=()=>lang==="he"?"סכמה עם סימונים":"Labelled diagram";
 const fig=id=>{const fx=FIG(id,lang);return PIC[id]?`<figure class="fig"><img class="pic" loading="lazy" src="pic/${PIC[id]}.jpg" alt=""><figcaption>${lang==="he"?"איור להמחשה":lang==="es"?"Ilustración":"Illustration"}</figcaption></figure>`:""};
@@ -1180,7 +1181,7 @@ function render(){
  const review=[...g.steps.map(s=>({k:s.t,st:s.st,n:s.n||s.s})),...g.compare.map(r=>({k:r.k,st:r.st,n:r.s})),...(g.extra||[])].filter(x=>x.st!=="ok");
  $("main").innerHTML=`
   <section class="ark" style="background-image:linear-gradient(to bottom,rgba(12,22,38,.18),rgba(12,22,38,.3) 38%,rgba(18,44,80,.9) 72%,var(--techelet)),url(pic/${HERO[guide]||"tallit-pray"}.jpg)"><div class="crumbs">${u.crumbs}</div><h1>${g.title[lang]}</h1><p class="lead">${g.lead[lang]}</p></section>
-  <div class="sill"></div>
+  <div class="sill"></div>${VID[guide]?`<figure class="fig vid"><video controls playsinline preload="metadata" poster="pic/${VID[guide][1]}.jpg" src="${VID[guide][0]}" style="width:100%;display:block;aspect-ratio:16/9;border-radius:10px;background:#0c1626"></video><figcaption>${lang==="he"?"סרטון קצר":lang==="es"?"Video breve":"Short video"}</figcaption></figure>`:""}
   <div class="legend"><span>${u.draft}</span> ${chip("ok")} ${chip("partial")} ${chip("review")}</div>
   <details class="sayfold"><summary>${u.sayH}</summary>
   <ol class="saylist">${g.steps.map((s,i)=>{const w=s.say?firstWords(s.say.t):s.b?firstWords(s.b):"";return `<li><span class="n">${i+1}</span><span>${s.t[lang]}<br>${w?`<span class="w">${w}</span>`:`<span class="none">${u.none}</span>`}</span></li>`}).join("")}</ol></details>
