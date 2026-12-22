@@ -338,6 +338,8 @@ s/print/d/h.json
 s/print/d/p.json
 s/print/d/s.json
 s/print/index.html
+s/quick/d.json
+s/quick/index.html
 s/shabbat/index.html
 s/shabbat/pic/candles.jpg
 s/shalom/index.html
