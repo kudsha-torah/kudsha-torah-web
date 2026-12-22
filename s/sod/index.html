@@ -491,7 +491,7 @@ async function kload(b,u,scroll){
   const x=KIDX[b][2][u],f=KIDX[b][1]+"-"+x[1];
   if(!kcache[f]){kt.innerHTML=TR('טוען…','Loading…');try{kcache[f]=await (await fetch(`k/${f}.json`)).json()}catch(e){kt.innerHTML=TR('לא הצלחתי לטעון. נסו שוב.','Could not load. Please try again.');return}}
   if(KXF.includes(f)&&!kxcache[f]){try{kxcache[f]=await (await fetch(`kx/${f}.json`)).json()}catch(e){}}
-  if(/^8-/.test(f)&&kwcache[f]===undefined){try{const r=await fetch(`kw/${f}.json`);kwcache[f]=r.ok?await r.json():null}catch(e){kwcache[f]=null}}
+  if(/^[0-8]-/.test(f)&&kwcache[f]===undefined){try{const r=await fetch(`kw/${f}.json`);kwcache[f]=r.ok?await r.json():null}catch(e){kwcache[f]=null}}
   const KW=kwcache[f]||null,li=document.documentElement.lang==='es'?2:L==='en'?1:0,kwu=KW&&Object.keys(KW).some(k=>k.startsWith(x[2]+':'));
   if(KB!==b||KU!==u)return;
   KXU=kxcache[f]?kxcache[f][x[2]]:null;
