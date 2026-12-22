@@ -125,6 +125,7 @@ s/chassidut/bg/shul.jpg
 s/chassidut/index.html
 s/chinuch/index.html
 s/chinuch/pic/family.jpg
+s/chinuch/tr.json
 s/chizuk/index.html
 s/chok/b/0.wasm
 s/chok/b/1.wasm
@@ -143,6 +144,7 @@ s/derech/index.html
 s/derech/tr.json
 s/dorot/index.html
 s/dorot/pic/sinai.jpg
+s/dorot/tr.json
 s/game/b/0.wasm
 s/game/b/1.wasm
 s/game/b/index.json
@@ -223,6 +225,7 @@ s/halacha/b/index.json
 s/halacha/index.html
 s/halacha/pic/lamp.jpg
 s/heal/index.html
+s/heal/tr.json
 s/hillula/b/0.wasm
 s/hillula/b/index.json
 s/hillula/index.html
@@ -244,6 +247,7 @@ s/ivrit/b/5.wasm
 s/ivrit/index.html
 s/kashrut/index.html
 s/kav/index.html
+s/kav/tr.json
 s/kria/b/0.wasm
 s/kria/b/index.json
 s/kria/es/1.wasm
@@ -322,6 +326,7 @@ s/mitzvot/index.html
 s/moadim/index.html
 s/moadim/tr.json
 s/nutrition/index.html
+s/nutrition/tr.json
 s/parasha/b/es.wasm
 s/parasha/b/index.json
 s/parasha/b/iw10.wasm
@@ -382,6 +387,7 @@ s/siddur/b/1.wasm
 s/siddur/b/index.json
 s/siddur/index.html
 s/siddur/pic/kotel.jpg
+s/siddur/tr.json
 s/sod/b/0.wasm
 s/sod/b/1.wasm
 s/sod/b/2.wasm
@@ -447,6 +453,7 @@ s/tales/s3.mp4
 s/tales/s4.mp4
 s/tales/s5.mp4
 s/tales/s6.mp4
+s/tales/tr.json
 s/tehillim/b/0.wasm
 s/tehillim/b/index.json
 s/tehillim/es.json
