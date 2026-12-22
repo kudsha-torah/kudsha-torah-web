@@ -212,7 +212,7 @@ select{min-height:52px;border:1.5px solid var(--edge) !important;border-radius:1
     <button type="button" class="langbtn" id="langbtn" aria-label="Switch language">EN</button>
     <div class="crumbs" data-en="According to the writings of the Arizal">לפי כתבי האר״י ז״ל</div>
     <h1 data-en="Kabbalah">תורת הסוד</h1>
-    <p class="lead" data-en="A simple introduction to the Eight Gates of Rabbi Chaim Vital: what is in each gate, the ten sefirot, the worlds and the partzufim, and all the writings themselves in the original.">מבוא פשוט לשמונה השערים של רבי חיים ויטאל: מה יש בכל שער, עשר הספירות, העולמות והפרצופים, וכל הכתבים עצמם כלשונם.</p>
+    <p class="lead" data-en="A simple introduction to the writings of the Arizal, as written down by his disciple Rabbi Chaim Vital: the ten sefirot, the worlds and the partzufim, the Eight Gates, and all the writings themselves in the original.">מבוא פשוט לכתבי האר״י ז״ל, כפי שכתבם תלמידו רבי חיים ויטאל: עשר הספירות, העולמות והפרצופים, שמונת השערים, וכל הכתבים עצמם כלשונם.</p>
   </section>
   <div class="sill"></div>
 
@@ -248,7 +248,7 @@ select{min-height:52px;border:1.5px solid var(--edge) !important;border-radius:1
   </section>
 
   <section id="p-ktav" hidden>
-    <div class="lesson" style="font-size:.9rem" data-en="The Eight Gates of Rabbi Chaim Vital and Etz Chaim, in the original Hebrew. Choose a book and a chapter.">שמונת השערים של רבי חיים ויטאל וספר עץ חיים, כלשונם. בחרו ספר ופרק.</div>
+    <div class="lesson" style="font-size:.9rem" data-en="The writings of the Arizal, written down by his disciple Rabbi Chaim Vital: the Eight Gates and Etz Chaim, in the original Hebrew. Choose a book and a chapter.">כתבי האר״י ז״ל, שכתב תלמידו רבי חיים ויטאל: שמונת השערים וספר עץ חיים, כלשונם. בחרו ספר ופרק.</div>
     <div class="kpick">
       <label><span data-en="Book">ספר</span> <select id="k-book"></select></label>
       <label><span data-en="Chapter">פרק</span> <select id="k-unit"></select></label>
@@ -545,5 +545,249 @@ kt.addEventListener('click',e=>{const b=e.target.closest('.xpl');if(!b)return;co
 LB.onclick=()=>{setLang(L==='en'?'he':'en');zpP();if(ZB>=0)zrender()};if(L==='en')setLang('en');
 </script>
 
+
+<style id="kd-sod2-css">
+/* sod entry v2: the ilan as the doorway, a study path, a shelf, and a calmer reader */
+.tabs{display:none !important}
+body[data-s2] .sill{display:none}
+body[data-s2] .ark{background:
+ radial-gradient(1.2px 1.2px at 8% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 19% 31%,rgba(255,255,255,.8) 50%,transparent 51%),radial-gradient(1.4px 1.4px at 31% 8%,#FCEFC9 50%,transparent 51%),radial-gradient(1px 1px at 44% 22%,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(1.2px 1.2px at 58% 6%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 69% 27%,rgba(255,255,255,.75) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 82% 14%,#FCEFC9 50%,transparent 51%),radial-gradient(1px 1px at 93% 33%,rgba(255,255,255,.8) 50%,transparent 51%),radial-gradient(1px 1px at 12% 55%,rgba(255,255,255,.6) 50%,transparent 51%),radial-gradient(1.3px 1.3px at 88% 58%,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(1px 1px at 6% 78%,rgba(255,255,255,.55) 50%,transparent 51%),radial-gradient(1.2px 1.2px at 95% 81%,#FCEFC9 50%,transparent 51%),radial-gradient(1px 1px at 24% 92%,rgba(255,255,255,.5) 50%,transparent 51%),radial-gradient(1px 1px at 76% 94%,rgba(255,255,255,.5) 50%,transparent 51%),
+ radial-gradient(ellipse 70% 46% at 50% 50%,rgba(96,84,170,.38),transparent 70%),
+ linear-gradient(180deg,#0A1230 0%,#14204A 42%,#1B2A5C 78%,#232A66 100%);
+ padding:68px 16px 20px;border-radius:18px;border:1.5px solid #C9A24A;box-shadow:inset 0 0 0 3px rgba(0,0,0,.35),0 10px 26px rgba(20,16,50,.35);color:#FFFDF8;overflow:hidden}
+body[data-s2] .ark::before{inset:7px;border:1px solid rgba(227,197,122,.55);border-radius:12px}
+body[data-s2] .ark .crumbs{color:#E3C57A;padding-inline:0;font-size:.78rem}
+body[data-s2] .ark h1{font-size:clamp(2rem,8.5vw,2.6rem);margin:2px 0 4px;color:#FFFDF8}
+body[data-s2] .ark h1::before,body[data-s2] .ark h1::after{display:none}
+body[data-s2] .ark .lead{font-size:.92rem;max-width:34ch;color:#EFE6CF;margin-bottom:4px}
+body[data-s2] .ark .langbtn{top:14px}
+.ark .langbtn[data-esx]{inset-inline-end:92px}
+/* inner pages: the arch shrinks to a title strip */
+body[data-s2]:not([data-s2=home]) .ark{padding:10px 16px 10px;border-radius:14px;min-height:0 !important;display:block}
+body[data-s2]:not([data-s2=home]) .ark .crumbs,body[data-s2]:not([data-s2=home]) .ark .lead,body[data-s2]:not([data-s2=home]) #s2-slot,body[data-s2]:not([data-s2=home]) #s2-cta{display:none}
+body[data-s2]:not([data-s2=home]) .ark h1{font-size:1.25rem;margin:0;text-align:start;padding-inline:4px 150px;line-height:48px}
+body[data-s2]:not([data-s2=home]) .ark .langbtn{top:8px}
+body[data-s2]:not([data-s2=home]) .ark::before{display:none}
+body[data-s2=home] #s2-bar,body:not([data-s2=home]) #s2-home{display:none}
+body[data-s2=home] section[id^=p-]{display:none}
+/* the ilan */
+.treewrap{display:block !important;position:relative}
+svg.tree{max-width:min(292px,78vw)}
+svg.tree line{stroke:rgba(227,197,122,.38);stroke-width:1.4}
+svg.tree g.s circle{fill:#16224F;stroke:#E3C57A;stroke-width:1.8;filter:drop-shadow(0 0 5px rgba(240,208,130,.55))}
+svg.tree g.s text{fill:#FFF8E4;font-size:15px}
+svg.tree g.s.sel circle{fill:#E9CD85;stroke:#FFF3CF;filter:drop-shadow(0 0 10px rgba(255,226,150,.95))}
+svg.tree g.s.sel text{fill:#2A1E05}
+svg.tree g.s:focus{outline:none}svg.tree g.s:focus-visible circle{stroke-width:3.5}
+svg.tree g.daat circle{stroke-dasharray:4 3;fill:rgba(22,34,79,.55)}
+#s2-slot .card,#p-tree .treewrap .card{background:rgba(10,18,48,.72);border:1px solid rgba(227,197,122,.7);border-radius:14px;color:#FFFDF8;margin-top:10px;text-align:start;box-shadow:none}
+#s2-slot .card h3,#p-tree .treewrap .card h3{color:#F1D58E}
+#s2-slot .card .row,#p-tree .treewrap .card .row{border-bottom-color:rgba(227,197,122,.22)}
+#s2-slot .card .row span:first-child,#p-tree .treewrap .card .row span:first-child{color:#CDBF9C}
+#s2-slot .treewrap:not(.s2-picked) .card{display:none}
+#s2-hint{font-size:.82rem;color:#D8CBA6;margin:2px 0 0}
+#s2-slot .treewrap.s2-picked~#s2-hint{display:none}
+#s2-more{display:none;margin:8px auto 0;background:none;border:0;color:#F1D58E;font:700 .9rem var(--f-ui);cursor:pointer;min-height:40px;text-decoration:underline;text-underline-offset:4px}
+#s2-slot .treewrap.s2-picked~#s2-more{display:block}
+#p-tree .treewrap{background:radial-gradient(ellipse 70% 46% at 50% 40%,rgba(96,84,170,.38),transparent 70%),linear-gradient(180deg,#0A1230,#1B2A5C);border:1.5px solid #C9A24A;border-radius:16px;padding:16px 14px;margin-bottom:14px}
+#s2-cta{display:flex;width:100%;max-width:340px;margin:12px auto 0;min-height:52px;align-items:center;justify-content:center;gap:8px;border-radius:26px;border:1.5px solid #F1D58E;background:linear-gradient(#FFF6DC,#E3C57A);color:#2E2006;font:700 1rem var(--f-ui);cursor:pointer;box-shadow:inset 0 1px 0 #fff,0 3px 0 #8E6C1C,0 8px 16px rgba(0,0,0,.4);position:relative;z-index:1}
+#s2-cta:active{transform:translateY(2px)}
+#s2-cta small{font-weight:500;opacity:.8}
+/* home blocks */
+#s2-home{margin-top:18px}
+.s2-h{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:900;font-size:1.25rem;color:var(--accent);margin:22px 4px 10px}
+.s2-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+[dir=rtl] .s2-h::after{background:linear-gradient(270deg,var(--gold),transparent)}
+.s2-sub{font-size:.86rem;color:var(--muted);margin:-6px 4px 10px}
+.s2-path{list-style:none;margin:0;padding:0;position:relative}
+.s2-path::before{content:"";position:absolute;inset-block:26px;inset-inline-start:25px;width:2px;background:linear-gradient(var(--gold),var(--gold2,#E3C57A))}
+.s2-step,.s2-book{display:flex;align-items:center;gap:14px;width:100%;text-align:start;font:inherit;color:var(--ink);cursor:pointer;background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;margin:0 0 10px;min-height:68px;position:relative;box-shadow:0 2px 0 var(--rule),0 6px 14px rgba(50,30,70,.08)}
+.s2-step{background:transparent;border:0;box-shadow:none;padding:6px 0;margin:0 0 4px}
+.s2-step .n{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:1.3rem;color:#F1D58E;background:radial-gradient(circle at 50% 35%,#2A3A7A,#111B44);border:1.5px solid #C9A24A;box-shadow:0 0 0 4px var(--paper),0 3px 8px rgba(20,16,50,.3);position:relative;z-index:1}
+.s2-step.seen .n{background:linear-gradient(#FFF6DC,#E3C57A);color:#2E2006}
+.s2-step .b{flex:1;background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:10px 14px;box-shadow:0 2px 0 var(--rule),0 6px 14px rgba(50,30,70,.08)}
+.s2-step:active .b,.s2-book:active{transform:translateY(2px)}
+.s2-step b,.s2-book b{display:block;font-family:var(--f-display);font-weight:900;font-size:1.14rem;color:var(--accent);line-height:1.3}
+.s2-step span.d,.s2-book span.d{display:block;font-size:.86rem;color:var(--muted);line-height:1.45}
+.s2-step .go,.s2-book .go{flex:none;color:var(--gold);font-size:1.3rem;font-weight:700}
+.s2-book .m{flex:none;width:52px;height:64px;border-radius:6px 10px 10px 6px;display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:1.35rem;color:#F1D58E;background:linear-gradient(90deg,#0C1436 0 7px,#C9A24A 7px 8.5px,#1B2A5C 8.5px);border:1px solid #0C1436;box-shadow:0 3px 8px rgba(20,16,50,.3)}
+.s2-book .tag{display:inline-block;font:700 .72rem var(--f-ui);color:#6B4E0E;background:#F6E7BD;border:1px solid #E3C57A;border-radius:999px;padding:1px 9px;margin-top:5px}
+#s2-cont{display:flex;flex-direction:column;gap:8px}
+#s2-cont:empty{display:none}
+.s2-book.cont{background:linear-gradient(180deg,#1B2A5C,#111B44);border-color:#C9A24A;color:#FFFDF8;box-shadow:0 3px 0 #8E6C1C,0 8px 18px rgba(20,16,50,.3)}
+.s2-book.cont b{color:#FFF8E4}.s2-book.cont span.d{color:#D8CBA6}.s2-book.cont .go{color:#F1D58E}
+.s2-book.cont .k{font:700 .74rem var(--f-ui);letter-spacing:.06em;color:#F1D58E;display:block;padding:0;background:none}
+#s2-src{font-size:.78rem;color:var(--muted);text-align:center;margin:18px 6px 0}
+/* inner bar */
+#s2-bar{display:flex;align-items:center;gap:8px;margin:10px 0 14px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding:6px 4px;border-radius:0 0 12px 12px;border-bottom:1px solid var(--rule)}
+#s2-back{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--edge,var(--gold));background:linear-gradient(var(--b1,#fff),var(--b2,#EFE4D6));color:var(--ink);font:700 .92rem var(--f-ui);cursor:pointer;box-shadow:0 2px 0 var(--edge,var(--gold))}
+#s2-ttl{flex:1;min-width:0;font-family:var(--f-display);font-weight:900;font-size:1.1rem;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s2-fs{display:none;flex:none;gap:6px}
+body[data-s2=ktav] #s2-fs,body[data-s2=zohar] #s2-fs{display:flex}
+#s2-fs button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--edge,var(--gold));background:var(--paper);color:var(--ink);font-family:var(--f-display);font-weight:900;cursor:pointer;padding:0}
+#s2-fs button:first-child{font-size:.85rem}#s2-fs button:last-child{font-size:1.2rem}
+/* reader */
+body[data-s2] #p-ktav>.lesson:first-child,body[data-s2] #p-zohar>.note:first-child,body[data-s2] #p-zohar>.lesson:first-child{background:none;border:0;box-shadow:none;padding:0 4px;margin:0 0 10px;font-size:.82rem !important;color:var(--muted)}
+body[data-s2] #p-ktav>.lesson:first-child::before,body[data-s2] #p-ktav>.lesson:first-child::after{display:none}
+body[data-s2] .kpick{gap:8px;margin-bottom:8px}
+body[data-s2] .kpick label{min-width:0;flex:1 1 44%}
+body[data-s2] .kpick select{min-height:46px;border-radius:12px;border:1.5px solid var(--edge,var(--gold));padding:6px 10px;width:100%}
+#s2-prog{height:4px;border-radius:2px;background:var(--rule);margin:0 2px 12px;overflow:hidden}
+#s2-prog i{display:block;height:100%;background:linear-gradient(90deg,#C9A24A,#E3C57A);border-radius:2px;width:0}
+body[data-s2] #ktext,body[data-s2] #ztext{border-radius:14px;padding:18px 18px 20px;font-size:calc(1.18rem*var(--s2fs,1));line-height:1.95}
+body[data-s2] #ktext h3,body[data-s2] #ztext h3{font-size:.95rem;text-align:center;letter-spacing:.02em;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+body[data-s2] #ktext p{margin:0 0 6px}
+body[data-s2] #ktext p b{color:var(--accent)}
+body[data-s2] #ktext p.kwv{font-size:calc(1.08rem*var(--s2fs,1))}
+body[data-s2] #ktext p.kwv[dir=ltr]{font-size:calc(1.02rem*var(--s2fs,1));line-height:1.75}
+body[data-s2] #ktext p.kwv b{font-family:var(--f-display);font-weight:700}
+body[data-s2] #ktext p.kwv[dir=ltr] b{font-family:var(--f-ui)}
+body[data-s2] #ktext .xpl,body[data-s2] .zp .xpl{min-height:36px;margin:0 0 18px;font-size:.8rem;padding:2px 12px;border-radius:18px;background:transparent;border:1px solid var(--rule);color:var(--muted)}
+body[data-s2] #ktext .zmodes{margin:0 0 16px !important}
+body[data-s2] #ktext .zmodes .xpl,body[data-s2] #ktext .zmodes .s2-tg{margin:0;min-height:42px;flex:1;font:700 .9rem var(--f-ui);color:var(--ink);padding:2px 12px;border-radius:18px;background:transparent;border:1px solid var(--rule);cursor:pointer}
+body[data-s2] #ktext .zmodes .s2-tg[aria-pressed=true],body[data-s2] #ktext .zmodes .xpl[aria-pressed=true]{background:linear-gradient(var(--p1,#6A4A9C),var(--p2,#2E1B52));color:#FFF8E7;border-color:#E3C57A}
+body[data-s2] #p-zohar .zmodes{display:flex;flex-wrap:nowrap;gap:6px;margin:0 0 12px}
+body[data-s2] #p-zohar .zmodes button{flex:1;width:auto;min-width:0;margin:0;min-height:44px;padding:0 4px;font-size:.84rem;border-radius:12px}
+body[data-s2] .zp .ar{font-size:calc(1.15rem*var(--s2fs,1))}body[data-s2] .zp .tr{font-size:calc(1.08rem*var(--s2fs,1))}body[data-s2] .zp .en{font-size:calc(.98rem*var(--s2fs,1))}
+body[data-s2] .kpager{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:4}
+body[data-s2] .kpager button[disabled]{visibility:hidden}
+body[data-s2] .kpager button{box-shadow:0 3px 0 var(--edge,#8E6C1C),0 8px 18px rgba(20,16,50,.28)}
+.s2-open{flex:none;margin-inline-start:auto;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid #C9A24A;background:linear-gradient(180deg,#1B2A5C,#111B44);color:#FFF8E4;font:700 .88rem var(--f-ui);cursor:pointer;white-space:nowrap}
+.gate summary>span:nth-child(2){flex:1;min-width:0}
+body[data-s2] #p-gates>.note{font-size:.8rem}
+@media (min-width:900px){
+ body[data-s2=home] .app{max-width:1040px}
+ body[data-s2]:not([data-s2=home]) .app{max-width:780px}
+ body[data-s2=home] .ark{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"c t" "h t" "l t" "b t" ". t";column-gap:30px;text-align:start;padding:46px 46px 34px;align-items:start}
+ body[data-s2=home] .ark .crumbs{grid-area:c;margin-top:40px}body[data-s2=home] .ark h1{grid-area:h;font-size:3.4rem}
+ body[data-s2=home] .ark .lead{grid-area:l;margin:0;max-width:44ch;font-size:1.05rem}
+ body[data-s2=home] #s2-slot{grid-area:t;text-align:center}body[data-s2=home] #s2-cta{grid-area:b;margin:22px 0 0}
+ svg.tree{max-width:340px}
+ #s2-home{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;align-items:start}
+ #s2-cont,#s2-src{grid-column:1/-1}
+ #s2-cont{flex-direction:row}#s2-cont .s2-book{flex:1}
+}
+
+/* paragraph units with the plain explanation in view */
+.s2-u{margin:0 0 22px;padding:0 0 20px;border-bottom:1px solid var(--rule)}
+.s2-u:last-of-type{border-bottom:0}
+.s2-pt{font-family:var(--f-ui);font-size:calc(.96rem*var(--s2fs,1));line-height:1.6;font-weight:700;color:var(--ink);background:linear-gradient(180deg,rgba(227,197,122,.22),rgba(227,197,122,.1));border:1px solid var(--gold2,#E3C57A);border-radius:12px;padding:10px 14px;margin:0 0 12px;direction:rtl;text-align:right}
+.s2-pt i,.s2-px i{display:block;font-style:normal;font:700 .72rem var(--f-ui);letter-spacing:.08em;color:var(--gold);margin-bottom:2px}
+.s2-px{font-family:var(--f-ui);font-size:calc(.97rem*var(--s2fs,1));line-height:1.75;color:var(--ink);background:var(--wash);border-inline-start:3px solid var(--gold);border-radius:4px 10px 10px 4px;padding:10px 14px;margin:10px 0 0;direction:rtl;text-align:right}
+body[data-s2] #ktext p.s2-c{margin:0 0 12px}
+body[data-s2] #ktext p.s2-sf{margin:0 0 7px}body[data-s2] #ktext p.s2-sf:last-of-type{margin-bottom:12px}
+body[data-s2] #ktext p.s2-hd{text-align:center;font-size:calc(1.2rem*var(--s2fs,1));margin:6px 0 16px}
+body[data-s2] #ktext .s2-hide{display:none}
+.nosample #ktext .zmodes .xpl{display:inline-block}
+</style>
+<script id="kd-sod2">
+(function(){
+try{Object.assign(window.__ESD,{"A simple introduction to the writings of the Arizal, as written down by his disciple Rabbi Chaim Vital: the ten sefirot, the worlds and the partzufim, the Eight Gates, and all the writings themselves in the original.":"Una introducción sencilla a los escritos del Arizal, tal como los puso por escrito su discípulo Rabí Jaim Vital: las diez sefirot, los mundos y los partzufim, las Ocho Puertas, y todos los escritos mismos en el original.","The writings of the Arizal, written down by his disciple Rabbi Chaim Vital: the Eight Gates and Etz Chaim, in the original Hebrew. Choose a book and a chapter.":"Los escritos del Arizal, puestos por escrito por su discípulo Rabí Jaim Vital: las Ocho Puertas y Etz Jaim, en el hebreo original. Elige un libro y un capítulo."})}catch(e){}
+var B=document.body,APPL=document.getElementById('app'),ark=APPL.querySelector('.ark'),tw=APPL.querySelector('.treewrap'),ptree=document.getElementById('p-tree');
+function li(){var e=document.querySelector('button[aria-label="Español"]');if(e&&e.getAttribute('aria-pressed')==='true')return 2;return L==='en'?1:0}
+function T(a){return a[li()]}
+function ks(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var VT={terms:['מושגי יסוד','Basic concepts','Conceptos básicos'],tree:['עשר ספירות','The ten sefirot','Las diez sefirot'],worlds:['עולמות ופרצופים','Worlds and partzufim','Mundos y partzufim'],gates:['שמונה שערים','The Eight Gates','Las Ocho Puertas'],quiz:['מבחן קצר','Short quiz','Breve cuestionario'],ktav:['כתבי האר״י ז״ל','Writings of the Arizal','Escritos del Arizal'],zohar:['ספר הזוהר','The Zohar','El Zóhar']};
+var STEPS=[
+ ['terms',['אין סוף, צמצום, קו, שבירה ותיקון: המילים שפותחות את הדלת','Ein Sof, tzimtzum, kav, breaking and repair: the words that open the door','Ein Sof, tzimtzum, kav, rotura y reparación: las palabras que abren la puerta']],
+ ['tree',['האילן, עניינה של כל ספירה, וכנגד מה היא באדם ובאבות','The tree, what each sefirah means, and what it parallels in man and in the forefathers','El árbol, el sentido de cada sefirá y su paralelo en el hombre y en los patriarcas']],
+ ['worlds',['ארבעה עולמות וחמישה פרצופים','Four worlds and five partzufim','Cuatro mundos y cinco partzufim']],
+ ['gates',['מפת כתבי האר״י: מה יש בכל שער','A map of the Arizal\'s writings: what is in each gate','Mapa de los escritos del Arizal: qué hay en cada puerta']],
+ ['quiz',['שאלות קצרות לבדוק שהיסודות ברורים','A few short questions to check the foundations are clear','Unas preguntas breves para comprobar que las bases están claras']]];
+var seen={};try{seen=JSON.parse(ks('sod_seen')||'{}')}catch(e){}
+var bar=document.createElement('div');bar.id='s2-bar';bar.innerHTML='<button type="button" id="s2-back"></button><div id="s2-ttl"></div><div id="s2-fs"><button type="button" data-f="-1" aria-label="A-">א</button><button type="button" data-f="1" aria-label="A+">א</button></div>';
+var home=document.createElement('div');home.id='s2-home';
+var tabs=APPL.querySelector('.tabs');tabs.parentNode.insertBefore(bar,tabs);tabs.parentNode.insertBefore(home,tabs);
+var slot=document.createElement('div');slot.id='s2-slot';ark.appendChild(slot);
+var hint=document.createElement('p');hint.id='s2-hint';var more=document.createElement('button');more.type='button';more.id='s2-more';
+var cta=document.createElement('button');cta.type='button';cta.id='s2-cta';ark.appendChild(cta);
+var prog=document.createElement('div');prog.id='s2-prog';prog.innerHTML='<i></i>';var kt=document.getElementById('ktext');kt.parentNode.insertBefore(prog,kt);
+function placeTree(h){if(h){slot.appendChild(tw);slot.appendChild(hint);slot.appendChild(more)}else{ptree.insertBefore(tw,ptree.firstChild);tw.classList.add('s2-picked')}}
+function kpos(){var m=(ks('sod_pos')||'').split(':');if(m.length<2)return null;var b=Math.min(KIDX.length-1,+m[0]||0);return[b,Math.min(KIDX[b][2].length-1,+m[1]||0)]}
+function bposAll(){try{return JSON.parse(ks('sod_posb')||'{}')}catch(e){return{}}}
+function bname(b){var l=li();return l&&EN.books[b]?(l===2&&window.__ESD&&window.__ESD[EN.books[b]]||EN.books[b]):KIDX[b][0]}
+function zname(b){var l=li();return l?(l===2&&window.__ESD&&window.__ESD[ZIDX[b][1]]||ZIDX[b][1]):ZIDX[b][0]}
+function contCards(){var h='',last=ks('sod_last'),kp=kpos(),zm=(ks('zohar_pos')||'').split(':');
+ var kc=kp?'<button type="button" class="s2-book cont" data-k="'+kp[0]+':'+kp[1]+'"><span class="m">'+(kp[0]<8?'אבגדהוזח'[kp[0]]:'ע״ח')+'</span><span style="flex:1"><span class="k">'+T(['להמשיך מהמקום שעצרת','Continue where you stopped','Continuar donde lo dejaste'])+'</span><b>'+esc(bname(kp[0]))+'</b><span class="d">'+esc(KIDX[kp[0]][2][kp[1]][0])+'</span></span><span class="go">'+(li()?'›':'‹')+'</span></button>':'';
+ var zc=zm.length>1&&ZIDX[+zm[0]]?'<button type="button" class="s2-book cont" data-z="1"><span class="m">ז</span><span style="flex:1"><span class="k">'+T(['להמשיך מהמקום שעצרת','Continue where you stopped','Continuar donde lo dejaste'])+'</span><b>'+T(VT.zohar)+'</b><span class="d">'+esc(zname(+zm[0]))+'</span></span><span class="go">'+(li()?'›':'‹')+'</span></button>':'';
+ if(last==='zohar')h=zc+(ks('sod_last_k')?kc:'');else if(last==='ktav')h=kc+(ks('sod_last_z')?zc:'');
+ return h}
+function render(){var l=li(),ar=l?'›':'‹';
+ hint.textContent=T(['געו בספירה כדי להכיר אותה','Tap a sefirah to get to know it','Toca una sefirá para conocerla']);
+ more.textContent=T(['עוד על עשר הספירות','More on the ten sefirot','Más sobre las diez sefirot']);
+ var first=STEPS.filter(function(s){return!seen[s[0]]})[0];
+ cta.innerHTML=first?(Object.keys(seen).length?T(['השלב הבא: ','Next step: ','Siguiente paso: ']):T(['להתחיל כאן: ','Start here: ','Empieza aquí: ']))+esc(T(VT[first[0]])):T(['לפתוח את עץ חיים','Open Etz Chaim','Abrir Etz Jaim']);
+ cta.dataset.v=first?first[0]:'ec';
+ document.getElementById('s2-back').textContent=(l?'← ':'→ ')+T(['תורת הסוד','Kabbalah','Cabalá']);
+ home.innerHTML='<div id="s2-cont">'+contCards()+'</div>'+
+ '<div><div class="s2-h">'+T(['סדר הלימוד','The study path','El camino de estudio'])+'</div><p class="s2-sub">'+T(['חמישה צעדים קצרים, מן היסודות אל הכתבים עצמם.','Five short steps, from the foundations to the writings themselves.','Cinco pasos breves, de las bases a los escritos mismos.'])+'</p><ol class="s2-path">'+
+ STEPS.map(function(s,i){return '<li><button type="button" class="s2-step'+(seen[s[0]]?' seen':'')+'" data-v="'+s[0]+'"><span class="n">'+(seen[s[0]]?'✓':(l?i+1:'אבגדה'[i]))+'</span><span class="b"><b>'+T(VT[s[0]])+'</b><span class="d">'+T(s[1])+'</span></span></button></li>'}).join('')+'</ol></div>'+
+ '<div><div class="s2-h">'+T(['הספרים','The books','Los libros'])+'</div><p class="s2-sub">'+T(['הכתבים עצמם, כלשונם, עם ביאור.','The writings themselves, in the original, with explanation.','Los escritos mismos, en el original, con explicación.'])+'</p>'+
+ '<button type="button" class="s2-book" data-v="ec"><span class="m">ע״ח</span><span style="flex:1"><b>'+T(['עץ חיים','Etz Chaim','Etz Jaim'])+'</b><span class="d">'+T(['חמישים שערים, מן הצמצום ועד עולם העשיה','Fifty gates, from the tzimtzum to the world of Asiyah','Cincuenta puertas, desde el tzimtzum hasta el mundo de Asiá'])+'</span><span class="tag">'+T(['ביאור משולב','Woven commentary','Comentario entretejido'])+'</span></span><span class="go">'+ar+'</span></button>'+
+ '<button type="button" class="s2-book" data-v="gates"><span class="m">ח׳</span><span style="flex:1"><b>'+T(['שמונה שערים','The Eight Gates','Las Ocho Puertas'])+'</b><span class="d">'+T(['כתבי האר״י ז״ל, שכתב תלמידו רבי חיים ויטאל וסידר בנו רבי שמואל ויטאל','The writings of the Arizal, written down by his disciple Rabbi Chaim Vital and arranged by his son Rabbi Shmuel Vital','Los escritos del Arizal, puestos por escrito por su discípulo Rabí Jaim Vital y ordenados por su hijo Rabí Shmuel Vital'])+'</span></span><span class="go">'+ar+'</span></button>'+
+ '<button type="button" class="s2-book" data-v="zohar"><span class="m">ז</span><span style="flex:1"><b>'+T(VT.zohar)+'</b><span class="d">'+T(['לפי סדר הפרשות: ארמית, תרגום עברי וביאור פשוט','By the order of the parashot: Aramaic, Hebrew translation and a plain explanation','Según el orden de las parashot: arameo, traducción hebrea y explicación sencilla'])+'</span></span><span class="go">'+ar+'</span></button></div>'+
+ '<p id="s2-src">'+T(['כל ההסברים בלשון פשוטה ואינם תחליף ללימוד מפי רב.','All explanations are in plain language and are no substitute for learning from a rabbi.','Todas las explicaciones están en lenguaje sencillo y no sustituyen el estudio con un rabino.'])+'</p>';
+ var v=B.dataset.s2;if(v&&v!=='home')document.getElementById('s2-ttl').textContent=T(VT[v]);
+ gatesBtns()}
+function gatesBtns(){var gs=document.querySelectorAll('#gates .gate summary');for(var i=0;i<gs.length;i++){if(gs[i].querySelector('.s2-open'))continue;var b=document.createElement('button');b.type='button';b.className='s2-open';b.dataset.b=i;b.textContent=T(['ללמוד','Study','Estudiar'])+' '+(li()?'›':'‹');gs[i].appendChild(b)}}
+function go(v,noscroll){
+ if(v==='ec'){var p=bposAll()[8];go('ktav',1);kload(8,Math.min(KIDX[8][2].length-1,+p||0));scrollTo(0,0);return}
+ B.dataset.s2=v;
+ if(v==='home'){placeTree(true);tw.classList.remove('s2-picked');render()}
+ else{placeTree(false);var t=document.getElementById('t-'+v);if(t)t.click();document.getElementById('s2-ttl').textContent=T(VT[v]);
+  if(STEPS.some(function(s){return s[0]===v})&&!seen[v]){seen[v]=1;ks('sod_seen',JSON.stringify(seen))}
+  if(v==='ktav'||v==='zohar'){ks('sod_last',v);ks('sod_last_'+(v==='ktav'?'k':'z'),'1')}}
+ if(!noscroll)scrollTo(0,0)}
+window.kdSodGo=go;
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;var x;
+ if(t.closest('#s2-back')){go('home');return}
+ if((x=t.closest('#s2-cta,.s2-step,.s2-book[data-v]'))){go(x.dataset.v);return}
+ if((x=t.closest('.s2-book[data-k]'))){var m=x.dataset.k.split(':');go('ktav',1);kload(+m[0],+m[1]);scrollTo(0,0);return}
+ if(t.closest('.s2-book[data-z]')){go('zohar');return}
+ if(t.closest('#s2-more')){go('tree');return}
+ if((x=t.closest('.s2-open'))){e.preventDefault();var b=+x.dataset.b,p=bposAll()[b];go('ktav',1);kload(b,Math.min(KIDX[b][2].length-1,+p||0));scrollTo(0,0);return}
+ if((x=t.closest('#s2-fs button'))){setFs(fs+(+x.dataset.f)*0.1);return}
+ if(t.closest('#nodes g.s')&&B.dataset.s2==='home'){tw.classList.add('s2-picked');return}
+ if(t.closest('[data-zgo]')){B.dataset.s2='zohar';document.getElementById('s2-ttl').textContent=T(VT.zohar);ks('sod_last','zohar');ks('sod_last_z','1');return}
+ if((x=t.closest('[data-px]'))){PX=x.dataset.px==='1';ks('sod_px',PX?'1':'0');kload(KB,KU);return}
+ if(t.closest('.langbtn')){setTimeout(render,0)}
+},false);
+document.getElementById('nodes').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&B.dataset.s2==='home')tw.classList.add('s2-picked')});
+
+var PX=ks('sod_px')!=='0';
+var MK=/^(וז"ל|והנה|ואמנם|אמנם|ועתה|ודע|והענין|ולכן|ואח"כ|ונחזור|ונבאר|וא"כ|אבל)$/;
+function chunk(html,max){var a=html.replace(/([.:;?!])\s+/g,'$1\u0001').split('\u0001'),o=[],c='';
+ for(var i=0;i<a.length;i++){c=c?c+' '+a[i]:a[i];var bal=(c.match(/<b>/g)||[]).length===(c.match(/<\/b>/g)||[]).length;if(bal&&c.replace(/<[^>]+>/g,'').length>=max){o.push(c);c=''}}
+ o=[].concat.apply([],o.concat(c?[c]:[]).map(function(t){if(t.replace(/<[^>]+>/g,'').length<520)return[t];var w=t.split(' '),r=[],k='',n=0,d=0;for(var i=0;i<w.length;i++){var pl=w[i].replace(/<[^>]+>/g,''),rest=0;if(d===0&&((n>=240&&MK.test(pl))||(n>=330&&pl.length>3&&pl.charAt(0)==='ו'&&!/['"׳״]/.test(pl))||n>=480)){for(var q=i;q<w.length;q++)rest+=w[q].length+1;if(rest>140){r.push('<span class="s2-soft"></span>'+k);k='';n=0}}k=k?k+' '+w[i]:w[i];n+=pl.length+1;d+=(w[i].match(/<b>/g)||[]).length-(w[i].match(/<\/b>/g)||[]).length}if(k)r.push('<span class="s2-soft"></span>'+k);return r}));c='';
+ if(c){if(o.length&&c.replace(/<[^>]+>/g,'').length<max/3)o[o.length-1]+=' '+c;else o.push(c)}return o}
+function wchunk(p){var out=[],cur=null,len=0,ns=[].slice.call(p.childNodes);
+ ns.forEach(function(n){if(n.nodeName==='B'&&(!cur||len>=380)){cur=p.cloneNode(false);cur.classList.add('s2-c');out.push(cur);len=0}if(!cur){cur=p.cloneNode(false);cur.classList.add('s2-c');out.push(cur)}len+=n.textContent.length;cur.appendChild(n)});return out}
+function enhance(){var ktx=document.getElementById('ktext');if(!ktx)return;var l=li();
+ var hasW=!!ktx.querySelector('[data-kwm]'),kx=(typeof KXU!=='undefined'&&KXU)||null;
+ if(!hasW&&kx&&!ktx.querySelector('[data-px]')){var z=document.createElement('div');z.className='zmodes';z.style.cssText='display:flex;gap:8px;justify-content:center';z.innerHTML='<button type="button" class="s2-tg" data-px="1" aria-pressed="'+PX+'">'+T(['מקור עם ביאור פשוט','Original with plain explanation','Original con explicación sencilla'])+'</button><button type="button" class="s2-tg" data-px="0" aria-pressed="'+!PX+'">'+T(['מקור בלבד','Original only','Solo el original'])+'</button>';var h=ktx.querySelector('h3');if(h)h.after(z);else ktx.prepend(z)}
+ [].slice.call(ktx.querySelectorAll(':scope > p')).forEach(function(p){var btn=p.nextElementSibling,j=btn&&btn.dataset?btn.dataset.j:null;if(j==null)return;
+  var txt=p.textContent,isW=p.classList.contains('kwv'),head=!isW&&txt.length<90&&/^\s*<b>[^<]*<\/b>\s*$/.test(p.innerHTML);
+  if(head){p.classList.add('s2-hd');btn.classList.add('s2-hide');return}
+  if(!isW&&txt.trim().length<70){btn.classList.add('s2-hide');p.style.marginBottom='14px';p.style.fontWeight='700';return}
+  var u=document.createElement('div');u.className='s2-u';p.before(u);
+  var e=kx&&kx[j]?String(kx[j]):'',pt='',m=e.match(/\n\s*הנקודה:\s*([\s\S]*)$/);if(m){pt=m[1].trim();e=e.slice(0,m.index).trim()}
+  var show=e&&(isW?false:PX);
+  if(show&&pt){var d=document.createElement('div');d.className='s2-pt';d.innerHTML='<i>'+T(['בקצרה','In short (Hebrew)','En breve (hebreo)'])+'</i>';d.appendChild(document.createTextNode(pt));u.appendChild(d)}
+  if(isW){wchunk(p).forEach(function(c){u.appendChild(c)});p.remove()}
+  else{var cs=chunk(p.innerHTML,300);if(cs.length>1){cs.forEach(function(c){var q=document.createElement('p');q.className='s2-c'+(c.indexOf('s2-soft')>0?' s2-sf':'');q.innerHTML=c;u.appendChild(q)});p.remove()}else u.appendChild(p)}
+  if(show){var x=document.createElement('div');x.className='s2-px';x.innerHTML='<i>'+T(['ביאור פשוט','Plain explanation (Hebrew)','Explicación sencilla (hebreo)'])+'</i>';x.appendChild(document.createTextNode(e));u.appendChild(x)}
+  else{u.after(btn);btn.classList.remove('s2-hide');u.style.borderBottom='0';u.style.paddingBottom='0';u.style.marginBottom='6px'}
+  if(show)btn.classList.add('s2-hide')})}
+var fs=+ks('sod_fs')||1;function setFs(v){fs=Math.max(.85,Math.min(1.6,Math.round(v*100)/100));APPL.style.setProperty('--s2fs',fs);ks('sod_fs',fs)}setFs(fs);
+var _kl=kload;kload=async function(b,u,s){var r=await _kl(b,u,s);try{enhance();var pb=bposAll();pb[b]=u;ks('sod_posb',JSON.stringify(pb));var n=KIDX[b][2].length;prog.firstChild.style.width=(n>1?Math.max(2,(u/(n-1))*100):100)+'%';if(B.dataset.s2==='ktav'){document.getElementById('s2-ttl').textContent=bname(b);if(s)scrollTo(0,0)}}catch(e){}return r};
+var _gt=0;new MutationObserver(function(){gatesBtns()}).observe(document.getElementById('gates'),{childList:true});
+go('home',1);
+function hm(){var k=document.getElementById('kdhm');if(k&&li()===2&&k.textContent!=='Inicio')k.textContent='Inicio'}
+document.addEventListener('click',function(){setTimeout(hm,200)});
+function rr(){render();hm();if(typeof KB!=='undefined'&&KB>=0&&B.dataset.s2==='ktav')document.getElementById('s2-ttl').textContent=bname(KB)}
+document.addEventListener('DOMContentLoaded',rr);window.addEventListener('load',rr);
+})();
+</script>
 
 </body></html>
