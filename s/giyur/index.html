@@ -1527,6 +1527,7 @@ let lang="he",cur="g",fs=1,theme=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const T=o=>o[lang]||o.en||o.he;
+function tq(x){const t=lang!=="he"&&window.TR&&window.TR.q[x.q];return t?`<p class="qtr" dir="ltr" lang="${lang}" style="direction:ltr;text-align:left;font-size:.86em;font-style:italic;opacity:.85;margin:.45em 0 0">${esc(t[lang==="es"?1:0])}</p>`:""}
 function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function nt(x){return x.n?(typeof x.n==="string"?x.n:T(x.n)):""}
@@ -1534,7 +1535,7 @@ function line(x,u,cls,who,opts){
   opts=opts||{};
   const dirAttr=lang!=="he"?' dir="ltr"':'';
   const meta=`<span class="status ${x.v}">${u[x.v]}</span> <span class="src">${esc(T(x.src))}</span>`;
-  const q=x.q?`<div class="quote" lang="he" dir="rtl">״${esc(x.q)}״<cite class="refline">${esc(lang==="es"&&x.refEs?x.refEs:x.ref)}</cite></div>`:"";
+  const q=x.q?`<div class="quote" lang="he" dir="rtl">״${esc(x.q)}״${tq(x)}<cite class="refline">${esc(lang==="es"&&x.refEs?x.refEs:x.ref)}</cite></div>`:"";
   const note=nt(x)?`<div class="note">${esc(nt(x))}</div>`:"";
   const w=who?`<div class="who">${who}</div>`:"";
   const body=(x.same&&opts.sameLabel?u.same:"")+T(x.t);
@@ -1588,6 +1589,7 @@ const sv=load("gytopic");if(sv&&DATA.topics.some(x=>x.id===sv))cur=sv;
 const f=parseFloat(load("fs"));if(f)setFs(f);
 const th=load("theme");if(th)document.documentElement.dataset.theme=th;
 render();
+fetch("tr.json").then(r=>r.json()).then(t=>{window.TR=t;render()}).catch(()=>{});
 </script>
 </body>
 </html>

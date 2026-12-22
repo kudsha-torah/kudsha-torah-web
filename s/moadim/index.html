@@ -3520,6 +3520,9 @@ const UI={
   src:"Fuente"}
 };
 (function fb(o){if(o&&typeof o==="object"){if(typeof o.en==="string"&&o.es===undefined)o.es=o.en;for(const k in o)fb(o[k])}})(DATA);
+function tq(x){const t=lang!=="he"&&window.TR&&window.TR.q[x.q];return t?`<p class="qtr" dir="ltr" lang="${lang}" style="direction:ltr;text-align:left;font-size:.86em;font-style:italic;opacity:.85;margin:.45em 0 0">${esc(t[lang==="es"?1:0])}</p>`:""}
+function rf(r){return lang==="es"&&window.TR&&window.TR.es[r]||r}
+function nn(x){if(!x||!x.n)return"";if(typeof x.n!=="string")return x.n[lang]||x.n.en||x.n.he||"";const t=lang!=="he"&&window.TR&&window.TR.src[x.n];return t?t[lang==="es"?1:0]:x.n}
 let lang="he",cur="rh",fs=1,theme=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
@@ -3529,8 +3532,8 @@ function line(x,u,cls,who,opts){
   opts=opts||{};
   const dirAttr=lang!=="he"?' dir="ltr"':'';
   const meta=`<span class="status ${x.v}">${u[x.v]}</span> <span class="src">${esc(x.src[lang])}</span>`;
-  const q=x.q?`<div class="quote" lang="he" dir="rtl">״${esc(x.q)}״<cite class="refline">${esc(x.ref)}</cite></div>`:"";
-  const note=x.n?`<div class="note">${esc(x.n)}</div>`:"";
+  const q=x.q?`<div class="quote" lang="he" dir="rtl">״${esc(x.q)}״${tq(x)}<cite class="refline">${esc(rf(x.ref))}</cite></div>`:"";
+  const note=nn(x)?`<div class="note">${esc(nn(x))}</div>`:"";
   const w=who?`<div class="who">${who}</div>`:"";
   const body=(x.same&&opts.sameLabel?u.same:"")+x.t[lang];
   return `<div class="${cls}"${dirAttr}>${w}<div class="txt">${esc(body)}</div><div class="item-meta">${meta}</div>${q}${note}</div>`;
@@ -3541,7 +3544,7 @@ function more(arr,u){
 }
 function card(it,i,open){
   const u=UI[lang];
-  const ash=it.ash.v==="ask"?`<div class="nolib">${esc(it.ash.t[lang])} <span class="status ask">${u.ask}</span><div class="note">${esc(it.ash.n||"")}</div></div>`
+  const ash=it.ash.v==="ask"?`<div class="nolib">${esc(it.ash.t[lang])} <span class="status ask">${u.ask}</span><div class="note">${esc(nn(it.ash))}</div></div>`
     :line(it.ash,u,"line ash",u.ash,{sameLabel:true});
   const emv=line(it.em,u,"line",u.em);
   const all=it.emMore.concat(it.ashMore);
@@ -3583,6 +3586,7 @@ const sv=load("hol");if(sv&&DATA.holidays.some(x=>x.id===sv))cur=sv;
 const f=parseFloat(load("fs"));if(f)setFs(f);
 const th=load("theme");if(th)document.documentElement.dataset.theme=th;
 render();
+fetch("tr.json").then(r=>r.json()).then(t=>{window.TR=t;(function ap(o){if(o&&typeof o==="object"){if(typeof o.en==="string"&&o.es===o.en&&t.es[o.en])o.es=t.es[o.en];for(const k in o)ap(o[k])}})(DATA);render()}).catch(()=>{});
 </script>
 </body>
 </html>

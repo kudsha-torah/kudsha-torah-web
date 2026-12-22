@@ -272,7 +272,7 @@ function verse(c,i,u){
   const key=c.n+":"+(i+1),r=c.r[i+1],show=allR||openR.has(key);
   const bk=bookOf(c.n).id,bz=BI[bk]||{},rs=r?r.map((t,j)=>{const id=c.n+":"+(i+1)+":"+(j+1),bb=bz[id],bt=bb?(lang==="en"?bb.en:lang==="es"?(bb.es||bb.en):bb.he):"",ro=!bb||openRT.has(id);return `<div class="rashi" lang="${bb?lang:"he"}">`+(bb?`<div style="line-height:1.8"><b style="font-size:.8em;opacity:.8">${u.bi} · ${u.rashi} ${id}</b><br>${esc(bt)}</div><button class="vbtn" data-rt="${id}" style="margin-top:6px">${ro?u.rth:u.rt}</button>`:`<span class="rl">${u.rashi} ${id}</span>`)+(ro?`<div lang="he" dir="rtl" style="margin-top:6px;${bb?"opacity:.85;":""}">${esc(t)}</div>`:"")+`</div>`}).join(""):"";
   const btn=r?`<button class="vbtn" data-k="${key}">${show?u.hideR:u.showR} (${r.length})</button>`:"";
-  return `<div class="verse"><div class="vtxt" lang="he"><span class="vn">${i+1}</span>${esc(c.v[i][0])}</div>${lang!=="he"?`<div class="ven" dir="ltr">${esc(c.v[i][1])}</div>`:""}${btn}${show?rs:""}</div>`;
+  return `<div class="verse"><div class="vtxt" lang="he"><span class="vn">${i+1}</span>${esc(c.v[i][0])}</div>${lang!=="he"?`<div class="ven" dir="ltr">${esc(lang==="es"&&window.TES&&window.TES[c.n]&&window.TES[c.n][i]||c.v[i][1])}</div>`:""}${btn}${show?rs:""}</div>`;
 }
 function render(){
   const u=UI[lang],c=DATA.chapters[cur-1],b=bookOf(cur);
@@ -325,6 +325,7 @@ const sv=parseInt(load("thch"));if(sv>=1&&sv<=150)cur=sv;
 const f=parseFloat(load("fs"));if(f)setFs(f);
 const th=load("theme");if(th)document.documentElement.dataset.theme=th;
 render();
+fetch("es.json").then(r=>r.json()).then(t=>{window.TES=t;if(lang==="es")render()}).catch(()=>{});
 </script>
 </body>
 </html>

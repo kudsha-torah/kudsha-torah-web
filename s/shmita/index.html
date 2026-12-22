@@ -1804,6 +1804,9 @@ const UI={
   gentle:"Esta página es para conocer y estudiar, no es una resolución práctica. La shemitá en la actualidad, incluido el heter mejirá y el prozbul, se consulta con un rabino. El Rambam (Hiljot Shemitá VeYovel), el Shulján Aruj (Joshen Mishpat) y el Rambán sobre Levítico no están en la biblioteca, por eso nos apoyamos en los versículos, Rashi, el Sefer HaJinuj, el Tur, el Beit Yosef y el Arukh HaShulján."}
 };
 (function fb(o){if(o&&typeof o==="object"){if(typeof o.en==="string"&&o.es===undefined)o.es=o.en;for(const k in o)fb(o[k])}})(DATA);
+function tq(x){const t=lang!=="he"&&window.TR&&window.TR.q[x.q];return t?`<p class="qtr" dir="ltr" lang="${lang}" style="direction:ltr;text-align:left;font-size:.86em;font-style:italic;opacity:.85;margin:.45em 0 0">${esc(t[lang==="es"?1:0])}</p>`:""}
+function rf(r){return lang==="es"&&window.TR&&window.TR.es[r]||r}
+function nn(x){if(!x||!x.n)return"";if(typeof x.n!=="string")return x.n[lang]||x.n.en||x.n.he||"";const t=lang!=="he"&&window.TR&&window.TR.src[x.n];return t?t[lang==="es"?1:0]:x.n}
 DATA.meta.gentle.es=UI.es.gentle;
 let lang="he",cur="a",fs=1,theme=null;
 const $=id=>document.getElementById(id);
@@ -1815,7 +1818,7 @@ function line(x,u,cls,who,opts){
   opts=opts||{};
   const dirAttr=lang!=="he"?' dir="ltr"':'';
   const meta=`<span class="status ${x.v}">${u[x.v]}</span> <span class="src">${esc(x.src[lang])}</span>`;
-  const q=x.q?`<div class="quote" lang="he" dir="rtl">״${esc(x.q)}״<cite class="refline">${esc(x.ref)}</cite></div>`:"";
+  const q=x.q?`<div class="quote" lang="he" dir="rtl">״${esc(x.q)}״${tq(x)}<cite class="refline">${esc(rf(x.ref))}</cite></div>`:"";
   const note=nt(x)?`<div class="note">${esc(nt(x))}</div>`:"";
   const w=who?`<div class="who">${who}</div>`:"";
   const body=(x.same&&opts.sameLabel?u.same:"")+x.t[lang];
@@ -1869,6 +1872,7 @@ const sv=load("shtopic");if(sv&&DATA.topics.some(x=>x.id===sv))cur=sv;
 const f=parseFloat(load("fs"));if(f)setFs(f);
 const th=load("theme");if(th)document.documentElement.dataset.theme=th;
 render();
+fetch("tr.json").then(r=>r.json()).then(t=>{window.TR=t;(function ap(o){if(o&&typeof o==="object"){if(typeof o.en==="string"&&o.es===o.en&&t.es[o.en])o.es=t.es[o.en];for(const k in o)ap(o[k])}})(DATA);render()}).catch(()=>{});
 </script>
 </body>
 </html>

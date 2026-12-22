@@ -1,0 +1,1804 @@
+{
+ "es": {
+  "Change place now: stand up, leave the room, or step away from the screen.": "Cambiar de lugar ahora: ponerme de pie, salir de la habitación o alejarme de la pantalla.",
+  "Lower the eyes and look at the ground or at my hands.": "Bajar los ojos y mirar el suelo o mis manos.",
+  "Drink cold water or wash my face.": "Beber agua fría o lavarme la cara.",
+  "Say aloud: \"Turn my eyes from seeing vanity\".": "Decir en voz alta: «Aparta mis ojos de mirar la vanidad».",
+  "Call or message a friend, or start a practical task.": "Llamar o enviar un mensaje a un amigo, o comenzar una tarea práctica.",
+  "Pick a fixed safe place for the phone at night, outside the bedroom.": "Elegir un lugar fijo y seguro para el teléfono por la noche, fuera del dormitorio.",
+  "Plan ahead what to do upon an improper sight in the street: look aside, without arguing with myself.": "Planear de antemano qué hacer al encontrarse en la calle con una imagen impropia: mirar hacia otro lado, sin discutir conmigo mismo.",
+  "Keep a window free of browsing habits and fill it with short study.": "Reservar un rato libre del hábito de navegar por internet y llenarlo con un estudio breve.",
+  "Humility": "Humildad",
+  "Humility is not weakness. It is seeing one's true place without arrogance. Moses, the greatest prophet, is called the most humble of all men.": "La humildad no es debilidad: es ver nuestro verdadero lugar, sin enorgullecernos y sin empequeñecernos. Moshé Rabenu, el más grande de los profetas, fue llamado el más humilde de todos los hombres.",
+  "In every conversation today, listen to the end before answering.": "En cada conversación de hoy, escuchar hasta el final antes de responder.",
+  "Once today say \"I was wrong\" or \"thank you, I learned from you\".": "Decir una vez hoy «me equivoqué» o «gracias, aprendí de ti».",
+  "Receive a compliment without adding to it, and pass the thanks on.": "Recibir un elogio sin añadirle nada, y dirigir el agradecimiento a su origen.",
+  "Silence and restraint": "Silencio y contención al hablar",
+  "The Sages teach that silence is a fence for wisdom, and that one who holds back in a quarrel sustains the world. The work is to pause one moment before the word.": "Los Sabios enseñan que el silencio es un cerco para la sabiduría, y que quien refrena su boca en el momento de una disputa sostiene el mundo. El trabajo consiste en detenerse un instante antes de la palabra.",
+  "Pick one conversation today and delay the answer by three breaths.": "Elegir una conversación hoy y demorar la respuesta tres respiraciones.",
+  "When a quarrel starts, stay silent and check later whether it still matters.": "Cuando empieza una discusión: callar, y comprobar después si el asunto todavía importa.",
+  "One hour a day without unnecessary speech (phone, gossip, replies).": "Una hora al día sin palabras innecesarias (teléfono, chismes, comentarios).",
+  "Mastering the impulse and anger": "Dominar el impulso y contener el enojo",
+  "The true hero is not stronger than others but the master of himself. Anger held back in time saves peace at home and among friends.": "El verdadero valiente no es quien es más fuerte que otros, sino quien se domina a sí mismo. El enojo que se frena a tiempo salva la paz del hogar y la paz entre amigos.",
+  "When anger rises, count to ten and drink water before answering.": "Cuando surge el enojo: contar hasta diez y beber agua antes de responder.",
+  "Notice the moment anger starts and name it: \"this is the impulse, not me\".": "Reconocer el momento en que empieza el enojo y ponerle nombre: «este es el impulso, no soy yo».",
+  "In the evening write one sentence about a moment anger was held back.": "Por la noche, escribir una frase sobre un momento en que se frenó el enojo.",
+  "Joy and contentment": "Alegría y conformidad con lo propio",
+  "The truly rich is the one who rejoices in his portion. Joy in serving God is itself a mitzvah, and without it the service is lacking.": "El verdadero rico es quien se alegra con su parte. La alegría en el servicio a Hashem es una mitzvá, y sin ella el servicio queda incompleto.",
+  "Write three good things I have today and thank God for them.": "Escribir tres cosas buenas que tengo hoy y dar gracias por ellas.",
+  "Pick one thing I envy and replace it with thanks for what I have.": "Elegir una cosa que envidio y cambiarla por agradecimiento por lo que tengo.",
+  "Sing or hum a melody while doing one mitzvah.": "Cantar o tararear un nigún (melodía) mientras cumplo una mitzvá.",
+  "Truth": "Verdad",
+  "Truth is one of the three pillars on which the world stands. It includes honest speech, honest dealing, and inner truth before ourselves.": "La verdad es uno de los tres pilares sobre los que se sostiene el mundo. Incluye hablar con la verdad, negociar con rectitud y también la verdad interior frente a nosotros mismos.",
+  "Not to tell even one small \"convenient\" inaccuracy today.": "No decir hoy ni siquiera una «pequeña inexactitud» para salir del paso.",
+  "To keep a word I gave, even when inconvenient.": "Cumplir la palabra que di, aun cuando no resulte cómodo.",
+  "In the evening ask myself: when was I not truthful today, and why?": "Preguntarme por la noche: ¿cuándo no fui sincero hoy, y por qué?",
+  "Trust in God": "Confianza en Hashem (bitajón)",
+  "Trust means making one's effort and casting the worry upon God. It is not giving up action but release from anxiety.": "La confianza en Hashem (bitajón) es hacer el esfuerzo que nos corresponde y arrojar la preocupación sobre Hashem. No es renunciar a actuar, sino liberarse de la angustia.",
+  "Pick one worry, take the first practical step, and say aloud: \"I have cast it on God\".": "Elegir una preocupación, dar el primer paso práctico y decir en voz alta: «La he puesto en manos de Hashem».",
+  "Not to re-check the matter again today after deciding.": "No volver a revisar el asunto hoy después de haber decidido.",
+  "Say one chapter of Psalms in a time of worry.": "Decir un capítulo de Tehilim (Salmos) en un momento de preocupación.",
+  "Kindness and giving": "Bondad y generosidad",
+  "The world stands on acts of kindness. Kindness is not only money: a smile, a visit, an hour of listening. We are told to walk in His ways: \"as He is gracious and merciful, so be you\".": "El mundo se sostiene sobre los actos de bondad. La bondad no es solo dinero: es también una sonrisa, una visita, una hora de escucha. Y se nos ordena andar en Sus caminos: «Así como Él es clemente y misericordioso, sé tú también clemente y misericordioso».",
+  "Do one kindness today that no one knows about.": "Hacer hoy un acto de bondad sin que nadie lo sepa.",
+  "Call a lonely person, or visit someone ill.": "Llamar a una persona sola, o visitar a un enfermo.",
+  "Give charity before the morning prayer.": "Dar tzedaká (caridad) antes de la tefilá de la mañana.",
+  "Zeal": "Diligencia",
+  "Zeal is hastening to do a mitzvah without procrastination: \"If not now, when?\" It is also a habit: one small mitzvah done at once.": "La diligencia es adelantarse a cumplir una mitzvá sin postergarla: «Si no ahora, ¿cuándo?». Es también un hábito: una pequeña mitzvá que se hace de inmediato.",
+  "Do at once one mitzvah I had postponed.": "Cumplir de inmediato una mitzvá que he postergado.",
+  "Get up in the morning without going back to sleep after the alarm.": "Levantarme por la mañana sin volver a dormir después de la alarma.",
+  "Fix a regular study time and start exactly then.": "Fijar una hora regular de estudio y comenzar exactamente a esa hora.",
+  "Honoring people and peace": "Respeto a las personas y paz",
+  "Every person is made in the image of God. The mitzvah \"love your neighbor as yourself\" calls us to honor others, to love peace and to pursue it.": "Toda persona fue creada a imagen de Dios. La mitzvá «Amarás a tu prójimo como a ti mismo» nos obliga a respetar al otro, a amar la paz y a buscarla.",
+  "Greet first everyone I meet today.": "Ser el primero en saludar a todos los que encuentre hoy.",
+  "Reconcile with one person with whom I have tension.": "Reconciliarme con una persona con la que tengo tensión.",
+  "Speak of a person only in ways I would say in front of him.": "Hablar de alguien solo lo que diría en su presencia.",
+  "Guarding the tongue": "Cuidar la lengua",
+  "Death and life are in the power of the tongue. Guarding the tongue means avoiding gossip and slander, and above all protecting people's dignity in our words.": "La muerte y la vida están en poder de la lengua. Cuidar la lengua incluye la prohibición del chisme (rejilut) y de la maledicencia (lashón hará), y ante todo cuidar la dignidad de las personas en nuestras palabras.",
+  "Today avoid speaking about an absent person, even \"just casually\".": "Evitar hoy hablar de alguien que no está presente, aunque sea «sin importancia».",
+  "When gossip arrives, change the subject gently or leave.": "Cuando llega un chisme: cambiar de tema con amabilidad o retirarme.",
+  "Before any harsh message: wait a minute and reread.": "Antes de cualquier mensaje duro: esperar un minuto y volver a leerlo.",
+  "Gratitude": "Gratitud",
+  "It is good to give thanks to God. Gratitude teaches us to see the good and not forget it, toward people as well.": "Es bueno dar gracias a Hashem. El agradecimiento nos enseña a ver el bien y a no olvidarlo, y así también con las personas.",
+  "Say a heartfelt \"thank you\" to three people today.": "Decir hoy «gracias» de todo corazón a tres personas.",
+  "Give thanks for something usually taken for granted (food, health, sleep).": "Dar gracias por algo que solemos dar por sentado (comida, salud, sueño).",
+  "Send a thank-you message to someone who once helped me.": "Enviar un mensaje de agradecimiento a alguien que una vez me ayudó.",
+  "Set a time": "Fijar un horario",
+  "Start with ten fixed minutes, for example after Arvit or before sleep, and grow gradually.": "Comenzar con diez minutos fijos, por ejemplo después de la tefilá de Arvit o antes de dormir. Se puede ir aumentando poco a poco.",
+  "A quiet place": "Un lugar tranquilo",
+  "A closed room or a walk in nature. Turn the phone off.": "Una habitación cerrada o una caminata en la naturaleza. Apagar el teléfono.",
+  "In my own language": "En mi propio idioma",
+  "Speak in Hebrew or any language in which I feel at home. No set text is needed.": "Hablar en hebreo o en cualquier idioma en el que me sienta en casa. No hace falta un texto fijo.",
+  "Pour out the heart": "Expresar lo que hay en el corazón",
+  "Say aloud: what happened to me, what I regret, what I thank for, what I ask.": "Decir en voz alta: qué me pasó, de qué me arrepiento, qué agradezco y qué pido.",
+  "Even in silence": "También en silencio",
+  "If there is nothing to say, sit quietly and ask: \"open my mouth\".": "Si no hay nada que decir, sentarse en silencio y pedir: «Ábreme la boca».",
+  "How long?": "¿Cuánto tiempo?",
+  "Start with ten minutes. Rabbi Nachman speaks of an hour, but every beginning counts.": "Se comienza con diez minutos. Rabí Najmán habla de una hora, pero todo comienzo cuenta.",
+  "I don't know what to say": "No sé qué decir",
+  "Begin with one word: \"thank you\" or \"help me\", and continue from there.": "Se puede comenzar con una sola palabra: «gracias» o «ayúdame», y seguir desde ahí.",
+  "Must I recite Psalms?": "¿Hay que recitar Tehilim (Salmos)?",
+  "One verse of Psalms can open it, but the essence of hitbodedut is free personal speech.": "Se puede incluir un versículo de Tehilim (Salmos) como apertura, pero lo esencial de la hitbodedut es hablar de manera personal y libre.",
+  "Hashem (1)": "Hashem (1)",
+  "Mercy before the sin: God has compassion even before a person sins, for He knows his weakness.": "Misericordia antes del pecado. El Santo, bendito sea, se apiada de la persona aun antes de que peque, porque conoce su debilidad.",
+  "Treat a person kindly even before he errs: give trust, do not suspect.": "Tratar bien a una persona aun antes de que se equivoque: dar confianza y no sospechar.",
+  "Hashem (2)": "Hashem (2)",
+  "Mercy after the sin: even after one sinned and repented, God receives him.": "Misericordia después del pecado. Aun después de que la persona pecó e hizo teshuvá, el Santo, bendito sea, la recibe.",
+  "Receive someone who returned and not remind him of the past.": "Recibir a quien regresó y no recordarle su pasado.",
+  "El": "E-l (Dios)",
+  "A name of power and mastery. Mercy is not weakness, for it comes from strength.": "Un nombre de fuerza y dominio. La misericordia no es debilidad, porque proviene de la fuerza.",
+  "Show mercy from strength, choosing to forgo revenge when one could take it.": "Tener misericordia desde la fuerza: cuando es posible vengarse y se elige renunciar a ello.",
+  "Merciful": "Misericordioso",
+  "Compassion for the one in pain, like a father for his children.": "Compasión por quien sufre, como quien siente el dolor de sus hijos.",
+  "Stop before someone suffering and ask \"what can I do?\"": "Detenerse ante quien sufre y preguntar: «¿Qué puedo hacer?».",
+  "Gracious": "Y clemente",
+  "Gives even to one who has not earned it, a free gift.": "Da también a quien no lo merece, como regalo gratuito.",
+  "Give something with no return and no expectation of recognition.": "Dar algo sin ninguna retribución y sin esperar reconocimiento.",
+  "Slow to anger": "Lento para la ira",
+  "Patience. He is slow to anger and gives the sinner time to return.": "Paciencia. No se apresura a enojarse y da tiempo al pecador para que regrese.",
+  "Delay an angry reaction and give another a second chance.": "Demorar una reacción de enojo y dar al otro una oportunidad más.",
+  "Abounding in kindness": "Y grande en bondad",
+  "Does much good even when a person's deeds are few.": "Hace mucho bien, aun cuando las acciones de la persona son pocas.",
+  "Do more kindness than required, with a generous hand.": "Hacer más bondad de la que se exige, con mano generosa.",
+  "Faithful to His word and fulfills what He promised.": "Es fiel a Su palabra y cumple lo que prometió.",
+  "Keep one promise I postponed.": "Cumplir una promesa que he postergado.",
+  "Keeping kindness for thousands": "Guarda la bondad por miles de generaciones",
+  "Preserves the merit of the fathers and good deeds for generations.": "Conserva el mérito de los patriarcas y las buenas acciones por generaciones.",
+  "Thank parents and teachers, and continue a path they began.": "Agradecer a los padres y a los maestros, y continuar un camino que ellos comenzaron.",
+  "Forgiving iniquity": "Perdona la iniquidad",
+  "Forgives iniquity, the deliberate sin.": "Perdona la iniquidad (avón), que es el pecado cometido a propósito.",
+  "Forgive one who hurt me deliberately, releasing the claim in my heart.": "Perdonar a quien me hirió a propósito, y renunciar en el corazón al reclamo.",
+  "And transgression": "Y la rebeldía",
+  "Forgives transgression, which is rebellion.": "Perdona el pésha, que es la rebeldía.",
+  "Not to bear a grudge even against one who stood against me.": "No guardar rencor ni siquiera a quien se puso en mi contra.",
+  "And sin": "Y el pecado",
+  "Forgives unintentional sin, when a person erred without intent.": "Perdona el pecado involuntario, cuando la persona erró sin intención.",
+  "Understand that others also err unintentionally, and judge them favorably.": "Comprender que también los demás se equivocan sin intención, y juzgarlos con benevolencia.",
+  "And cleanses": "Y limpia",
+  "Cleanses one who repents, as if he had not sinned.": "Limpia a quien regresa en teshuvá, como si no hubiera pecado.",
+  "Begin a new page with one who apologized.": "Abrir una página nueva con quien pidió disculpas.",
+  "The count follows Rabbeinu Tam (Rosh Hashanah 17b, Tosafot). Plain explanation after Rashi and Tosafot; the practice steps are suggestions.": "La cuenta de los trece atributos sigue la opinión de Rabenu Tam (Rosh Hashaná 17b, Tosafot). La explicación sencilla se basa en Rashi y Tosafot; los pasos prácticos son sugerencias.",
+  "The first text on each card is the Edot HaMizrach siddur wording (\"Hareini ma'amin\"). Below it is the full \"Ani Ma'amin\" in Maimonides' order (Commentary on the Mishnah, Sanhedrin 10). In Edot HaMizrach the order differs slightly: \"knows human thoughts\" precedes the prophecy of Moses, and \"master of the prophets\" is a separate principle.": "El primer texto de cada tarjeta es el del sidur de las comunidades orientales, Edot HaMizraj («Harei aní maamín»). Debajo está el texto detallado de «Ani Maamin» según el orden del Rambam (Comentario a la Mishná, Sanhedrín 10). En Edot HaMizraj el orden es un poco distinto: «conoce los pensamientos de los seres humanos» viene antes de la profecía de Moshé, y «señor de todos los profetas» es un principio aparte.",
+  "Faith begins with a Creator who watches over and guides the world and my life.": "La fe comienza con que hay un Creador, y Él vela por el mundo y por mi vida y los guía.",
+  "In the morning say: \"Someone is watching over me with love\".": "Decir por la mañana: «Hay Quien me mira con amor».",
+  "He is One and unique. All forces in the world come from Him.": "Él es Uno y Único. Todas las fuerzas del mundo provienen de Él.",
+  "Say Shema with intent and think about the word \"One\".": "Decir el Shemá Israel con concentración, y pensar en la palabra «Uno».",
+  "He has no body or bodily form. We speak in human terms, but He is beyond any image.": "Él no tiene cuerpo ni forma corporal. Nosotros usamos imágenes del lenguaje humano, pero Él está por encima de toda imagen.",
+  "Not to picture God in a form. Pray to the One above all.": "No imaginar a Hashem con una forma. Rezar a «Quien está por encima de todo».",
+  "He is eternal. He was before everything and will be after everything.": "Él es eterno. Existió antes de todo y existirá después de todo.",
+  "Look at something created and say: \"It was created; the Creator came first\".": "Mirar algo creado y decir: «Esto fue creado, y el Creador lo precedió».",
+  "Only to Him we pray and only Him we serve. No partner, no intermediary.": "Solo a Él rezamos y solo a Él servimos. No hay socio ni intermediario.",
+  "Pray one prayer today in my own words, directly to God.": "Rezar hoy una tefilá con mis propias palabras, directamente a Hashem.",
+  "He knows the thoughts of man. Before Him every deed and intention is revealed.": "Él conoce los pensamientos de los seres humanos. Ante Él está revelada cada acción y cada intención.",
+  "Before an action ask: \"how does this look before Him?\"": "Preguntarme antes de una acción: «¿Cómo se ve esto ante Él?».",
+  "Moses' prophecy is true. He spoke with God \"face to face\", unlike other prophets.": "La profecía de Moshé es verdadera. Él habló con Hashem cara a cara, a diferencia de los demás profetas.",
+  "Learn one verse of the Torah today and recall that Moses transmitted it.": "Estudiar hoy un versículo de la Torá, y recordar que Moshé lo transmitió.",
+  "Moses is the master of all prophets; none arose like him.": "Moshé es el señor de todos los profetas, y no surgió otro como él.",
+  "Honor the Torah leaders of the generation.": "Sentir aprecio por los grandes de la Torá de la generación, y honrarlos.",
+  "The entire Torah in our hands was given from Heaven, as handed to Moses.": "Toda la Torá que tenemos en nuestras manos fue dada desde el Cielo, tal como fue entregada a Moshé.",
+  "Kiss a sefer or read a verse with reverence, remembering it is God's word.": "Besar un libro sagrado o leer un versículo con aprecio, y recordar que es palabra de Hashem.",
+  "The Torah will not be exchanged; no other Torah will be given. Nothing is added or removed.": "La Torá no será cambiada, ni será dada otra Torá. No se debe añadir ni quitar.",
+  "Keep a mitzvah as the tradition keeps it, without changing.": "Cumplir una mitzvá tal como se acostumbra en la tradición, sin cambiarla.",
+  "There is reward for the righteous and punishment for the wicked. No deed is lost.": "Hay recompensa para los justos y castigo para los malvados. Ninguna acción se pierde.",
+  "Do one small good deed today and trust it is preserved.": "Hacer hoy una pequeña buena acción y creer que queda guardada.",
+  "The Messiah will come. Even if he tarries, we wait for him each day.": "El Rey Mashíaj vendrá. Aunque se demore, lo esperamos cada día.",
+  "Add one request for redemption in today's prayer.": "Añadir hoy en la tefilá un pedido por la redención.",
+  "The dead will live again, when it rises in God's will.": "Los muertos volverán a vivir, cuando sea la voluntad de Hashem.",
+  "Say \"mechayeh hametim\" in prayer with intent.": "Decir en la tefilá, con concentración, «mejayé hametim» (Quien da vida a los muertos).",
+  "The thirteen attributes of Micah (7:18-20) are recited at Tashlich on Rosh Hashanah. The notes on each are drawn from Ramak's Tomer Devorah, ch. 1. The practice steps are suggestions.": "Los trece atributos de Miqueas (7:18-20) se recitan en el Tashlij en Rosh Hashaná. Lo dicho sobre cada atributo fue tomado de «Tomer Devorá» del Ramak, capítulo 1. El paso práctico es una sugerencia.",
+  "Who is a God like You": "¿Quién es Dios como Tú?",
+  "God is \"insulted\" yet bears it and keeps sustaining the one who sins against Him. A person should learn such patience.": "Hashem es «ofendido» y aun así lo soporta y sigue sustentando a quien peca contra Él. La persona debe aprender esa paciencia.",
+  "Respond with patience when insulted, and do not withhold the good.": "Comportarse con paciencia aun cuando nos ofenden, y no interrumpir el bien que hacemos.",
+  "God bears the deeds of the sinner. So should a person bear the wrongs of others until it is repaired.": "Hashem soporta las acciones del pecador. Así también la persona debe soportar el mal que le hizo el otro hasta que se repare.",
+  "Bear an insult until it can be repaired.": "Soportar una ofensa hasta que se repare.",
+  "Passing over transgression": "Y pasa por alto la rebeldía",
+  "Forgiveness comes from God Himself. A person should not say \"it is not my job to repair this\".": "El perdón viene de Hashem mismo. La persona no debe decir: «No me corresponde a mí reparar esto».",
+  "Do not leave a hurt unrepaired; be the one who begins to make peace.": "No dejar una herida sin reparar, y ser quien comienza a hacer las paces.",
+  "For the remnant of His inheritance": "Del remanente de Su heredad",
+  "All Israel are \"flesh of one flesh\", souls included in each other.": "Todo Israel son parientes de una misma carne: las almas están incluidas unas en otras.",
+  "See every Jew as my relative.": "Ver a cada judío como un pariente mío.",
+  "He does not retain His anger forever": "No mantiene Su ira para siempre",
+  "God does not hold anger forever; a person too should cancel his anger.": "Hashem no mantiene Su ira para siempre; también la persona debe anular su enojo.",
+  "Cancel an anger that lasts beyond the first minutes.": "Anular un enojo que dura más allá de los primeros minutos.",
+  "He delights in kindness": "Porque desea la bondad",
+  "Even one good trait or deed in a person is enough to cancel anger toward him.": "Basta una sola buena cualidad o buena acción en una persona para anular el enojo hacia ella.",
+  "Look for one good point in every person and remember it.": "Buscar en cada persona un punto bueno y recordarlo.",
+  "He will again have compassion": "Volverá a tener misericordia de nosotros",
+  "After repentance the closeness is even greater than before.": "Después de la teshuvá, la cercanía es aún mayor que antes.",
+  "Welcome back one who returned with more warmth, not less.": "Recibir a quien regresó con más calidez, no con menos.",
+  "He will subdue our iniquities": "Someterá nuestras iniquidades",
+  "God \"subdues\" sin so that it does not enter before Him; a person should subdue the evil done to him and remember the good.": "Hashem «somete» el pecado para que no entre ante Él; la persona debe someter el mal que le hicieron y recordar el bien.",
+  "Remember the good and subdue the bad.": "Recordar el bien y someter el mal.",
+  "You will cast all their sins into the depths of the sea": "Y arrojarás a las profundidades del mar todos sus pecados",
+  "Even a wicked person who is being punished should not be hated: once he has been lashed, he is your brother (Makkot 23a).": "Ni siquiera a un malvado que está siendo castigado se lo debe odiar: una vez que recibió el castigo, es como tu hermano (Makot 23a).",
+  "Do not hate a wicked person who was already punished; have compassion.": "No odiar a una persona mala que ya fue castigada, sino tener compasión de ella.",
+  "Grant truth to Jacob": "Concede verdad a Yaakov",
+  "The \"average\" are treated with truth and straight judgement; a person should judge honestly and not bend justice.": "A los «intermedios» se los trata con verdad y juicio recto; la persona debe juzgar con honestidad y no torcer la justicia.",
+  "Judge a matter fairly and be just.": "Juzgar un asunto con justicia y ser equitativo.",
+  "Kindness to Abraham": "Bondad a Avraham",
+  "The kind are treated beyond the letter of the law; with good people one should go beyond the law too.": "A quienes actúan con bondad, Hashem los trata más allá de la letra de la ley; también con las personas buenas hay que ir más allá de la ley.",
+  "Go beyond the letter of the law with one who deserves it.": "Actuar más allá de la letra de la ley con quien lo merece.",
+  "Which You swore to our fathers": "Que juraste a nuestros padres",
+  "Even the unworthy are pitied for the sake of their fathers; a person should not be cruel to them.": "Aun de quienes no son dignos Hashem se apiada por el mérito de sus padres; la persona no debe ser cruel con ellos.",
+  "Do not shame anyone, for it shames his fathers.": "No avergonzar a nadie, porque es una deshonra para sus padres.",
+  "From days of old": "Desde los días antiguos",
+  "God remembers the early love; a person too should recall the good of a person's earlier days.": "Hashem recuerda el amor de los primeros tiempos; también la persona debe recordar el bien de los días pasados del otro.",
+  "Remind a person of the good of his past.": "Recordarle a una persona lo bueno de su pasado.",
+  "Awakening": "Reconocimiento y despertar",
+  "To recognize the sin and feel it": "Reconocer el pecado y sentirlo",
+  "Leaving and humbling": "Abandono y sometimiento",
+  "To leave the sin and break ego and desire": "Abandonar el pecado y quebrar el ego y el deseo",
+  "Understanding": "Comprensión y estudio",
+  "To understand what caused the fall and take care": "Comprender qué causó la caída y cuidarse",
+  "Confession, prayer, repair": "Confesión, tefilá y reparación",
+  "To confess, pray and repair the harm": "Confesar, rezar y reparar el daño",
+  "Regret": "El arrepentimiento",
+  "To regret sincerely what I did": "Arrepentirme de verdad de lo que hice",
+  "Sit quietly and say \"what did I do?\" without pushing the feeling away.": "Sentarme en silencio y decir: «¿Qué hice? ¿Cómo caí?», sin rechazar el sentimiento.",
+  "Sorrow": "La aflicción",
+  "To feel the pain of the damage": "Sentir el dolor por el daño causado",
+  "Not to run from the sorrow. Give it a short, deliberate space.": "No huir de la tristeza. Darle un espacio breve y con intención.",
+  "Pain in action": "El dolor expresado en actos",
+  "To add an act of sorrow: fast, tears, giving something up": "Añadir un acto de dolor: ayuno, llanto, una renuncia",
+  "Choose one small renunciation today as a sign of sorrow and intent to return.": "Elegir hoy una pequeña renuncia como señal de dolor y de la intención de regresar.",
+  "Concern": "La preocupación",
+  "To be concerned about the consequences, without despair": "Preocuparme por las consecuencias, sin desesperar",
+  "Honestly check what damage I caused myself and others.": "Examinar con honestidad qué daño me causé a mí mismo y a los demás.",
+  "Shame": "La vergüenza",
+  "To feel shame before the Creator": "Sentir vergüenza ante el Creador del mundo",
+  "Picture God before me at the time of the error, feel the shame, and then lift my head.": "Imaginar que Hashem estaba ante mí en el momento del error y sentir vergüenza, y luego levantar la cabeza.",
+  "Forsaking the sin": "Abandonar el pecado",
+  "To abandon the evil path and resolve not to return": "Abandonar el mal camino y resolver no volver a él",
+  "Make one clear decision: \"from today I will not do this\", and write it down.": "Tomar una decisión clara: «Desde hoy no hago más esto», y escribirla.",
+  "Submission": "La sumisión",
+  "To be lowly of spirit before God": "Ser humilde de espíritu ante Hashem",
+  "Stop justifying myself and say \"I am at fault\".": "Dejar de justificarme y decir: «Soy culpable de esto».",
+  "Humility in action": "La humildad en los actos",
+  "To speak gently, with a low voice and humility": "Hablar con suavidad, en voz baja y con humildad",
+  "Answer gently in one difficult conversation today.": "Responder hoy con suavidad en una conversación difícil.",
+  "Breaking the desire": "Quebrar el deseo",
+  "To break the desire that led to the sin": "Quebrar el deseo que llevó al pecado",
+  "Notice the moment desire starts and stop it with a physical step: stand, go out, drink water.": "Reconocer el momento en que comienza el deseo y detenerlo con un paso físico: levantarme, salir, beber agua.",
+  "Repairing the same area": "Reparar con el mismo miembro que pecó",
+  "To do good in the very area where I sinned": "Hacer el bien en el mismo ámbito en que pequé",
+  "If I sinned in speech: study Torah. In sight: lower the eyes. Choose what fits.": "Si pequé con la palabra: estudiar Torá. Si fue con la vista: bajar los ojos. Elegir lo que corresponda.",
+  "Resisting the opportunity": "Abandonarlo cuando se presenta la oportunidad",
+  "To pass the test when the sin comes to hand again": "Superar la prueba cuando el pecado vuelve a estar al alcance",
+  "Prepare a plan: if the test comes, I will do such and such.": "Preparar un plan de antemano: si llega la prueba, haré tal y tal cosa.",
+  "Searching my ways": "Examinar los caminos",
+  "To examine what caused me to fall": "Examinar qué me hizo caer",
+  "Write three circumstances where I fall easily and avoid them.": "Anotar tres circunstancias en las que me es fácil caer, y evitarlas.",
+  "Knowing the gravity": "Conocer la gravedad del castigo",
+  "To learn how serious the sin is": "Estudiar la gravedad del pecado",
+  "Learn one halacha on the subject of my sin.": "Estudiar una halajá sobre el tema de mi pecado.",
+  "Seeing small sins as grave": "La gravedad de las transgresiones leves",
+  "Not to belittle a \"small\" sin": "No restar importancia a un pecado «pequeño»",
+  "Look at the greatness of the One who commanded, not at the size of the sin.": "Contemplar la grandeza de Quien lo ordenó, y no el tamaño del pecado.",
+  "Keeping it before me": "Mi pecado está siempre ante mis ojos",
+  "To remember what made me fall": "Recordar qué me hizo caer",
+  "Keep a small note with my decision and read it each morning.": "Tener una pequeña nota con mi decisión, y leerla por la mañana.",
+  "Confession": "La confesión (viduy)",
+  "To confess aloud before God": "Confesar con la boca ante Hashem",
+  "Say the vidui aloud. On Yom Kippur from the siddur; on other days in my own words.": "Decir el viduy (la confesión) en voz alta, sin saltar nada. En Yom Kipur, del sidur; los demás días, con mis propias palabras.",
+  "Prayer": "La tefilá",
+  "To ask for mercy and forgiveness": "Pedir misericordia y perdón",
+  "Pray sincerely: \"God, forgive me and strengthen me\". It can be in hitbodedut.": "Rezar con sinceridad: «Hashem, perdóname y fortaléceme». Se puede hacer en la hitbodedut.",
+  "Repairing the damage": "Reparar lo dañado",
+  "To repair the harm I did to others": "Reparar el daño que hice a otros",
+  "Ask forgiveness from the one I hurt and return what I took.": "Pedir perdón a la persona a quien herí, y devolver lo que tomé.",
+  "Pursuing kindness and truth": "Buscar la bondad y la verdad",
+  "To do kindness against the sin": "Hacer actos de bondad frente al pecado cometido",
+  "Do one significant act of kindness today: \"by kindness and truth iniquity is atoned\".": "Hacer hoy un gran acto de bondad: «Con bondad y verdad se expía la iniquidad».",
+  "Bringing others back": "Ayudar a otros a regresar",
+  "To help others return too": "Ayudar también a otros a hacer teshuvá",
+  "Gently encourage another to return, without preaching.": "Animar con delicadeza a una persona a regresar, sin sermonear.",
+  "Faith": "Fe (emuná)",
+  "The foundations of faith: the thirteen principles.": "Conocer los fundamentos de la fe: los trece principios.",
+  "Structure the day around prayer, in the Edot HaMizrach siddur.": "Orientar el día en torno a la tefilá, con el sidur de Edot HaMizraj.",
+  "Shabbat": "Shabat",
+  "The laws of Shabbat, candles, kiddush, the 39 melachot.": "Las leyes de Shabat, las velas y el kidush, y los 39 trabajos prohibidos (melajot).",
+  "Kashrut": "Kashrut",
+  "How to know what is permitted: the kashrut scanner and laws.": "Cómo saber qué está permitido: el escáner de kashrut y sus leyes.",
+  "Family purity": "Pureza familiar",
+  "Foundations of family purity for a couple.": "Fundamentos de la pureza familiar para la pareja.",
+  "Faith foundations": "Conversión y fundamentos de la fe",
+  "Laws and foundations for the first steps.": "Leyes y fundamentos para los primeros pasos.",
+  "Daily learning": "Estudio diario",
+  "Chok LeYisrael: a small portion each day, explained simply.": "Jok LeIsrael: una pequeña porción cada día, con una explicación sencilla.",
+  "Mitzvot today": "Las mitzvot de hoy",
+  "Ladder of mitzvot: one small mitzvah each day, with tracking.": "La escalera de las mitzvot: una pequeña mitzvá cada día, con seguimiento.",
+  "You used it ": "La usaste ",
+  "3 days": "3 días",
+  "A week": "Una semana",
+  "Two weeks": "Dos semanas",
+  "A month": "Un mes",
+  "Two months": "Dos meses",
+  "A hundred days": "Cien días",
+  "13 attributes of mercy": "Los 13 atributos de misericordia",
+  "13 principles": "Los 13 principios de fe",
+  "Micah's 13 (Tashlich)": "Los 13 atributos de Miqueas (Tashlij)",
+  "100 days": "100 días",
+  "A year": "Un año",
+  "Understand": "Comprender",
+  "Do today's step": "Dar el paso de hoy",
+  "Keep it a week": "Mantenerlo una semana",
+  "Learn by heart": "Aprender de memoria",
+  "Live it": "Vivirlo"
+ },
+ "q": {
+  "וְהָיָה לָכֶם לְצִיצִת וּרְאִיתֶם אֹתוֹ וּזְכַרְתֶּם אֶת־כָּל־מִצְוֺת יְהוָה וַעֲשִׂיתֶם אֹתָם וְלֹא־תָתֻרוּ אַחֲרֵי לְבַבְכֶם וְאַחֲרֵי עֵינֵיכֶם אֲשֶׁר־אַתֶּם זֹנִים אַחֲרֵיהֶם׃": [
+   "And it shall be unto you for a fringe, that ye may look upon it, and remember all the commandments of the LORD, and do them; and that ye go not about after your own heart and your own eyes, after which ye use to go astray;",
+   "Y será para ustedes por tzitzit; lo verán y recordarán todos los mandamientos de Hashem y los cumplirán, y no se desviarán tras su corazón y tras sus ojos, tras los cuales ustedes se extravían."
+  ],
+  "אחרי עיניכם״ — זה הרהור עבירה": [
+   "\"After your eyes\" - this is thinking of a transgression.",
+   "«Tras sus ojos»: esto es el pensamiento de pecado."
+  ],
+  "הַעֲבֵר עֵינַי מֵרְאוֹת שָׁוְא בִּדְרָכֶךָ חַיֵּנִי׃": [
+   "Turn away mine eyes from beholding vanity, and quicken me in Thy ways.",
+   "Aparta mis ojos de ver la vanidad; dame vida en Tus caminos."
+  ],
+  "עֵינֶיךָ לְנֹכַח יַבִּיטוּ וְעַפְעַפֶּיךָ יַיְשִׁרוּ נֶגְדֶּךָ׃": [
+   "Let thine eyes look right on, And let thine eyelids look straight before thee.",
+   "Que tus ojos miren hacia adelante, y que tus párpados se dirijan rectos frente a ti."
+  ],
+  "הסתכל בשלשה דברים ואי אתה בא לידי עברה": [
+   "Look at three things and you will not come to sin.",
+   "Contempla tres cosas y no llegarás a transgredir."
+  ],
+  "אִם הִסְתַּכֵּל בַּעֲרָיוֹת יִתְנַהֵג בְּשַׁחוּת הָעֵינַיִם.": [
+   "One who sinned with the eyes should repair it by lowering the eyes (Rabbeinu Yonah, Sha'arei Teshuvah 1, tenth principle).",
+   "Si miró relaciones prohibidas, que se conduzca con los ojos bajos."
+  ],
+  "וְהָאִישׁ מֹשֶׁה עָנָיו מְאֹד מִכֹּל הָאָדָם אֲשֶׁר עַל־פְּנֵי הָאֲדָמָה׃": [
+   "Now the man Moses was very meek, above all the men that were upon the face of the earth.—",
+   "Y el hombre Moshé era muy humilde, más que todo hombre sobre la faz de la tierra."
+  ],
+  "הִגִּיד לְךָ אָדָם מַה־טּוֹב וּמָה־יְהוָה דּוֹרֵשׁ מִמְּךָ כִּי אִם־עֲשׂוֹת מִשְׁפָּט וְאַהֲבַת חֶסֶד וְהַצְנֵעַ לֶכֶת עִם־אֱלֹהֶיךָ׃": [
+   "It hath been told thee, O man, what is good, And what the LORD doth require of thee: Only to do justly, and to love mercy, and to walk humbly with thy God.",
+   "Él te ha declarado, hombre, qué es lo bueno y qué pide Hashem de ti: solo hacer justicia, amar la bondad y andar con recato con tu Dios."
+  ],
+  "הוי שפל רוח בפני כל אדם": [
+   "Be humble of spirit before every person.",
+   "Sé humilde de espíritu ante toda persona."
+  ],
+  "בָּא־זָדוֹן וַיָּבֹא קָלוֹן וְאֶת־צְנוּעִים חָכְמָה׃": [
+   "When pride cometh, then cometh shame; But with the lowly is wisdom.",
+   "Vino la soberbia y vino la deshonra; mas con los recatados está la sabiduría."
+  ],
+  "סיג לחכמה, שתיקה": [
+   "A fence for wisdom is silence.",
+   "Un cerco para la sabiduría es el silencio."
+  ],
+  "כל ימי גדלתי בין החכמים, ולא מצאתי לגוף טוב אלא שתיקה": [
+   "All my days I grew up among the sages and found nothing better for the body than silence.",
+   "Todos mis días crecí entre los sabios, y no encontré nada mejor para el cuerpo que el silencio."
+  ],
+  "אין העולם מתקיים אלא בשביל מי שבולם את עצמו בשעת מריבה, שנאמר: ״תולה ארץ על בלימה״": [
+   "The world exists only by virtue of one who restrains himself in a quarrel, as it says: \"He hangs the earth upon nothing\" (Job 26:7).",
+   "El mundo no se sostiene sino por quien se refrena en el momento de una disputa, como está dicho: «Suspende la tierra sobre la nada»."
+  ],
+  "בְּרֹב דְּבָרִים לֹא יֶחְדַּל־פָּשַׁע וְחֹשֵׂךְ שְׂפָתָיו מַשְׂכִּיל׃": [
+   "In the multitude of words there wanteth not transgression; But he that refraineth his lips is wise.",
+   "En la abundancia de palabras no faltará el pecado, y quien refrena sus labios es inteligente."
+  ],
+  "איזהו גבור, הכובש את יצרו, שנאמר (משלי טז) טוב ארך אפים מגבור ומשל ברוחו מלכד עיר": [
+   "Who is mighty? One who conquers his impulse, as it says: \"He that is slow to anger is better than the mighty, and he that rules his spirit than he that takes a city.\"",
+   "¿Quién es valiente? El que domina su inclinación, como está dicho (Proverbios 16): «Mejor es el lento para la ira que el valiente, y el que gobierna su espíritu que el que conquista una ciudad»."
+  ],
+  "טוֹב אֶרֶךְ אַפַּיִם מִגִּבּוֹר וּמֹשֵׁל בְּרוּחוֹ מִלֹּכֵד עִיר׃": [
+   "He that is slow to anger is better than the mighty; And he that ruleth his spirit than he that taketh a city.",
+   "Mejor es el lento para la ira que el valiente, y el que gobierna su espíritu que el que conquista una ciudad."
+  ],
+  "מַעֲנֶה־רַּךְ יָשִׁיב חֵמָה וּדְבַר־עֶצֶב יַעֲלֶה־אָף׃": [
+   "A soft answer turneth away wrath; But a grievous word stirreth up anger.",
+   "La respuesta suave aplaca el furor, y la palabra hiriente hace subir la ira."
+  ],
+  "אֶרֶךְ אַפַּיִם רַב־תְּבוּנָה וּקְצַר־רוּחַ מֵרִים אִוֶּלֶת׃": [
+   "He that is slow to anger is of great understanding; But he that is hasty of spirit exalteth folly.",
+   "El lento para la ira tiene gran entendimiento, y el de espíritu impaciente enaltece la necedad."
+  ],
+  "איזהו עשיר, השמח בחלקו": [
+   "Who is rich? One who rejoices in his portion.",
+   "¿Quién es rico? El que se alegra con su parte."
+  ],
+  "עִבְדוּ אֶת־יְהוָה בְּשִׂמְחָה בֹּאוּ לְפָנָיו בִּרְנָנָה׃": [
+   "Serve the LORD with gladness; come before His presence with singing.",
+   "Sirvan a Hashem con alegría; vengan ante Él con cánticos."
+  ],
+  "תַּחַת אֲשֶׁר לֹא־עָבַדְתָּ אֶת־יְהוָה אֱלֹהֶיךָ בְּשִׂמְחָה וּבְטוּב לֵבָב מֵרֹב כֹּל׃": [
+   "because thou didst not serve the LORD thy God with joyfulness, and with gladness of heart, by reason of the abundance of all things;",
+   "Por cuanto no serviste a Hashem tu Dios con alegría y con bondad de corazón, teniendo abundancia de todo."
+  ],
+  "על שלשה דברים העולם עומד, על הדין ועל האמת ועל השלום": [
+   "On three things the world stands: on justice, on truth and on peace.",
+   "Sobre tres cosas se sostiene el mundo: sobre la justicia, sobre la verdad y sobre la paz."
+  ],
+  "מִדְּבַר־שֶׁקֶר תִּרְחָק וְנָקִי וְצַדִּיק אַל־תַּהֲרֹג כִּי לֹא־אַצְדִּיק רָשָׁע׃": [
+   "Keep thee far from a false matter; and the innocent and righteous slay thou not; for I will not justify the wicked.",
+   "Aléjate de la palabra falsa, y no mates al inocente y al justo, porque Yo no absolveré al malvado."
+  ],
+  "אֵלֶּה הַדְּבָרִים אֲשֶׁר תַּעֲשׂוּ דַּבְּרוּ אֱמֶת אִישׁ אֶת־רֵעֵהוּ אֱמֶת וּמִשְׁפַּט שָׁלוֹם שִׁפְטוּ בְּשַׁעֲרֵיכֶם׃": [
+   "These are the things that ye shall do: Speak ye every man the truth with his neighbour; execute the judgment of truth and peace in your gates;",
+   "Estas son las cosas que deben hacer: hablen verdad cada uno con su prójimo; juzguen en sus portones con verdad y con juicio de paz."
+  ],
+  "הוֹלֵךְ תָּמִים וּפֹעֵל צֶדֶק וְדֹבֵר אֱמֶת בִּלְבָבוֹ׃": [
+   "He that walketh uprightly, and worketh righteousness, And speaketh truth in his heart;",
+   "El que anda con integridad, obra con justicia y habla verdad en su corazón."
+  ],
+  "בָּרוּךְ הַגֶּבֶר אֲשֶׁר יִבְטַח בַּיהוָה וְהָיָה יְהוָה מִבְטַחוֹ׃": [
+   "Blessed is the man that trusteth in the LORD, And whose trust the LORD is.",
+   "Bendito el hombre que confía en Hashem, y cuya confianza es Hashem."
+  ],
+  "בְּטַח אֶל־יְהוָה בְּכָל־לִבֶּךָ וְאֶל־בִּינָתְךָ אַל־תִּשָּׁעֵן׃": [
+   "Trust in the LORD with all thy heart, And lean not upon thine own understanding.",
+   "Confía en Hashem con todo tu corazón, y no te apoyes en tu propio entendimiento."
+  ],
+  "הַשְׁלֵךְ עַל־יְהוָה יְהָבְךָ וְהוּא יְכַלְכְּלֶךָ לֹא־יִתֵּן לְעוֹלָם מוֹט לַצַּדִּיק׃": [
+   "Cast thy burden upon the LORD, and He will sustain thee; He will never suffer the righteous to be moved.",
+   "Arroja tu carga sobre Hashem, y Él te sustentará; jamás permitirá que el justo tambalee."
+  ],
+  "על שלשה דברים העולם עומד, על התורה ועל העבודה ועל גמילות חסדים": [
+   "On three things the world stands: on Torah, on service and on acts of kindness.",
+   "Sobre tres cosas se sostiene el mundo: sobre la Torá, sobre el servicio a Dios y sobre los actos de bondad."
+  ],
+  "כִּי־אָמַרְתִּי עוֹלָם חֶסֶד יִבָּנֶה שָׁמַיִם תָּכִן אֱמוּנָתְךָ בָהֶם׃": [
+   "For I have said: 'For ever is mercy built; In the very heavens Thou dost establish Thy faithfulness.",
+   "Porque dije: el mundo se construye con bondad; en los cielos afirmas Tu fidelidad."
+  ],
+  "והוי מקבל את כל האדם בסבר פנים יפות": [
+   "Receive every person with a cheerful face.",
+   "Y recibe a toda persona con semblante amable."
+  ],
+  "מה הוא חנון ורחום — אף אתה היה חנון ורחום": [
+   "As He is gracious and merciful, so be gracious and merciful.",
+   "Así como Él es clemente y misericordioso, sé tú también clemente y misericordioso."
+  ],
+  "הוי רץ למצוה קלה כבחמורה, ובורח מן העברה. שמצוה גוררת מצוה, ועברה גוררת עברה": [
+   "Run to a light mitzvah as to a grave one, for one mitzvah draws another and one transgression draws another.",
+   "Corre tras una mitzvá leve como tras una grave, y huye de la transgresión; pues una mitzvá trae otra mitzvá, y una transgresión trae otra transgresión."
+  ],
+  "אם לא עכשיו, אימתי": [
+   "If not now, when?",
+   "Si no ahora, ¿cuándo?"
+  ],
+  "חַשְׁתִּי וְלֹא הִתְמַהְמָהְתִּי לִשְׁמֹר מִצְוֺתֶיךָ׃": [
+   "I made haste, and delayed not, to observe Thy commandments.",
+   "Me apresuré y no me demoré en guardar Tus mandamientos."
+  ],
+  "לֹא־תִקֹּם וְלֹא־תִטֹּר אֶת־בְּנֵי עַמֶּךָ וְאָהַבְתָּ לְרֵעֲךָ כָּמוֹךָ אֲנִי יְהוָה׃": [
+   "Thou shalt not take vengeance, nor bear any grudge against the children of thy people, but thou shalt love thy neighbour as thyself: I am the LORD.",
+   "No te vengarás ni guardarás rencor a los hijos de tu pueblo, y amarás a tu prójimo como a ti mismo; Yo soy Hashem."
+  ],
+  "הוי מתלמידיו של אהרן, אוהב שלום ורודף שלום, אוהב את הבריות ומקרבן לתורה": [
+   "Be of the disciples of Aaron: loving peace and pursuing peace, loving people and bringing them close to Torah.",
+   "Sé de los discípulos de Aharón: ama la paz y persigue la paz, ama a las personas y acércalas a la Torá."
+  ],
+  "איזהו מכבד, המכבד את הבריות": [
+   "Who is honored? One who honors others.",
+   "¿Quién es honrado? El que honra a las personas."
+  ],
+  "סוּר מֵרָע וַעֲשֵׂה־טוֹב בַּקֵּשׁ שָׁלוֹם וְרָדְפֵהוּ׃": [
+   "Depart from evil, and do good; Seek peace, and pursue it.",
+   "Apártate del mal y haz el bien; busca la paz y persíguela."
+  ],
+  "נְצֹר לְשׁוֹנְךָ מֵרָע וּשְׂפָתֶיךָ מִדַּבֵּר מִרְמָה׃ סוּר מֵרָע וַעֲשֵׂה־טוֹב בַּקֵּשׁ שָׁלוֹם וְרָדְפֵהוּ׃": [
+   "Keep thy tongue from evil, And thy lips from speaking guile. Depart from evil, and do good; Seek peace, and pursue it.",
+   "Guarda tu lengua del mal, y tus labios de hablar engaño. Apártate del mal y haz el bien; busca la paz y persíguela."
+  ],
+  "מָוֶת וְחַיִּים בְּיַד־לָשׁוֹן וְאֹהֲבֶיהָ יֹאכַל פִּרְיָהּ׃": [
+   "Death and life are in the power of the tongue; And they that indulge it shall eat the fruit thereof.",
+   "La muerte y la vida están en poder de la lengua, y quienes la aman comerán de su fruto."
+  ],
+  "לֹא־תֵלֵךְ רָכִיל בְּעַמֶּיךָ לֹא תַעֲמֹד עַל־דַּם רֵעֶךָ אֲנִי יְהוָה׃": [
+   "Thou shalt not go up and down as a talebearer among thy people; neither shalt thou stand idly by the blood of thy neighbour: I am the LORD.",
+   "No andes como chismoso entre tu pueblo; no te quedes inmóvil ante la sangre de tu prójimo; Yo soy Hashem."
+  ],
+  "טוֹב לְהֹדוֹת לַיהוָה וּלְזַמֵּר לְשִׁמְךָ עֶלְיוֹן׃": [
+   "It is a good thing to give thanks unto the LORD, And to sing praises unto Thy name, O Most High;",
+   "Es bueno dar gracias a Hashem, y cantar a Tu nombre, oh Altísimo."
+  ],
+  "בָּרֲכִי נַפְשִׁי אֶת־יְהוָה וְאַל־תִּשְׁכְּחִי כָּל־גְּמוּלָיו׃": [
+   "Bless the LORD, O my soul, And forget not all His benefits;",
+   "Bendice, alma mía, a Hashem, y no olvides ninguno de Sus beneficios."
+  ],
+  "הוֹדוּ לַיהוָה כִּי־טוֹב כִּי לְעוֹלָם חַסְדּוֹ׃": [
+   "O give thanks unto the LORD, for He is good, For His mercy endureth for ever. .",
+   "Den gracias a Hashem porque Él es bueno, porque Su bondad es eterna."
+  ],
+  "ההתבודדות הוא מעלה עליונה וגדולה מן הכל, דהינו לקבע לו על־כל־פנים שעה או יותר להתבודד לבדו באיזה חדר או בשדה, ולפרש שיחתו בינו לבין קונו בטענות ואמתלאות, בדברי חן ורצוי ופיוס, לבקש ולהתחנן מלפניו יתברך, שיקרבו אליו לעבודתו באמת.": [
+   "Hitbodedut is a lofty level, greater than all: to set aside at least an hour or more to be alone in a room or a field, and to pour out one's speech between oneself and one's Creator, with pleas and arguments, in words of grace and appeasement, asking that He draw one near to His service in truth.",
+   "La hitbodedut es un nivel supremo y más grande que todo: fijarse al menos una hora o más para apartarse a solas en alguna habitación o en el campo, y expresar sus palabras entre él y su Creador, con argumentos y razones, con palabras de gracia, de agrado y de reconciliación, pidiendo y suplicando ante Él, bendito sea, que lo acerque a Su servicio de verdad."
+  ],
+  "וַיֵּצֵא יִצְחָק לָשׂוּחַ בַּשָּׂדֶה לִפְנוֹת עָרֶב וַיִּשָּׂא עֵינָיו וַיַּרְא וְהִנֵּה גְמַלִּים בָּאִים׃": [
+   "And Isaac went out to meditate in the field at the eventide; and he lifted up his eyes, and saw, and, behold, there were camels coming.",
+   "Y salió Itzjak a meditar en el campo al caer la tarde; alzó sus ojos y vio, y he aquí que venían camellos."
+  ],
+  "יצחק תקן תפלת מנחה, שנאמר ״ויצא יצחק לשוח בשדה לפנות ערב״, ואין ״שיחה״ אלא תפלה, שנאמר ״תפלה לעני כי יעטף ולפני ה׳ ישפך שיחו״": [
+   "Isaac instituted the afternoon prayer, as it says \"Isaac went out to meditate in the field\", and \"meditation\" means only prayer, as it says \"before the Lord he pours out his complaint\".",
+   "Itzjak instituyó la tefilá de Minjá, como está dicho: «Y salió Itzjak a meditar (lasúaj) en el campo al caer la tarde»; y «sijá» no es sino tefilá, como está dicho: «Tefilá del pobre cuando desfallece, y ante Hashem derrama su plegaria (sijó)»."
+  ],
+  "בִּטְחוּ בוֹ בְכָל־עֵת עָם שִׁפְכוּ־לְפָנָיו לְבַבְכֶם אֱלֹהִים מַחֲסֶה־לָּנוּ סֶלָה׃": [
+   "Trust in Him at all times, ye people; Pour out your heart before Him; God is a refuge for us. Selah",
+   "Confíen en Él en todo momento, oh pueblo; derramen ante Él su corazón; Dios es nuestro refugio, Sela."
+  ],
+  "קְחוּ עִמָּכֶם דְּבָרִים וְשׁוּבוּ אֶל־יְהוָה אִמְרוּ אֵלָיו כָּל־תִּשָּׂא עָוֺן וְקַח־טוֹב וּנְשַׁלְּמָה פָרִים שְׂפָתֵינוּ׃": [
+   "Take with you words, And return unto the LORD; Say unto Him: ‘Forgive all iniquity, And accept that which is good; So will we render for bullocks the offering of our lips.",
+   "Tomen consigo palabras y regresen a Hashem; díganle: «Perdona toda iniquidad y acepta lo bueno, y pagaremos con nuestros labios en lugar de novillos»."
+  ],
+  "חסידים הראשונים היו שוהין שעה אחת, ומתפללין, כדי שיכוונו לבם לאביהם שבשמים": [
+   "The early pious ones would wait one hour and then pray, so that they would direct their hearts to their Father in heaven.",
+   "Los piadosos de antaño esperaban una hora y luego rezaban, para dirigir su corazón a su Padre que está en los cielos."
+  ],
+  "ויזהר מאד להרגיל עצמו להתמיד בזה מדי יום ביום שעה מיחדת כנ\"ל, ושאר היום יהיה בשמחה כנ\"ל.": [
+   "The same hour each day.",
+   "Y tenga mucho cuidado de acostumbrarse a mantener esto día tras día, en una hora especial, como se dijo; y que el resto del día esté con alegría, como se dijo."
+  ],
+  "באיזה חדר או בשדה": [
+   "In a room or in a field.",
+   "En alguna habitación o en el campo."
+  ],
+  "ותפלה ושיחה זו יהיה בלשון שמדברים בו, דהינו בלשון אשכנז (במדינתנו), כי בלשון־הקדש קשה לו לפרש כל שיחתו, וגם אין הלב נמשך אחרי הדבורים, מחמת שאינו מרגל כל־כך בהלשון, כי אין דרכנו לדבר בלשון־הקדש. אבל בלשון אשכנז, שמספרים ומדברים בו, קל וקרוב יותר לשבר לבו, כי הלב נמשך וקרוב יותר אל לשון אשכנז, מחמת שהוא מרגל בו.": [
+   "The words should be in the language one speaks.",
+   "Y esta tefilá y conversación será en el idioma en que se habla, es decir, en ídish (en nuestro país), porque en la lengua sagrada le es difícil expresar todo lo que quiere decir, y además el corazón no se deja llevar por las palabras, por no estar tan habituado a esa lengua, pues no acostumbramos hablar en la lengua sagrada. Pero en ídish, en el que se conversa y se habla, es más fácil y más cercano quebrantar el corazón, porque el corazón se siente atraído y más cercano al ídish, por estar habituado a él."
+  ],
+  "ובלשון אשכנז יכול לפרש כל שיחתו. ואת כל אשר עם לבבו ישיח ויספר לפניו יתברך, הן חרטה ותשובה על העבר, והן בקשת תחנונים לזכות להתקרב אליו יתברך מהיום והלאה באמת, וכיוצא בזה כל חד לפום דרגה.": [
+   "Tell everything on your heart: regret, requests, closeness.",
+   "Y en ídish puede expresar todo lo que tiene que decir. Y todo lo que hay en su corazón, que lo hable y lo cuente ante Él, bendito sea: tanto arrepentimiento y teshuvá por el pasado, como súplicas para merecer acercarse a Él, bendito sea, de hoy en adelante, de verdad, y cosas semejantes, cada uno según su nivel."
+  ],
+  "ואפלו אם לפעמים נסתתמין דבריו, ואינו יכול לפתח פיו לדבר לפניו יתברך כלל, אף־על־פי־כן זה בעצמו טוב מאד, דהינו ההכנה שהוא מוכן ועומד לפניו יתברך, וחפץ ומשתוקק לדבר, אך שאינו יכול, זה בעצמו גם־כן טוב מאד,": [
+   "Even if the words are blocked, standing before Him is itself very good.",
+   "E incluso si a veces sus palabras quedan bloqueadas y no puede abrir la boca para hablar ante Él, bendito sea, en absoluto, aun así esto mismo es muy bueno: la preparación misma, que está dispuesto y de pie ante Él, bendito sea, y desea y anhela hablar, solo que no puede; esto mismo también es muy bueno."
+  ],
+  "לקבע לו על־כל־פנים שעה או יותר": [
+   "Rabbi Nachman speaks of at least an hour; beginners can start with ten minutes and grow.",
+   "Fijarse al menos una hora o más."
+  ],
+  "ואפלו אם לפעמים נסתתמין דבריו, ואינו יכול לפתח פיו לדבר לפניו יתברך כלל, אף־על־פי־כן זה בעצמו טוב מאד, דהינו ההכנה שהוא מוכן ועומד לפניו יתברך, וחפץ ומשתוקק לדבר, אך שאינו יכול, זה בעצמו גם־כן טוב מאד, וגם יוכל לעשות לו שיחה ותפלה מזה בעצמו. ועל זה בעצמו יצעק ויתחנן לפניו יתברך, שנתרחק כל־כך, עד שאינו יכול אפלו לדבר. ויבקש מאתו יתברך רחמים ותחנונים, שיחמל עליו ויפתח פיו, שיוכל לפרש שיחתו לפניו.": [
+   "Even this can become the prayer.",
+   "E incluso si a veces sus palabras quedan bloqueadas y no puede abrir la boca para hablar ante Él, bendito sea, en absoluto, aun así esto mismo es muy bueno: la preparación misma, que está dispuesto y de pie ante Él, bendito sea, y desea y anhela hablar, solo que no puede; esto mismo también es muy bueno. Y también puede hacer de esto mismo una conversación y una tefilá: por esto mismo clamará y suplicará ante Él, bendito sea, por haberse alejado tanto que ni siquiera puede hablar; y pedirá de Él, bendito sea, misericordia y súplicas, que se apiade de él y le abra la boca, para que pueda expresar sus palabras ante Él."
+  ],
+  "וַיַּעֲבֹר יְהוָה עַל־פָּנָיו וַיִּקְרָא יְהוָה יְהוָה אֵל רַחוּם וְחַנּוּן אֶרֶךְ אַפַּיִם וְרַב־חֶסֶד וֶאֱמֶת נֹצֵר חֶסֶד לָאֲלָפִים נֹשֵׂא עָוֺן וָפֶשַׁע וְחַטָּאָה וְנַקֵּה לֹא יְנַקֶּה פֹּקֵד עֲוֺן אָבוֹת עַל־בָּנִים וְעַל־בְּנֵי בָנִים עַל־שִׁלֵּשִׁים וְעַל־רִבֵּעִים׃": [
+   "And the LORD passed by before him, and proclaimed: ‘The LORD, the LORD, God, merciful and gracious, long-suffering, and abundant in goodness and truth; keeping mercy unto the thousandth generation, forgiving iniquity and transgression and sin; and that will by no means clear the guilty; visiting the iniquity of the fathers upon the children, and upon the children’s children, unto the third and unto the fourth generation.’",
+   "Y pasó Hashem ante él y proclamó: Hashem, Hashem, Dios misericordioso y clemente, lento para la ira y grande en bondad y verdad; guarda la bondad por miles de generaciones, perdona la iniquidad, la rebeldía y el pecado, pero no absuelve por completo; recuerda la iniquidad de los padres sobre los hijos y sobre los hijos de los hijos, hasta la tercera y la cuarta generación."
+  ],
+  "״ה׳ ה׳״ — אני הוא קודם שיחטא האדם, ואני הוא לאחר שיחטא האדם ויעשה תשובה": [
+   "\"Hashem, Hashem\": I am He before a person sins, and I am He after he sins and repents.",
+   "«Hashem, Hashem»: Yo soy Él antes de que la persona peque, y Yo soy Él después de que la persona peque y haga teshuvá."
+  ],
+  "שֶׁהַקָּדוֹשׁ בָּרוּךְ הוּא מָצוּי וּמַשְׁגִּיחַ": [
+   "That the Holy One, blessed be He, exists and watches over all.",
+   "Que el Santo, bendito sea, existe y vela por todo."
+  ],
+  "אני מאמין באמונה שלמה שהבורא יתברך שמו הוא בורא ומנהיג לכל הברואים והוא לבדו עשה ועושה ויעשה לכל המעשים:": [
+   "I believe with complete faith that the Creator, blessed be His name, creates and guides all created beings, and that He alone made, makes and will make all deeds.",
+   "Creo con fe completa que el Creador, bendito sea Su nombre, crea y guía a todas las criaturas, y que solo Él hizo, hace y hará todas las obras."
+  ],
+  "אָנֹכִי יְהוָה אֱלֹהֶיךָ אֲשֶׁר הוֹצֵאתִיךָ מֵאֶרֶץ מִצְרַיִם מִבֵּית עֲבָדִים׃": [
+   "I am the LORD thy God, who brought thee out of the land of Egypt, out of the house of bondage.",
+   "Yo soy Hashem tu Dios, que te saqué de la tierra de Egipto, de la casa de esclavitud."
+  ],
+  "וְהוּא אֶחָד": [
+   "And He is One.",
+   "Y Él es Uno."
+  ],
+  "אני מאמין באמונה שלמה שהבורא יתברך שמו הוא יחיד ואין יחידות כמוהו בשום פנים והוא לבדו אלהינו היה הוה ויהיה:": [
+   "I believe with complete faith that the Creator, blessed be His name, is One, and there is no oneness like His in any way, and that He alone is our God, who was, is and will be.",
+   "Creo con fe completa que el Creador, bendito sea Su nombre, es Único, y no hay unicidad como la Suya en ningún aspecto, y que solo Él es nuestro Dios, que fue, es y será."
+  ],
+  "שְׁמַע יִשְׂרָאֵל יְהוָה אֱלֹהֵינוּ יְהוָה אֶחָד׃": [
+   "HEAR, O ISRAEL: THE LORD OUR GOD, THE LORD IS ONE.",
+   "Escucha, Israel: Hashem es nuestro Dios, Hashem es Uno."
+  ],
+  "וְאֵין לוֹ גּוּף וְאֵין לוֹ דְּמוּת הַגּוּף": [
+   "And He has no body, and He has no bodily form.",
+   "Y no tiene cuerpo, ni tiene forma corporal."
+  ],
+  "אני מאמין באמונה שלמה שהבורא יתברך שמו אינו גוף ולא ישיגוהו משיגי הגוף ואין לו שום דמיון כלל:": [
+   "I believe with complete faith that the Creator, blessed be His name, is not a body, that those who grasp physical things cannot grasp Him, and that He has no likeness at all.",
+   "Creo con fe completa que el Creador, bendito sea Su nombre, no es un cuerpo, que quienes perciben lo corporal no pueden percibirlo, y que no tiene semejanza alguna."
+  ],
+  "וְנִשְׁמַרְתֶּם מְאֹד לְנַפְשֹׁתֵיכֶם כִּי לֹא רְאִיתֶם כָּל־תְּמוּנָה בְּיוֹם דִּבֶּר יְהוָה אֲלֵיכֶם בְּחֹרֵב מִתּוֹךְ הָאֵשׁ׃": [
+   "Take ye therefore good heed unto yourselves—for ye saw no manner of form on the day that the LORD spoke unto you in Horeb out of the midst of the fire—",
+   "Y cuídense mucho por sus almas, porque no vieron ninguna imagen el día en que Hashem les habló en Jorev de en medio del fuego."
+  ],
+  "וְשֶׁהוּא קַדְמוֹן לְכָל-קְדוּמִים": [
+   "And that He precedes all that came before.",
+   "Y que Él es anterior a todo lo primero."
+  ],
+  "אני מאמין באמונה שלמה שהבורא יתברך שמו הוא ראשון והוא אחרון:": [
+   "I believe with complete faith that the Creator, blessed be His name, is first and He is last.",
+   "Creo con fe completa que el Creador, bendito sea Su nombre, es el primero y es el último."
+  ],
+  "כֹּה־אָמַר יְהוָה מֶלֶךְ־יִשְׂרָאֵל וְגֹאֲלוֹ יְהוָה צְבָאוֹת אֲנִי רִאשׁוֹן וַאֲנִי אַחֲרוֹן וּמִבַּלְעָדַי אֵין אֱלֹהִים׃": [
+   "Thus saith the LORD, the King of Israel, And his Redeemer the LORD of hosts: I am the first, and I am the last, And beside Me there is no God.",
+   "Así dice Hashem, Rey de Israel y su Redentor, Hashem de las huestes: Yo soy el primero y Yo soy el último, y fuera de Mí no hay Dios."
+  ],
+  "וְאֵין עֲבוֹדָה לְזוּלָתוֹ": [
+   "And that none but Him may be worshipped.",
+   "Y que no se rinde culto a nadie fuera de Él."
+  ],
+  "אני מאמין באמונה שלמה שהבורא יתברך שמו לו לבדו ראוי להתפלל ואין ראוי להתפלל לזולתו:": [
+   "I believe with complete faith that to the Creator, blessed be His name, to Him alone it is fitting to pray, and that it is not fitting to pray to any other.",
+   "Creo con fe completa que al Creador, bendito sea Su nombre, solo a Él corresponde rezar, y que no corresponde rezar a nadie fuera de Él."
+  ],
+  "אֶת־יְהוָה אֱלֹהֶיךָ תִּירָא אֹתוֹ תַעֲבֹד וּבוֹ תִדְבָּק וּבִשְׁמוֹ תִּשָּׁבֵעַ׃": [
+   "Thou shalt fear the LORD thy God; Him shalt thou serve; and to Him shalt thou cleave, and by His name shalt thou swear.",
+   "A Hashem tu Dios temerás, a Él servirás, a Él te apegarás y en Su nombre jurarás."
+  ],
+  "וְיוֹדֵעַ מַחְשְׁבוֹת בְּנֵי אָדָם": [
+   "And He knows the thoughts of human beings.",
+   "Y Él conoce los pensamientos de los seres humanos."
+  ],
+  "אני מאמין באמונה שלמה שהבורא יתברך שמו יודע כל מעשה בני אדם וכל מחשבותם שנאמר היצר יחד לבם המבין אל כל מעשיהם:": [
+   "I believe with complete faith that the Creator, blessed be His name, knows all the deeds of human beings and all their thoughts, as it is said: \"He who forms the hearts of them all, who understands all their deeds.\"",
+   "Creo con fe completa que el Creador, bendito sea Su nombre, conoce todas las acciones de los seres humanos y todos sus pensamientos, como está dicho: «Él forma el corazón de todos ellos, Él comprende todas sus acciones»."
+  ],
+  "יְהוָה יֹדֵעַ מַחְשְׁבוֹת אָדָם כִּי־הֵמָּה הָבֶל׃": [
+   "The LORD knoweth the thoughts of man, That they are vanity.",
+   "Hashem conoce los pensamientos del hombre, que son vanidad."
+  ],
+  "וּנְבוּאַת מֹשֶׁה רַבֵּינוּ עָלָיו הַשָּׁלוֹם אֱמֶת": [
+   "And that the prophecy of Moshe Rabbeinu, peace be upon him, is true.",
+   "Y que la profecía de Moshé Rabenu, la paz sea sobre él, es verdadera."
+  ],
+  "אני מאמין באמונה שלמה שנבואת משה רבנו עליו השלום היתה אמתית ושהוא היה אב לנביאים לקודמים לפניו ולבאים אחריו:": [
+   "I believe with complete faith that the prophecy of Moshe Rabbeinu, peace be upon him, was true, and that he was the father of the prophets, of those who preceded him and of those who came after him.",
+   "Creo con fe completa que la profecía de Moshé Rabenu, la paz sea sobre él, fue verdadera, y que él fue el padre de los profetas, de los que lo precedieron y de los que vinieron después de él."
+  ],
+  "וַיֹּאמֶר שִׁמְעוּ־נָא דְבָרָי אִם־יִהְיֶה נְבִיאֲכֶם יְהוָה בַּמַּרְאָה אֵלָיו אֶתְוַדָּע בַּחֲלוֹם אֲדַבֶּר־בּוֹ׃ לֹא־כֵן עַבְדִּי מֹשֶׁה בְּכָל־בֵּיתִי נֶאֱמָן הוּא׃ פֶּה אֶל־פֶּה אֲדַבֶּר־בּוֹ וּמַרְאֶה וְלֹא בְחִידֹת וּתְמֻנַת יְהוָה יַבִּיט וּמַדּוּעַ לֹא יְרֵאתֶם לְדַבֵּר בְּעַבְדִּי בְמֹשֶׁה׃": [
+   "And He said: ‘Hear now My words: if there be a prophet among you, I the LORD do make Myself known unto him in a vision, I do speak with him in a dream. My servant Moses is not so; he is trusted in all My house; with him do I speak mouth to mouth, even manifestly, and not in dark speeches; and the similitude of the LORD doth he behold; wherefore then were ye not afraid to speak against My servant, against Moses?’",
+   "Y dijo: «Escuchen ahora Mis palabras: si hay entre ustedes un profeta, Yo, Hashem, me doy a conocer a él en una visión, en un sueño hablo con él. No es así Mi siervo Moshé: en toda Mi casa él es fiel. Boca a boca hablo con él, en visión clara y no con enigmas, y la imagen de Hashem contempla. ¿Y por qué no temieron hablar contra Mi siervo, contra Moshé?»."
+  ],
+  "וְשֶׁהוּא אֲדוֹן לְכָל-הַנְּבִיאִים": [
+   "And that he is the master of all the prophets.",
+   "Y que él es el señor de todos los profetas."
+  ],
+  "וְלֹא־קָם נָבִיא עוֹד בְּיִשְׂרָאֵל כְּמֹשֶׁה אֲשֶׁר יְדָעוֹ יְהוָה פָּנִים אֶל־פָּנִים׃": [
+   "And there hath not arisen a prophet since in Israel like unto Moses, whom the LORD knew face to face;",
+   "Y no se levantó más en Israel un profeta como Moshé, a quien Hashem conoció cara a cara."
+  ],
+  "וְשֶׁהַתּוֹרָה נְתוּנָה מִן הַשָּׁמַיִם": [
+   "And that the Torah was given from Heaven.",
+   "Y que la Torá fue dada desde el Cielo."
+  ],
+  "אני מאמין באמונה שלמה שכל התורה המצויה עתה בידינו היא הנתונה למשה רבנו עליו השלום:": [
+   "I believe with complete faith that the entire Torah now in our hands is the one that was given to Moshe Rabbeinu, peace be upon him.",
+   "Creo con fe completa que toda la Torá que se encuentra ahora en nuestras manos es la que fue dada a Moshé Rabenu, la paz sea sobre él."
+  ],
+  "וְזֹאת הַתּוֹרָה אֲשֶׁר־שָׂם מֹשֶׁה לִפְנֵי בְּנֵי יִשְׂרָאֵל׃": [
+   "And this is the law which Moses set before the children of Israel;",
+   "Y esta es la Torá que puso Moshé ante los hijos de Israel."
+  ],
+  "וְשֶׁלֹּא תִשְׁתַּנֶּה בְּשׁוּם זְמָן חַס וְשָׁלוֹם": [
+   "And that it will not change at any time, Heaven forbid.",
+   "Y que no cambiará en ningún tiempo, Dios no lo permita."
+  ],
+  "אני מאמין באמונה שלמה שזאת התורה לא תהא מחלפת ולא תהא תורה אחרת מאת הבורא יתברך שמו:": [
+   "I believe with complete faith that this Torah will not be exchanged, and that there will be no other Torah from the Creator, blessed be His name.",
+   "Creo con fe completa que esta Torá no será cambiada, y que no habrá otra Torá del Creador, bendito sea Su nombre."
+  ],
+  "אֵת כָּל־הַדָּבָר אֲשֶׁר אָנֹכִי מְצַוֶּה אֶתְכֶם אֹתוֹ תִשְׁמְרוּ לַעֲשׂוֹת לֹא־תֹסֵף עָלָיו וְלֹא תִגְרַע מִמֶּנּוּ׃": [
+   "All this word which I command you, that shall ye observe to do; thou shalt not add thereto, nor diminish from it.",
+   "Toda la palabra que Yo les ordeno, esa cuidarán de cumplir; no le añadirás ni le quitarás."
+  ],
+  "וְשֶׁהַקָּדוֹשׁ בָּרוּךְ הוּא מַעֲנִישׁ לָרְשָׁעִים וּמְשַׁלֵּם שָׂכָר טוֹב לַצַּדִּיקִים": [
+   "And that the Holy One, blessed be He, punishes the wicked and pays good reward to the righteous.",
+   "Y que el Santo, bendito sea, castiga a los malvados y paga buena recompensa a los justos."
+  ],
+  "אני מאמין באמונה שלמה שהבורא יתברך שמו גומל טוב לשומרי מצותיו ומעניש לעוברי מצותיו:": [
+   "I believe with complete faith that the Creator, blessed be His name, bestows good on those who keep His mitzvot and punishes those who transgress His mitzvot.",
+   "Creo con fe completa que el Creador, bendito sea Su nombre, hace el bien a quienes guardan Sus mitzvot y castiga a quienes transgreden Sus mitzvot."
+  ],
+  "מָה רַב־טוּבְךָ אֲשֶׁר־צָפַנְתָּ לִּירֵאֶיךָ פָּעַלְתָּ לַחֹסִים בָּךְ נֶגֶד בְּנֵי אָדָם׃": [
+   "Oh how abundant is Thy goodness, which Thou hast laid up for them that fear Thee; Which Thou hast wrought for them that take their refuge in Thee, in the sight of the sons of men!",
+   "¡Cuán grande es Tu bondad, que has reservado para quienes Te temen, que has hecho para quienes se refugian en Ti, frente a los hijos del hombre!"
+  ],
+  "וְשֶׁיָּבוֹא מֶלֶךְ הַמָּשִׁיחַ": [
+   "And that the King Mashiach will come.",
+   "Y que vendrá el Rey Mashíaj."
+  ],
+  "אני מאמין באמונה שלמה בביאת המשיח ואף על פי שיתמהמה עם כל זה אחכה לו בכל יום שיבוא:": [
+   "I believe with complete faith in the coming of the Mashiach; and even though he may delay, nevertheless I will wait every day for him to come.",
+   "Creo con fe completa en la venida del Mashíaj; y aunque se demore, aun así esperaré cada día que venga."
+  ],
+  "לֹא־יָרֵעוּ וְלֹא־יַשְׁחִיתוּ בְּכָל־הַר קָדְשִׁי כִּי־מָלְאָה הָאָרֶץ דֵּעָה אֶת־יְהוָה כַּמַּיִם לַיָּם מְכַסִּים׃": [
+   "They shall not hurt nor destroy In all My holy mountain; For the earth shall be full of the knowledge of the LORD, As the waters cover the sea.",
+   "No harán mal ni destruirán en todo Mi monte santo, porque la tierra estará llena del conocimiento de Hashem, como las aguas cubren el mar."
+  ],
+  "וְשֶׁהַמֵּתִים עֲתִידִים לְהֵחָיוֹת": [
+   "And that the dead are destined to live again.",
+   "Y que los muertos volverán a vivir en el futuro."
+  ],
+  "אני מאמין באמונה שלמה שתהיה תחית המתים בעת שיעלה רצון מאת הבורא יתברך שמו ויתעלה זכרו לעד ולנצח נצחים:": [
+   "I believe with complete faith that there will be a resurrection of the dead at the time when it is the will of the Creator, blessed be His name and exalted be His remembrance forever and for all eternity.",
+   "Creo con fe completa que habrá resurrección de los muertos en el momento en que sea la voluntad del Creador, bendito sea Su nombre y exaltado sea Su recuerdo por siempre y por toda la eternidad."
+  ],
+  "יִחְיוּ מֵתֶיךָ נְבֵלָתִי יְקוּמוּן הָקִיצוּ וְרַנְּנוּ שֹׁכְנֵי עָפָר כִּי טַל אוֹרֹת טַלֶּךָ וָאָרֶץ רְפָאִים תַּפִּיל׃": [
+   "Thy dead shall live, my dead bodies shall arise— Awake and sing, ye that dwell in the dust— For Thy dew is as the dew of light, And the earth shall bring to life the shades.",
+   "Vivirán tus muertos, mis cadáveres se levantarán. ¡Despierten y canten, moradores del polvo! Porque rocío de luces es Tu rocío, y la tierra hará surgir a los que yacen sin vida."
+  ],
+  "מִי־אֵל כָּמוֹךָ נֹשֵׂא עָוֺן וְעֹבֵר עַל־פֶּשַׁע לִשְׁאֵרִית נַחֲלָתוֹ לֹא־הֶחֱזִיק לָעַד אַפּוֹ כִּי־חָפֵץ חֶסֶד הוּא׃ יָשׁוּב יְרַחֲמֵנוּ יִכְבֹּשׁ עֲוֺנֹתֵינוּ וְתַשְׁלִיךְ בִּמְצֻלוֹת יָם כָּל־חַטֹּאותָם׃ תִּתֵּן אֱמֶת לְיַעֲקֹב חֶסֶד לְאַבְרָהָם אֲשֶׁר־נִשְׁבַּעְתָּ לַאֲבֹתֵינוּ מִימֵי קֶדֶם׃": [
+   "Who is a God like unto Thee, that pardoneth the iniquity, And passeth by the transgression of the remnant of His heritage? He retaineth not His anger for ever, Because He delighteth in mercy. . He will again have compassion upon us; He will subdue our iniquities; And Thou wilt cast all their sins into the depths of the sea. Thou wilt show faithfulness to Jacob, mercy to Abraham, As Thou hast sworn unto our fathers from the days of old.",
+   "¿Quién es Dios como Tú, que perdona la iniquidad y pasa por alto la rebeldía del remanente de Su heredad? No mantiene Su ira para siempre, porque desea la bondad. Volverá a tener misericordia de nosotros, someterá nuestras iniquidades, y arrojarás a las profundidades del mar todos sus pecados. Concederás verdad a Yaakov, bondad a Avraham, que juraste a nuestros padres desde los días antiguos."
+  ],
+  "מורה על היות הקדוש ברוך הוא מלך נעלב, סובל עלבון מה שלא יכילהו רעיון. הרי אין דבר נסתר מהשגחתו בלי ספק, ועוד אין רגע שלא יהיה האדם נזון ומתקים מכח עליון השופע עליו, והרי תמצא שמעולם לא חטא אדם נגדו שלא יהיה הוא באותו הרגע ממש שופע שפע קיומו ותנועת אבריו, עם היות שהאדם…": [
+   "This teaches that the Holy One, blessed be He, is an insulted King, who bears insult in a way that no mind can contain. For nothing is hidden from His watchful care, without doubt; and further, there is no moment in which a person is not nourished and sustained by the supernal power flowing upon him. And so you find that no person ever sinned against Him without His, at that very moment, pouring out to him his existence and the movement of his limbs, even though the person…",
+   "Esto enseña que el Santo, bendito sea, es un Rey ofendido, que soporta la ofensa de un modo que ninguna mente puede abarcar. Pues, sin duda, nada está oculto de Su supervisión; y además, no hay momento en que la persona no sea nutrida y sostenida por la fuerza suprema que fluye sobre ella. Y así verás que nunca pecó una persona contra Él sin que Él, en ese mismo instante, le estuviera otorgando su existencia y el movimiento de sus miembros, a pesar de que la persona…"
+  ],
+  "הרי זו מדה שצריך האדם להתנהג בה רצוני הסבלנות וכן היותו נעלב אפלו למדרגה זו ועם כל זאת לא יאסף טובתו מן המקבל": [
+   "This is a trait a person should practice, namely patience, and also bearing insult even to such a degree, and with all this not withdrawing his kindness from the one who receives it.",
+   "Esta es una cualidad con la que la persona debe conducirse, es decir, la paciencia, y también soportar la ofensa incluso hasta este grado, y con todo ello no retirar su bondad de quien la recibe."
+  ],
+  "והרי זה גדול מהקדם שהרי לא יעשה האדם עון שלא יברא משחית כדתנן העובר עברה אחת קנה לו קטגור אחד והרי אותו קטגור עומד לפני הקדוש ברוך הוא ואומר פלוני עשאני, ואין בריה מתקימת בעולם אלא בשפעו של הקדוש ברוך הוא והרי המשחית הזה עומד לפניו ובמה מתקים, הדין נותן שיאמר הקדוש…": [
+   "This is greater than the previous one, for a person does not commit a sin without a destructive angel being created, as we learned: \"One who commits one transgression acquires for himself one accuser.\" That accuser stands before the Holy One, blessed be He, and says: \"So-and-so made me.\" And no creature exists in the world except through the flow of life from the Holy One, blessed be He. Now this destroyer stands before Him, and by what does it exist? Strict justice would have it that the Holy One would say…",
+   "Esto es mayor que lo anterior, pues la persona no comete un pecado sin que se cree un ángel destructor, como aprendimos: «Quien comete una transgresión adquiere para sí un acusador». Ese acusador está de pie ante el Santo, bendito sea, y dice: «Fulano me hizo». Y ninguna criatura existe en el mundo sino por el flujo de vida del Santo, bendito sea. Ahora bien, este destructor está ante Él, ¿y de qué se sostiene? La justicia estricta exigiría que el Santo dijera…"
+  ],
+  "ילמד האדם כמה צריך שיהיה סבלן לסבל על חברו ורעותיו שהריע עד שעור כזה שעדין רעתו קימת, שחטא נגדו והוא יסבל עד יתקן חברו או עד שיתבטל מאליו וכיוצא": [
+   "Let a person learn how patient he must be, to bear with his fellow and with the wrongs he has done him, even to such an extent that the wrong still stands: he sinned against him, and he bears it until his fellow repairs it, or until it fades away by itself, and the like.",
+   "Que la persona aprenda cuán paciente debe ser, para soportar a su prójimo y los males que le hizo, incluso hasta el punto de que el mal todavía sigue en pie: este pecó contra él, y él lo soporta hasta que su prójimo lo repare, o hasta que se anule por sí mismo, y cosas semejantes."
+  ],
+  "זו מדה גדולה שהרי אין המחילה על ידי שליח אלא על ידו ממש של הקדוש ברוך הוא כדכתיב (תהלים קל, ד) כי עמך הסליחה וגו' ומה היא הסליחה שהוא רוחץ העון כדכתיב (ישעיה ד, ד) אם רחץ אדני את צאת בנות ציון וגו׳ וכן כתיב (יחזקאל לו, כה) וזרקתי עליכם מים טהורים וגו' והינו ועובר על…": [
+   "This is a great attribute, for forgiveness is not given through a messenger but directly by the Holy One, blessed be He, Himself, as it is written (Psalms 130:4): \"For with You is forgiveness,\" etc. And what is this forgiveness? That He washes away the sin, as it is written (Isaiah 4:4): \"When the Lord will have washed away the filth of the daughters of Zion,\" etc., and so it is written (Ezekiel 36:25): \"And I will sprinkle pure water upon you,\" etc. And this is \"and passes over…",
+   "Este es un gran atributo, pues el perdón no se da por medio de un enviado, sino directamente por el Santo, bendito sea, Él mismo, como está escrito (Salmos 130:4): «Porque contigo está el perdón», etc. ¿Y qué es este perdón? Que Él lava el pecado, como está escrito (Isaías 4:4): «Cuando el Señor haya lavado la inmundicia de las hijas de Tzión», etc., y así está escrito (Ezequiel 36:25): «Y rociaré sobre ustedes aguas puras», etc. Y esto es «y pasa por alto…"
+  ],
+  "והנה ממש כדמות זה צריך להיות האדם שלא יאמר וכי אני מתקן מה שפלוני חטא או השחית, לא יאמר כך שהרי האדם חטא והקדוש ברוך הוא בעצמו שלא על ידי שליח מתקן את מעות ורוחץ צאת עונו. ומכאן יתביש האדם לשוב לחטא שהרי המלך בעצמו רוחץ לכלוך בגדיו": [
+   "A person should be exactly like this. He should not say, \"Am I to repair what so-and-so sinned or ruined?\" He should not say so, for a person sins, and the Holy One, blessed be He, Himself, not through a messenger, repairs what he made crooked and washes away the filth of his sin. And from here a person should be ashamed to return to sin, for the King Himself washes the dirt from his garments.",
+   "Exactamente así debe ser la persona. Que no diga: «¿Acaso yo voy a reparar lo que fulano pecó o arruinó?». Que no lo diga, pues la persona peca, y el Santo, bendito sea, Él mismo, no por medio de un enviado, repara lo que torció y lava la inmundicia de su pecado. Y de aquí la persona debe avergonzarse de volver a pecar, pues el Rey mismo lava la suciedad de sus vestiduras."
+  ],
+  "הנה הקדוש ברוך הוא מתנהג עם ישראל בדרך זה לומר מה אעשה לישראל והם קרובי שאר בשר יש לי עמהם שהם בת זוג להקדוש ברוך הוא וקורא לה בתי, אחותי, אמי. כדפרשו ז\"ל וכתיב ישראל עם קרובו ממש קרבה יש לו עמהם ובניו הם. והינו לשארית נחלתו לשון שאר בשר וסוף סוף הם נחלתו. ומה אמר, אם…": [
+   "The Holy One, blessed be He, conducts Himself with Israel in this way, saying: \"What shall I do to Israel, for they are My relatives; I have a kinship of flesh with them.\" For they are the partner of the Holy One, blessed be He, and He calls her \"My daughter, My sister, My mother,\" as our Sages explained. And it is written, \"Israel, the people close to Him\": He has actual kinship with them, and they are His children. And this is \"for the remnant (she'erit) of His inheritance,\" an expression of kinship of flesh (she'er basar), and in the end they are His inheritance. And what does He say? If…",
+   "El Santo, bendito sea, se conduce con Israel de esta manera, diciendo: «¿Qué le haré a Israel, si son Mis parientes, si tengo con ellos parentesco de carne?». Pues ellos son la pareja del Santo, bendito sea, y Él la llama «Mi hija, Mi hermana, Mi madre», como explicaron nuestros Sabios. Y está escrito: «Israel, el pueblo cercano a Él»: tiene un parentesco real con ellos, y son Sus hijos. Y esto es «del remanente (sheerit) de Su heredad», expresión de parentesco de carne (sheer basar), y al fin y al cabo son Su heredad. ¿Y qué dice? Si…"
+  ],
+  "כך האדם עם חברו כל ישראל הם שאר בשר אלו עם אלו מפני שהנשמות כלולות יחד יש בזה חלק זה ובזה חלק זה, ולכך אינו דומה מרבים העושים את המצות וכ\"ז מפני כללותם, ולכך פרשו רבותינו זכרונם לברכה על הנמנה מעשרה ראשונים בבית הכנסת אפלו מאה באים אחריו מקבל שכר כנגד כלם, מאה ממש כמשמעו, מפני שהעשרה הם כלולים אלו…": [
+   "So should a person be with his fellow. All Israel are kin of one flesh to one another, because the souls are included together: in this one there is a portion of that one, and in that one a portion of this one. Therefore many who perform the mitzvot are not comparable to few, and all this is because of their being included in one another. Therefore our Sages of blessed memory explained concerning one who is counted among the first ten in the synagogue, that even if a hundred come after him, he receives reward corresponding to them all, literally a hundred as it sounds, because the ten are included in one another…",
+   "Así debe ser la persona con su prójimo. Todo Israel son parientes de una misma carne unos con otros, porque las almas están incluidas juntas: en este hay una parte de aquel, y en aquel una parte de este. Por eso no se comparan muchos que cumplen las mitzvot con pocos, y todo esto se debe a que están incluidos unos en otros. Por eso explicaron nuestros Sabios, de bendita memoria, sobre quien se cuenta entre los diez primeros en la sinagoga, que aunque vengan cien después de él, recibe recompensa equivalente a la de todos, literalmente cien, tal como suena, porque los diez están incluidos unos en otros…"
+  ],
+  "זו מדה אחרת שאפלו שהאדם מחזיק בחטא אין הקדוש ברוך הוא מחזיק אף, ואם מחזיק לא לעד אלא יבטל כעסו אפלו שלא ישוב האדם, כמו שמצינו בימי ירבעם בן יואש שהחזיר הקדוש ברוך הוא גבול ישראל והם היו עובדים עגלים ורחם עליהם ולא שבו אם כן למה רחם, בשביל מדה זו שלא החזיק לעד אפו אדרבא…": [
+   "This is another attribute: even when a person holds on to his sin, the Holy One, blessed be He, does not hold on to anger; and if He does hold on to it, it is not forever. Rather, He cancels His anger even if the person does not return, as we find in the days of Yarovam ben Yoash, when the Holy One, blessed be He, restored the border of Israel although they were worshipping calves, and He had mercy on them, though they had not returned. If so, why did He have mercy? Because of this attribute, that He does not hold on to His anger forever. On the contrary…",
+   "Este es otro atributo: aun cuando la persona se aferra a su pecado, el Santo, bendito sea, no se aferra a la ira; y si la mantiene, no es para siempre. Más bien anula Su enojo aunque la persona no regrese, como encontramos en los días de Yarovam ben Yoash, cuando el Santo, bendito sea, restituyó la frontera de Israel aunque ellos servían a los becerros, y tuvo misericordia de ellos, aunque no habían regresado. Si es así, ¿por qué tuvo misericordia? Por este atributo, que no mantiene Su ira para siempre. Al contrario…"
+  ],
+  "וזו מדה ראויה לאדם להתנהג בה על חברו אפלו שהוא רשאי להוכיח ביסורים את חברו או את בניו והם מתיסרים לא מפני זה ירבה תוכחתו ולא יחזיק כעסו אפלו שכעס אלא יבטלנו ולא יחזיק לעד אפו, גם אם אף הוא המתר לאדם כעין שפרשו כי תראה חמור שנאך וגו' ופרשו מה היא השנאה הזאת שראה אותו עובר עברה והוא יחיד אינו יכול…": [
+   "This is a trait worthy for a person to practice toward his fellow. Even if he is permitted to rebuke his fellow or his children with suffering, and they are suffering, he should not for this reason increase his rebuke, nor hold on to his anger even though he was angry; rather he should cancel it and not hold on to his anger forever, even if it is an anger permitted to a person, like what they explained on \"If you see the donkey of one you hate,\" etc. They explained what this hatred is: that he saw him commit a transgression, and being alone he cannot…",
+   "Esta es una cualidad digna de que la persona la practique con su prójimo. Aunque le esté permitido reprender con sufrimientos a su prójimo o a sus hijos, y ellos estén sufriendo, no por eso aumentará su reprensión ni mantendrá su enojo aunque se haya enojado; más bien lo anulará y no mantendrá su ira para siempre, aunque sea un enojo permitido a la persona, como lo que explicaron sobre «Cuando veas el asno de quien odias», etc. Y explicaron qué es ese odio: que lo vio cometer una transgresión, y por estar solo no puede…"
+  ],
+  "הלא כבר פרשנו במקומו שיש בהיכל ידוע מלאכים ממנים לקבל גמילות חסד שאדם עושה בעולם הזה, וכאשר מדת הדין מקטרגת על ישראל, מיד אתם המלאכים מראים החסד ההוא והקדוש ברוך הוא מרחם על ישראל מפני שהוא חפץ בחסד, ועם היות שהם חיבים אם הם גומלים חסד זה לזה - מרחם עליהם, וכמו שהיה…": [
+   "We have already explained in its place that there is a certain chamber where angels are appointed to receive the acts of kindness that a person does in this world; and when the attribute of justice accuses Israel, those angels immediately show that kindness, and the Holy One, blessed be He, has mercy on Israel because He desires kindness. And even though they are guilty, if they do kindness to one another, He has mercy on them, as it was…",
+   "Ya explicamos en su lugar que hay cierto palacio donde hay ángeles designados para recibir los actos de bondad que la persona hace en este mundo; y cuando el atributo de la justicia acusa a Israel, de inmediato esos ángeles muestran esa bondad, y el Santo, bendito sea, tiene misericordia de Israel porque desea la bondad. Y aunque sean culpables, si hacen bondad unos con otros, tiene misericordia de ellos, como fue…"
+  ],
+  "אם כן בסדר זו ראוי לאדם להתנהג אף אם ראה שאדם עושה לו רע ומכעיסו אם יש בו צד טובה שמטיב לאחרים או מדה טובה שמתנהג כשורה יספיק לו צד זה לבטל כעסו מעליו וירצה לבו עמו ויחפץ חסד ויאמר די לי בטובה זו שיש לו וכל שכן באשתו כדפרשו רבותינו זכרונם לברכה (יבמות סג, א) דינו שמגדלות את בנינו ומצילות אותנו מן…": [
+   "If so, it is fitting for a person to conduct himself in this way: even if he sees that someone does him harm and angers him, if there is some good side to that person, that he does good to others, or a good trait that he conducts properly, this side should be enough for him to cancel his anger against him; his heart should be reconciled with him, and he should desire kindness and say, \"This good that he has is enough for me.\" All the more so with his wife, as our Sages of blessed memory explained (Yevamot 63a): \"It is enough for us that they raise our children and save us from…",
+   "Siendo así, conviene que la persona se conduzca de esta manera: aunque vea que alguien le hace mal y lo hace enojar, si hay en él algún lado bueno, que hace el bien a otros, o una buena cualidad en la que se conduce correctamente, ese lado le bastará para anular su enojo contra él; su corazón se reconciliará con él, deseará la bondad y dirá: «Me basta con este bien que tiene». Y con más razón con su esposa, como explicaron nuestros Sabios, de bendita memoria (Yevamot 63a): «Nos basta que crían a nuestros hijos y nos salvan de…"
+  ],
+  "הנה אין הקדוש ברוך הוא מתנהג כמדת בשר ודם שאם הכעיסו חברו כשהוא מתרצה עמו מתרצה מעט לא כאהבה הקודמת. אבל אם חטא אדם ועשה תשובה, מעלתו יותר גדולה עם הקדוש ברוך הוא, והינו (ברכות לד:) \"במקום שבעלי תשובה עומדים אין צדיקים גמורים יכולין לעמוד\". והטעם כדפרשו בפרק הבונה…": [
+   "The Holy One, blessed be He, does not behave in the manner of flesh and blood, who, if his fellow angered him, when he is reconciled with him is reconciled only a little, not like the earlier love. But if a person sinned and did teshuvah, his standing is greater with the Holy One, blessed be He. And this is (Berachot 34b): \"In the place where those who have returned stand, the completely righteous cannot stand.\" And the reason is as they explained in the chapter HaBoneh…",
+   "El Santo, bendito sea, no se conduce como lo hace el ser humano de carne y hueso, que si su prójimo lo hizo enojar, cuando se reconcilia con él se reconcilia solo un poco, no con el amor anterior. En cambio, si una persona pecó e hizo teshuvá, su nivel es mayor ante el Santo, bendito sea. Y esto es (Berajot 34b): «En el lugar donde están de pie los baalei teshuvá, los justos completos no pueden estar de pie». Y la razón es como explicaron en el capítulo HaBoné…"
+  ],
+  "וכך האדם צריך להתנהג עם חברו לא יהיה נוטר איבה מהכעס הקודם אלא כשיראה שחברו מבקש אהבתו יהיה לו במדרגת רחמים ואהבה יותר ויותר מקדם ויאמר הרי הוא לי כבעלי תשובה שאין צדיקים גמורים יכולים לעמד אצלם ויקרבהו תכלית קרבה יותר ממה שמקרב אתם שהם צדיקים גמורים עמו שלא חטאו אצלו": [
+   "So should a person behave with his fellow: he should not bear enmity from the earlier anger, but when he sees that his fellow seeks his love, he should have for him a much greater degree of compassion and love than before. He should say, \"To me he is like those who have returned, beside whom the completely righteous cannot stand,\" and he should draw him as close as can be, more than he draws close those who are completely righteous toward him, who never sinned against him.",
+   "Así debe conducirse la persona con su prójimo: no guardará enemistad por el enojo anterior, sino que cuando vea que su prójimo busca su amor, tendrá con él un grado de misericordia y de amor mucho mayor que antes. Dirá: «Para mí él es como los baalei teshuvá, junto a quienes los justos completos no pueden estar de pie», y lo acercará con la máxima cercanía, más de lo que acerca a quienes son completamente justos con él, que nunca pecaron contra él."
+  ],
+  "הרי הקדוש ברוך הוא מתנהג עם ישראל במדה זו והיא סוד כבישת העון. כי הנה המצות היא כפרחת עלתה נצה ובוקע ועולה עד אין תכלית לכנס לפניו יתברך אמנם העונות אין להם כניסה שם ח\"ו אלא כבשם שלא יכנסו כדכתיב (תהלים ה, ה) \"לא יגרך רע\" - לא יגור במגורך רע אם כן אין העון נכנס פנימה.…": [
+   "The Holy One, blessed be He, conducts Himself with Israel with this attribute, and it is the secret of the subduing of sin. For a mitzvah is \"as though budding, its blossom sprouting,\" and it breaks through and rises without end, to enter before Him, may He be blessed. But sins have no entry there, Heaven forbid; rather, He subdues them so that they do not enter, as it is written (Psalms 5:5): \"Evil shall not dwell with You,\" evil will not dwell in Your dwelling. If so, sin does not enter within.…",
+   "El Santo, bendito sea, se conduce con Israel con este atributo, y es el secreto del sometimiento del pecado. Pues la mitzvá es «como la que florece y le brota la flor», y se abre paso y asciende sin fin, para entrar ante Él, bendito sea. Pero los pecados no tienen entrada allí, Dios no lo permita; más bien Él los somete para que no entren, como está escrito (Salmos 5:5): «No morará contigo el mal», no morará el mal en Tu morada. Siendo así, el pecado no entra adentro.…"
+  ],
+  "אף מדה זו צריך האדם להתנהג בה שלא יכבש טובת חברו ויזכור רעתו שגמלהו אלא אדרבה יכבש הרע וישכחהו ויזניחהו ולא יגור במגורו רע ותהיה הטובה סדורה תמיד לפניו ויזכר לו הטובה ויגביר לו על כל המעשים שעשה לו ולא ינכה בלבו ויאמר אם עשה לי טובה הרי עשה לי רעה וישכח הטובה לא יעשה כן אלא ברעה יתרצה כל דרך רצוי…": [
+   "A person should also practice this trait: he should not suppress the good his fellow did and remember the evil he did to him. On the contrary, he should suppress the evil, forget it and let it go, and \"evil shall not dwell\" in his dwelling; and the good should always be set out before him. He should remember the good for him and let it prevail over all the deeds he did to him. He should not deduct in his heart and say, \"If he did me good, he also did me evil,\" and forget the good. He should not do so. Rather, regarding the evil, he should be appeased in every way of appeasement…",
+   "También con esta cualidad debe conducirse la persona: que no someta el bien de su prójimo y recuerde el mal que le hizo. Al contrario, que someta el mal, lo olvide y lo deje de lado, y «no morará el mal» en su morada; y que el bien esté siempre ordenado ante él. Que le recuerde el bien y lo haga prevalecer sobre todas las acciones que le hizo. Que no descuente en su corazón y diga: «Si me hizo un bien, también me hizo un mal», y olvide el bien. Que no lo haga. Más bien, respecto del mal, que se deje apaciguar por todo camino de apaciguamiento…"
+  ],
+  "זו מדה טובה להקדוש ברוך הוא שהרי ישראל חטאו מסרם ביד פרעה ושבו בתשובה למה יעניש פרעה וכן סנחריב וכן המן ודומיהם אין הקדוש ברוך הוא מתנחם בלבד לומר שבו בתשובה אם כן לא יהיה להם עוד רעה אם כן יסתלק המן מעליהם או פרעה או סנחריב זה לא יספיק אלא ישוב עמל המן על ראשו וכן…": [
+   "This is a good attribute of the Holy One, blessed be He. For when Israel sinned, He delivered them into the hand of Pharaoh, and they returned in teshuvah; why should He punish Pharaoh, and likewise Sancheriv, and likewise Haman and those like them? The Holy One, blessed be He, does not merely relent and say: \"They have returned in teshuvah, so they will have no more evil; let Haman, or Pharaoh, or Sancheriv depart from them.\" This is not enough; rather, Haman's evil deeds return upon his own head, and so…",
+   "Este es un buen atributo del Santo, bendito sea. Pues cuando Israel pecó, los entregó en manos del Faraón, y ellos regresaron en teshuvá; ¿por qué castigar entonces al Faraón, y asimismo a Sanjeriv, y asimismo a Hamán y sus semejantes? El Santo, bendito sea, no se limita a consolarse diciendo: «Regresaron en teshuvá, ya no tendrán más mal; que Hamán, o el Faraón, o Sanjeriv se aparte de ellos». Eso no basta, sino que el mal de Hamán vuelve sobre su propia cabeza, y así…"
+  ],
+  "גם במדה זו צריך להתנהג האדם עם חברו, אפלו שיהיה רשע מדכא ביסורין אל ישנאהו שאחר שנקלה הרי הוא כאחיך (מכות כג.) ויקרב המרודים והנענשים וירחם עליהם ואדרבה יצילם מיד אויב ואל יאמר עונו גרם לו אלא ירחמהו במדה זו כדפרשתי": [
+   "With this trait too a person should behave toward his fellow. Even if he is a wicked man crushed by suffering, let him not hate him, for after he has been degraded he is \"like your brother\" (Makkot 23a). Let him draw near those who are wretched and punished, and have mercy on them; on the contrary, let him save them from the hand of the enemy, and not say, \"His sin caused it to him.\" Rather, let him have compassion on him with this trait, as I have explained.",
+   "También con esta cualidad debe conducirse la persona con su prójimo. Aunque sea un malvado abatido por los sufrimientos, que no lo odie, pues después de haber sido humillado es «como tu hermano» (Makot 23a). Que acerque a los desdichados y a los castigados, y tenga misericordia de ellos; al contrario, que los salve de la mano del enemigo, y que no diga: «Su pecado se lo causó». Más bien, que se apiade de él con esta cualidad, como he explicado."
+  ],
+  "מדה זו היא, שיש בישראל מעלה, אתם הבינוניים שאינם יודעים להתנהג לפנים משורת הדין והם נקראים יעקב מפני שאינם מתנהגים אלא עם הנהגות אמתיות גם הקדוש ברוך הוא יש לו מדת אמת שהוא על צד מציאות המשפט הישר, ואלו הם המתנהגים בעולם בישר והקדוש ברוך הוא מתנהג עמהם באמת מרחם עליהם…": [
+   "This attribute is that there is in Israel a certain level, those average people who do not know how to act beyond the letter of the law, and they are called Yaakov, because they act only with conduct of truth. The Holy One, blessed be He, also has an attribute of truth, which is on the side of upright judgment. These are the ones who conduct themselves in the world with uprightness, and the Holy One, blessed be He, conducts Himself with them with truth, having mercy on them…",
+   "Este atributo consiste en que hay en Israel un nivel, el de los intermedios, que no saben conducirse más allá de la letra de la ley, y se los llama Yaakov, porque no se conducen sino con conductas de verdad. También el Santo, bendito sea, tiene un atributo de verdad, que está del lado del juicio recto. Estos son quienes se conducen en el mundo con rectitud, y el Santo, bendito sea, se conduce con ellos con verdad, teniendo misericordia de ellos…"
+  ],
+  "גם כן האדם צריך להתנהג עם חברו על צד הישר והאמת בלי להטות משפט חברו לרחם עליו באמת כמו שהשם יתברך מרחם על הבריות הבינוניים במדת אמת לתקן אתם": [
+   "A person too should conduct himself with his fellow in the way of uprightness and truth, without bending his fellow's judgment, to have mercy on him in truth, just as Hashem, may He be blessed, has mercy on average people with the attribute of truth, to repair them.",
+   "También la persona debe conducirse con su prójimo por el lado de la rectitud y la verdad, sin torcer el juicio de su prójimo, y tener misericordia de él con verdad, tal como Hashem, bendito sea, tiene misericordia de las criaturas intermedias con el atributo de la verdad, para repararlas."
+  ],
+  "הם המתנהגים בעולם לפנים משורת הדין כאברהם אבינו גם הקדוש ברוך הוא מתנהג עמהם לפנים משורת הדין, אינו מעמיד עמהם הדין על תוקפו אף לא כדרך הישר אלא נכנס עמהם לפנים מן הישר כמו שהם מתנהגים, והינו \" חסד לאברהם \" הקדוש ברוך הוא מתנהג במדת חסד עם אתם שהם כמו אברהם בהתנהגות.": [
+   "These are those who conduct themselves in the world beyond the letter of the law, like Avraham our father. The Holy One, blessed be He, also conducts Himself with them beyond the letter of the law. He does not hold them to the full force of justice, nor even to the way of uprightness, but goes with them beyond uprightness, just as they conduct themselves. And this is \"kindness to Avraham\": the Holy One, blessed be He, acts with the attribute of kindness toward those who are like Avraham in their conduct.",
+   "Son quienes se conducen en el mundo más allá de la letra de la ley, como Avraham nuestro padre. También el Santo, bendito sea, se conduce con ellos más allá de la letra de la ley. No les aplica la justicia con todo su rigor, ni siquiera según el camino de la rectitud, sino que va con ellos más allá de lo recto, tal como ellos se conducen. Y esto es «bondad a Avraham»: el Santo, bendito sea, se conduce con el atributo de la bondad con quienes son como Avraham en su conducta."
+  ],
+  "גם האדם עם היות שעם כל אדם יהיה מתנהג בצדק ובישר ובמשפט, עם הטובים והחסידים תהיה הנהגתו לפנים משורת הדין. ואם לשאר האדם היה סבלן קצת לאלו יותר ויותר, וירחם עליהם לכנס עמהם לפנים משורת הדין שהוא מתנהג בה עם שאר האדם וצריך שיהיו אלו חשובים לפניו מאד מאד וחביבים לו והם יהיו מאנשי חברתו": [
+   "A person too, although he conducts himself with every person with righteousness, uprightness and justice, with the good and the pious his conduct should be beyond the letter of the law. And if with other people he was somewhat patient, with these he should be much more so, and have mercy on them, going with them beyond the letter of the law by which he acts with other people. These should be very, very important before him and dear to him, and they should be among the people of his company.",
+   "También la persona, aunque con todos se conduzca con justicia, con rectitud y con derecho, con los buenos y los piadosos su conducta será más allá de la letra de la ley. Y si con las demás personas fue algo paciente, con estos lo será mucho más, y tendrá misericordia de ellos, yendo con ellos más allá de la letra de la ley con la que se conduce con las demás personas. Estos deben ser muy, muy importantes ante él y queridos para él, y serán de los hombres de su compañía."
+  ],
+  "יש בני אדם שאינם הגונים והקדוש ברוך הוא מרחם על כלם ופרשו בגמרא (ברכות ז.) \"וחנתי את אשר אחן\" (שמות לג, יט) אמר הקדוש ברוך הוא אוצר זה לאותם שאינם הגונים יש אוצר חנונים שהקדוש ברוך הוא חונן ונותן להם מתנת חנם לפי שאמר הקדוש ברוך הוא הרי יש להם זכות אבות, אני נשבעתי…": [
+   "There are people who are not worthy, and the Holy One, blessed be He, has mercy on them all. They explained in the Gemara (Berachot 7a): \"And I will be gracious to whom I will be gracious\" (Exodus 33:19): the Holy One, blessed be He, said, \"This treasury is for those who are not worthy.\" There is a treasury of grace, from which the Holy One, blessed be He, is gracious and gives them a free gift, for the Holy One, blessed be He, said: \"They have the merit of their fathers; I swore…",
+   "Hay personas que no son dignas, y el Santo, bendito sea, tiene misericordia de todas. Explicaron en la Guemará (Berajot 7a): «Y concederé gracia a quien concederé gracia» (Éxodo 33:19): dijo el Santo, bendito sea: «Este tesoro es para quienes no son dignos». Hay un tesoro de gracia, del que el Santo, bendito sea, concede gracia y les da un regalo gratuito, pues dijo el Santo, bendito sea: «Ellos tienen el mérito de sus padres; Yo juré…"
+  ],
+  "וכך יהיה האדם אף אם יפגע ברשעים אל יתאכזר כנגדם או יחרפם וכיוצא, אלא ירחם עליהם, ויאמר סוף סוף הם בני אברהם יצחק ויעקב, אם הם אינם כשרים, אבותיהם כשרים והגונים, והמבזה הבנים מבזה האבות, אין רצוני שיתבזו אבותיהם על ידי, ומכסה עלבונם ומתקנם כפי כחו.": [
+   "So should a person be: even if he encounters wicked people, he should not be cruel toward them or revile them and the like, but have mercy on them and say: \"In the end they are children of Avraham, Yitzchak and Yaakov. If they are not upright, their fathers were upright and worthy; one who shames the children shames the fathers, and I do not want their fathers to be shamed through me.\" And he covers their disgrace and repairs them according to his ability.",
+   "Así será la persona: aunque se encuentre con malvados, no será cruel con ellos ni los insultará ni nada semejante, sino que tendrá misericordia de ellos y dirá: «Al fin y al cabo son hijos de Avraham, Itzjak y Yaakov. Si ellos no son rectos, sus padres fueron rectos y dignos; quien avergüenza a los hijos avergüenza a los padres, y no quiero que sus padres sean avergonzados por mi causa». Y cubre su deshonra y los corrige según su capacidad."
+  ],
+  "הרי מדה שיש להקדוש ברוך הוא עם ישראל כשתמה זכות וכיוצא מה יעשה והרי הם מצד עצמם אינם הגונים, כתיב (ירמיה ב, ב): \"זכרתי לך חסד נעוריך אהבת כלולתיך\" ממש זוכר הקדוש ברוך הוא ימי קדמונים, אהבה שהיה מקדם ומרחם על ישראל ובזה יזכיר להם כל המצות שעשו מיום שנולדו וכל מדות טובות…": [
+   "This is the attribute that the Holy One, blessed be He, has with Israel when the merit and the like is exhausted. What shall He do, seeing that they in themselves are not worthy? It is written (Jeremiah 2:2): \"I remember for you the kindness of your youth, the love of your bridal days.\" The Holy One, blessed be He, actually remembers the early days, the love that was before, and has mercy on Israel; and with this He recalls for them all the mitzvot they did from the day they were born and all the good traits…",
+   "Este es el atributo que el Santo, bendito sea, tiene con Israel cuando se acaba el mérito y cosas semejantes. ¿Qué hará, si ellos por sí mismos no son dignos? Está escrito (Jeremías 2:2): «Recuerdo a tu favor la bondad de tu juventud, el amor de tus días de novia». El Santo, bendito sea, recuerda realmente los días antiguos, el amor que hubo antes, y tiene misericordia de Israel; y con esto les recuerda todas las mitzvot que hicieron desde el día en que nacieron y todas las buenas cualidades…"
+  ],
+  "כך האדם יתקן הנהגתו עם בני אדם שאפלו שלא ימצא טענה מאלו הנזכרות יאמר כבר היו שעה קדם שלא חטאו והרי אתה שעה או בימים קדמונים היו כשרים ויזכר להם הטובה שעשו בקטנותם ויזכר להם אהבת גמולי מחלב עתיקי משדים ובזה לא ימצא אדם שאינו ראוי להטיבו ולהתפלל על שלומו ולרחם עליו.": [
+   "So should a person correct his conduct with people: even if he finds none of the arguments mentioned above, he should say, \"There was once an earlier time when they had not sinned, and in that time, or in earlier days, they were upright.\" He should remember for them the good they did when they were young, and remember for them the love of those \"weaned from milk, taken from the breast.\" In this way there will be no person who is not worthy that he do good to him, pray for his peace and have mercy on him.",
+   "Así corregirá la persona su conducta con los demás: aunque no encuentre ninguno de los argumentos mencionados, dirá: «Hubo ya un tiempo anterior en que no habían pecado, y en aquel tiempo, o en días antiguos, eran rectos». Les recordará el bien que hicieron en su niñez, y recordará a su favor el amor de los «destetados de la leche, apartados de los pechos». De este modo no habrá persona que no sea digna de que él le haga el bien, rece por su paz y tenga misericordia de ella."
+  ],
+  "יָבִין לְבָבוֹ כִּי רַע וָמָר עָזְבוֹ אֶת ה', וְיָשִׁיב אֶל לִבּוֹ כִּי יֵשׁ עֹנֶשׁ וְנָקָם וְשִׁלֵּם עַל הֶעָוֹן, כָּעִנְיָן שֶׁנֶּאֱמַר (דברים לב, לה): \"לִי נָקָם וְשִׁלֵּם\", וְנֶאֱמַר (איוב יט, כט): \"גּוּרוּ לָכֶם מִפְּנֵי…": [
+   "Let his heart understand that his forsaking of Hashem is evil and bitter, and let him take to heart that there is punishment, vengeance and retribution for sin, as it is said (Deuteronomy 32:35): \"Vengeance and retribution are Mine,\" and it is said (Job 19:29): \"Be afraid for yourselves of…",
+   "Que su corazón comprenda que es malo y amargo haber abandonado a Hashem, y que tome en su corazón que hay castigo, venganza y retribución por el pecado, como está dicho (Deuteronomio 32:35): «Mía es la venganza y la retribución», y está dicho (Job 19:29): «Teman por ustedes ante…"
+  ],
+  "יִשְׁתּוֹנֵן כִּלְיוֹתָיו וְיַחְשֹׁב כַּמָּה רַבָּה רָעַת מִי שֶׁהִמְרָה אֶת יוֹצְרוֹ.": [
+   "Let him feel it pierce his innermost being, and consider how great is the evil of one who rebelled against his Maker.",
+   "Que lo sienta punzar en lo más íntimo, y piense cuán grande es el mal de quien se rebeló contra su Creador."
+  ],
+  "כְּמוֹ שֶׁנֶּאֱמַר (יואל ב, יב): \"וְגַם עַתָּה נְאֻם ה' שֻׁבוּ עָדַי בְּכָל לְבַבְכֶם וּבְצוֹם וּבִבְכִי וּבְמִסְפֵּד\".": [
+   "As it is said (Joel 2:12): \"Yet even now, says Hashem, return to Me with all your heart, with fasting, with weeping and with lament.\"",
+   "Como está dicho (Joel 2:12): «Y aun ahora, dice Hashem, regresen a Mí con todo su corazón, con ayuno, con llanto y con lamento»."
+  ],
+  "כִּי יִדְאַג וְיִפְחַד מֵעֹנֶשׁ עֲוֹנֹתָיו.": [
+   "That he worry and fear the punishment of his sins.",
+   "Que se preocupe y tema el castigo de sus pecados."
+  ],
+  "כָּעִנְיָן שֶׁנֶּאֱמַר (ירמיה לא) בֹּשְׁתִּי וְגַם נִכְלַמְתִּי כִּי נָשָׂאתִי חֶרְפַּת נְעוּרָי.": [
+   "As it is said (Jeremiah 31): \"I was ashamed, and also humiliated, for I bore the disgrace of my youth.\"",
+   "Como está dicho (Jeremías 31): «Me avergoncé y también quedé humillado, porque cargué con la deshonra de mi juventud»."
+  ],
+  "כִּי יַעֲזֹב דְּרָכָיו הָרָעִים וְיִגְמֹר בְּכָל לְבָבוֹ כִּי לֹא יוֹסִיף לָשׁוּב בַּדֶּרֶךְ הַזֶּה עוֹד, וְאִם אָוֶן פָּעַל לֹא יוֹסִיף, כָּעִנְיָן שֶׁנֶּאֱמַר (יחזקאל לג, יא): \"שׁוּבוּ שׁוּבוּ מִדַּרְכֵיכֶם הָרָעִים\", וְנֶאֱמַר…": [
+   "That he forsake his evil ways and resolve with all his heart never again to return to this path, and if he did wrong, he will do so no more, as it is said (Ezekiel 33:11): \"Return, return from your evil ways,\" and it is said…",
+   "Que abandone sus malos caminos y resuelva con todo su corazón no volver nunca más a este camino, y si cometió iniquidad, no lo hará más, como está dicho (Ezequiel 33:11): «Regresen, regresen de sus malos caminos», y está dicho…"
+  ],
+  "כִּי הַמַּכִּיר אֶת בּוֹרְאוֹ יֵדַע כַּמָּה הָעוֹבֵר עַל דְּבָרָיו שַׁח וְשָׁפֵל.": [
+   "For one who recognizes his Creator will know how low and humbled is one who transgresses His words.",
+   "Pues quien reconoce a su Creador sabrá cuán abatido y bajo es quien transgrede Sus palabras."
+  ],
+  "שֶׁיִּתְנַהֵג בְּמַעֲנֶה רַךְ כָּעִנְיָן שֶׁנֶּאֱמַר (משלי ט\"ו:א') מַעֲנֶה רַּךְ יָשִׁיב חֵמָה.": [
+   "That he conduct himself with a soft answer, as it is said (Proverbs 15:1): \"A soft answer turns away wrath.\"",
+   "Que se conduzca con una respuesta suave, como está dicho (Proverbios 15:1): «La respuesta suave aplaca el furor»."
+  ],
+  "יָשִׁיב אֶל לִבּוֹ כִּי הַתַּאֲוָה עוֹלְלָה לְנַפְשׁוֹ לַחֲטֹא וְלִמְשׁוֹךְ הֶעָוֹן בְּחַבְלֵי הַשָּׁוְא.": [
+   "Let him take to heart that desire led his soul to sin and to draw iniquity with cords of falsehood.",
+   "Que tome en su corazón que el deseo llevó a su alma a pecar y a arrastrar la iniquidad con cuerdas de falsedad."
+  ],
+  "וְאָמְרוּ רַבּוֹתֵינוּ זִכְרוֹנָם לִבְרָכָה (יומא פו:) אֵיזֶהוּ בַּעַל תְּשׁוּבָה אֲשֶׁר תְּשׁוּבָתוֹ מַגַּעַת עַד כִּסֵּא הַכָּבוֹד.": [
+   "And our Sages of blessed memory said (Yoma 86b): Who is a baal teshuvah, one whose teshuvah reaches the Throne of Glory?",
+   "Y dijeron nuestros Sabios, de bendita memoria (Yomá 86b): ¿Quién es un baal teshuvá cuya teshuvá llega hasta el Trono de Gloria?"
+  ],
+  "כָּעִנְיָן שֶׁנֶּאֱמַר (איכה ג':מ') נַחְפְּשָׂה דְרָכֵינוּ וְנַחְקֹרָה וְנָשׁוּבָה עַד ה'.": [
+   "As it is said (Lamentations 3:40): \"Let us search our ways and examine them, and return to Hashem.\"",
+   "Como está dicho (Lamentaciones 3:40): «Busquemos y examinemos nuestros caminos, y regresemos a Hashem»."
+  ],
+  "בְּאֵיזֶה מֵהֶן יֵשׁ מַלְקוֹת.": [
+   "For which of them there is the punishment of lashes.",
+   "Por cuáles de ellas hay castigo de azotes."
+  ],
+  "לְאַרְבָּעָה פָּנִים.": [
+   "For four reasons.",
+   "Por cuatro razones."
+  ],
+  "כִּי רָאוּי לַנֶּפֶשׁ הַחוֹטֵאת לִזְכֹּר עֲוֹנֶיהָ תָּמִיד וְאַל תֶּשִׁי (פי' תשכח) אוֹתָם לְקֵץ יָמִים.": [
+   "For it is fitting for the soul that sins to remember its sins always, and not to forget them to the end of days.",
+   "Porque es apropiado que el alma que peca recuerde siempre sus pecados, y que no los olvide hasta el fin de los días."
+  ],
+  "שֶׁנֶּאֱמַר (ויקרא ה':ה') וְהִתְוַדָּה אֲשֶׁר חָטָא עָלֶיהָ.": [
+   "As it is said (Leviticus 5:5): \"And he shall confess that in which he sinned.\"",
+   "Como está dicho (Levítico 5:5): «Y confesará aquello en que pecó»."
+  ],
+  "יִתְפַּלֵּל אֶל הַשֵּׁם וִיבַקֵּשׁ רַחֲמִים לְכַפֵּר אֶת כָּל עֲוֹנֹתָיו.": [
+   "Let him pray to Hashem and ask for mercy, to atone for all his sins.",
+   "Que rece a Hashem y pida misericordia, para que expíe todos sus pecados."
+  ],
+  "כָּעִנְיָן שֶׁנֶּאֱמַר (יונה ג':י') וַיַּרְא הָאֱלֹקִים אֶת מַעֲשֵׂיהֶם כִּי שָׁבוּ מִדַּרְכָּם הָרָעָה.": [
+   "As it is said (Jonah 3:10): \"And God saw their deeds, that they had returned from their evil way.\"",
+   "Como está dicho (Jonás 3:10): «Y vio Dios sus acciones, que habían regresado de su mal camino»."
+  ],
+  "כָּעִנְיָן שֶׁנֶּאֱמַר (משלי ט\"ז:ו') בְּחֶסֶד וֶאֱמֶת יְכֻפַּר עָוֹן וּבְיִרְאַת ה' סוּר מֵרָע.": [
+   "As it is said (Proverbs 16:6): \"By kindness and truth iniquity is atoned, and through the fear of Hashem one turns away from evil.\"",
+   "Como está dicho (Proverbios 16:6): «Con bondad y verdad se expía la iniquidad, y con el temor de Hashem se aparta uno del mal»."
+  ],
+  "שֶׁנֶּאֱמַר (יחזקאל י\"ח:ל') שׁוּבוּ וְהָשִׁיבוּ מִכָּל פִּשְׁעֵיכֶם.": [
+   "As it is said (Ezekiel 18:30): \"Return, and bring others back, from all your transgressions.\"",
+   "Como está dicho (Ezequiel 18:30): «Regresen y hagan regresar a otros de todas sus transgresiones»."
+  ],
+  "יסודות התשובה ג'. החרטה. והודוי. ועזיבת החטא. … ואין תשובה פחותה משלש אלה. כי המתחרט ומתודה ואיננו עוזב החטא דומה למי שטובל ושרץ בידו.": [
+   "The foundations of repentance are three: regret, confession and abandoning the sin. There is no repentance with less than these three: one who regrets and confesses but does not abandon the sin is like one who immerses with a reptile in his hand.",
+   "Los fundamentos de la teshuvá son tres: el arrepentimiento, la confesión y el abandono del pecado. … Y no hay teshuvá con menos de estos tres, porque quien se arrepiente y confiesa pero no abandona el pecado se asemeja a quien se sumerge en la mikve con un reptil impuro en la mano."
+  ],
+  "אֱמֹר אֲלֵיהֶם חַי־אָנִי נְאֻם אֲדֹנָי יְהוִה אִם־אֶחְפֹּץ בְּמוֹת הָרָשָׁע כִּי אִם־בְּשׁוּב רָשָׁע מִדַּרְכּוֹ וְחָיָה שׁוּבוּ שׁוּבוּ מִדַּרְכֵיכֶם הָרָעִים וְלָמָּה תָמוּתוּ בֵּית יִשְׂרָאֵל׃": [
+   "Say unto them: As I live, saith the Lord GOD, I have no pleasure in the death of the wicked, but that the wicked turn from his way and live; turn ye, turn ye from your evil ways; for why will ye die, O house of Israel?",
+   "Diles: Por Mi vida, dice Hashem Dios, que no deseo la muerte del malvado, sino que el malvado regrese de su camino y viva. Regresen, regresen de sus malos caminos; ¿y por qué han de morir, casa de Israel?"
+  ],
+  "יַעֲזֹב רָשָׁע דַּרְכּוֹ וְאִישׁ אָוֶן מַחְשְׁבֹתָיו וְיָשֹׁב אֶל־יְהוָה וִירַחֲמֵהוּ וְאֶל־אֱלֹהֵינוּ כִּי־יַרְבֶּה לִסְלוֹחַ׃": [
+   "Let the wicked forsake his way, And the man of iniquity his thoughts; And let him return unto the LORD, and He will have compassion upon him, And to our God, for He will abundantly pardon",
+   "Que el malvado abandone su camino, y el hombre inicuo sus pensamientos; que regrese a Hashem, y Él tendrá misericordia de él, y a nuestro Dios, porque Él perdona abundantemente."
+  ],
+  "שׁוּבָה יִשְׂרָאֵל עַד יְהוָה אֱלֹהֶיךָ כִּי כָשַׁלְתָּ בַּעֲוֺנֶךָ׃": [
+   "Return, O Israel, unto the LORD thy God; For thou hast stumbled in thine iniquity.",
+   "Regresa, Israel, hasta Hashem tu Dios, porque has tropezado en tu iniquidad."
+  ],
+  "לְמִימֵי אֲבֹתֵיכֶם סַרְתֶּם מֵחֻקַּי וְלֹא שְׁמַרְתֶּם שׁוּבוּ אֵלַי וְאָשׁוּבָה אֲלֵיכֶם אָמַר יְהוָה צְבָאוֹת וַאֲמַרְתֶּם בַּמֶּה נָשׁוּב׃": [
+   "From the days of your fathers ye have turned aside from Mine ordinances, and have not kept them. Return unto Me, and I will return unto you, Saith the LORD of hosts. But ye say: ‘Wherein shall we return?’",
+   "Desde los días de sus padres se apartaron de Mis leyes y no las guardaron. Regresen a Mí y Yo regresaré a ustedes, dice Hashem de las huestes. Y ustedes dicen: «¿En qué hemos de regresar?»."
+  ],
+  "גדולה תשובה שמגעת עד כסא הכבוד, שנאמר: ״שובה ישראל עד ה׳ אלהיך״": [
+   "Great is repentance, for it reaches the Throne of Glory, as it says \"Return, O Israel, to the Lord your God\".",
+   "Grande es la teshuvá, que llega hasta el Trono de Gloria, como está dicho: «Regresa, Israel, hasta Hashem tu Dios»."
+  ],
+  "מקום שבעלי תשובה עומדין — צדיקים גמורים אינם עומדין": [
+   "Where penitents stand, the completely righteous cannot stand.",
+   "En el lugar donde están de pie los baalei teshuvá (quienes regresaron), los justos completos no están de pie."
+  ],
+  "אחד המרבה ואחד הממעיט, ובלבד שיכוין לבו לשמים": [
+   "One who does much and one who does little are equal, provided he directs his heart to Heaven.",
+   "Es lo mismo quien hace mucho que quien hace poco, con tal de que dirija su corazón al Cielo."
+  ],
+  "כִּי שֶׁבַע יִפּוֹל צַדִּיק וָקָם וּרְשָׁעִים יִכָּשְׁלוּ בְרָעָה׃": [
+   "For a righteous man falleth seven times, and riseth up again, But the wicked stumble under adversity.",
+   "Porque siete veces cae el justo y se levanta, y los malvados tropiezan en el mal."
+  ],
+  "אַל־תִּשְׂמְחִי אֹיַבְתִּי לִי כִּי נָפַלְתִּי קָמְתִּי כִּי־אֵשֵׁב בַּחֹשֶׁךְ יְהוָה אוֹר לִי׃": [
+   "Rejoice not against me, O mine enemy; Though I am fallen, I shall arise; Though I sit in darkness, the LORD is a light unto me.",
+   "No te alegres de mí, enemiga mía; aunque caí, me levanté; aunque me siente en la oscuridad, Hashem es mi luz."
+  ],
+  "עֵינֶיךָ לְנֹכַח יַבִּיטוּ וְעַפְעַפֶּיךָ יַיְשִׁרוּ נֶגְדֶּךָ׃": [
+   "Let your eyes look straight ahead, and let your eyelids be directed straight before you.",
+   "Que tus ojos miren hacia adelante, y que tus párpados se dirijan rectos frente a ti."
+  ],
+  "וְעֹצֵם עֵינָיו מֵרְאוֹת בְּרָע״ – אָמַר רַבִּי חִיָּיא בַּר אַבָּא: זֶה שֶׁאֵין מִסְתַּכֵּל בְּנָשִׁים בְּשָׁעָה שֶׁעוֹמְדוֹת עַל הַכְּבִיסָה": [
+   "\"And shuts his eyes from seeing evil\": Rabbi Chiya bar Abba said, this is one who does not look at women when they stand washing laundry.",
+   "«Y cierra sus ojos para no ver el mal»: dijo Rabí Jiyá bar Aba, este es quien no mira a las mujeres cuando están lavando la ropa."
+  ],
+  "בְּרִית כָּרַתִּי לְעֵינָי וּמָה אֶתְבּוֹנֵן עַל בְּתוּלָֽה": [
+   "I made a covenant with my eyes; how then could I gaze upon a maiden?",
+   "Hice un pacto con mis ojos; ¿cómo, pues, habría de contemplar a una doncella?"
+  ],
+  "פגע אשה בשוק אסור להלך אחריה אלא רץ ומסלקה לצדדין או לאחריו": [
+   "If he encountered a woman in the street, it is forbidden to walk behind her; rather, he hurries and puts her to the side or behind him.",
+   "Si se encontró con una mujer en la calle, está prohibido caminar detrás de ella; más bien se apresura y la deja a un lado o detrás de él."
+  ],
+  "וְלֹא־תָתֻרוּ אַחֲרֵי לְבַבְכֶם וְאַחֲרֵי עֵינֵיכֶם אֲשֶׁר־אַתֶּם זֹנִים אַחֲרֵיהֶם׃": [
+   "And you shall not stray after your heart and after your eyes, after which you go astray.",
+   "Y no se desviarán tras su corazón y tras sus ojos, tras los cuales ustedes se extravían."
+  ],
+  "לֹא־אָשִׁית לְנֶגֶד עֵינַי דְּבַר־בְּלִיָּעַל": [
+   "I will set no base thing before my eyes.",
+   "No pondré ante mis ojos cosa indigna."
+  ],
+  "לֹא תִקְרְבוּ לְגַלּוֹת עֶרְוָה\". כְּלוֹמַר לֹא תִּקְרְבוּ לִדְבָרִים הַמְּבִיאִין לִידֵי גִּלּוּי עֶרְוָה": [
+   "\"Do not come near to uncover nakedness\": that is to say, do not come near things that lead to forbidden relations.",
+   "«No se acerquen a descubrir la desnudez»: es decir, no se acerquen a las cosas que llevan a las relaciones prohibidas."
+  ],
+  "יָשַׁב וְלֹא עָבַר עֲבֵירָה – נוֹתְנִים לוֹ שָׂכָר כְּעוֹשֶׂה מִצְוָה": [
+   "One who sat and did not commit a transgression is given reward like one who performs a mitzvah.",
+   "A quien se quedó sentado y no cometió una transgresión, le dan recompensa como a quien cumple una mitzvá."
+  ],
+  "וַיַּעֲזֹב בִּגְדוֹ בְּיָדָהּ וַיָּנָס וַיֵּצֵא הַחוּצָה׃": [
+   "He left his garment in her hand, and fled, and went outside.",
+   "Dejó su ropa en la mano de ella, huyó y salió afuera."
+  ],
+  "וְאֵיךְ אֶעֱשֶׂה הָרָעָה הַגְּדֹלָה הַזֹּאת וְחָטָאתִי לֵאלֹהִים׃": [
+   "How then can I do this great evil, and sin against God?",
+   "¿Y cómo haría yo este gran mal, y pecaría contra Dios?"
+  ],
+  "וְיִזָּהֵר מִן הַיִּחוּד שֶׁהוּא הַגּוֹרֵם הַגָּדוֹל. גְּדוֹלֵי הַחֲכָמִים הָיוּ אוֹמְרִים לְתַלְמִידֵיהֶם הִזָּהֲרוּ בִּי מִפְּנֵי בִּתִּי הִזָּהֲרוּ בִּי מִפְּנֵי כַּלָּתִי. כְּדֵי לְלַמֵּד לְתַלְמִידֵיהֶם שֶׁלֹּא יִתְבַּיְּשׁוּ מִדָּבָר זֶה וְיִתְרַחֲקוּ מִן הַיִּחוּד": [
+   "And he should beware of yichud (seclusion with a woman forbidden to him), for it is the great cause. The greatest of the Sages would say to their students, \"Watch me because of my daughter, watch me because of my daughter-in-law,\" in order to teach their students not to be ashamed of this matter and to keep away from yichud.",
+   "Y que se cuide del yijud (estar a solas con una mujer que le está prohibida), porque es la gran causa. Los más grandes de los Sabios decían a sus alumnos: «Cuídenme por causa de mi hija, cuídenme por causa de mi nuera», para enseñar a sus alumnos a no avergonzarse de este asunto y a alejarse del yijud."
+  ],
+  "אֵיזֶהוּ גִבּוֹר, הַכּוֹבֵשׁ אֶת יִצְרוֹ": [
+   "Who is mighty? One who conquers his inclination.",
+   "¿Quién es valiente? El que domina su inclinación."
+  ],
+  "גְּדוֹלָה מִכָּל זֹאת אָמְרוּ יַפְנֶה עַצְמוֹ וּמַחֲשַׁבְתּוֹ לְדִבְרֵי תּוֹרָה וְיַרְחִיב דַּעְתּוֹ בַּחָכְמָה שֶׁאֵין מַחְשֶׁבֶת עֲרָיוֹת מִתְגַּבֶּרֶת אֶלָּא בְּלֵב פָּנוּי מִן הַחָכְמָה": [
+   "Greater than all this, they said: he should turn himself and his thoughts to words of Torah and broaden his mind with wisdom, for thoughts of forbidden relations prevail only in a heart empty of wisdom.",
+   "Más grande que todo esto, dijeron: que se dirija él mismo y dirija su pensamiento a las palabras de Torá, y que amplíe su mente con sabiduría, porque el pensamiento de relaciones prohibidas no prevalece sino en un corazón vacío de sabiduría."
+  ],
+  "לְעוֹלָם יַרְגִּיז אָדָם יֵצֶר טוֹב עַל יֵצֶר הָרַע, שֶׁנֶּאֱמַר: ״רִגְזוּ וְאַל תֶּחֱטָאוּ״ אִם נִצְּחוֹ — מוּטָב, וְאִם לָאו — יַעֲסוֹק בַּתּוֹרָה, שֶׁנֶּאֱמַר: ״אִמְרוּ בִלְבַבְכֶם״. אִם נִצְּחוֹ — מוּטָב, וְאִם לָאו — יִקְרָא קְרִיאַת שְׁמַע, שֶׁנֶּאֱמַר: ״עַל מִשְׁכַּבְכֶם": [
+   "A person should always stir up the good inclination against the evil inclination, as it is said: \"Tremble and do not sin.\" If he defeats it, good; and if not, let him engage in Torah, as it is said: \"Speak in your hearts.\" If he defeats it, good; and if not, let him recite the Shema, as it is said: \"Upon your beds.\"",
+   "Siempre debe la persona incitar la buena inclinación contra la mala inclinación, como está dicho: «Tiemblen y no pequen». Si la vence, bien; y si no, que se ocupe de la Torá, como está dicho: «Digan en su corazón». Si la vence, bien; y si no, que recite el Shemá, como está dicho: «Sobre sus lechos»."
+  ],
+  "אִם־יִסָּתֵר אִישׁ בַּמִּסְתָּרִים וַאֲנִי לֹא־אֶרְאֶנּוּ נְאֻם־יְהוָה הֲלוֹא אֶת־הַשָּׁמַיִם וְאֶת־הָאָרֶץ אֲנִי מָלֵא": [
+   "Can a man hide in secret places and I not see him? says Hashem. Do I not fill the heavens and the earth?",
+   "¿Acaso puede alguien esconderse en lugares ocultos sin que Yo lo vea?, dice Hashem. ¿Acaso no lleno Yo los cielos y la tierra?"
+  ],
+  "עֵינָיו לֹא יִסְתַּכֵּל בָּהֶן כְּלָל בְּשׁוּם דָּבָר מְגֻנֶּה": [
+   "His eyes should not look with them at anything disgraceful at all.",
+   "Que con sus ojos no mire en absoluto ninguna cosa indecorosa."
+  ],
+  "אֶתְהַלֵּךְ בְּתָם־לְבָבִי בְּקֶרֶב בֵּיתִי׃": [
+   "I will walk with integrity of heart within my house.",
+   "Andaré con integridad de corazón dentro de mi casa."
+  ],
+  "יְהִי־מְקוֹרְךָ בָרוּךְ וּשְׂמַח מֵאֵשֶׁת נְעוּרֶךָ׃": [
+   "Let your fountain be blessed, and rejoice with the wife of your youth.",
+   "Sea bendito tu manantial, y alégrate con la esposa de tu juventud."
+  ],
+  "אִם יָבוֹא לוֹ הִרְהוּר יַסִּיעַ לִבּוֹ מִדִּבְרֵי הֲבַאי (וְהַשְׁחָתָה) לְדִבְרֵי תּוֹרָה": [
+   "If a thought comes to him, he should turn his heart from idle (and corrupting) matters to words of Torah.",
+   "Si le viene un pensamiento, que traslade su corazón de las cosas vanas (y de corrupción) a las palabras de Torá."
+  ],
+  "וְהִסְתַּכֵּל בִּשְׁלשָׁה דְבָרִים וְאִי אַתָּה בָא לִידֵי עֲבֵרָה, דַּע מַה לְּמַעְלָה מִמְּךָ, עַיִן רוֹאָה וְאֹזֶן שׁוֹמַעַת, וְכָל מַעֲשֶׂיךָ בַסֵּפֶר נִכְתָּבִין": [
+   "Reflect on three things and you will not come to transgress. Know what is above you: an eye that sees, an ear that hears, and all your deeds are written in a book.",
+   "Contempla tres cosas y no llegarás a transgredir. Sabe lo que hay por encima de ti: un ojo que ve, un oído que oye, y todas tus acciones se escriben en un libro."
+  ],
+  "כִּי שֶׁבַע יִפּוֹל צַדִּיק וָקָם": [
+   "For a righteous man falls seven times and rises.",
+   "Porque siete veces cae el justo y se levanta."
+  ],
+  "כִּי נָפַלְתִּי קָמְתִּי כִּי־אֵשֵׁב בַּחֹשֶׁךְ יְהוָה אוֹר לִי׃": [
+   "Though I fell, I rose; though I sit in darkness, Hashem is a light to me.",
+   "Aunque caí, me levanté; aunque me siente en la oscuridad, Hashem es mi luz."
+  ],
+  "וְאַל יְדַמֶּה אָדָם בַּעַל תְּשׁוּבָה שֶׁהוּא מְרֻחָק מִמַּעֲלַת הַצַּדִּיקִים מִפְּנֵי הָעֲוֹנוֹת וְהַחֲטָאוֹת שֶׁעָשָׂה. אֵין הַדָּבָר כֵּן אֶלָּא אָהוּב וְנֶחְמָד הוּא לִפְנֵי הַבּוֹרֵא כְּאִלּוּ לֹא חָטָא מֵעוֹלָם": [
+   "Let a baal teshuvah not imagine that he is far from the level of the righteous because of the sins and transgressions he committed. It is not so. Rather, he is beloved and dear before the Creator as if he had never sinned.",
+   "Que no imagine el baal teshuvá que está lejos del nivel de los justos por las iniquidades y los pecados que cometió. No es así. Más bien es amado y apreciado ante el Creador como si nunca hubiera pecado."
+  ],
+  "בָּא לִיטַמֵּא — פּוֹתְחִין לוֹ, בָּא לִיטָּהֵר — מְסַיְּיעִים אוֹתוֹ": [
+   "One who comes to defile himself, they open the way for him; one who comes to purify himself, they help him.",
+   "A quien viene a impurificarse, le abren el camino; a quien viene a purificarse, lo ayudan."
+  ],
+  "מָקוֹם שֶׁבַּעֲלֵי תְשׁוּבָה עוֹמְדִין — צַדִּיקִים גְּמוּרִים אֵינָם עוֹמְדִין": [
+   "In the place where those who have returned in teshuvah stand, the completely righteous do not stand.",
+   "En el lugar donde están de pie los baalei teshuvá (quienes regresaron), los justos completos no están de pie."
+  ],
+  "וְלֹא־תָתֻרוּ אַחֲרֵי לְבַבְכֶם וְאַחֲרֵי עֵינֵיכֶם": [
+   "And you shall not stray after your heart and after your eyes.",
+   "Y no se desviarán tras su corazón y tras sus ojos."
+  ],
+  "בְּרִית כָּרַתִּי לְעֵינָי": [
+   "I made a covenant with my eyes.",
+   "Hice un pacto con mis ojos."
+  ],
+  "הַעֲבֵר עֵינַי מֵרְאוֹת שָׁוְא בִּדְרָכֶךָ חַיֵּנִי׃": [
+   "Turn my eyes away from seeing vanity; give me life in Your ways.",
+   "Aparta mis ojos de ver la vanidad; dame vida en Tus caminos."
+  ],
+  "עֵינֶיךָ לְנֹכַח יַבִּיטוּ": [
+   "Let your eyes look straight ahead.",
+   "Que tus ojos miren hacia adelante."
+  ],
+  "וְעֹצֵם עֵינָיו מֵרְאוֹת בְּרָע׃": [
+   "And shuts his eyes from seeing evil.",
+   "Y cierra sus ojos para no ver el mal."
+  ],
+  "שִׁוִּיתִי יְהוָה לְנֶגְדִּי תָמִיד": [
+   "I have set Hashem before me always.",
+   "He puesto a Hashem ante mí siempre."
+  ],
+  "לֵב טָהוֹר בְּרָא־לִי אֱלֹהִים וְרוּחַ נָכוֹן חַדֵּשׁ בְּקִרְבִּי׃": [
+   "Create in me a pure heart, O God, and renew a steadfast spirit within me.",
+   "Crea en mí un corazón puro, oh Dios, y renueva dentro de mí un espíritu firme."
+  ],
+  "מִכָּל־מִשְׁמָר נְצֹר לִבֶּךָ כִּי־מִמֶּנּוּ תּוֹצְאוֹת חַיִּים׃": [
+   "Above all that is guarded, guard your heart, for from it come the outflowings of life.",
+   "Más que todo lo que se cuida, cuida tu corazón, porque de él brota la vida."
+  ],
+  "כִּי שֶׁבַע יִפּוֹל צַדִּיק וָקָם": [
+   "For a righteous man falls seven times and rises.",
+   "Porque siete veces cae el justo y se levanta."
+  ],
+  "כִּי נָפַלְתִּי קָמְתִּי כִּי־אֵשֵׁב בַּחֹשֶׁךְ יְהוָה אוֹר לִי׃": [
+   "Though I fell, I rose; though I sit in darkness, Hashem is a light to me.",
+   "Aunque caí, me levanté; aunque me siente en la oscuridad, Hashem es mi luz."
+  ],
+  "סוֹמֵךְ יְהוָה לְכָל־הַנֹּפְלִים וְזוֹקֵף לְכָל־הַכְּפוּפִים׃": [
+   "Hashem supports all who fall and raises all who are bowed down.",
+   "Hashem sostiene a todos los que caen y levanta a todos los encorvados."
+  ],
+  "הָרֹפֵא לִשְׁבוּרֵי לֵב וּמְחַבֵּשׁ לְעַצְּבוֹתָם׃": [
+   "He heals the brokenhearted and binds up their wounds.",
+   "Él sana a los de corazón quebrantado y venda sus heridas."
+  ],
+  "מְכַסֶּה פְשָׁעָיו לֹא יַצְלִיחַ וּמוֹדֶה וְעֹזֵב יְרֻחָם׃": [
+   "One who covers his transgressions will not succeed, but one who confesses and forsakes them will be shown mercy.",
+   "Quien encubre sus transgresiones no prosperará, pero quien las confiesa y las abandona alcanzará misericordia."
+  ],
+  "וְאַתָּה תִּמְשָׁל־בּוֹ׃": [
+   "And you shall rule over it.",
+   "Y tú la dominarás."
+  ],
+  "קְדֹשִׁים תִּהְיוּ כִּי קָדוֹשׁ אֲנִי יְהוָה אֱלֹהֵיכֶם׃": [
+   "You shall be holy, for I, Hashem your God, am holy.",
+   "Santos serán, porque Yo, Hashem su Dios, soy santo."
+  ],
+  "וְנִשְׁמַרְתָּ מִכֹּל דָּבָר רָע׃": [
+   "And you shall guard yourself from every evil thing.",
+   "Y te cuidarás de toda cosa mala."
+  ],
+  "בַּמֶּה יְזַכֶּה־נַּעַר אֶת־אָרְחוֹ לִשְׁמֹר כִּדְבָרֶךָ׃": [
+   "How shall a young man keep his path pure? By guarding it according to Your word.",
+   "¿Cómo mantendrá puro el joven su camino? Guardándolo conforme a Tu palabra."
+  ],
+  "בְּלִבִּי צָפַנְתִּי אִמְרָתֶךָ לְמַעַן לֹא אֶחֱטָא־לָךְ׃": [
+   "I have hidden Your word in my heart, so that I might not sin against You.",
+   "En mi corazón he guardado Tu palabra, para no pecar contra Ti."
+  ],
+  "כִּי־יִפֹּל לֹא־יוּטָל כִּי־יְהוָה סוֹמֵךְ יָדוֹ׃": [
+   "Though he fall, he shall not be cast down, for Hashem supports his hand.",
+   "Aunque caiga, no quedará abatido, porque Hashem sostiene su mano."
+  ],
+  "גַּל־עֵינַי וְאַבִּיטָה נִפְלָאוֹת מִתּוֹרָתֶךָ׃": [
+   "Open my eyes, that I may behold wonders from Your Torah.",
+   "Abre mis ojos, para que contemple maravillas de Tu Torá."
+  ],
+  "דַּע מַה לְּמַעְלָה מִמְּךָ, עַיִן רוֹאָה וְאֹזֶן שׁוֹמַעַת, וְכָל מַעֲשֶׂיךָ בַסֵּפֶר נִכְתָּבִין": [
+   "Know what is above you: an eye that sees, an ear that hears, and all your deeds are written in a book.",
+   "Sabe lo que hay por encima de ti: un ojo que ve, un oído que oye, y todas tus acciones se escriben en un libro."
+  ],
+  "שֶׁמִּצְוָה גּוֹרֶרֶת מִצְוָה, וַעֲבֵרָה גוֹרֶרֶת עֲבֵרָה": [
+   "For a mitzvah draws another mitzvah, and a transgression draws another transgression.",
+   "Pues una mitzvá trae otra mitzvá, y una transgresión trae otra transgresión."
+  ],
+  "אָדָם מְקַדֵּשׁ עַצְמוֹ מְעַט — מְקַדְּשִׁין אוֹתוֹ הַרְבֵּה": [
+   "A person sanctifies himself a little, and they sanctify him much.",
+   "La persona se santifica un poco, y la santifican mucho."
+  ],
+  "בָּא לִיטָּהֵר — מְסַיְּיעִים אוֹתוֹ": [
+   "One who comes to purify himself, they help him.",
+   "A quien viene a purificarse, lo ayudan."
+  ],
+  "וְאִלְמָלֵא הַקָּדוֹשׁ בָּרוּךְ הוּא עוֹזְרוֹ אֵין יָכוֹל לוֹ": [
+   "And were it not that the Holy One, blessed be He, helps him, he could not overcome it.",
+   "Y si no fuera porque el Santo, bendito sea, lo ayuda, no podría vencerla."
+  ],
+  "מָקוֹם שֶׁבַּעֲלֵי תְשׁוּבָה עוֹמְדִין — צַדִּיקִים גְּמוּרִים אֵינָם עוֹמְדִין": [
+   "In the place where those who have returned in teshuvah stand, the completely righteous do not stand.",
+   "En el lugar donde están de pie los baalei teshuvá (quienes regresaron), los justos completos no están de pie."
+  ],
+  "שֶׁאֵין מַחְשֶׁבֶת עֲרָיוֹת מִתְגַּבֶּרֶת אֶלָּא בְּלֵב פָּנוּי מִן הַחָכְמָה": [
+   "For thoughts of forbidden relations prevail only in a heart empty of wisdom.",
+   "Porque el pensamiento de relaciones prohibidas no prevalece sino en un corazón vacío de sabiduría."
+  ],
+  "אָמְנָם תִּהְיֶינָה תָמִיד פְקֻחוֹת לְהַשְׁגִּיחַ וּלְרַחֵם עַל הָאֻמְלָלִים": [
+   "Rather, they should always be open to watch over and have compassion on the unfortunate.",
+   "Sino que estén siempre abiertos para velar por los desdichados y compadecerse de ellos."
+  ]
+ },
+ "src": {
+  "במדבר טו, לט": [
+   "Numbers 15:39",
+   "Números 15:39"
+  ],
+  "ברכות יב ע״ב": [
+   "Berachot 12b",
+   "Berajot 12b"
+  ],
+  "תהלים קיט, לז": [
+   "Psalms 119:37",
+   "Salmos 119:37"
+  ],
+  "משלי ד, כה": [
+   "Proverbs 4:25",
+   "Proverbios 4:25"
+  ],
+  "אבות פרק ב, משנה 1": [
+   "Avot chapter 2, mishnah 1",
+   "Avot capítulo 2, mishná 1"
+  ],
+  "שערי תשובה לרבינו יונה, שער א, העיקר העשירי": [
+   "Sha'arei Teshuvah of Rabbeinu Yonah, gate 1, the tenth principle",
+   "Shaarei Teshuvá de Rabenu Yoná, puerta 1, el décimo principio"
+  ],
+  "במדבר יב, ג": [
+   "Numbers 12:3",
+   "Números 12:3"
+  ],
+  "מיכה ו, ח": [
+   "Micah 6:8",
+   "Miqueas 6:8"
+  ],
+  "אבות פרק ד, משנה 10": [
+   "Avot chapter 4, mishnah 10",
+   "Avot capítulo 4, mishná 10"
+  ],
+  "משלי יא, ב": [
+   "Proverbs 11:2",
+   "Proverbios 11:2"
+  ],
+  "אבות פרק ג, משנה 13": [
+   "Avot chapter 3, mishnah 13",
+   "Avot capítulo 3, mishná 13"
+  ],
+  "אבות פרק א, משנה 17": [
+   "Avot chapter 1, mishnah 17",
+   "Avot capítulo 1, mishná 17"
+  ],
+  "חולין פט ע״ב": [
+   "Chullin 89b",
+   "Julín 89b"
+  ],
+  "משלי י, יט": [
+   "Proverbs 10:19",
+   "Proverbios 10:19"
+  ],
+  "אבות פרק ד, משנה 1": [
+   "Avot chapter 4, mishnah 1",
+   "Avot capítulo 4, mishná 1"
+  ],
+  "משלי טז, לב": [
+   "Proverbs 16:32",
+   "Proverbios 16:32"
+  ],
+  "משלי טו, א": [
+   "Proverbs 15:1",
+   "Proverbios 15:1"
+  ],
+  "משלי יד, כט": [
+   "Proverbs 14:29",
+   "Proverbios 14:29"
+  ],
+  "תהלים ק, ב": [
+   "Psalms 100:2",
+   "Salmos 100:2"
+  ],
+  "דברים כח, מז": [
+   "Deuteronomy 28:47",
+   "Deuteronomio 28:47"
+  ],
+  "אבות פרק א, משנה 18": [
+   "Avot chapter 1, mishnah 18",
+   "Avot capítulo 1, mishná 18"
+  ],
+  "שמות כג, ז": [
+   "Exodus 23:7",
+   "Éxodo 23:7"
+  ],
+  "זכריה ח, טז": [
+   "Zechariah 8:16",
+   "Zacarías 8:16"
+  ],
+  "תהלים טו, ב": [
+   "Psalms 15:2",
+   "Salmos 15:2"
+  ],
+  "ירמיה יז, ז": [
+   "Jeremiah 17:7",
+   "Jeremías 17:7"
+  ],
+  "משלי ג, ה": [
+   "Proverbs 3:5",
+   "Proverbios 3:5"
+  ],
+  "תהלים נה, כג": [
+   "Psalms 55:23",
+   "Salmos 55:23"
+  ],
+  "אבות פרק א, משנה 2": [
+   "Avot chapter 1, mishnah 2",
+   "Avot capítulo 1, mishná 2"
+  ],
+  "תהלים פט, ג": [
+   "Psalms 89:3",
+   "Salmos 89:3"
+  ],
+  "אבות פרק א, משנה 15": [
+   "Avot chapter 1, mishnah 15",
+   "Avot capítulo 1, mishná 15"
+  ],
+  "שבת קלג ע״ב": [
+   "Shabbat 133b",
+   "Shabat 133b"
+  ],
+  "אבות פרק ד, משנה 2": [
+   "Avot chapter 4, mishnah 2",
+   "Avot capítulo 4, mishná 2"
+  ],
+  "אבות פרק א, משנה 14": [
+   "Avot chapter 1, mishnah 14",
+   "Avot capítulo 1, mishná 14"
+  ],
+  "תהלים קיט, ס": [
+   "Psalms 119:60",
+   "Salmos 119:60"
+  ],
+  "ויקרא יט, יח": [
+   "Leviticus 19:18",
+   "Levítico 19:18"
+  ],
+  "אבות פרק א, משנה 12": [
+   "Avot chapter 1, mishnah 12",
+   "Avot capítulo 1, mishná 12"
+  ],
+  "תהלים לד, טו": [
+   "Psalms 34:15",
+   "Salmos 34:15"
+  ],
+  "תהלים לד, יד-טו": [
+   "Psalms 34:14-15",
+   "Salmos 34:14-15"
+  ],
+  "משלי יח, כא": [
+   "Proverbs 18:21",
+   "Proverbios 18:21"
+  ],
+  "ויקרא יט, טז": [
+   "Leviticus 19:16",
+   "Levítico 19:16"
+  ],
+  "תהלים צב, ב": [
+   "Psalms 92:2",
+   "Salmos 92:2"
+  ],
+  "תהלים קג, ב": [
+   "Psalms 103:2",
+   "Salmos 103:2"
+  ],
+  "תהלים קלו, א": [
+   "Psalms 136:1",
+   "Salmos 136:1"
+  ],
+  "ליקוטי מוהר״ן ב, כה": [
+   "Likutei Moharan II, 25",
+   "Likutei Moharán II, 25"
+  ],
+  "בראשית כד, סג": [
+   "Genesis 24:63",
+   "Génesis 24:63"
+  ],
+  "ברכות כו ע״ב": [
+   "Berachot 26b",
+   "Berajot 26b"
+  ],
+  "תהלים סב, ט": [
+   "Psalms 62:9",
+   "Salmos 62:9"
+  ],
+  "הושע יד, ג": [
+   "Hosea 14:3",
+   "Oseas 14:3"
+  ],
+  "ברכות ל ע״ב": [
+   "Berachot 30b",
+   "Berajot 30b"
+  ],
+  "שמות לד, ו-ז": [
+   "Exodus 34:6-7",
+   "Éxodo 34:6-7"
+  ],
+  "ראש השנה יז ע״ב": [
+   "Rosh Hashanah 17b",
+   "Rosh Hashaná 17b"
+  ],
+  "שמות כ, ב": [
+   "Exodus 20:2",
+   "Éxodo 20:2"
+  ],
+  "דברים ו, ד": [
+   "Deuteronomy 6:4",
+   "Deuteronomio 6:4"
+  ],
+  "דברים ד, טו": [
+   "Deuteronomy 4:15",
+   "Deuteronomio 4:15"
+  ],
+  "ישעיהו מד, ו": [
+   "Isaiah 44:6",
+   "Isaías 44:6"
+  ],
+  "דברים י, כ": [
+   "Deuteronomy 10:20",
+   "Deuteronomio 10:20"
+  ],
+  "תהלים צד, יא": [
+   "Psalms 94:11",
+   "Salmos 94:11"
+  ],
+  "במדבר יב, ו-ח": [
+   "Numbers 12:6-8",
+   "Números 12:6-8"
+  ],
+  "דברים לד, י": [
+   "Deuteronomy 34:10",
+   "Deuteronomio 34:10"
+  ],
+  "דברים ד, מד": [
+   "Deuteronomy 4:44",
+   "Deuteronomio 4:44"
+  ],
+  "דברים יג, א": [
+   "Deuteronomy 13:1",
+   "Deuteronomio 13:1"
+  ],
+  "תהלים לא, כ": [
+   "Psalms 31:20",
+   "Salmos 31:20"
+  ],
+  "ישעיהו יא, ט": [
+   "Isaiah 11:9",
+   "Isaías 11:9"
+  ],
+  "ישעיהו כו, יט": [
+   "Isaiah 26:19",
+   "Isaías 26:19"
+  ],
+  "מיכה ז, יח-כ": [
+   "Micah 7:18-20",
+   "Miqueas 7:18-20"
+  ],
+  "שערי תשובה לרבינו יונה, שער א": [
+   "Sha'arei Teshuvah of Rabbeinu Yonah, gate 1",
+   "Shaarei Teshuvá de Rabenu Yoná, puerta 1"
+  ],
+  "יחזקאל לג, יא": [
+   "Ezekiel 33:11",
+   "Ezequiel 33:11"
+  ],
+  "ישעיהו נה, ז": [
+   "Isaiah 55:7",
+   "Isaías 55:7"
+  ],
+  "הושע יד, ב": [
+   "Hosea 14:2",
+   "Oseas 14:2"
+  ],
+  "מלאכי ג, ז": [
+   "Malachi 3:7",
+   "Malaquías 3:7"
+  ],
+  "יומא פו ע״א": [
+   "Yoma 86a",
+   "Yomá 86a"
+  ],
+  "ברכות לד ע״ב": [
+   "Berachot 34b",
+   "Berajot 34b"
+  ],
+  "ברכות ה ע״ב": [
+   "Berachot 5b",
+   "Berajot 5b"
+  ],
+  "משלי כד, טז": [
+   "Proverbs 24:16",
+   "Proverbios 24:16"
+  ],
+  "מיכה ז, ח": [
+   "Micah 7:8",
+   "Miqueas 7:8"
+  ],
+  "שו״ע אבן העזר כא, א; רמב״ם איסורי ביאה כא, ב; ברכות כד ע״א": [
+   "Shulchan Aruch, Even HaEzer 21:1; Rambam, Issurei Biah 21:2; Berachot 24a",
+   "Shulján Aruj, Even HaEzer 21:1; Rambam, Isurei Biá 21:2; Berajot 24a"
+  ],
+  "שו״ע אבן העזר כא, א; יחווה דעת ח״ד סי׳ ז": [
+   "Shulchan Aruch, Even HaEzer 21:1; Yechaveh Da'at vol. 4 siman 7",
+   "Shulján Aruj, Even HaEzer 21:1; Yejavé Daat vol. 4 siman 7"
+  ],
+  "שו״ע אבן העזר כא, א; קיצור שו״ע קנב, ח": [
+   "Shulchan Aruch, Even HaEzer 21:1; Kitzur Shulchan Aruch 152:8",
+   "Shulján Aruj, Even HaEzer 21:1; Kitzur Shulján Aruj 152:8"
+  ],
+  "ישעיהו לג, טו; בבא בתרא נז ע״ב; שו״ע אבן העזר כא, א": [
+   "Isaiah 33:15; Bava Batra 57b; Shulchan Aruch, Even HaEzer 21:1",
+   "Isaías 33:15; Bavá Batrá 57b; Shulján Aruj, Even HaEzer 21:1"
+  ],
+  "עבודה זרה כ ע״א; מסילת ישרים פרק יא": [
+   "Avodah Zarah 20a; Mesillat Yesharim chapter 11",
+   "Avodá Zará 20a; Mesilat Yesharim capítulo 11"
+  ],
+  "שו״ע אורח חיים עה, ו": [
+   "Shulchan Aruch, Orach Chaim 75:6",
+   "Shulján Aruj, Oraj Jaim 75:6"
+  ],
+  "בבא בתרא נז ע״ב": [
+   "Bava Batra 57b",
+   "Bavá Batrá 57b"
+  ],
+  "איוב לא, א": [
+   "Job 31:1",
+   "Job 31:1"
+  ],
+  "שולחן ערוך אבן העזר כא, א": [
+   "Shulchan Aruch, Even HaEzer 21:1",
+   "Shulján Aruj, Even HaEzer 21:1"
+  ],
+  "מסילת ישרים פרק יא": [
+   "Mesillat Yesharim chapter 11",
+   "Mesilat Yesharim capítulo 11"
+  ],
+  "בבא בתרא טז ע״א (על איוב לא, א ובראשית יב, יא)": [
+   "Bava Batra 16a (on Job 31:1 and Genesis 12:11)",
+   "Bavá Batrá 16a (sobre Job 31:1 y Génesis 12:11)"
+  ],
+  "במדבר טו, לט; ברכות יב ע״ב; רמב״ם עבודה זרה ב, ג": [
+   "Numbers 15:39; Berachot 12b; Rambam, Avodah Zarah 2:3",
+   "Números 15:39; Berajot 12b; Rambam, Avodá Zará 2:3"
+  ],
+  "רמב״ם איסורי ביאה כא, א": [
+   "Rambam, Issurei Biah 21:1",
+   "Rambam, Isurei Biá 21:1"
+  ],
+  "רמב״ם איסורי ביאה כא, יט; קיצור שו״ע קנא, ב": [
+   "Rambam, Issurei Biah 21:19; Kitzur Shulchan Aruch 151:2",
+   "Rambam, Isurei Biá 21:19; Kitzur Shulján Aruj 151:2"
+  ],
+  "יחווה דעת ח״ד סי׳ ז; יביע אומר ח״א או״ח סי׳ ז; שו״ע אבן העזר כא, א": [
+   "Yechaveh Da'at vol. 4 siman 7; Yabia Omer vol. 1 Orach Chaim siman 7; Shulchan Aruch, Even HaEzer 21:1",
+   "Yejavé Daat vol. 4 siman 7; Yabía Omer vol. 1 Oraj Jaim siman 7; Shulján Aruj, Even HaEzer 21:1"
+  ],
+  "מסילת ישרים פרק יא; שערי תשובה ג, סו": [
+   "Mesillat Yesharim chapter 11; Sha'arei Teshuvah 3:66",
+   "Mesilat Yesharim capítulo 11; Shaarei Teshuvá 3:66"
+  ],
+  "שו״ע או״ח עה, ג (ורמ״א שם); ברכות כד ע״א; יביע אומר ח״א או״ח סי׳ ו; ציץ אליעזר ח״ח סי׳ ב; שבט הלוי ח״ג סי׳ רמא; אור לציון ח״ב סי׳ יג": [
+   "Shulchan Aruch, Orach Chaim 75:3 (and Rama there); Berachot 24a; Yabia Omer vol. 1 Orach Chaim siman 6; Tzitz Eliezer vol. 8 siman 2; Shevet HaLevi vol. 3 siman 241; Or LeTzion vol. 2 siman 13",
+   "Shulján Aruj, Oraj Jaim 75:3 (y Ramá allí); Berajot 24a; Yabía Omer vol. 1 Oraj Jaim siman 6; Tzitz Eliezer vol. 8 siman 2; Shevet HaLeví vol. 3 siman 241; Or LeTzión vol. 2 siman 13"
+  ],
+  "תהלים קא, ג": [
+   "Psalms 101:3",
+   "Salmos 101:3"
+  ],
+  "רמב״ם הלכות איסורי ביאה כא, א": [
+   "Rambam, Hilchot Issurei Biah 21:1",
+   "Rambam, Hiljot Isurei Biá 21:1"
+  ],
+  "קידושין לט ע״ב": [
+   "Kiddushin 39b",
+   "Kidushín 39b"
+  ],
+  "מנחות מג ע״ב – מד ע״א": [
+   "Menachot 43b-44a",
+   "Menajot 43b-44a"
+  ],
+  "שערי תשובה לרבנו יונה, שער ג, סד–סו": [
+   "Sha'arei Teshuvah of Rabbeinu Yonah, gate 3, 64-66",
+   "Shaarei Teshuvá de Rabenu Yoná, puerta 3, 64-66"
+  ],
+  "רמב״ם הלכות איסורי ביאה כא, א–ב; כא, יט": [
+   "Rambam, Hilchot Issurei Biah 21:1-2; 21:19",
+   "Rambam, Hiljot Isurei Biá 21:1-2; 21:19"
+  ],
+  "מנחות מד ע״א": [
+   "Menachot 44a",
+   "Menajot 44a"
+  ],
+  "שו״ע אבן העזר כב, א; קיצור שו״ע קנב, א": [
+   "Shulchan Aruch, Even HaEzer 22:1; Kitzur Shulchan Aruch 152:1",
+   "Shulján Aruj, Even HaEzer 22:1; Kitzur Shulján Aruj 152:1"
+  ],
+  "שו״ע אבן העזר כב, ז": [
+   "Shulchan Aruch, Even HaEzer 22:7",
+   "Shulján Aruj, Even HaEzer 22:7"
+  ],
+  "שו״ע אבן העזר כב, ט; קיצור שו״ע קנב, ה; ילקוט יוסף סי׳ כב; רדב״ז ח״א סי׳ קכא; מהרש״ם ח״ב סי׳ עו": [
+   "Shulchan Aruch, Even HaEzer 22:9; Kitzur Shulchan Aruch 152:5; Yalkut Yosef siman 22; Radbaz vol. 1 siman 121; Maharsham vol. 2 siman 76",
+   "Shulján Aruj, Even HaEzer 22:9; Kitzur Shulján Aruj 152:5; Yalkut Yosef siman 22; Radbaz vol. 1 siman 121; Maharsham vol. 2 siman 76"
+  ],
+  "מובא בשם הרב עובדיה יוסף (ילקוט יוסף סי׳ כב)": [
+   "Cited in the name of Rabbi Ovadia Yosef (Yalkut Yosef siman 22)",
+   "Citado en nombre del Rav Ovadia Yosef (Yalkut Yosef siman 22)"
+  ],
+  "שאלה פתוחה לרב; ראו ילקוט יוסף סי׳ כב": [
+   "An open question for a rabbi; see Yalkut Yosef siman 22",
+   "Una pregunta abierta para un rabino; véase Yalkut Yosef siman 22"
+  ],
+  "שו״ע אבן העזר כא, א; רמב״ם איסורי ביאה כא, ב; כב, כא": [
+   "Shulchan Aruch, Even HaEzer 21:1; Rambam, Issurei Biah 21:2; 22:21",
+   "Shulján Aruj, Even HaEzer 21:1; Rambam, Isurei Biá 21:2; 22:21"
+  ],
+  "משנה אבות א, ה; מסילת ישרים פרק יא": [
+   "Mishnah Avot 1:5; Mesillat Yesharim chapter 11",
+   "Mishná Avot 1:5; Mesilat Yesharim capítulo 11"
+  ],
+  "שו״ע אבן העזר כא, ו; ערוך השולחן אבן העזר כא, ח; שבט הלוי ח״ה סי׳ קצח; שולחן ערוך המקוצר סי׳ רא, ח": [
+   "Shulchan Aruch, Even HaEzer 21:6; Aruch HaShulchan, Even HaEzer 21:8; Shevet HaLevi vol. 5 siman 198; Shulchan Aruch HaMekutzar siman 201:8",
+   "Shulján Aruj, Even HaEzer 21:6; Aruj HaShulján, Even HaEzer 21:8; Shevet HaLeví vol. 5 siman 198; Shulján Aruj HaMekutzar siman 201:8"
+  ],
+  "מובא בשם הרב עובדיה יוסף (מעדני המלך)": [
+   "Cited in the name of Rabbi Ovadia Yosef (Ma'adanei HaMelech)",
+   "Citado en nombre del Rav Ovadia Yosef (Maadanei HaMelej)"
+  ],
+  "בראשית לט, יב": [
+   "Genesis 39:12",
+   "Génesis 39:12"
+  ],
+  "בראשית לט, ט": [
+   "Genesis 39:9",
+   "Génesis 39:9"
+  ],
+  "רמב״ם הלכות איסורי ביאה כב, כ": [
+   "Rambam, Hilchot Issurei Biah 22:20",
+   "Rambam, Hiljot Isurei Biá 22:20"
+  ],
+  "משנה אבות ד, א": [
+   "Mishnah Avot 4:1",
+   "Mishná Avot 4:1"
+  ],
+  "בראשית פרק לט עם רש״י": [
+   "Genesis chapter 39 with Rashi",
+   "Génesis capítulo 39 con Rashi"
+  ],
+  "שולחן ערוך אבן העזר סימן כב": [
+   "Shulchan Aruch, Even HaEzer siman 22",
+   "Shulján Aruj, Even HaEzer siman 22"
+  ],
+  "רמב״ם הלכות איסורי ביאה כב, יח–כא": [
+   "Rambam, Hilchot Issurei Biah 22:18-21",
+   "Rambam, Hiljot Isurei Biá 22:18-21"
+  ],
+  "סוטה לו ע״ב; בראשית לט": [
+   "Sotah 36b; Genesis 39",
+   "Sotá 36b; Génesis 39"
+  ],
+  "קיצור שו״ע קנא, ב; שו״ע אבן העזר כג, ג; שו״ע או״ח סג, א": [
+   "Kitzur Shulchan Aruch 151:2; Shulchan Aruch, Even HaEzer 23:3; Shulchan Aruch, Orach Chaim 63:1",
+   "Kitzur Shulján Aruj 151:2; Shulján Aruj, Even HaEzer 23:3; Shulján Aruj, Oraj Jaim 63:1"
+  ],
+  "עבודה זרה כ ע״ב": [
+   "Avodah Zarah 20b",
+   "Avodá Zará 20b"
+  ],
+  "שו״ע אורח חיים רלט, א": [
+   "Shulchan Aruch, Orach Chaim 239:1",
+   "Shulján Aruj, Oraj Jaim 239:1"
+  ],
+  "קיצור שו״ע קנא, ו": [
+   "Kitzur Shulchan Aruch 151:6",
+   "Kitzur Shulján Aruj 151:6"
+  ],
+  "קיצור שו״ע קנא, ו; שבת קנא ע״ב; משנה ברורה רלט; כף החיים": [
+   "Kitzur Shulchan Aruch 151:6; Shabbat 151b; Mishnah Berurah 239; Kaf HaChaim",
+   "Kitzur Shulján Aruj 151:6; Shabat 151b; Mishná Berurá 239; Kaf HaJaim"
+  ],
+  "שו״ע אורח חיים א, א (רמ״א)": [
+   "Shulchan Aruch, Orach Chaim 1:1 (Rama)",
+   "Shulján Aruj, Oraj Jaim 1:1 (Ramá)"
+  ],
+  "רמב״ם הלכות איסורי ביאה כב, כא": [
+   "Rambam, Hilchot Issurei Biah 22:21",
+   "Rambam, Hiljot Isurei Biá 22:21"
+  ],
+  "ברכות ה ע״א": [
+   "Berachot 5a",
+   "Berajot 5a"
+  ],
+  "ירמיהו כג, כד": [
+   "Jeremiah 23:24",
+   "Jeremías 23:24"
+  ],
+  "תומר דבורה פרק ב": [
+   "Tomer Devorah chapter 2",
+   "Tomer Devorá capítulo 2"
+  ],
+  "ברכות ד ע״ב – ה ע״א": [
+   "Berachot 4b-5a",
+   "Berajot 4b-5a"
+  ],
+  "קיצור שולחן ערוך סימן קנא": [
+   "Kitzur Shulchan Aruch siman 151",
+   "Kitzur Shulján Aruj siman 151"
+  ],
+  "רות ג, ח–יג; סנהדרין יט ע״ב": [
+   "Ruth 3:8-13; Sanhedrin 19b",
+   "Rut 3:8-13; Sanhedrín 19b"
+  ],
+  "שו״ע אבן העזר כא, ד; רמב״ם איסורי ביאה כא, ד": [
+   "Shulchan Aruch, Even HaEzer 21:4; Rambam, Issurei Biah 21:4",
+   "Shulján Aruj, Even HaEzer 21:4; Rambam, Isurei Biá 21:4"
+  ],
+  "קיצור שו״ע קנב, יא; רמ״א אבן העזר כא, ה": [
+   "Kitzur Shulchan Aruch 152:11; Rama, Even HaEzer 21:5",
+   "Kitzur Shulján Aruj 152:11; Ramá, Even HaEzer 21:5"
+  ],
+  "שו״ע אבן העזר כא, ז; קיצור שו״ע קנב, י": [
+   "Shulchan Aruch, Even HaEzer 21:7; Kitzur Shulchan Aruch 152:10",
+   "Shulján Aruj, Even HaEzer 21:7; Kitzur Shulján Aruj 152:10"
+  ],
+  "שו״ע אבן העזר כב, א; כב, ג; קיצור שו״ע קנב, א–ב": [
+   "Shulchan Aruch, Even HaEzer 22:1; 22:3; Kitzur Shulchan Aruch 152:1-2",
+   "Shulján Aruj, Even HaEzer 22:1; 22:3; Kitzur Shulján Aruj 152:1-2"
+  ],
+  "שו״ע אבן העזר כא, ג; קיצור שו״ע קנב, יד": [
+   "Shulchan Aruch, Even HaEzer 21:3; Kitzur Shulchan Aruch 152:14",
+   "Shulján Aruj, Even HaEzer 21:3; Kitzur Shulján Aruj 152:14"
+  ],
+  "תהלים קא, ב": [
+   "Psalms 101:2",
+   "Salmos 101:2"
+  ],
+  "משלי ה, יח": [
+   "Proverbs 5:18",
+   "Proverbios 5:18"
+  ],
+  "רמב״ם הלכות איסורי ביאה כא, יט": [
+   "Rambam, Hilchot Issurei Biah 21:19",
+   "Rambam, Hiljot Isurei Biá 21:19"
+  ],
+  "משנה אבות ב, א": [
+   "Mishnah Avot 2:1",
+   "Mishná Avot 2:1"
+  ],
+  "קיצור שולחן ערוך סימן קנב": [
+   "Kitzur Shulchan Aruch siman 152",
+   "Kitzur Shulján Aruj siman 152"
+  ],
+  "רמב״ם הלכות איסורי ביאה כא, א–ד": [
+   "Rambam, Hilchot Issurei Biah 21:1-4",
+   "Rambam, Hiljot Isurei Biá 21:1-4"
+  ],
+  "קידושין פא ע״א": [
+   "Kiddushin 81a",
+   "Kidushín 81a"
+  ],
+  "רמב״ם הלכות תשובה ב, ב": [
+   "Rambam, Hilchot Teshuvah 2:2",
+   "Rambam, Hiljot Teshuvá 2:2"
+  ],
+  "רמב״ם הלכות תשובה א, א; ב, ב": [
+   "Rambam, Hilchot Teshuvah 1:1; 2:2",
+   "Rambam, Hiljot Teshuvá 1:1; 2:2"
+  ],
+  "רמב״ם הלכות תשובה ב, ה": [
+   "Rambam, Hilchot Teshuvah 2:5",
+   "Rambam, Hiljot Teshuvá 2:5"
+  ],
+  "רמב״ם הלכות תשובה ב, ד": [
+   "Rambam, Hilchot Teshuvah 2:4",
+   "Rambam, Hiljot Teshuvá 2:4"
+  ],
+  "מעדני המלך (על פי שיעורי מרן הרב עובדיה יוסף); יביע אומר ח״א יו״ד סי׳ יד; חזון עובדיה ימים נוראים עמ׳ רח; קיצור שו״ע קנא, ז": [
+   "Ma'adanei HaMelech (based on the lectures of Maran Rabbi Ovadia Yosef); Yabia Omer vol. 1 Yoreh De'ah siman 14; Chazon Ovadia, Yamim Nora'im p. 208; Kitzur Shulchan Aruch 151:7",
+   "Maadanei HaMelej (según las clases de Marán el Rav Ovadia Yosef); Yabía Omer vol. 1 Yoré Deá siman 14; Jazón Ovadia, Yamim Noraim p. 208; Kitzur Shulján Aruj 151:7"
+  ],
+  "רמב״ם הלכות תשובה ז, ח": [
+   "Rambam, Hilchot Teshuvah 7:8",
+   "Rambam, Hiljot Teshuvá 7:8"
+  ],
+  "רמב״ם הלכות תשובה ז, ד": [
+   "Rambam, Hilchot Teshuvah 7:4",
+   "Rambam, Hiljot Teshuvá 7:4"
+  ],
+  "שבת קד ע״א": [
+   "Shabbat 104a",
+   "Shabat 104a"
+  ],
+  "רמב״ם הלכות תשובה פרקים א–ב, ז": [
+   "Rambam, Hilchot Teshuvah chapters 1-2, 7",
+   "Rambam, Hiljot Teshuvá capítulos 1-2, 7"
+  ],
+  "שערי תשובה לרבנו יונה, שער א": [
+   "Sha'arei Teshuvah of Rabbeinu Yonah, gate 1",
+   "Shaarei Teshuvá de Rabenu Yoná, puerta 1"
+  ],
+  "תהלים פרק נא": [
+   "Psalms chapter 51",
+   "Salmos capítulo 51"
+  ],
+  "עבודה זרה יז ע״א": [
+   "Avodah Zarah 17a",
+   "Avodá Zará 17a"
+  ],
+  "ישעיהו לג, טו": [
+   "Isaiah 33:15",
+   "Isaías 33:15"
+  ],
+  "תהלים טז, ח": [
+   "Psalms 16:8",
+   "Salmos 16:8"
+  ],
+  "תהלים נא, יב": [
+   "Psalms 51:12",
+   "Salmos 51:12"
+  ],
+  "משלי ד, כג": [
+   "Proverbs 4:23",
+   "Proverbios 4:23"
+  ],
+  "תהלים קמה, יד": [
+   "Psalms 145:14",
+   "Salmos 145:14"
+  ],
+  "תהלים קמז, ג": [
+   "Psalms 147:3",
+   "Salmos 147:3"
+  ],
+  "משלי כח, יג": [
+   "Proverbs 28:13",
+   "Proverbios 28:13"
+  ],
+  "בראשית ד, ז": [
+   "Genesis 4:7",
+   "Génesis 4:7"
+  ],
+  "ויקרא יט, ב": [
+   "Leviticus 19:2",
+   "Levítico 19:2"
+  ],
+  "דברים כג, י": [
+   "Deuteronomy 23:10",
+   "Deuteronomio 23:10"
+  ],
+  "תהלים קיט, ט": [
+   "Psalms 119:9",
+   "Salmos 119:9"
+  ],
+  "תהלים קיט, יא": [
+   "Psalms 119:11",
+   "Salmos 119:11"
+  ],
+  "תהלים לז, כד": [
+   "Psalms 37:24",
+   "Salmos 37:24"
+  ],
+  "תהלים קיט, יח": [
+   "Psalms 119:18",
+   "Salmos 119:18"
+  ],
+  "משנה אבות ד, ב": [
+   "Mishnah Avot 4:2",
+   "Mishná Avot 4:2"
+  ],
+  "יומא לט ע״א": [
+   "Yoma 39a",
+   "Yomá 39a"
+  ],
+  "קידושין ל ע״ב": [
+   "Kiddushin 30b",
+   "Kidushín 30b"
+  ],
+  "משלי כד, טז; רמב״ם הלכות תשובה א, א; ב, ב; ב, ד; ב, ה; ז, ד; מעדני המלך (על פי שיעורי מרן הרב עובדיה יוסף); קיצור שו״ע קנא, ז": [
+   "Proverbs 24:16; Rambam, Hilchot Teshuvah 1:1; 2:2; 2:4; 2:5; 7:4; Ma'adanei HaMelech (based on the lectures of Maran Rabbi Ovadia Yosef); Kitzur Shulchan Aruch 151:7",
+   "Proverbios 24:16; Rambam, Hiljot Teshuvá 1:1; 2:2; 2:4; 2:5; 7:4; Maadanei HaMelej (según las clases de Marán el Rav Ovadia Yosef); Kitzur Shulján Aruj 151:7"
+  ]
+ }
+}
