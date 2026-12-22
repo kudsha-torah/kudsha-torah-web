@@ -1168,7 +1168,7 @@ const chip=st=>`<span class="status ${st}">${UI[lang].st[st]}</span>`;
 const HERO={tzitzit:"tallit",tefillin:"head",mezuzah:"mezuzah",shofar:"shofar",arbaminim:"arbaminim",matzah:"matzah",chanukah:"chanukah",chametz:"chametz",sukkah:"sukkah",netilat:"netilat",eruv:"eruv"};
 const PIC={arm:"arm",head:"head",wrapF:"tallit2",door:"mezuzah",lulav:"arbaminim",chanukiya:"chanukah",sukkah:"sukkah",netila:"netilat2",sbuild:"sukkah-build",swalls:"sukkah-ropes",sschach:"sukkah-schach"};
 const SCH=()=>lang==="he"?"סכמה עם סימונים":"Labelled diagram";
-const fig=id=>{const fx=FIG(id,lang);return `<figure class="fig">${PIC[id]?`<img class="pic" loading="lazy" src="pic/${PIC[id]}.jpg" alt=""><figcaption>${lang==="he"?"איור להמחשה":"Illustration"}</figcaption>`:""}${fx?`<details class="sch"${PIC[id]?"":" open"}>`:""}<summary>${SCH()}</summary>${fx}${fx?`<figcaption>${UI[lang].fig}</figcaption></details>`:""}</figure>`};
+const fig=id=>{const fx=FIG(id,lang);return PIC[id]?`<figure class="fig"><img class="pic" loading="lazy" src="pic/${PIC[id]}.jpg" alt=""><figcaption>${lang==="he"?"איור להמחשה":lang==="es"?"Ilustración":"Illustration"}</figcaption></figure>`:""};
 
 function render(){
  const u=UI[lang], g=G[guide];
@@ -1186,7 +1186,7 @@ function render(){
   <ol class="saylist">${g.steps.map((s,i)=>{const w=s.say?firstWords(s.say.t):s.b?firstWords(s.b):"";return `<li><span class="n">${i+1}</span><span>${s.t[lang]}<br>${w?`<span class="w">${w}</span>`:`<span class="none">${u.none}</span>`}</span></li>`}).join("")}</ol></details>
   <h2>${u.steps}</h2>
   <ol class="steps">${g.steps.map((s,i)=>`<li class="step"><div class="frame"><span class="num">${i+1}</span><h3>${s.t[lang]}</h3><div class="body">
-    <p>${s.d[lang]}</p>${s.say?`<div class="say"><span class="say-l">${UI[lang].say}</span><p class="say-t">${s.say.t}</p><span class="src">${s.say.c[lang]}</span></div>`:""}${s.b?`<div class="say"><span class="say-l">${s.bnote?s.bnote[lang]:UI[lang].bless}</span><p class="blessing">${s.b}</p></div>`:""}${s.fig?[].concat(s.fig).map(fig).join(""):""}${s.anim?animFig(s.anim):""}
+    <p>${s.d[lang]}</p>${s.say?`<div class="say"><span class="say-l">${UI[lang].say}</span><p class="say-t">${s.say.t}</p><span class="src">${s.say.c[lang]}</span></div>`:""}${s.b?`<div class="say"><span class="say-l">${s.bnote?s.bnote[lang]:UI[lang].bless}</span><p class="blessing">${s.b}</p></div>`:""}${s.fig?[].concat(s.fig).map(fig).join(""):""}
     <div class="srcline">${chip(s.st)}<span class="src">${s.s[lang]}</span></div>${s.n?`<div class="note">${s.n[lang]}</div>`:""}
     ${s.go?`<p><button class="pill" data-go="${s.go}">${u.tabs[s.go]} ${lang==="he"?"←":"→"}</button></p>`:""}
   </div></div></li>`).join("")}</ol>
