@@ -95,6 +95,7 @@ s/ancient/bg/lamp.jpg
 s/ancient/books/kanah.wasm
 s/ancient/index.html
 s/aveilut/index.html
+s/aveilut/tr.json
 s/bavli/b/0.wasm
 s/bavli/b/1.wasm
 s/bavli/b/2.wasm
@@ -138,6 +139,7 @@ s/daily/b/index.json
 s/daily/index.html
 s/daily/pic/hills.jpg
 s/derech/index.html
+s/derech/tr.json
 s/dorot/index.html
 s/dorot/pic/sinai.jpg
 s/game/b/0.wasm
@@ -186,6 +188,7 @@ s/gem/c9.html
 s/gem/kit.css
 s/gem/pic/study.jpg
 s/giyur/index.html
+s/giyur/tr.json
 s/halacha/b/0.wasm
 s/halacha/b/1.wasm
 s/halacha/b/10.wasm
@@ -298,6 +301,7 @@ s/mishnah/index.html
 s/mishnah/pic/beit.jpg
 s/mitzvot/index.html
 s/moadim/index.html
+s/moadim/tr.json
 s/nutrition/index.html
 s/parasha/b/es.wasm
 s/parasha/b/index.json
@@ -353,6 +357,7 @@ s/shalom/index.html
 s/shalom/pic/family.jpg
 s/shalom/pic/table.jpg
 s/shmita/index.html
+s/shmita/tr.json
 s/siddur/b/0.wasm
 s/siddur/b/1.wasm
 s/siddur/b/index.json
@@ -425,6 +430,7 @@ s/tales/s5.mp4
 s/tales/s6.mp4
 s/tehillim/b/0.wasm
 s/tehillim/b/index.json
+s/tehillim/es.json
 s/tehillim/index.html
 s/yerushalmi/b/0.wasm
 s/yerushalmi/b/1.wasm
