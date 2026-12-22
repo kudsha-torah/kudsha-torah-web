@@ -365,7 +365,7 @@ async function lhHTML(art){
 }
 let trad=load("trad")||"both";
 function seifExplHTML(x){
-  if(!x.em)return ENNOTE()+`<div class="ex"><h3>${x.q}</h3><p style="margin:0">${x.gist}</p>${x.rema?`<div class="bl"><div class="bl-t"><span>${L("רמ״א והוספות","Rema and additions")}</span></div><p>${x.rema}</p></div>`:""}<p class="note">${L("ביאור בלשון פשוטה של לשון הסעיף. לעיון ראה בלשונית ״מפרשים״.","A plain-language explanation of the se\u2019if. For deeper study see the \u201cCommentaries\u201d tab.")}</p></div>`;
+  if(!x.em){const T=LANG==="en"?x.en:LANG==="es"?x.es:null,rm=T&&T.rema||x.rema;return (T?"":ENNOTE())+`<div class="ex${T?" exl":""}"><h3>${T&&T.q||x.q}</h3><p style="margin:0">${T&&T.gist||x.gist}</p>${x.rema?`<div class="bl"><div class="bl-t"><span>${L("רמ״א והוספות","Rema and additions")}</span></div><p>${rm}</p></div>`:""}<p class="note">${L("ביאור בלשון פשוטה של לשון הסעיף. לעיון ראה בלשונית ״מפרשים״.","A plain-language explanation of the se\u2019if. For deeper study see the \u201cCommentaries\u201d tab.")}</p></div>`}
   const TN=TNx(), keys=TRK();const E=LANG==="en"?x.en:LANG==="es"?(x.es||null):null,bt=k=>E&&E[k]||x[k].t;
   const it=o=>`<div class="mrow"><span class="src">${o.src||""}</span><span class="st ${o.v==="ok"?"ok":"check"}">${o.v==="ok"?ST.ok:ST.check}</span></div>${o.q?`<blockquote>${o.q}</blockquote>`:""}${o.n?`<p class="note">${o.n}</p>`:""}`;
   return (E?"":ENNOTE())+`<div class="ex${E?" exl":""}"><h3>${E&&E.q||x.q}</h3><p style="margin:0">${E&&E.gist||x.gist}</p>
