@@ -169,20 +169,22 @@ function sec(h,body){return '<h3>'+esc(h)+'</h3>'+body}
 function figs(i,at){return (IM[i]||[]).filter(function(x){return x.at===at}).map(function(x){return '<figure class="il"><img loading="lazy" src="pic/'+x.f+'.jpg" alt="'+esc(lb(x.c))+'"><figcaption>'+esc(lb(UI.ill))+': '+esc(lb(x.c))+'</figcaption></figure>'}).join('')}
 var TAB='full',LS=1;
 function build(i,d){
- var H={sm:['תקציר','Summary','Resumen'],pl:['מהלך המעשה','The plot','Argumento'],ms:['מסרים ומוסר השכל','Messages and lessons','Mensajes y enseñanzas'],bi:['ביאור בשפה פשוטה','Plain-language explanation','Explicación en lenguaje sencillo'],qt:['ציטוטים מן המקור','Quotes from the source','Citas de la fuente'],chk:['לפי דרך ברסלב · לבדיקת רב','Breslov approach · rabbi to review','Según Breslov · para revisión rabínica']};
+ var H={sm:['תקציר','Summary','Resumen'],pl:['מהלך המעשה','The plot','Argumento'],ms:['מסרים ומוסר השכל','Messages and lessons','Mensajes y enseñanzas'],bi:['ביאור בשפה פשוטה','Plain-language explanation','Explicación en lenguaje sencillo'],qt:['ציטוטים מן המקור','Quotes from the source','Citas de la fuente']};
  var h='';
  if(TAB==='short'){
  h+='<div class="sm">'+d.summary[L].map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</div>'+figs(i,'sm');
  h+=sec(lb(H.pl),'<ol class="pl">'+d.plot[L].map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ol>')+figs(i,'pl');
  h+=sec(lb(H.ms),d.messages.map(function(m){var x=m[L];return '<div class="msg"><b>'+esc(x.t)+'</b><p>'+esc(x.d)+'</p></div>'}).join(''))+figs(i,'ms');
- h+=sec(lb(H.qt),d.quotes.he.map(function(q){return '<div class="qt">'+esc(q)+'</div>'}).join(''))+figs(i,'qt')}
+ h+=sec(lb(H.qt),(d.quotes[L]||d.quotes.he).map(function(q){return '<div class="qt"'+(L==='he'||!d.quotes[L]?'':' lang="'+L+'" dir="ltr" style="direction:ltr;text-align:left"')+'>'+esc(q)+'</div>'}).join(''))+figs(i,'qt')}
  else if(TAB==='biur'){
- h+=sec(lb(H.bi),(d.check?'<span class="chk">'+esc(lb(H.chk))+'</span>':'')+'<p class="note">'+esc(T(UI.woven))+'</p>'+d.biur.map(function(b,bi){var k=i+'-'+bi,dn=DONE[k];return '<details class="bi'+(dn?' dn':'')+'" data-k="'+k+'"'+(dn?'':' open')+'><summary><span class="ck">'+(dn?'✓':'')+'</span>'+esc(b.h[L])+'</summary><p>'+esc(b[L])+'</p><button type="button" class="fin" data-k="'+k+'">'+esc(dn?T(UI.undo):T(UI.fin))+'</button></details>'}).join(''))+figs(i,'bi')}
+ h+=sec(lb(H.bi),'<p class="note">'+esc(T(UI.woven))+'</p>'+d.biur.map(function(b,bi){var k=i+'-'+bi,dn=DONE[k];return '<details class="bi'+(dn?' dn':'')+'" data-k="'+k+'"'+(dn?'':' open')+'><summary><span class="ck">'+(dn?'✓':'')+'</span>'+esc(b.h[L])+'</summary><p>'+esc(b[L])+'</p><button type="button" class="fin" data-k="'+k+'">'+esc(dn?T(UI.undo):T(UI.fin))+'</button></details>'}).join(''))+figs(i,'bi')}
  else{h+='<div id="fu">…</div>'}
  h+='<button type="button" class="back done" data-done="'+i+'">'+esc(DN[i]?T(UI.isdone):T(UI.done))+'</button><p class="note">'+esc(d.sourceNote[L])+' '+esc(T(UI.src))+'</p>';
  return h}
 var FL={},WV={},EN={},WVE={},ENA,WVA,ES={},WVS={},ESA,WVSA,HEO=0,DONE={};try{DONE=JSON.parse(localStorage.getItem('tales-biur')||'{}')}catch(e){}
 var WOVEN=1;
+/* tr.json: תרגום הלקחים לאנגלית ולספרדית */
+function LT(k,s){var r=L!=='he'&&window.TLT&&TLT[k]&&TLT[k][s];return (r&&r[ix[L]-1])||s}
 function fullHtml(i,d,sm){var les=(FL[i]&&FL[i].lessons)||[],es=L==='es'&&ES[i]&&ES[i].p,en=es||(L!=='he'&&EN[i]&&EN[i].p),wv=L==='he'?(WV[i]&&WV[i].p):es?(WVS[i]&&WVS[i].p):(en&&WVE[i]&&WVE[i].p);var by={};les.forEach(function(a){(by[a.p]=by[a.p]||[]).push(a)});
  var h=(L==='he'?'':'<p class="note" dir="ltr">'+esc(es?T(UI.esattr):en?T(UI.enattr):T(UI.hebonly))+'</p>');
  h+='<div class="opts">'+(en?'<label class="ls"><input type="checkbox" id="hew"'+(HEO?' checked':'')+'> '+esc(T(UI.heol))+'</label>':'')+(wv?'<label class="ls"><input type="checkbox" id="wvw"'+(WOVEN?' checked':'')+'> '+esc(T(UI.wvl))+'</label>':'')+(les.length?'<label class="ls"><input type="checkbox" id="lsw"'+(LS?' checked':'')+'> '+esc(T(UI.lsl))+'</label>':'')+'</div>';
@@ -192,7 +194,7 @@ function fullHtml(i,d,sm){var les=(FL[i]&&FL[i].lessons)||[],es=L==='es'&&ES[i]&
   if(wv&&wv[k]){var prev=0;wv[k].forEach(function(c){t+='<b class="src">'+esc(w.slice(prev,c[0]).join(' '))+'</b> <span class="wx">'+esc(c[1])+'</span> ';prev=c[0]});if(prev<w.length)t+='<b class="src">'+esc(w.slice(prev).join(' '))+'</b>';h+='<p lang="'+lg+'" dir="'+(en?'ltr':'rtl')+'" class="wvp">'+t+'</p>'}
   if(w.length)h+='<p lang="'+lg+'" dir="'+(en?'ltr':'rtl')+'" class="rawp">'+esc(w.join(' '))+'</p>';
   if(en)h+='<p lang="he" dir="rtl" class="heop">'+esc(hw)+'</p>';
-  (by[k]||[]).forEach(function(m){h+='<details class="les"><summary>💡 '+esc(m.t)+'</summary><div class="lq">'+m.lines.map(esc).join('<br>')+'</div><small>'+esc(m.src)+' · '+esc(T(UI.lsn))+'</small></details>'})});
+  (by[k]||[]).forEach(function(m){h+='<details class="les"><summary>💡 '+esc(LT('title',m.t))+'</summary><div class="lq">'+m.lines.map(function(x){return esc(LT('les',x))}).join('<br>')+'</div><small>'+esc(LT('src',m.src).replace(/\. הרמז הקודם[^]*$/,''))+' · '+esc(T(UI.lsn))+'</small></details>'})});
  h+='</div>';return h}
 function vid(i){var y=YT[i]&&YT[i][L],tt=({he:'צפו במעשה',en:'Watch the tale',es:'Mira el cuento'})[L];
  var rd=YT[i]&&(YT[i]['d'+L]||YT[i].d),rt=rd?Date.parse(rd):NaN;
@@ -201,7 +203,7 @@ function vid(i){var y=YT[i]&&YT[i][L],tt=({he:'צפו במעשה',en:'Watch the 
  return ''}
 function loadFull(i){var fu=document.getElementById('fu');
  var g=function(c,u,f){return c!==undefined?Promise.resolve(c):fetch(u).then(function(r){return r.ok?r.json():f}).catch(function(){return f})};
- Promise.all([fetch('d/'+i+'.json').then(function(r){return r.json()}),g(SC[i],'sum/'+i+'.json',null),g(FL[i],'les/'+i+'.json',{}),g(WV[i],'wv/'+i+'.json',{}),L==='he'?null:g(ENA,'en_all.json',null),L==='he'?null:g(WVA,'wv_en_all.json',null),L==='es'?g(ESA,'es_all.json',null):null,L==='es'?g(WVSA,'wv_es_all.json',null):null]).then(function(a){if(a[6]){ESA=a[6];if(ESA[i])ES[i]={p:ESA[i]}}if(a[7]){WVSA=a[7];if(WVSA[i])WVS[i]={p:WVSA[i]}}SC[i]=a[1];FL[i]=a[2]||{};WV[i]=a[3]||{};if(a[4]){ENA=a[4];if(ENA[i])EN[i]={p:ENA[i]}}if(a[5]){WVA=a[5];if(WVA[i])WVE[i]={p:WVA[i]}}if(cur!==i||TAB!=='full')return;fu.innerHTML=fullHtml(i,a[0],a[1])+figs(i,'sm')})}
+ Promise.all([fetch('d/'+i+'.json').then(function(r){return r.json()}),g(SC[i],'sum/'+i+'.json',null),g(FL[i],'les/'+i+'.json',{}),g(WV[i],'wv/'+i+'.json',{}),L==='he'?null:g(ENA,'en_all.json',null),L==='he'?null:g(WVA,'wv_en_all.json',null),L==='es'?g(ESA,'es_all.json',null):null,L==='es'?g(WVSA,'wv_es_all.json',null):null,L==='he'?null:g(window.TLT||undefined,'tr.json',null)]).then(function(a){if(a[8])window.TLT=a[8];if(a[6]){ESA=a[6];if(ESA[i])ES[i]={p:ESA[i]}}if(a[7]){WVSA=a[7];if(WVSA[i])WVS[i]={p:WVSA[i]}}SC[i]=a[1];FL[i]=a[2]||{};WV[i]=a[3]||{};if(a[4]){ENA=a[4];if(ENA[i])EN[i]={p:ENA[i]}}if(a[5]){WVA=a[5];if(WVA[i])WVE[i]={p:WVA[i]}}if(cur!==i||TAB!=='full')return;fu.innerHTML=fullHtml(i,a[0],a[1])+figs(i,'sm')})}
 function tabs(){var N=[['full','המעשה המלא','The full tale','El relato completo'],['biur','ביאור פשוט','Plain explanation','Explicación sencilla'],['short','בקצרה + לקחים','Short + lessons','Breve + lecciones']];
  return '<div class="tabs" role="tablist">'+N.map(function(t){return '<button type="button" role="tab" data-tab="'+t[0]+'" aria-selected="'+(TAB===t[0])+'">'+esc(t[ix[L]+1])+'</button>'}).join('')+'</div>'}
 function show(i){cur=i;try{sessionStorage.setItem('tales-cur',i)}catch(e){}bg(i);document.querySelector('header').style.display='';var m=document.getElementById('m');m.innerHTML='<button type="button" class="back">'+esc(T(UI.back))+'</button><div class="tale"><img class="hero" src="pic/'+i+'.jpg" alt=""><h2>'+esc(name(i-1))+'</h2>'+vid(i)+tabs()+'<div id="tx">…</div></div>';window.scrollTo(0,0);

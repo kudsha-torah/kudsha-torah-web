@@ -96,6 +96,8 @@ function ld(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e)
 function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 let L=ld('lang','he');if(!U[L])L='he';let TAB=+ld('heal-tab','0')||0;
 const LI={he:2,en:3,es:4};
+let TQ={};
+const tq=s=>L!=='he'&&TQ[s]?`<p class="tq" lang="${L}" dir="ltr" style="text-align:left;font-style:italic;margin:8px 0">${TQ[s][L==='es'?1:0]}</p>`:'';
 const srcES=t=>t.replace('Exodus','Éxodo').replace('Proverbs','Proverbios').replace('Berakhot','Berajot').replace('Bava Kamma','Babá Kamá').replace('Hilchot De\'ot','Hiljot Deot');
 function chrome(){const u=U[L];document.documentElement.lang=L;document.documentElement.dir=u.dir;document.title=u.h1;
  $('#home').textContent=u.home;$('#h1').textContent=u.h1;$('#lead').textContent=u.lead;$('#pas').textContent=u.pas;$('#warn').textContent=u.warn;
@@ -104,12 +106,12 @@ function chrome(){const u=U[L];document.documentElement.lang=L;document.document
 let BR=null,AC=null,TN=null;
 function stopAll(){if(BR){clearInterval(BR.iv);clearTimeout(BR.to);BR=null}tnStop()}
 function pane(){stopAll();const u=U[L];let h='';
- if(TAB===0)h=SRC.map(s=>`<div class="card"><div class="q" lang="he" dir="rtl">${s[0]}</div><p class="src">${esc(L==='he'?s[1]:L==='es'?srcES(s[5]):s[5])}</p><p>${esc(s[LI[L]])}</p></div>`).join('');
+ if(TAB===0)h=SRC.map(s=>`<div class="card"><div class="q" lang="he" dir="rtl">${s[0]}</div>${tq(s[0])}<p class="src">${esc(L==='he'?s[1]:L==='es'?srcES(s[5]):s[5])}</p><p>${esc(s[LI[L]])}</p></div>`).join('');
  else if(TAB===1){const o=JSON.parse(ld('heal-pr','{}')||'{}');
   h=`<div class="card"><div class="row"><div><label for="pn">${u.prName}</label><input type="text" id="pn" lang="he" dir="rtl" value="${esc(o.n||'')}"></div><div><label for="pm">${u.prMom}</label><input type="text" id="pm" lang="he" dir="rtl" value="${esc(o.m||'')}"></div>
   <div><label for="ps">${u.prSex}</label><select id="ps"><option value="m"${o.s!=='f'?' selected':''}>${u.m}</option><option value="f"${o.s==='f'?' selected':''}>${u.f}</option></select></div></div>
   <div class="btns"><button type="button" class="btn" id="prm">${u.prMake}</button></div><div id="pr"></div><p class="src" style="margin-top:10px">${u.prNote}</p></div>
-  <div class="card"><div class="q" lang="he" dir="rtl">״אֵל נָא רְפָא נָא לָהּ״</div><p class="src">${L==='he'?'במדבר יב, יג':L==='es'?'Números 12:13':'Numbers 12:13'}</p><p>${L==='he'?'התפילה הקצרה של משה רבנו על מרים. ממנה למדו שאפשר להתפלל על חולה גם בקצרה (ברכות לד ע״א).':L==='es'?'La breve oración de Moshé Rabenu por Miriam. De ella se aprende que se puede rezar por un enfermo también brevemente (Berajot 34a).':'Moses\'s short prayer for Miriam. From it we learn that one may pray for a sick person briefly as well (Berakhot 34a).'}</p></div>`}
+  <div class="card"><div class="q" lang="he" dir="rtl">״אֵל נָא רְפָא נָא לָהּ״</div>${tq('el-na')}<p class="src">${L==='he'?'במדבר יב, יג':L==='es'?'Números 12:13':'Numbers 12:13'}</p><p>${L==='he'?'התפילה הקצרה של משה רבנו על מרים. ממנה למדו שאפשר להתפלל על חולה גם בקצרה (ברכות לד ע״א).':L==='es'?'La breve oración de Moshé Rabenu por Miriam. De ella se aprende que se puede rezar por un enfermo también brevemente (Berajot 34a).':'Moses\'s short prayer for Miriam. From it we learn that one may pray for a sick person briefly as well (Berakhot 34a).'}</p></div>`}
  else if(TAB===2){h=`<div class="card"><p>${u.brIntro}</p><div class="row"><div><label for="bm">${u.brMin}</label><select id="bm">${u.brMins.map((x,i)=>`<option value="${[3,5,10][i]}">${x}</option>`).join('')}</select></div>
   <div><label for="bv">${u.brPas}</label><select id="bv">${u.brP.map((p,i)=>`<option value="${i}">${p[0]} ${p[1]} (${u.brPsrc[i]})</option>`).join('')}</select></div></div>
   <div class="breath"><div class="orb" id="orb" aria-live="polite">${u.brStart}</div><div class="bp" id="bp" lang="he"></div><div class="meter" id="bt"></div></div>
@@ -118,7 +120,7 @@ function pane(){stopAll();const u=U[L];let h='';
   <div><label for="tt">${u.tnTime}</label><select id="tt">${u.tnT.map((x,i)=>`<option value="${[10,20,30][i]}">${x}</option>`).join('')}</select></div>
   <div><label for="tv">${u.tnVol}</label><input type="range" id="tv" min="0" max="100" value="35" style="width:100%;min-height:44px"></div></div>
   <div class="btns"><button type="button" class="btn" id="tgo">${u.tnPlay}</button><button type="button" class="btn sec" id="tst">${u.tnStop}</button></div></div>`}
- else{h=`<div class="card"><p>${u.nigIntro}</p></div>`+[5,6].map(i=>SRC[i]).map(s=>`<div class="card"><div class="q" lang="he" dir="rtl">${s[0]}</div><p class="src">${esc(L==='he'?s[1]:L==='es'?srcES(s[5]):s[5])}</p><p>${esc(s[LI[L]])}</p></div>`).join('')}
+ else{h=`<div class="card"><p>${u.nigIntro}</p></div>`+[5,6].map(i=>SRC[i]).map(s=>`<div class="card"><div class="q" lang="he" dir="rtl">${s[0]}</div>${tq(s[0])}<p class="src">${esc(L==='he'?s[1]:L==='es'?srcES(s[5]):s[5])}</p><p>${esc(s[LI[L]])}</p></div>`).join('')}
  $('#pane').innerHTML=h}
 function prayer(){const n=$('#pn').value.trim(),m=$('#pm').value.trim(),f=$('#ps').value==='f';sv('heal-pr',JSON.stringify({n,m,s:f?'f':'m'}));
  const who=(n||'פלוני'+(f?'ת':''))+' '+(f?'בַּת':'בֶּן')+' '+(m||'פלונית');
@@ -143,6 +145,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id==='tgo')tnPlay();if(b.id==='tst')tnStop()});
 document.addEventListener('input',e=>{if(e.target.id==='tv'&&TN)TN.g.gain.setTargetAtTime(TN.vol(),AC.currentTime,.2)});
 chrome();pane();
+fetch('tr.json').then(r=>r.ok?r.json():null).then(j=>{if(j){TQ=j;if(L!=='he'&&TAB!==2&&TAB!==3)pane()}}).catch(()=>{});
 </script>
 </body>
 </html>

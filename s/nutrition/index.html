@@ -49,17 +49,17 @@ th{color:var(--acc);font-weight:700}
 <script>
 const U={
 he:{dir:'rtl',home:'⌂ דף הבית',h1:'תזונה לפי התורה',lead:'הנהגות האכילה של הרמב״ם, דברי חז״ל על המאכל, ופיטום הקטורת.',pas:'״וְאָכַלְתָּ וְשָׂבָעְתָּ וּבֵרַכְתָּ״ (דברים ח, י)',
- warn:'הרמב״ם כתב לפי הרפואה של זמנו. היום שואלים רופא או דיאטן בכל שינוי בתזונה, ובוודאי במחלה. כאן לומדים את הדרך וההנהגה. ביאור פשוט לפי דברי המפרשים, לבדיקה.',
+ warn:'הרמב״ם כתב לפי הרפואה של זמנו. היום שואלים רופא או דיאטן בכל שינוי בתזונה, ובוודאי במחלה. כאן לומדים את הדרך וההנהגה. ביאור פשוט לפי דברי המפרשים.',
  tabs:['הנהגות הרמב״ם','בדיקה יומית','חז״ל על המאכל','פיטום הקטורת'],chkT:'סמן מה הצלחת היום. הרשימה מתאפסת כל בוקר.',of:'מתוך',
  kt:['סממן','כמות','זיהוי מקובל'],ktIntro:'אחד עשר סממני הקטורת, כמו שנשנו בברייתא (כריתות ו ע״א) ונאמרים בכל יום בתפילה. הזיהוי לפי המקובל, ויש בכמה מהם מחלוקת.',ktSeg:'הסגולה',
  ktSegT:'הזוהר (פרשת ויקהל) מלמד שאמירת פיטום הקטורת בכוונה מבטלת מגפה ודין, כמו שעצר אהרן את המגפה במחתת הקטורת (במדבר יז, יא-יג). לכן נוהגים לאומרה בשחרית ובמנחה.',ktMore:'חומרים נוספים',ktMoreT:'בורית כרשינה תשעה קבין, יין קפריסין שלוש סאין ושלושה קבין, מלח סדומית רובע, ומעלה עשן כל שהוא. רבי נתן הבבלי אומר: אף כיפת הירדן כל שהוא.'},
 en:{dir:'ltr',home:'⌂ Home',h1:'Nutrition by the Torah',lead:'The Rambam\'s eating habits, the Sages on food, and the incense (Pitum HaKetoret).',pas:'“You shall eat and be satisfied, and bless” (Deuteronomy 8:10)',
- warn:'The Rambam wrote according to the medicine of his time. Today, ask a doctor or dietitian before any change in diet, and certainly in illness. Here we learn the path and the conduct. Plain explanation based on the commentators, for review.',
+ warn:'The Rambam wrote according to the medicine of his time. Today, ask a doctor or dietitian before any change in diet, and certainly in illness. Here we learn the path and the conduct. Plain explanation based on the commentators.',
  tabs:['The Rambam\'s habits','Daily check','The Sages on food','The incense'],chkT:'Check off what you managed today. The list resets every morning.',of:'of',
  kt:['Spice','Amount','Common identification'],ktIntro:'The eleven spices of the incense, as taught in the baraita (Keritot 6a) and recited daily in prayer. The identification follows the common view; several are disputed.',ktSeg:'The segulah',
  ktSegT:'The Zohar (Parashat Vayakhel) teaches that reciting Pitum HaKetoret with intent nullifies plague and judgment, just as Aaron stopped the plague with the incense pan (Numbers 17:11-13). So it is customary to say it at Shacharit and Minchah.',ktMore:'Other materials',ktMoreT:'Karshina lye, nine kav; Cyprus wine, three se\'ah and three kav; Sodom salt, a quarter kav; and a smoke-raising herb, a tiny amount. Rabbi Natan the Babylonian says: also a tiny amount of Jordan amber.'},
 es:{dir:'ltr',home:'⌂ Inicio',h1:'Nutrición según la Torá',lead:'Los hábitos de alimentación del Rambam, los Sabios sobre la comida, y el incienso (Pitum HaKetoret).',pas:'«Comerás, te saciarás y bendecirás» (Deuteronomio 8:10)',
- warn:'El Rambam escribió según la medicina de su época. Hoy, consulte a un médico o nutricionista antes de cualquier cambio en la dieta, y con más razón en caso de enfermedad. Aquí aprendemos el camino y la conducta. Explicación sencilla según los comentaristas, para revisión.',
+ warn:'El Rambam escribió según la medicina de su época. Hoy, consulte a un médico o nutricionista antes de cualquier cambio en la dieta, y con más razón en caso de enfermedad. Aquí aprendemos el camino y la conducta. Explicación sencilla según los comentaristas.',
  tabs:['Hábitos del Rambam','Control diario','Los Sabios sobre la comida','El incienso'],chkT:'Marca lo que lograste hoy. La lista se reinicia cada mañana.',of:'de',
  kt:['Especia','Cantidad','Identificación común'],ktIntro:'Las once especias del incienso, como se enseñan en la baraita (Keritot 6a) y se recitan cada día en la oración. La identificación sigue la opinión común; varias son discutidas.',ktSeg:'La segulá',
  ktSegT:'El Zóhar (Parashat Vayakhel) enseña que recitar Pitum HaKetoret con intención anula la plaga y el juicio, así como Aharón detuvo la plaga con el incensario (Números 17:11-13). Por eso se acostumbra decirlo en Shajarit y Minjá.',ktMore:'Otros materiales',ktMoreT:'Lejía de karshiná, nueve kav; vino de Chipre, tres seá y tres kav; sal de Sodoma, un cuarto de kav; y una hierba que eleva el humo, una pequeña cantidad. Rabí Natán el Babilonio dice: también una pequeña cantidad de ámbar del Jordán.'}};
@@ -98,6 +98,8 @@ function ld(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e)
 function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 let L=ld('lang','he');if(!U[L])L='he';let TAB=+ld('nut-tab','0')||0;const I={he:0,en:1,es:2}[L]??0;
 const li=()=>({he:0,en:1,es:2})[L];
+let TQ={};
+const tq=s=>L!=='he'&&TQ[s]?`<p class="tq" lang="${L}" dir="ltr" style="text-align:left;font-style:italic;margin:8px 0">${TQ[s][L==='es'?1:0]}</p>`:'';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 function chrome(){const u=U[L];document.documentElement.lang=L;document.documentElement.dir=u.dir;document.title=u.h1;
  $('#home').textContent=u.home;$('#h1').textContent=u.h1;$('#lead').textContent=u.lead;$('#pas').textContent=u.pas;$('#warn').textContent=u.warn;
@@ -110,7 +112,7 @@ function pane(){const u=U[L],i=li();let h='';
  else if(TAB===1){let st={};try{st=JSON.parse(ld('nut-chk','{}'))}catch(e){}if(st.d!==today())st={d:today(),c:{}};
   const items=R.filter(r=>r[3]);const n=items.filter((r,k)=>st.c[k]).length;
   h=`<div class="card"><p>${u.chkT}</p><div class="score">${n} ${u.of} ${items.length}</div>${items.map((r,k)=>`<label class="chk card" style="margin:8px 0"><input type="checkbox" data-c="${k}"${st.c[k]?' checked':''}><span>${r[3][i]}</span></label>`).join('')}</div>`}
- else if(TAB===2)h=CHZ.map(c=>`<div class="card"><h3>${c[0][i]}</h3><div class="q" lang="he" dir="rtl">${c[1]}</div><p class="src">${c[3][i]}</p><p>${c[2][i]}</p></div>`).join('');
+ else if(TAB===2)h=CHZ.map(c=>`<div class="card"><h3>${c[0][i]}</h3><div class="q" lang="he" dir="rtl">${c[1]}</div>${tq(c[1])}<p class="src">${c[3][i]}</p><p>${c[2][i]}</p></div>`).join('');
  else h=`<div class="card"><p>${u.ktIntro}</p><table><tr>${u.kt.map(x=>`<th>${x}</th>`).join('')}</tr>${KT.map(k=>`<tr><td lang="he" dir="rtl" style="font-family:var(--f-d);font-size:1.1rem">${k[0]}${L==='he'?'':'<br><span class="src">'+k[3+i*3-3]+'</span>'}</td><td class="n">${k[1+i*3]}</td><td>${k[2+i*3]}</td></tr>`).join('')}</table></div>
   <div class="card"><h3>${u.ktMore}</h3><p>${u.ktMoreT}</p></div><div class="card"><h3>${u.ktSeg}</h3><p>${u.ktSegT}</p></div>`;
  $('#pane').innerHTML=h}
@@ -119,6 +121,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.tab){TAB=+b.dataset.tab;sv('nut-tab',TAB);chrome();pane()}});
 document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.c;if(c==null)return;let st={};try{st=JSON.parse(ld('nut-chk','{}'))}catch(x){}if(st.d!==today())st={d:today(),c:{}};st.c[c]=e.target.checked?1:0;sv('nut-chk',JSON.stringify(st));pane()});
 chrome();pane();
+fetch('tr.json').then(r=>r.ok?r.json():null).then(j=>{if(j){TQ=j;if(L!=='he')pane()}}).catch(()=>{});
 </script>
 </body>
 </html>
