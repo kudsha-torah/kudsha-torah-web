@@ -117,6 +117,8 @@ s/chassidut/b/1.wasm
 s/chassidut/b/2.wasm
 s/chassidut/b/3.wasm
 s/chassidut/b/4.wasm
+s/chassidut/b/5.wasm
+s/chassidut/b/6.wasm
 s/chassidut/b/index.json
 s/chassidut/bg/shul.jpg
 s/chassidut/index.html
