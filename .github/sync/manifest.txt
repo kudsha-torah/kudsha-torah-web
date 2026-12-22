@@ -475,3 +475,10 @@ s/yerushalmi/b/1.wasm
 s/yerushalmi/b/index.json
 s/yerushalmi/index.html
 s/yerushalmi/pic/hills.jpg
+kx/learn.json
+s/nashim/index.html
+s/nashim/d.json
+s/basis/index.html
+s/basis/d.json
+s/shiurim/index.html
+s/shiurim/d.json
