@@ -390,6 +390,7 @@ s/shmita/tr.json
 s/siddur/b/0.wasm
 s/siddur/b/1.wasm
 s/siddur/b/2.wasm
+s/siddur/b/3.wasm
 s/siddur/b/index.json
 s/siddur/index.html
 s/siddur/pic/kotel.jpg
