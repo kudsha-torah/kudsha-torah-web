@@ -1963,7 +1963,7 @@ function html(){var S=load(),td=S.log[day()]||{},tot=S.m.length*3,dn=0,h,r=15,C=
  h+='<div class="mwg">';
  S.m.slice().sort(function(a,b){return a-b}).forEach(function(i){var m=M[i],c=0,rows='';
   m[3].forEach(function(g,j){var on=!!td[i+'-'+j];if(on)c++;rows+='<button type="button" class="mwr" data-mwg="'+i+'-'+j+'" aria-pressed="'+on+'"><i>✓</i><span>'+esc(T(g))+'</span></button>'});
-  h+='<div class="mwc'+(c===3?' dn':'')+'"><div class="mwt"><b>'+esc(T(m[0]))+'</b><small>'+esc(T(['מסילת ישרים, פרקים ','Mesillat Yesharim, ch. ','Mesilat Yesharim, cap. ']))+esc(T(m[1]))+'</small></div><p class="mwd">'+esc(T(m[2]))+'</p><p class="mwh">'+esc(T(['המטרות של המידה','Goals of this middah','Metas de esta virtud']))+' · '+c+'/3</p>'+rows+'<button type="button" class="mwl" data-mwl>'+esc(T(['ללימוד המידה במקורות ←','Study this middah in the sources →','Estudiar esta virtud en las fuentes →']))+'</button></div>'});
+  h+='<div class="mwc'+(c===3?' dn':'')+'"><div class="mwt"><b>'+esc(T(m[0]))+'</b><small>'+esc(T(['מסילת ישרים, פרקים ','Mesillat Yesharim, ch. ','Mesilat Yesharim, cap. ']))+esc(T(m[1]))+'</small></div><p class="mwd">'+esc(T(m[2]))+'</p><p class="mwh">'+esc(T(['המטרות של המידה','Goals of this middah','Metas de esta virtud']))+' · '+c+'/3</p>'+rows+'<button type="button" class="mwl" data-mwl="'+i+'">'+esc(T(['ללימוד המידה במקורות ←','Study this middah in the sources →','Estudiar esta virtud en las fuentes →']))+'</button></div>'});
  return h+'</div>'}
 var last='';
 function draw(){var mg=document.getElementById('kd-mg');if(!mg)return;var el=document.getElementById('kd-mw');
@@ -1971,7 +1971,7 @@ function draw(){var mg=document.getElementById('kd-mg');if(!mg)return;var el=doc
   el.addEventListener('click',function(e){var S=load(),b=e.target.closest('[data-mwm]'),g=e.target.closest('[data-mwg]'),l=e.target.closest('[data-mwl]'),d;
    if(b){var i=+b.dataset.mwm,p=S.m.indexOf(i);if(p>=0)S.m.splice(p,1);else S.m.push(i);save();draw()}
    else if(g){d=S.log[day()]||(S.log[day()]={});if(d[g.dataset.mwg])delete d[g.dataset.mwg];else d[g.dataset.mwg]=1;save();draw()}
-   else if(l){var t=document.querySelector('a.tile[data-id="middot"]');if(t)t.click()}})}
+   else if(l){var KS=window.kdShell,ks;if(KS)for(var kk in KS.map)if(KS.map[kk].p.indexOf('s/middot/')===0)ks=KS.map[kk];if(ks)KS.open(ks,'#ladder-'+l.dataset.mwl);else{var t=document.querySelector('a.tile[data-id="middot"]');if(t)t.click()}}})}
  el.setAttribute('aria-label',T(['עבודת המידות','Middot work','Trabajo de las virtudes']));
  var h=html();if(h!==last){last=h;el.innerHTML=h}}
 draw();setInterval(draw,1500);
@@ -5478,6 +5478,7 @@ var SEC=/\/s\/(siddur|bircat|tehillim|kria|parasha|game|sod|daily)\//,NK=/[\u05B
 function link(d,h){var l=d.createElement('link');l.rel='stylesheet';l.href=GF+h;(d.head||d.documentElement).appendChild(l)}
 function own(d){if(d.querySelector('link[href*="fonts.googleapis"]'))return true;var s=d.querySelectorAll('style'),i;for(i=0;i<s.length;i++)if(s[i].textContent.indexOf('@font-face')>-1)return true;return false}
 function go(d,w){if(d.__kdfont||!d.body)return;d.__kdfont=1;if(!own(d))link(d,AP);
+ if(window.kdShell)[].forEach.call(d.querySelectorAll('a#home,a.homelink,a[onclick*="kd-home"]'),function(a){a.style.setProperty('display','none','important')});
  if(!SEC.test(d.location.pathname))return;link(d,NS);
  var st=d.createElement('style');st.id='kd-font-s';st.textContent=".kd-nk{font-family:'Noto Serif Hebrew','Frank Ruhl Libre',serif!important}";(d.head||d.documentElement).appendChild(st);
  function mark(r){if(!r)return;if(r.nodeType===3)r=r.parentNode;if(!r||r.nodeType!==1)return;var t=d.createTreeWalker(r,4),n,p;while(n=t.nextNode()){if(!NK.test(n.data))continue;p=n.parentNode;if(!p||p.classList.contains('kd-nk')||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName))continue;if(/Frank/.test(w.getComputedStyle(p).fontFamily)&&!/Rashi/.test(w.getComputedStyle(p).fontFamily))p.classList.add('kd-nk')}}
