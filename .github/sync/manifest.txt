@@ -99,6 +99,7 @@ s/ancient/index.html
 s/aveilut/index.html
 s/aveilut/tr.json
 s/basis/d.json
+s/basis/house.webp
 s/basis/index.html
 s/bavli/b/0.wasm
 s/bavli/b/1.wasm
