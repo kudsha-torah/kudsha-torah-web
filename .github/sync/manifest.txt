@@ -45,6 +45,8 @@ nig/6.mp3
 nig/7.mp3
 nig/8.mp3
 nig/9.mp3
+pd/1.json
+pd/2.json
 pd/drash-s.jpg
 pd/drash.jpg
 pd/pshat-s.jpg
@@ -391,6 +393,11 @@ s/nutrition/index.html
 s/nutrition/tr.json
 s/parasha/b/es.wasm
 s/parasha/b/index.json
+s/parasha/b/v1.json
+s/parasha/b/v2.json
+s/parasha/b/v3.json
+s/parasha/b/v4.json
+s/parasha/b/v5.json
 s/parasha/b/zw.wasm
 s/parasha/bg/sinai.jpg
 s/parasha/index.html
