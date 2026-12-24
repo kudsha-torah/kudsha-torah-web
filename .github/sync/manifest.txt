@@ -177,6 +177,7 @@ s/game/cards/rashi.jpg
 s/game/cards/shulchan.jpg
 s/game/cards/zohar.jpg
 s/game/index.html
+s/gedolim/index.html
 s/gem/a/2a-0.mp3
 s/gem/a/2a-1.mp3
 s/gem/a/2a-2.mp3
