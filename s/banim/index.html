@@ -94,7 +94,7 @@ var G=[{a:3,n:['ניצנים','First steps','Primeros pasos'],r:['גיל 3 עד 
 {a:11,n:['לקראת בר מצווה','Toward bar mitzvah','Camino al bar mitzvá'],r:['גיל 11 עד 13','Ages 11 to 13','11 a 13 años'],d:['המצוות נעשות שלו: מה עושים, איך עושים ולמה.','The mitzvot become his own: what to do, how and why.','Las mitzvot se vuelven suyas: qué hacer, cómo y por qué.']},
 {a:14,n:['שיחה בגובה העיניים','Speaking as equals','De igual a igual'],r:['גיל 14 ומעלה','Ages 14 and up','14 años o más'],d:['נושאים של נער: יצר, טלפון, אמונה ובחירה.','A young man\'s topics: temptation, the phone, faith and choice.','Temas de un joven: el instinto, el teléfono, la fe y la elección.']}];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var PX={home:'pic/family',lamp:'pic/kotel',family:'pic/sinai',tefillin:'pic/tallit',study:'pd/t-einayim',books:'pic/stairs',forest:'pic/forest',hills:'pic/hills',tzfat:'pic/tzfat',shabbat:'pic/k-shabbat',mishnah:'pic/k-mishnah'};
+var PX={home:'pic/family',lamp:'pic/kotel',family:'pic/sinai',tefillin:'pic/tallit',study:'pd/t-einayim',books:'pic/stairs',forest:'pic/forest',hills:'pic/hills',tzfat:'pic/tzfat',shabbat:'pic/k-shabbat',mishnah:'pic/k-mishnah',field:'pd/t-shmita',bread:'pic/table',sky:'pd/remez-s',candle:'pic/k-chassidut',wheat:'pd/t-giyur',basket:'pic/k-stories',sea:'pd/sod-s',harp:'pd/t-tehillim',door:'pd/t-teshuva',tea:'pic/k-chok',oldbook:'pic/study',dark:'pic/lamp'};
 function pic(p){var v="url('../../"+PX[p]+".jpg')";return '--im:'+v+';--kd-img:'+v+';background-image:'+v}
 function age(k){var b=String(k.b).split('-'),n=new Date();return Math.max(0,Math.floor((n.getFullYear()*12+n.getMonth()+1-(+b[0]*12+ +b[1]))/12))}
 function kid(){return K.k[K.i]||null}
