@@ -3,7 +3,9 @@
 <meta name="description" content="קודשא: לימוד תורה בעברית, אנגלית וספרדית. סידור, פרשת השבוע, חוק לישראל, הלכה, משנה וגמרא בביאור משולב, חסידות, מוסר וסיפורי צדיקים. Kudsha: Torah learning in Hebrew, English and Spanish.">
 <meta name="theme-color" content="#0C1626">
 <link rel="icon" type="image/png" href="brand/icon.png">
-<link rel="apple-touch-icon" href="brand/icon.png">
+<link rel="apple-touch-icon" href="pwa/192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>/* the site can send reminders (sw.js, cal/) */window.KD_SITE=1</script>
 <link rel="canonical" href="https://kudshatorah.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kudsha · קודשא">
@@ -5091,7 +5093,7 @@ if(window.kdProg)return;
 var K=window.__kd,X=window.kdX;if(!K)return;
 var PUSH='';/* address of the push sender; empty = not connected yet */
 var SITE='https://kudshatorah.com/',onSite=!!window.KD_SITE,/* set by the web build when sw.js and cal/ are there */
- SITECAL=false;/* true once the site offers calendar/push reminders: the app then points there */
+ SITECAL=true;/* true once the site offers calendar/push reminders: the app then points there */
 function jl(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v&&typeof v==='object'?v:d}catch(e){return d}}
 function js(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function li(){var l=K.L;return l==='en'?1:l==='es'?2:0}
@@ -5504,6 +5506,7 @@ window.addEventListener('message',function(e){if(e.data!=='kd-gem')return;var g=
 })();</script>
 <script id="kd-web">/* kd-web: web-site layer (deep links + shareable section URLs). Added by the site build, not part of the app. */
 (function(){
+ if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
  var H=history,ps=H.pushState.bind(H),rs=H.replaceState.bind(H),base=location.pathname;
  function M(){return window.kdShell&&kdShell.map}
  function keyFor(src){var m=M(),k;if(!m||!src)return null;src=src.split('#')[0].replace(/^.*?\/(s\/)/,'$1');
