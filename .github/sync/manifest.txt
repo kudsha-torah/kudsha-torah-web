@@ -91,6 +91,7 @@ pic/tallit.jpg
 pic/torah.jpg
 pic/tzfat.jpg
 s/ancient/b/0.wasm
+s/ancient/b/1.wasm
 s/ancient/b/index.json
 s/ancient/bg/lamp.jpg
 s/ancient/books/kanah.wasm
@@ -492,4 +493,3 @@ s/yerushalmi/b/1.wasm
 s/yerushalmi/b/index.json
 s/yerushalmi/index.html
 s/yerushalmi/pic/hills.jpg
-s/ancient/b/1.wasm
