@@ -585,7 +585,7 @@ function vChap(){
   h+=L!=='he'&&c[3]?'<h2>'+esc(ct(c))+'</h2>':'<h2 dir="rtl" lang="he">'+esc(c[0])+'</h2>';
   if(!view.d)return h+'<p class="lead">'+T('טוען…','Loading…')+'</p>';
   if(view.d==='err')return h+'<p class="lead">'+T('לא הצלחתי לטעון את הטקסט. נסה שוב.','Could not load the text. Try again.')+'</p>';
-  var wv=wHas(view.id,view.i)&&WM==='w';h+=wBar(view.id,view.i)+bxHtml(view.id,view.i)+(wv?wHtml(view.id,view.i):rmBar(view.id)+readHtml(view.id,view.i,view.d)+credHtml(view.id))+'<div class="row">';
+  var wv=wHas(view.id,view.i)&&WM==='w';h+=wBar(view.id,view.i)+(wv?bxHtml(view.id,view.i).replace(' open',''):bxHtml(view.id,view.i))+(wv?wHtml(view.id,view.i):rmBar(view.id)+readHtml(view.id,view.i,view.d)+credHtml(view.id))+'<div class="row">';
   if(view.i>0)h+='<button type="button" class="btn" data-act="chap" data-i="'+(view.i-1)+'">'+T('הפרק הקודם','Previous')+'</button>';
   if(view.i<bk.toc.length-1)h+='<button type="button" class="btn pri" data-act="chap" data-i="'+(view.i+1)+'">'+T('הפרק הבא','Next')+'</button>';
   return h+'</div>'}
@@ -593,7 +593,7 @@ var LIB=null,LIBY={},FC={};
 var BXB=['my','ot','td','sht','shp','chn','shk','deot','dh','chl','sc','sm','ky','shm','py','rc','by','chc'],BX={};
 /* English translations (en/<id>.json, aligned paragraph by paragraph) and English simple explanations (bxe/<id>.json) */
 var ENB={chin:['Sefer HaChinukh, trans. Rabbi Francis Nataf (Sefaria 2018)','CC0'],my:['Path of the Just, trans. Rabbi Yosef Sebag','CC-BY'],ot:['Orchot Tzaddikim, trans. Seymour J. Cohen, with Sefaria community corrections','CC-BY'],td:['Sefaria Community Translation','CC0'],dh:['Derekh Hashem, trans. Rabbi Francis Nataf (Sefaria Edition 2019)','CC-BY'],chl:['Duties of the Heart, trans. Rabbi Yosef Sebag; gaps from Rabbi Moses Hyamson (1925)','CC-BY / Public Domain'],py:['Sefaria Community Translation (partial)','CC0'],chc:['Chofetz Chaim, trans. Rabbi Shraga Silverstein','CC-BY']},EN={},BXE={},BXEB=['my','deot','shp','ot','dh','td','shk','sht','chn','chc','chl','sc','sm','ky','rc','by','shm','py'];
-var HEB={ec:'נוסח: ויקיטקסט (CC-BY-SA)',ik:'נוסח: ויקיטקסט (CC-BY-SA), בתיקון טעויות דפוס',dtv:'נוסח: ויקיטקסט (CC-BY-SA), בהשוואה לנוסח נוסף ובתיקון טעויות דפוס',chc:'נוסח: ויקיטקסט דרך ספריא (CC-BY-SA)'};
+var HEB={shm:'נוסח: ספריא (נחלת הכלל)',ec:'נוסח: ויקיטקסט (CC-BY-SA)',ik:'נוסח: ויקיטקסט (CC-BY-SA), בתיקון טעויות דפוס',dtv:'נוסח: ויקיטקסט (CC-BY-SA), בהשוואה לנוסח נוסף ובתיקון טעויות דפוס',chc:'נוסח: ויקיטקסט דרך ספריא (CC-BY-SA)'};
 var RM='he';try{RM=localStorage.getItem('kd_rmode')||(L==='he'?'he':'both')}catch(e){RM=L==='he'?'he':'both'}
 function loadEn(id){if(!ENB[id]||EN[id]!==undefined)return;EN[id]=0;fetch('en/'+id+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){EN[id]=d;if(view.id===id&&view.n==='chap')render()}).catch(function(){EN[id]='err';if(view.id===id&&view.n==='chap')render()})}
 function loadBxe(id){var k=L+id;if(L==='he'||BXEB.indexOf(id)<0||BXE[k]!==undefined)return;BXE[k]=0;fetch((L==='es'?'bxs/':'bxe/')+id+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){BXE[k]=d;if(view.id===id&&view.n==='chap')render()}).catch(function(){BXE[k]='err'})}
@@ -626,7 +626,7 @@ function bxHtml(id,i){loadBxe(id);var ed=BXE[L+id];if(L!=='he'&&ed&&ed!=='err'&&
 ESD['Rabbi Moshe Chaim Luzzatto. A conversation between the Soul and the Intellect on the purpose of creation, providence, reward and redemption. With woven explanation.']='Rabí Moshé Jaim Luzzatto. Una conversación entre el Alma y el Intelecto sobre el propósito de la creación, la providencia, la recompensa y la redención. Con explicación entrelazada.';
 ESD['Rabbi Moshe Chaim Luzzatto. The principles of faith in ten short chapters: the Creator, the spiritual world, Torah, recompense, prophecy, redemption and the Oral Torah. With woven explanation.']='Rabí Moshé Jaim Luzzatto. Los principios de la fe en diez capítulos breves: el Creador, el mundo espiritual, la Torá, la retribución, la profecía, la redención y la Torá oral. Con explicación entrelazada.';
 ESD['Rabbi Moshe Chaim Luzzatto. A short introduction to learning Kabbalah: the power of the mind, the light of the Torah, one hour of reflection each day, and why man was created. With woven explanation.']='Rabí Moshé Jaim Luzzatto. Una breve introducción al estudio de la Cabalá: la fuerza de la mente, la luz de la Torá, una hora de reflexión cada día y para qué fue creado el hombre. Con explicación entrelazada.';
-/*woven biur*/var WB=['ec','ik','my','dh','td','shp','deot','sht','ot','shk','chin','dtv'],W={},WM='w';try{WM=localStorage.getItem('kd_wmode')||'w'}catch(e){}
+/*woven biur*/var WB=['shm','ec','ik','my','dh','td','shp','deot','sht','ot','shk','chin','dtv'],W={},WM='w';try{WM=localStorage.getItem('kd_wmode')||'w'}catch(e){}
 function T3(he,en,es){return L==='es'?es:L==='en'?en:he}
 function loadW(id){if(WB.indexOf(id)<0||W[id]!==undefined)return;W[id]=0;fetch('w/'+id+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){W[id]=d;if(view.id===id&&(view.n==='chap'||view.n==='book'&&!view.q))render()}).catch(function(){W[id]='err'})}
 function wHas(id,i){var d=W[id];return !!(d&&d!=='err'&&d[i])}
