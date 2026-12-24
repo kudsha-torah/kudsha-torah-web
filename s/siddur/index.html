@@ -487,7 +487,24 @@ const WK={bs:"sun",ssh:"sun",tal:"tal",tef:"tef",hod:"harp",yis:"crown",smu:"cro
 const wayName=id=>{const l=WAY.L[id];return l[lang==="he"?0:lang==="es"?2:1]};
 const wayPlace=x=>{const a=String(x||"").split("|");return a[new Date().getDay()]||a[0]};
 const wayWomen=()=>{try{return (JSON.parse(localStorage.getItem("home:p")||"{}").me||{}).g==="f"}catch(e){return false}};
-const wayFix=L=>wayWomen()?L.filter(e=>e[0]!=="tal"&&e[0]!=="tef"):L;
+/* stops that belong to a season show only in it; the full list of parts always has them */
+const wayHeb=d=>{const o={};for(const x of new Intl.DateTimeFormat("en-u-ca-hebrew-nu-latn",{day:"numeric",month:"long"}).formatToParts(d))o[x.type]=x.value;
+  const m=["Tishri","Heshvan","Kislev","Tevet","Shevat","Adar","Nisan","Iyar","Sivan","Tamuz","Av","Elul"].findIndex(n=>o.month.startsWith(n));if(m<0||!+o.day)throw 0;return [m,+o.day]};
+function wayIn(id){
+  if(id==="bnf"&&nus!=="ash")return true;              /* elsewhere it is the Rosh Chodesh psalm */
+  try{
+    const n=new Date(),w=n.getDay(),[m,d]=wayHeb(n),x=m*100+d;
+    if(id==="om")return x>=615&&x<=805;                 /* evening after 15 Nisan to before dawn of 5 Sivan */
+    if(id==="msh")return w===6||(w===0&&n.getHours()<5);
+    if(id==="lev")return d>=2&&d<=15;
+    if(id==="bch"||id==="pir"||id==="bnf"){              /* by the coming Shabbat */
+      const s=new Date(n.getFullYear(),n.getMonth(),n.getDate()+6-w,12),[a,b]=wayHeb(s),y=a*100+b;
+      return id==="bch"?b>=23&&b<=29&&a!==11:id==="pir"?y>=622:y>=23&&y<=614;
+    }
+  }catch(e){}
+  return true;
+}
+const wayFix=L=>L.filter(e=>wayIn(e[0])&&!(wayWomen()&&(e[0]==="tal"||e[0]==="tef")));
 /* the stops of a prayer; a prayer without its own list gets its parts */
 function wayOf(p){
   const g=WAY.S[nus].find(x=>x[0].includes(p));if(g)return wayFix(g[1]).map(e=>({e,t:wayName(e[0])}));
@@ -499,7 +516,7 @@ let WT=null;
 function wayTab(){const d=new Date(),h=d.getHours(),w=d.getDay();return w===6||(w===5&&h>=14)?"sb":h>=3&&h<12?"sh":h>=12&&h<17?"mi":"ar"}
 function wayHome(){
   const u=WU[lang],H=WAY.H[nus],cur=WT||wayTab();
-  const tiles=H.map(([t,L])=>{let l=L;if(wayWomen()&&t==="sh"){const g=WAY.S[nus].find(x=>x[1].some(e=>e[0]==="bt"))[1],bt=g.find(e=>e[0]==="bt"),ash=g.find(e=>e[0]==="ash");l=L.map(e=>e[0]==="tal"?bt:e[0]==="tef"?null:e).filter(Boolean);const i=l.findIndex(e=>e[0]==="yis");l.splice(i,0,ash)}
+  const tiles=H.map(([t,L])=>{let l=L.filter(e=>wayIn(e[0]));if(wayWomen()&&t==="sh"){const g=WAY.S[nus].find(x=>x[1].some(e=>e[0]==="bt"))[1],bt=g.find(e=>e[0]==="bt"),ash=g.find(e=>e[0]==="ash");l=L.map(e=>e[0]==="tal"?bt:e[0]==="tef"?null:e).filter(Boolean);const i=l.findIndex(e=>e[0]==="yis");l.splice(i,0,ash)}
     return `<div class="kd-quick" id="way-${t}" role="tabpanel" ${t===cur?"":"hidden"}>${l.map(e=>wayBtn(e,wayName(e[0]),WK[e[0]]||"book")).join("")}</div>`}).join("");
   return `<section class="way-home"><h2 class="group">${u.h}</h2><div class="way-tabs" role="tablist" aria-label="${u.h}">${H.map(([t])=>`<button type="button" role="tab" class="kd-q" data-wtab="${t}" aria-controls="way-${t}" aria-selected="${t===cur}"${t===cur?' aria-current="true"':""}><b>${u.tabs[t]}</b></button>`).join("")}</div>${tiles}</section>`;
 }
