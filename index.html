@@ -5302,7 +5302,35 @@ body.kdn-open #kdn-bk{opacity:1;visibility:visible;transition:opacity .2s}
 #shell .sh-bar .sh-bm{display:block;width:44px;padding:0;font-size:0;text-align:center;overflow:hidden}
 #shell .sh-bar .sh-bm::first-letter{font-size:1.35rem;line-height:40px}
 }
-/* folded home blocks */
+.kdf{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;margin:10px 0 0;padding:10px 14px;box-sizing:border-box;border-radius:16px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:linear-gradient(var(--t1),var(--t2));color:#FFF3D2;cursor:pointer;text-align:start;font:inherit}
+.kdf[hidden],.kdxc[hidden]{display:none!important}
+.kdf>i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);background:rgba(0,0,0,.18)}
+.kdf span{flex:1;min-width:0}
+.kdf b{display:block;font:900 1.22rem/1.25 var(--f-display);text-wrap:balance}
+.kdf small{display:block;font:400 .9rem/1.4 var(--f-ui);color:#D5DDEA;margin-top:2px;text-wrap:balance}
+.kdf-t{min-height:78px;border-color:var(--gold)}
+.kdf-t b{font-size:1.32rem;margin-top:1px}
+.kdf-t small{color:var(--gold);font-weight:500;margin:0}
+.kdf>svg{flex:none;color:var(--gold);transition:transform .18s}
+.kdf[aria-expanded=true]>svg,.kdxc button svg{transform:rotate(180deg)}
+.kdf:focus-visible,.kdxc button:focus-visible,#kdh-hal button:focus-visible{outline:3px solid #FFF3D2;outline-offset:2px}
+.kdg{margin:26px 4px 0;font:900 1.45rem/1.2 var(--f-display);color:var(--gold);text-align:start}
+.kdxc{position:relative;height:0;margin:0;z-index:3}
+.kdxc button{position:absolute;top:26px;inset-inline-end:10px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);background:rgba(10,20,38,.72);color:var(--gold);cursor:pointer;padding:0}
+#kdxc-chok button{top:44px}
+#kdh-hal{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:10px 0 0}
+#kdh-hal button{min-height:52px;padding:6px 8px;border-radius:14px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:rgba(10,20,38,.5);color:#FFF3D2;font:700 1rem/1.25 var(--f-ui);cursor:pointer}
+/* the row is the heading, so the block below it does not repeat it */
+#kd-dh>.dhk,#kd-dh>h2,#kd-hil .hh h2,#rem>h3,#kd-ct>h2,#kd-jy>.kdh{display:none!important}
+#kd-hil .hh{justify-content:flex-end}
+#v-home .pad>:is(#kd-dh,#kd-hil,#rem,#kd-jy,#mlad,#kd-basis,#kd-mg,#kd-ct){margin-top:8px}
+#v-home .pad>#myprog{margin:10px 0 0;border-radius:16px}
+#myprog:not([open]){background:linear-gradient(var(--t1),var(--t2))!important;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);box-shadow:none}
+#myprog:not([open])>summary{color:#FFF3D2;font-size:1.22rem}#myprog:not([open])>summary::after{color:var(--gold)}
+@media (min-width:1100px){#v-home .pad>:is(.kdf,.kdg,.kdxc,#kdh-hal,#hme,#rem,#myprog){grid-column:1/-1;max-width:none}#v-home .pad>:is(.kdf,.kdg,.kdxc,#kdh-hal,#myprog){grid-row:auto}.kdf{padding-inline:20px}}
+@media (min-width:1100px){#v-home .pad>.kdf-t{grid-column:auto/span 2}}
+@media (min-width:1100px){.kdxc button{top:32px;inset-inline-end:14px}#kdxc-chok button{top:62px;inset-inline-end:calc(50% - 320px)}}
+/* previous folded blocks
 .kdf{display:flex;align-items:center;gap:14px;width:100%;min-height:70px;margin:16px 0 0;padding:10px 18px;box-sizing:border-box;border-radius:16px;border:1.5px solid var(--gold);background:linear-gradient(var(--t1),var(--t2));color:#FFF3D2;cursor:pointer;text-align:start;font:inherit;box-shadow:inset 0 0 0 3px var(--t2),inset 0 0 0 4px color-mix(in srgb,var(--gold) 40%,transparent)}
 .kdf span{flex:1;min-width:0}
 .kdf b{display:block;font:900 1.32rem/1.2 var(--f-display)}
@@ -5310,6 +5338,7 @@ body.kdn-open #kdn-bk{opacity:1;visibility:visible;transition:opacity .2s}
 .kdf svg{flex:none;color:var(--gold);transition:transform .18s}
 .kdf[aria-expanded=true] svg{transform:rotate(180deg)}
 body.kdf-basis #kd-basis,body.kdf-goals #kd-mg,body.kdf-goals #kd-mw,body.kdf-tools #pardesT,body.kdf-tools #kx-home,body.kdf-tools #kx-shiur{display:none!important}
+*/
 #pardesT .row-h{display:none}#pardesT .tiles{margin-top:16px}
 /* gates: four calm cards first, one gate open at a time */
 #pardes:has(.psel[data-on=all]){display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -5428,7 +5457,7 @@ nav.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)
  else if(d.g2){open=open===d.g2?'':d.g2;ss('kd_navg',open);draw();var t=nav.querySelector('[data-g2="'+d.g2+'"]');if(t)t.focus({preventScroll:true})}
  else if(d.v2){hide();if(D.getElementById('shell-f'))kdShell.close(false);var n=D.querySelector('nav.bar3 [data-view="'+d.v2+'"]');if(n)n.click();draw()}
  else if(d.n==='set'){hide();if(D.getElementById('shell-f'))kdShell.close(false);K.openSet()}
- else if(d.n==='ct'){hide();if(D.getElementById('shell-f'))kdShell.close(false);var h=D.querySelector('nav.bar3 [data-view=home]');if(h)h.click();setTimeout(function(){var c=D.getElementById('kd-ct');if(c)c.scrollIntoView({block:'center'})},80)}});
+ else if(d.n==='ct'){hide();if(D.getElementById('shell-f'))kdShell.close(false);var h=D.querySelector('nav.bar3 [data-view=home]');if(h)h.click();setTimeout(function(){window.kdUnfold('ct');var c=D.getElementById('kd-ct');if(c)c.scrollIntoView({block:'center'})},80)}});
 bk.addEventListener('click',hide);addEventListener('popstate',hide);
 inp.addEventListener('input',function(){q=inp.value.trim();draw()});
 D.addEventListener('keydown',function(e){if(!D.body.classList.contains('kdn-open'))return;
@@ -5438,7 +5467,52 @@ D.addEventListener('keydown',function(e){if(!D.body.classList.contains('kdn-open
 var bar=D.querySelector('nav.bar3>div');
 if(bar){mb=D.createElement('button');mb.type='button';mb.id='kdn-m';mb.innerHTML=BU+'<span></span>';mb.addEventListener('click',show);bar.appendChild(mb)}
 if(sb){sm=D.createElement('button');sm.type='button';sm.id='shell-menu';sm.innerHTML=BU;sm.addEventListener('click',show);sb.insertBefore(sm,sb.firstChild)}
-/* folded home blocks */
+/* folded home blocks. Row model: [key, title, line, blocks it opens, open by default, icon, kind]. kind t = "my day" (today's content is the headline), r = row, c = card with its own small arrow */
+var IC={book:'<path d="M12 6c-2-1.600-5-2-8-1.600V18c3-.4 6 0 8 1.600 2-1.600 5-2 8-1.600V4.400C17 4 14 4.400 12 6zM12 6v13.600"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/>',flame:'<path d="M12 3c1 3 4 5 4 8.500a4 4 0 0 1-8 0C8 9 11 7 12 3zM8 20h8"/>',check:'<path d="M4 6h9M4 12h9M4 18h9M16 6l1.500 1.500L21 4.500M16 12l1.500 1.500L21 10.500"/>',path:'<path d="M5 20c0-5 14-4 14-9s-9-3-9-7"/><circle cx="5" cy="20" r="1.500"/>',ladder:'<path d="M8 3v18M16 3v18M8 7h8M8 12h8M8 17h8"/>',star:'<path d="M12 4l2.300 5 5.200.6-3.900 3.600 1.100 5.300L12 15.800 7.300 18.500l1.100-5.300L4.500 9.600 9.700 9z"/>',tool:'<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>',talk:'<path d="M4 5h16v11H10l-4 4v-4H4z"/>',heart:'<path d="M12 20C6 15.500 4 12.500 4 9.500A4 4 0 0 1 12 8a4 4 0 0 1 8 1.500c0 3-2 6-8 10.500z"/>',play:'<rect x="3.500" y="5" width="17" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>'};
+function tx(s){var e=D.querySelector(s);return e?e.textContent.replace(/\s+/g,' ').trim():''}
+var CTZ={jer:'Asia/Jerusalem',tlv:'Asia/Jerusalem',hfa:'Asia/Jerusalem',bsh:'Asia/Jerusalem',nyc:'America/New_York',la:'America/Los_Angeles',mia:'America/New_York',chi:'America/Chicago',tor:'America/Toronto',lon:'Europe/London',par:'Europe/Paris',bue:'America/Argentina/Buenos_Aires',mex:'America/Mexico_City',mad:'Europe/Madrid',syd:'Australia/Sydney',jnb:'Africa/Johannesburg'};
+/* the next halachic time of today, on the clock of the chosen city */
+function zman(){var c=D.getElementById('rem-city');if(!c)return'';var n;try{n=new Date().toLocaleTimeString('en-GB',{timeZone:CTZ[c.value],hour:'2-digit',minute:'2-digit'})}catch(e){return''}
+ var r='';[].some.call(D.querySelectorAll('#rem .zm dl>div'),function(x){var a=x.querySelector('dt'),b=x.querySelector('dd'),m=b&&b.textContent.match(/\d{1,2}:\d{2}/);if(!a||!m)return false;var v=('0'+m[0]).slice(-5);if(v<=n)return false;r=a.textContent.trim()+' '+m[0];return true});
+ var o=c.options[c.selectedIndex];return r?[r,o?o.text:'']:['',o?o.text:'']}
+function gf(){return D.body.getAttribute('data-g')==='f'}
+var F=[['dh',['הלכה יומית','Daily halacha','Halajá diaria'],function(){return tx('#kd-dh>h2')},['#kd-dh'],0,'book','t'],
+ ['rem',['זמני היום','Today’s times','Horarios de hoy'],function(){var z=zman();return z&&z[0]||tx('#rem .rd').replace(tx('#rem .rdg'),'').trim()},['#rem'],0,'sun','t',function(){var z=zman();return z&&z[0]?z[1]:''}],
+ ['hil',['ימי הילולה','Hillula days','Días de hilulá'],function(){return tx('#kd-hil .mn .n')},['#kd-hil'],0,'flame','t',function(){return tx('#kd-hil .mn .w').split(' · ')[0]}],
+ ['chok',['חוק לישראל','Chok LeYisrael','Jok LeYisrael'],['הלימוד של היום','Today’s learning','El estudio de hoy'],['#v-home .pad>.arch'],1,'book','c'],
+ ['basis',['הלכה למעשה','Practical halacha','Halajá práctica'],['הלכות בסיס, הלכות מהירות והלכות מבוארות','Halacha basics, quick halachot and explained halacha','Halajá básica, halajot rápidas y halajá explicada'],['#kdh-hal','#kd-basis'],0,'check','r'],
+ ['tales',['סיפורי מעשיות','Tales of Rebbe Nachman','Cuentos de Rebe Najmán'],['שלוש עשרה מעשיות, בסרט ובטקסט','Thirteen tales, on film and in text','Trece cuentos, en video y en texto'],['#kdLand'],1,'play','c'],
+ ['nw',['לבת ישראל','For women','Para mujeres'],['הנושאים הקרובים ללב, במקום אחד','The topics close to the heart, in one place','Los temas cercanos al corazón, en un solo lugar'],['#kd-nw'],1,'heart','c'],
+ ['hme',['מה שלומך היום?','How are you today?','¿Cómo estás hoy?'],function(){return tx('#hme .pr>span')?tx('#hme .pr>span')+' '+tx('#hme .pt>b'):''},['#hme'],1,'sun','c'],
+ ['jy',['מסע הצמיחה שלי','My growth journey','Mi camino de crecimiento'],['תשובה, התבודדות, עבודת המידות וקונטרס','Teshuva, hitbodedut, middot and your kuntres','Teshuvá, hitbodedut, midot y tu kuntrés'],['#kd-jy'],0,'path','r'],
+ ['mlad',['סולם המצוות','The mitzvot ladder','La escalera de mitzvot'],['המצוות של היום, שלב אחר שלב','Today’s mitzvot, step by step','Las mitzvot de hoy, paso a paso'],['#mlad'],0,'ladder','r'],
+ ['goals',['המטרות והמידות שלי','My goals and middot','Mis metas y midot'],['בחירת מטרות לימוד ועבודת המידות','Choose study goals and middot to work on','Elige metas de estudio y midot'],['#kd-mg','#kd-mw'],0,'star','r'],
+ ['tools',['כלים שימושיים','Useful tools','Herramientas útiles'],['שיעורים, ספרייה, הדפסה, כשרות, הילולות ועוד','Lessons, library, printing, kashrut, hillulot and more','Clases, biblioteca, impresión, cashrut, hilulot y más'],['#pardesT','#kx-home','#kx-shiur'],0,'tool','r'],
+ ['ct',['צור קשר','Contact us','Contacto'],['שאלה לרב, או עזרה בשימוש באפליקציה','A question for the rabbi, or help with the app','Una pregunta al rabino, o ayuda con la app'],['#kd-ct'],0,'talk','r']];
+var HD=[['today','dh',['היום שלי','My day','Mi día']],['way','jy',['הדרך שלי','My path','Mi camino']]];
+var fst=gs('kd_fold',{});if(!fst||typeof fst!=='object')fst={};
+function busyGoals(){var m=gs('kd_mw',null),e=D.querySelector('#kd-mg .kde');return !!(m&&m.m&&m.m.length)||!!(D.getElementById('kd-mg')&&!e)}
+function fk(k){for(var i=0;i<F.length;i++)if(F[i][0]===k)return F[i]}
+function isOpen(k){return k in fst?!!fst[k]:k==='goals'?busyGoals():!!(fk(k)||[])[4]}
+function setF(k,v){fst[k]=v?1:0;ss('kd_fold',fst);folds()}
+(function(){var s=D.createElement('style');s.id='kd-fold-css';s.textContent=F.map(function(x){return x[3].map(function(q){return 'body.kdf-'+x[0]+' '+q}).join(',')+'{display:none!important}'}).join('');D.head.appendChild(s)})();
+function folds(){var dr=lg()?'ltr':'rtl';
+ HD.forEach(function(x){var b=D.getElementById('kdf-'+x[1]),h=D.getElementById('kdg-'+x[0]);if(!h){var t0=D.querySelector(fk(x[1])[3][0]);if(!t0)return;h=D.createElement('h2');h.id='kdg-'+x[0];h.className='kdg';t0.parentNode.insertBefore(h,b||t0)}var t=T(x[2]);if(h.textContent!==t)h.textContent=t;h.dir=dr});
+ var t1=D.getElementById('kd-basis');if(t1){var hl=D.getElementById('kdh-hal');if(!hl){hl=D.createElement('div');hl.id='kdh-hal';hl.addEventListener('click',function(e){var a=e.target.closest('button'),s=a&&sec(a.dataset.s);if(s)kdShell.open(s,'')});t1.parentNode.insertBefore(hl,t1)}
+  var hh=['quick','halacha','hiyun'].filter(sec).map(function(i){return '<button type="button" data-s="'+i+'">'+esc(label(i))+'</button>'}).join('');if(hl.__h!==hh){hl.__h=hh;hl.innerHTML=hh}hl.dir=dr}
+ F.forEach(function(x){var k=x[0],t=D.querySelector(x[3][0]),b=D.getElementById('kdf-'+k);if(!t||!t.closest('#v-home .pad'))return;if(b&&b.parentNode!==t.parentNode)t.parentNode.insertBefore(b,t);
+ if(!b){b=D.createElement('button');b.type='button';b.id='kdf-'+k;b.className='kdf kdf-'+x[6];b.addEventListener('click',function(){var v=!isOpen(k);setF(k,v);if(v&&x[6]==='c'){var c=D.getElementById('kdxc-'+k);if(c)c.firstChild.focus({preventScroll:true})}});t.parentNode.insertBefore(b,t);
+  if(x[6]==='c'){var w=D.createElement('div');w.id='kdxc-'+k;w.className='kdxc';w.innerHTML='<button type="button" aria-expanded="true">'+CH+'</button>';w.firstChild.addEventListener('click',function(){setF(k,0);b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'})});t.parentNode.insertBefore(w,t)}}
+ var o=isOpen(k),n=esc(T(x[1])),l=typeof x[2]==='function'?esc(x[2]()):esc(T(x[2])),off=k==='nw'&&!gf(),i='<i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[x[5]]+'</svg></i>';
+ var h=i+'<span>'+(x[6]==='t'&&l?'<small>'+n+(x[7]&&x[7]()?' · '+esc(x[7]()):'')+'</small><b>'+l+'</b>':'<b>'+n+'</b>'+(l?'<small>'+l+'</small>':''))+'</span>'+CH;
+ if(b.__h!==h){b.__h=h;b.innerHTML=h}b.setAttribute('aria-expanded',o);b.dir=dr;b.hidden=off||(x[6]==='c'&&o);
+ var c=D.getElementById('kdxc-'+k);if(c){c.hidden=off||!o;c.dir=dr;c.firstChild.setAttribute('aria-label',T(['סגירת הכרטיס','Close this card','Cerrar esta tarjeta'])+': '+T(x[1]))}
+ D.body.classList.toggle('kdf-'+k,!o)})}
+window.kdUnfold=function(k){setF(k,1)};
+D.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-kgview]')&&!isOpen('goals'))setF('goals',1)},true);
+(function(){var q=0;function go(){clearTimeout(q);q=setTimeout(folds,80)}var m=new MutationObserver(go);var ob=[];function look(){['kd-dh','kd-hil','rem','hme'].forEach(function(i){var e=D.getElementById(i);if(e&&ob.indexOf(e)<0){ob.push(e);m.observe(e,{childList:true,subtree:true,characterData:true});go()}})}look();var pa=D.querySelector('#v-home .pad');if(pa)new MutationObserver(look).observe(pa,{childList:true});
+ D.addEventListener('change',function(e){if(e.target.id==='rem-city')go()});setInterval(function(){if(!D.hidden)folds()},60000);D.addEventListener('visibilitychange',function(){if(!D.hidden)go()})})();
+/* previous folded blocks
 var F=[['basis',['הלכות בסיס','Halacha basics','Halajá básica'],['שבת, תפילה, ברכות וכשרות, מן ההתחלה','Shabbat, prayer, blessings and kashrut, from the start','Shabat, oración, bendiciones y cashrut, desde el inicio'],'kd-basis'],
  ['goals',['המטרות והמידות שלי','My goals and middot','Mis metas y midot'],['בחירת מטרות לימוד ועבודת המידות','Choose study goals and middot to work on','Elige metas de estudio y midot'],'kd-mg'],
  ['tools',['כלים שימושיים','Useful tools','Herramientas útiles'],['שיעורים, ספרייה, הדפסה, כשרות, הילולות ועוד','Lessons, library, printing, kashrut, hillulot and more','Clases, biblioteca, impresión, cashrut, hilulot y más'],'pardesT']];
@@ -5449,7 +5523,7 @@ function folds(){F.forEach(function(x){var t=D.getElementById(x[3]);if(!t)return
  if(!b){b=D.createElement('button');b.type='button';b.id='kdf-'+x[0];b.className='kdf';b.addEventListener('click',function(){fst[x[0]]=isOpen(x[0])?0:1;ss('kd_fold',fst);folds()});t.parentNode.insertBefore(b,t)}
  var o=isOpen(x[0]),h='<span><b>'+esc(T(x[1]))+'</b><small>'+esc(T(x[2]))+'</small></span>'+CH;
  if(b.__h!==h){b.__h=h;b.innerHTML=h}b.setAttribute('aria-expanded',o);b.dir=lg()?'ltr':'rtl';D.body.classList.toggle('kdf-'+x[0],!o)})}
-window.kdUnfold=function(k){fst[k]=1;ss('kd_fold',fst);folds()};
+window.kdUnfold=function(k){fst[k]=1;ss('kd_fold',fst);folds()};*/
 /* gates as cards */
 var pd=D.getElementById('pardes');
 function gates(){if(!pd)return;var ps=pd.querySelector('.psel');if(!ps)return;var a=ps.dataset.on==='all';[].forEach.call(pd.querySelectorAll('.pg'),function(p){var h=p.querySelector('.hero');if(!h)return;if(a){h.tabIndex=0;h.setAttribute('role','button')}else{h.removeAttribute('tabindex');h.removeAttribute('role')}});
@@ -5479,7 +5553,7 @@ function link(d,h){var l=d.createElement('link');l.rel='stylesheet';l.href=GF+h;
 function own(d){if(d.querySelector('link[href*="fonts.googleapis"]'))return true;var s=d.querySelectorAll('style'),i;for(i=0;i<s.length;i++)if(s[i].textContent.indexOf('@font-face')>-1)return true;return false}
 function go(d,w){if(d.__kdfont||!d.body)return;d.__kdfont=1;if(!own(d))link(d,AP);
  if(window.kdShell)[].forEach.call(d.querySelectorAll('a#home,a.homelink,a[onclick*="kd-home"],a[data-he*="לדף הבית"]'),function(a){a.style.setProperty('display','none','important')});
- var cs=d.createElement('style');cs.id='kd-sec-s';cs.textContent='@media (max-width:700px){html:not(.kd-in) .ark:not(.zzhero):not(:has(button,a)){min-height:210px!important;padding-top:54px!important;padding-bottom:18px!important}}.ark :is(.eyebrow,.crumbs){text-shadow:0 0 3px #0B1526,0 1px 6px #0B1526,0 0 14px rgba(11,21,38,.9)}html{overflow-x:clip}.node .fn,.node .yr,.node .tc,.tg span,.tp .lv,p .lv,.gbadge span,p>.n{font-size:.8rem!important}summary small,.v .ref,.he .tag,.onk .tag,.gth .nm,#grid .wd{font-size:.82rem!important}#grid .cell .gd{font-size:.7rem!important}@media (max-width:700px){.ark{padding-top:84px!important;min-height:0!important}.ark h1::before{width:42px!important;height:29px!important}}html:is([data-kds=tehillim],[data-kds=moadim],[data-kds=aveilut],[data-kds=shmita],[data-kds=giyur],[data-kds=ivrit]) .ark{padding-top:120px;border-radius:22px 22px 0 0!important;color:#FFFDF8!important;text-shadow:0 1px 10px rgba(8,14,26,.75)}html:is([data-kds=tehillim],[data-kds=moadim],[data-kds=aveilut],[data-kds=shmita],[data-kds=giyur],[data-kds=ivrit]) .ark::before{border-radius:15px 15px 0 0!important}html:is([data-kds=tehillim],[data-kds=moadim],[data-kds=aveilut],[data-kds=shmita],[data-kds=giyur],[data-kds=ivrit]) .ark .crumbs{color:#F1D58E!important}html[data-kds=tehillim] .ark{background:linear-gradient(to bottom,rgba(12,22,38,.12),rgba(12,22,38,.3) 40%,rgba(14,32,60,.92) 74%,rgb(14,32,60)),url(../../pic/tzfat.jpg) center 60%/cover!important}html[data-kds=moadim] .ark{background:linear-gradient(to bottom,rgba(12,22,38,.12),rgba(12,22,38,.3) 40%,rgba(14,32,60,.92) 74%,rgb(14,32,60)),url(../../pic/kotel.jpg) center 40%/cover!important}html[data-kds=shmita] .ark{background:linear-gradient(to bottom,rgba(12,22,38,.12),rgba(12,22,38,.3) 40%,rgba(14,32,60,.92) 74%,rgb(14,32,60)),url(../../pic/hills.jpg) center 60%/cover!important}html[data-kds=giyur] .ark{background:linear-gradient(to bottom,rgba(12,22,38,.12),rgba(12,22,38,.3) 40%,rgba(14,32,60,.92) 74%,rgb(14,32,60)),url(../../pic/sinai.jpg) center 60%/cover!important}html[data-kds=ivrit] .ark{background:linear-gradient(to bottom,rgba(12,22,38,.12),rgba(12,22,38,.3) 40%,rgba(14,32,60,.92) 74%,rgb(14,32,60)),url(../../pic/k-print.jpg) center 55%/cover!important}html[data-kds=chassidut] .ark{background:linear-gradient(to bottom,rgba(12,22,38,.12),rgba(12,22,38,.3) 40%,rgba(14,32,60,.92) 74%,rgb(14,32,60)),url(../../pic/forest.jpg) center 45%/cover!important}html[data-kds=chain] .ark{background:linear-gradient(to bottom,rgba(12,22,38,.12),rgba(12,22,38,.3) 40%,rgba(14,32,60,.92) 74%,rgb(14,32,60)),url(../../pic/books.jpg) center 55%/cover!important}html[data-kds=kria] .ark{background-size:auto,230%!important;background-position:center,62% 78%!important}html:is([data-kds=halacha],[data-kds=aveilut],[data-kds=ancient]) .ark{background:linear-gradient(to bottom,rgba(12,22,38,0),rgba(12,22,38,.1) 35%,rgba(14,32,60,.9) 72%,rgb(14,32,60)),url(../../pic/lamp.jpg) center -120px/auto 330px no-repeat,#0E203C!important}@media (min-width:701px){html:is([data-kds=halacha],[data-kds=aveilut],[data-kds=ancient]) .ark{background:linear-gradient(to bottom,rgba(12,22,38,0),rgba(12,22,38,.1) 35%,rgba(14,32,60,.9) 72%,rgb(14,32,60)),url(../../pic/lamp.jpg) center 78%/cover,#0E203C!important}}';(d.body||d.documentElement).appendChild(cs);
+ var cs=d.createElement('style');cs.id='kd-sec-s';cs.textContent='.fcite{color:#7A5712!important;font-size:.84rem!important}.cell .gd{font-size:.72rem!important}.wd{font-size:.82rem!important}.donebtn[aria-pressed="false"]{background:#7A5712!important;border-color:#7A5712!important}@media (max-width:700px){html[data-kds=middot] #tabs button{white-space:nowrap;font-size:14.5px}html[data-kds=chassidut] .modebar{flex-wrap:wrap}html[data-kds=chassidut] .modebar::after{flex:1 0 100%;text-align:center;margin:0!important}html[data-kds=chassidut] .modebar button{white-space:nowrap;padding-inline:14px;font-size:15px}}@media (max-width:700px){html:not(.kd-in) .ark:not(.zzhero):not(:has(button,a)){min-height:210px!important;padding-top:54px!important;padding-bottom:18px!important}}.ark :is(.eyebrow,.crumbs){text-shadow:0 0 3px #0B1526,0 1px 6px #0B1526,0 0 14px rgba(11,21,38,.9)}html{overflow-x:clip}.node .fn,.node .yr,.node .tc,.tg span,.tp .lv,p .lv,.gbadge span,p>.n{font-size:.8rem!important}summary small,.v .ref,.he .tag,.onk .tag,.gth .nm,#grid .wd{font-size:.82rem!important}#grid .cell .gd{font-size:.7rem!important}@media (max-width:700px){.ark{padding-top:84px!important;min-height:0!important}.ark h1::before{width:42px!important;height:29px!important}}html:is([data-kds=tehillim],[data-kds=moadim],[data-kds=aveilut],[data-kds=shmita],[data-kds=giyur],[data-kds=ivrit]) .ark{padding-top:120px;border-radius:22px 22px 0 0!important;color:#FFFDF8!important;text-shadow:0 1px 10px rgba(8,14,26,.75)}html:is([data-kds=tehillim],[data-kds=moadim],[data-kds=aveilut],[data-kds=shmita],[data-kds=giyur],[data-kds=ivrit]) .ark::before{border-radius:15px 15px 0 0!important}html:is([data-kds=tehillim],[data-kds=moadim],[data-kds=aveilut],[data-kds=shmita],[data-kds=giyur],[data-kds=ivrit]) .ark .crumbs{color:#F1D58E!important}html[data-kds=tehillim] .ark{background:linear-gradient(to bottom,rgba(12,22,38,.12),rgba(12,22,38,.3) 40%,rgba(14,32,60,.92) 74%,rgb(14,32,60)),url(../../pic/tzfat.jpg) center 60%/cover!important}html[data-kds=moadim] .ark{background:linear-gradient(to bottom,rgba(12,22,38,.12),rgba(12,22,38,.3) 40%,rgba(14,32,60,.92) 74%,rgb(14,32,60)),url(../../pic/kotel.jpg) center 40%/cover!important}html[data-kds=shmita] .ark{background:linear-gradient(to bottom,rgba(12,22,38,.12),rgba(12,22,38,.3) 40%,rgba(14,32,60,.92) 74%,rgb(14,32,60)),url(../../pic/hills.jpg) center 60%/cover!important}html[data-kds=giyur] .ark{background:linear-gradient(to bottom,rgba(12,22,38,.12),rgba(12,22,38,.3) 40%,rgba(14,32,60,.92) 74%,rgb(14,32,60)),url(../../pic/sinai.jpg) center 60%/cover!important}html[data-kds=ivrit] .ark{background:linear-gradient(to bottom,rgba(12,22,38,.12),rgba(12,22,38,.3) 40%,rgba(14,32,60,.92) 74%,rgb(14,32,60)),url(../../pic/k-print.jpg) center 55%/cover!important}html[data-kds=chassidut] .ark{background:linear-gradient(to bottom,rgba(12,22,38,.12),rgba(12,22,38,.3) 40%,rgba(14,32,60,.92) 74%,rgb(14,32,60)),url(../../pic/forest.jpg) center 45%/cover!important}html[data-kds=chain] .ark{background:linear-gradient(to bottom,rgba(12,22,38,.12),rgba(12,22,38,.3) 40%,rgba(14,32,60,.92) 74%,rgb(14,32,60)),url(../../pic/books.jpg) center 55%/cover!important}html[data-kds=kria] .ark{background-size:auto,230%!important;background-position:center,62% 78%!important}html:is([data-kds=halacha],[data-kds=aveilut],[data-kds=ancient]) .ark{background:linear-gradient(to bottom,rgba(12,22,38,0),rgba(12,22,38,.1) 35%,rgba(14,32,60,.9) 72%,rgb(14,32,60)),url(../../pic/lamp.jpg) center -120px/auto 330px no-repeat,#0E203C!important}@media (min-width:701px){html:is([data-kds=halacha],[data-kds=aveilut],[data-kds=ancient]) .ark{background:linear-gradient(to bottom,rgba(12,22,38,0),rgba(12,22,38,.1) 35%,rgba(14,32,60,.9) 72%,rgb(14,32,60)),url(../../pic/lamp.jpg) center 78%/cover,#0E203C!important}}';(d.body||d.documentElement).appendChild(cs);
  (function(){var l='he';try{l=localStorage.getItem('lang')||'he'}catch(e){}if(l!=='es')return;
   try{if(/\/s\/gem\//.test(d.location.pathname)){[].some.call(d.querySelectorAll('button'),function(b){if(b.textContent.trim()==='EN'){b.click();return true}});localStorage.setItem('lang','es')}}catch(e){}
   var X=[[/^You have learned (\d+) of (\d+) pages$/,'Has estudiado $1 de $2 páginas'],[/^You have learned (\d+) of (\d+) chapters$/,'Has estudiado $1 de $2 capítulos'],[/^Book ([IVX]+)$/,'Libro $1'],[/^(✓ ?)?Woven explanation$/,'$1Explicación entrelazada'],[/^Guided Gemara learning$/,'Estudio guiado de Guemará'],[/^13 selected chapters, line by line, with explanation and Aramaic words$/,'13 capítulos seleccionados, línea por línea, con explicación y palabras en arameo']];
@@ -5496,7 +5570,7 @@ all();new MutationObserver(all).observe(document.body,{childList:true,subtree:tr
 </script>
 <style id="kd-order-css">@media (min-width:1100px){#v-home .pad>#kdLand,#v-home .pad>.hme,#v-home .pad>.rem,#v-home .pad>#kd-jy,#v-home .pad>#kd-mg{grid-row:auto}}#gem #gem-b{display:block!important}#gem #gem-b h4{margin:16px 0 6px;font-size:1rem;color:#8A6A1E}#gem #gem-b a{display:block!important;width:auto!important;padding:10px 6px;border-bottom:1px solid rgba(138,106,30,.25);text-decoration:none;color:#14233A}#gem #gem-b a b{display:block;font-size:1.02rem}#gem #gem-b a span{display:block;font-size:.85rem;opacity:.75;margin-top:2px}#kx-home>h3{display:none}#kx-home{margin-top:6px}#kx-shiur .kxs-p{margin:8px 0 10px;font-size:.92rem;line-height:1.5}#kx-shiur .kxs-a{display:flex;flex-wrap:wrap;gap:8px}#kx-shiur .kxs-a a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:22px;border:1.5px solid #E3BC6A;color:#F8E2A6;text-decoration:none;font-weight:700;font-size:.9rem;background:rgba(14,33,66,.6)}@media (max-width:1099px){#nigfab{width:34px;height:54px;inset-inline:auto;left:0;right:auto;border-radius:0 27px 27px 0;border-left:0;place-items:center start;padding:0 0 0 5px;box-shadow:inset 0 2px 2px rgba(255,255,255,.7),0 0 0 2px rgba(0,0,0,.35),2px 3px 0 #7A5C18,0 8px 16px rgba(0,0,0,.45)}#nigfab svg{width:20px;height:20px}}</style>
 <script id="kd-order">(function(){
-var L=['.top','#kd-fav','.quick','#kd-nw','#hme','#rem','#kd-hil','#kd-dh','#kdf-basis','#kd-basis','.arch','#kd-jy','#mlad','#kdLand','#kdf-goals','#kd-mg','#kd-mw','#pardes','.tnote','#kdf-tools','#pardesT','#kx-home','#kx-shiur','#kd-ct','#myprog'];
+var L=['.top','#kd-fav','.quick','#kdg-today','#kdf-dh','#kd-dh','#kdf-rem','#rem','#kdf-hil','#kd-hil','#kdf-chok','#kdxc-chok','.arch','#kdf-basis','#kdh-hal','#kd-basis','#kdf-nw','#kdxc-nw','#kd-nw','#kdf-tales','#kdxc-tales','#kdLand','#kdf-hme','#kdxc-hme','#hme','#kdg-way','#kdf-jy','#kd-jy','#kdf-mlad','#mlad','#kdf-goals','#kd-mg','#kd-mq','#kd-mw','#myprog','#pardes','.tnote','#kdf-tools','#pardesT','#kx-home','#kx-shiur','#kdf-ct','#kd-ct'];
 var mq=window.matchMedia?matchMedia('(min-width:1100px)'):{matches:false};
 var pad=null,busy=false;
 function idx(el,desk){for(var i=0;i<L.length;i++){var s=L[i],p=s.split('@');if(p[1]&&(p[1]==='d')!==desk)continue;try{if(el.matches(p[0]))return i}catch(e){}}return -1}
@@ -5547,6 +5621,9 @@ new MutationObserver(function(ms){ms.forEach(function(m){
  [].forEach.call(m.removedNodes,function(n){if(n.id==='shell-f'&&!document.getElementById('shell-f')){run++;if(el&&el.parentNode)el.remove()}})})}).observe(sh,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
 })();
 </script>
+<style id="kd-read">/* small text on home stays at 13px or more */
+#v-home :is(#pf .kgt i,#rungs i,#kd-jy .kt i,#kd-jy em,#kdLand small,#kdLand .ey,#pf small,#myprog .stats span,#rem small,#rem dt small,.arch .k,#me-s,#avx small,#bar-c,#myprog .note,.gnote,.tnote,#streak1){font-size:13px!important}
+</style>
 <script id="kd-flow">
 /* kd-flow: movement inside a section. 1) the phone's Back goes up one level inside the section before it leaves to the home page.
    2) inside a chapter the large cover folds away so the text is near the top. 3) next/previous lands on the text itself. */
@@ -5563,7 +5640,13 @@ window.kdBackIn=function(f){try{var d=f.contentDocument,g=dlg(d),b;if(g){g.close
 var ALL='html{padding-top:0!important}.kbk{display:none!important}@media (max-width:900px){.toggle,.vbtn,.about-btn,#allR,.num,.pill,.loc,summary{min-height:42px}.toggle,.vbtn,.about-btn,#allR{display:inline-flex;align-items:center}}';
 /* on a phone the round music button steps aside while reading down, and returns on the first scroll up */
 function shy(on){var n=document.getElementById('nigfab');if(n)n.classList.toggle('kd-shy',on)}
-function setup(f){try{var d=f.contentDocument,w=f.contentWindow;if(!d||!d.body||d.__kdflow)return;d.__kdflow=1;
+var NM=[[/\b(E|e)lohim\b/g,'$1lokim'],[/\b(E|e)loh(einu|enu|ai|ei|eja|echa|eicha)\b/g,'$1lok$2'],[/\bAdona[iy]\b/g,'Ad-nai'],[/\bSha(d?)dai\b/g,'Sha-dai'],[/\bTz(e?)va(['’]?)ot\b/g,'Tz$1vakot'],[/\bTzeva['’]ot\b/g,'Tzevakot'],[/\bJehov[aá]h?\b/g,'Hashem']],NQ=/lohim|loh(e|a)i|lohe(nu|ja|cha)|Adona[iy]|Shadd?ai|Tze?va|Jehov/;
+/* divine names are not spelled out in English and Spanish explanations: display only, the stored text is untouched. Prayer texts, the game and print pages are left alone */
+function names(d,w){if(/\/s\/(siddur|bircat|tehillim|game|print|kuntres)\//.test(d.location.pathname))return;
+ function fix(n){var v=n.data,p=n.parentNode;if(!NQ.test(v)||!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.isContentEditable)return;var t=v;NM.forEach(function(r){t=t.replace(r[0],r[1])});if(t!==v)n.data=t}
+ function run(r){if(r.nodeType===3)return fix(r);if(r.nodeType!==1)return;var t=d.createTreeWalker(r,4),n;while(n=t.nextNode())fix(n)}
+ run(d.body);new w.MutationObserver(function(m){m.forEach(function(x){if(x.type==='characterData')fix(x.target);else[].forEach.call(x.addedNodes,run)})}).observe(d.body,{childList:true,subtree:true,characterData:true})}
+function setup(f){try{var d=f.contentDocument,w=f.contentWindow;if(!d||!d.body||d.__kdflow)return;d.__kdflow=1;names(d,w);
  var s0=d.createElement('style');s0.textContent=ALL;d.head.appendChild(s0);var y0=0;shy(false);
  w.addEventListener('scroll',function(){var y=w.scrollY;if(Math.abs(y-y0)<24)return;shy(y>y0&&y>120);y0=y},{passive:true});
  if(!HERO.test(d.location.pathname))return;
