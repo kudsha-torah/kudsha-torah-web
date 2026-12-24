@@ -100,6 +100,8 @@ s/ancient/books/kanah.wasm
 s/ancient/index.html
 s/aveilut/index.html
 s/aveilut/tr.json
+s/banim/d.json
+s/banim/index.html
 s/basis/d.json
 s/basis/house.webp
 s/basis/index.html
@@ -278,6 +280,7 @@ s/kuntres/b/8.wasm
 s/kuntres/b/9.wasm
 s/kuntres/b/index.json
 s/kuntres/index.html
+s/kuntres/ready.json
 s/kuntres/tpl/burg_page.jpg
 s/kuntres/tpl/cream_inner.jpg
 s/kuntres/tpl/crown_nobox.jpg
