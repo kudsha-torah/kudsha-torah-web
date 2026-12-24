@@ -412,11 +412,7 @@ s/sod/b/23.wasm
 s/sod/b/24.wasm
 s/sod/b/25.wasm
 s/sod/b/26.wasm
-s/sod/b/27.wasm
-s/sod/b/28.wasm
-s/sod/b/29.wasm
 s/sod/b/3.wasm
-s/sod/b/30.wasm
 s/sod/b/4.wasm
 s/sod/b/5.wasm
 s/sod/b/6.wasm
