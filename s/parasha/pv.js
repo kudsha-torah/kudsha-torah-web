@@ -9,7 +9,7 @@ var T=function(a){return a[{he:0,en:1,es:2}[LG()]]};
 var E=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var bk=function(p){return p<12?1:p<23?2:p<33?3:p<43?4:5};
 var $1=function(s){return document.querySelector(s)};
-var pname=function(){return LG()==='he'?'פרשת '+(window.kdPN||''):LG()==='es'?'Parashá '+ESN[PI]:'Parashat '+PEN[PI]};
+var pname=function(){return LG()==='he'?'פרשת '+PIDX[PI][0]:LG()==='es'?'Parashá '+ESN[PI]:'Parashat '+PEN[PI]};
 var C={};function get(u){return C[u]||(C[u]=fetch(u).then(function(r){if(!r.ok)throw r.status;return r.json()}).catch(function(e){delete C[u];throw e}))}
 
 /* ---------- player ---------- */
@@ -140,13 +140,15 @@ var INC=document.createElement('style');INC.textContent=`
 .kinx .kin-go button:focus-visible{outline:3px solid #2F7BD0;outline-offset:2px}
 .kin-f{text-align:center;font:400 .88rem/1.6 Heebo,Arial,sans-serif!important;color:var(--kd-mut,var(--muted))}`;
 document.head.appendChild(INC);
-var H0={};
+var HK='';
 function wv(x){return E(x).split('\n').map(function(p){return '<p>'+p.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')+'</p>'}).join('')}
 function hero(d){var c=$1('.ark .crumbs'),h=$1('.ark h1'),l=$1('.ark .lead'),he=LG()==='he';
- h.textContent=pname();if(!c.dataset.he)c.dataset.he=c.textContent;
+ h.textContent=pname();c.style.visibility=l.style.visibility='';if(!c.dataset.he)c.dataset.he=c.textContent;
  if(!d){c.textContent=he?c.dataset.he:c.dataset.en;l.classList.remove('kin');l.textContent=he?l.dataset.he||(l.dataset.he=l.textContent):l.dataset.en;return}
  c.textContent=T(d.r);l.classList.add('kin');l.innerHTML=T(d.h).split('\n').map(function(x){return '<span>'+E(x)+'</span>'}).join('')}
 function intr(){var el=$1('#p-intro'),p=PI,key=p+LG();$1('.pick').classList.toggle('kin',TAB==='intro');
+ /* the name and the week row never wait for the texts to arrive */
+ if(HK!==key){HK=key;$1('.ark h1').textContent=pname();$1('.ark .crumbs').style.visibility=$1('.ark .lead').style.visibility='hidden';wkBar()}
  get('../../pd/'+bk(p)+'.json').then(function(j){if(PI!==p||key!==PI+LG())return;var d=j[p]&&j[p].i;hero(d);if(el.dataset.k===key)return;
   if(!d){el.innerHTML='';el.dataset.k='';if(TAB==='intro'&&!intr.t){intr.t=1;document.querySelector('[data-tab=smot]').click();intr.t=0}return}
   el.dataset.k=key;var B=function(t,x){return '<section><h2>'+t+'</h2>'+x+'</section>'};
@@ -155,7 +157,7 @@ function intr(){var el=$1('#p-intro'),p=PI,key=p+LG();$1('.pick').classList.togg
    +'<div class="two">'+B(T(['מה אפשר ללמוד','What we can learn','Qué podemos aprender']),wv(T(d.l)))+B(T(['ואצלנו היום','In our lives today','En nuestra vida hoy']),wv(T(d.n)))+'</div>'
    +'<div class="kin-go"><button type="button" data-go="smot">'+T(['לשניים מקרא','To Shnayim Mikra','A Shnayim Mikrá'])+'</button><button type="button" data-go="pardes">'+T(['ללימוד הפרד״ס','To the Pardes study','Al estudio de Pardés'])+'</button></div>'
    +'<p class="kin-f">'+T(['לשון התורה מודגשת, ולצידה ביאור פשוט לפי דברי המפרשים','The words of the Torah are in bold, with a plain explanation following the commentators','Las palabras de la Torá están en negrita, con una explicación sencilla según los comentaristas'])+'</p></div>'
- }).catch(function(){if(PI===p&&!el.dataset.k)el.innerHTML='<div class="lesson">'+T(['הלימוד לא נטען. בדקו את החיבור לאינטרנט ונסו שוב.','The study did not load. Check your connection and try again.','El estudio no se cargó. Revisa la conexión e inténtalo de nuevo.'])+'</div>'})}
+ }).catch(function(){if(PI===p&&key===PI+LG()&&el.dataset.k!==key)hero();if(PI===p&&!el.dataset.k)el.innerHTML='<div class="lesson">'+T(['הלימוד לא נטען. בדקו את החיבור לאינטרנט ונסו שוב.','The study did not load. Check your connection and try again.','El estudio no se cargó. Revisa la conexión e inténtalo de nuevo.'])+'</div>'})}
 window.kdIN=intr;
 function tab(t){document.querySelector('.tabs [data-tab='+t+']').click()}
 $1('#p-intro').addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!b)return;tab(b.dataset.go);scrollTo(0,$1('.tabs').getBoundingClientRect().top+scrollY-6)});
