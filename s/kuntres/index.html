@@ -734,7 +734,7 @@ function imSheet(s,key){
   pages.forEach((p,i)=>{const bg=(i===0&&!c.cv)?(sid&&c.fb?c.fb:c.f):c.n;const useBox=i===0&&sid&&c.fb;
     h+='<div class="ipg" '+sty(useBox?c.fb:bg)+">";
     if(i===0&&!c.cv)h+=bsd;
-    if(c.ti){h+=imTitle(c.ti,(i===0||!c.tiN)?title:(sub||title),c.tcol,c.fs)}
+    if(c.ti&&(i===0||c.n===c.f)){h+=imTitle(c.ti,(i===0||!c.tiN)?title:(sub||title),c.tcol,c.fs)}
     if(c.pt)h+=imTitle(c.pt,title,c.pcol,c.pfs);
     if(c.dk&&i===0)h+=imDisk(s,c.dk);
     if(useBox)h+='<div class="ic sidebox" style="'+imR(c.side)+'">'+blockHtml(s,sid).replace(/<h3>[^<]*<\/h3>/,"")+"</div>";
@@ -766,7 +766,7 @@ function blockHtml(s,id,opt){
   if(id[0]==="i")return ideaHtml(s,id);
   if(id[0]==="m")return musHtml(s,id);
   if(id[0]==="f"){const f=s.free[id];if(!f||!(f.t.trim()||f.x.trim()))return"";
-    return'<section class="blk"><h3>'+esc(f.t.trim()||"קטע")+'</h3><div class="free">'+f.x.split(/\n{2,}/).map(p=>"<p>"+esc(p)+"</p>").join("")+'</div><div class="src">מאת העורך.</div></section>'}
+    return'<section class="blk'+(f.l?" rl-"+f.l:"")+(f.k?" rk-"+f.k:"")+'"><h3>'+esc(f.t.trim()||"קטע")+'</h3><div class="free">'+f.x.split(/\n{2,}/).map(p=>"<p>"+esc(p).replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>")+"</p>").join("")+"</div>"+(f.k?(f.s?'<div class="src">'+esc(f.s)+"</div>":""):'<div class="src">מאת העורך.</div>')+"</section>"}
   return""}
 function sheetHtml(s,tplKey,sample){
   const t=TPLS.find(x=>x[0]===tplKey)||TPLS[0];
@@ -803,6 +803,37 @@ function openPv(){closePv();const t=TPLS.find(x=>x[0]===S.tpl)||TPLS[0];
   PVO.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{S.tpl=b.dataset.pt;saveNow();PVO.querySelectorAll("[data-pt]").forEach(x=>x.setAttribute("aria-pressed",x===b));pvDraw()});
   document.addEventListener("keydown",pvKey);pvDraw()}
 function pvKey(e){if(e.key==="Escape"){closePv();document.removeEventListener("keydown",pvKey)}}
+/* ---------- ready lessons (ready.json) ---------- */
+let RD=null,RDE=false,RDL="full",RDO="";
+const LNG=(()=>{let l="";try{l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")||""}catch(e){}return l==="en"||l==="es"?l:"he"})(),LI={he:0,en:1,es:2}[LNG];
+function RT(h,e,s){return[h,e,s][LI]}
+async function rdLoad(){if(RD)return RD;try{const r=await fetch("ready.json");if(!r.ok)throw 0;RD=await r.json();RDE=false}catch(e){RDE=true}return RD}
+function rdTopic(){return MTOP.find(t=>t[1]===S.topic)}
+const RDG=[["eyes",["שמירת העיניים והקדושה","Guarding the eyes","El cuidado de los ojos"]],["dad",["קדושה ואמונה","Holiness and faith","Santidad y fe"]],["son",["ללמוד עם הבן","Learning with your son","Estudiar con el hijo"]]];
+function rdGallery(){
+  let h='<h2 class="q">'+RT("שיעורים מוכנים","Ready lessons","Clases listas")+'</h2><p class="lead">'+RT("בוחרים נושא ומקבלים שיעור שלם: מקורות עם ביאור משולב, סיפור, הלכה למעשה ושאלות. אפשר לשנות כל מילה, ולהדפיס כחוברת.","Choose a topic and receive a complete lesson: sources with a woven explanation, a story, practical halacha and questions. You can change every word and print it as a booklet.","Elija un tema y reciba una clase completa: fuentes con explicación integrada, un relato, halajá práctica y preguntas. Puede cambiar cada palabra e imprimirla como cuadernillo.")+"</p>";
+  if(!RD)return h+'<p class="hint" id="rdw">'+(RDE?RT("השיעורים לא נטענו. בדקו את החיבור ונסו שוב.","The lessons did not load. Check your connection and try again.","Las clases no se cargaron. Revise su conexión e intente de nuevo."):RT("טוען את השיעורים…","Loading the lessons…","Cargando las clases…"))+"</p>";
+  h+='<div class="chips" role="group" aria-label="'+RT("אורך השיעור","Lesson length","Extensión")+'">'+[["full",RT("שיעור מלא","Full lesson","Clase completa")],["short",RT("גרסה קצרה, כ-10 דקות","Short version, about 10 minutes","Versión breve, unos 10 minutos")]].map(x=>'<button type="button" class="chip" data-rl="'+x[0]+'" aria-pressed="'+(RDL===x[0])+'">'+x[1]+"</button>").join("")+"</div>";
+  RDG.forEach(g=>{h+='<h3 class="rgh">'+g[1][LI]+'</h3><div class="rgrid">'+RD.filter(l=>l.g===g[0]).map(l=>'<button type="button" class="rtile kd-tile" data-rd="'+l.id+'" style="--im:url(\'../../'+l.p+'.jpg\');background-image:url(\'../../'+l.p+'.jpg\')"><b>'+esc(l.t[LI])+"</b><small>"+esc(l.n[LI])+"</small></button>").join("")+"</div>"});
+  return h}
+function rdDirty(){return S.order.some(id=>id[0]==="f"&&S.free[id]&&(S.free[id].k?S.free[id].x!==S.free[id].o0:(S.free[id].t+S.free[id].x).trim()))}
+function rdOpen(id,len){const l=RD&&RD.find(x=>x.id===id);if(!l)return false;
+  if(rdDirty()&&!confirm(RT("יש שיעור שכתבתם או ערכתם. להחליף אותו בשיעור החדש?","There is a lesson you wrote or edited. Replace it with the new one?","Hay una clase que escribió o editó. ¿Reemplazarla por la nueva?")))return false;
+  S.mode="shiur";S.bar=false;resetBasket();S.order=[];S.on={};S.free={};S.nf=0;
+  l.b.forEach(b=>{if(len==="short"&&b.f)return;S.nf++;const k="f"+S.nf,x=len==="short"&&b.q?b.q[LI]:b.x[LI];S.free[k]={t:b.t[LI],x:x,s:b.s[LI],k:b.k,l:LNG};S.on[k]=true;S.order.push(k)});
+  S.order.push("verses","summary");S.topic=l.t[LI];S.title=l.t[LI];S.titleAuto=false;S.rid=id;
+  S.order.forEach(k=>{const f=S.free[k];if(f){f.o0=f.x}});
+  S.step=5;saveNow();render();window.scrollTo(0,0);return true}
+async function rdKit(){const tp=rdTopic();if(!tp)return;
+  if(rdDirty()&&!confirm(RT("יש שיעור שכתבתם או ערכתם. להחליף אותו בשיעור החדש?","There is a lesson you wrote or edited. Replace it with the new one?","Hay una clase que escribió o editó. ¿Reemplazarla por la nueva?")))return;
+  S.free={f1:{t:"",x:""}};S.nf=1;S.bt=tp[0];await kitTopic();S.topic=tp[1];S.step=5;saveNow();render();window.scrollTo(0,0)}
+function rdBind(m){
+  if(!RD&&!RDE)rdLoad().then(()=>{if(S.step===2&&S.mode==="shiur")r2(m)});
+  m.querySelectorAll("[data-rl]").forEach(b=>b.onclick=()=>{RDL=b.dataset.rl;m.querySelectorAll("[data-rl]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  m.querySelectorAll("[data-rd]").forEach(b=>b.onclick=()=>rdOpen(b.dataset.rd,RDL));
+  const k=$("#rkit");if(k)k.onclick=async()=>{k.disabled=true;try{await rdKit()}finally{k.disabled=false}}}
+async function rdHash(h){const q=/^L-([\w-]+)$/.exec(h);if(!q)return false;await rdLoad();if(!RD)return false;if(!rdOpen(q[1],"full")){S.mode="shiur";S.bar=false;S.step=Math.max(2,S.step);render()}return true}
+{const st=document.createElement("style");st.textContent=".rgh{font:900 1.25rem/1.3 'Frank Ruhl Libre',serif;margin:20px 0 10px}.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:8px}:where(.rtile){position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:168px;padding:16px;border:1.5px solid #A67A1E;border-radius:14px;overflow:hidden;color:#FFF8E6;background:#1a120c center/cover;font:inherit;cursor:pointer}.rtile{text-align:start;min-height:168px;min-width:0}:where(.rtile)::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(9,14,36,.95),rgba(9,14,36,.72) 60%,rgba(9,14,36,.12))}.rtile>*{position:relative}.rtile b{font:900 1.3rem/1.2 'Frank Ruhl Libre',serif;color:#FBE7B2}.rtile small{margin-top:5px;font-size:.98rem;line-height:1.45;color:#FFF8E6}.rown{margin-top:34px}textarea.rta{min-height:220px;font-size:1.05rem;line-height:1.7}.sheet .rl-en,.sheet .rl-es{direction:ltr}.sheet .rl-en,.sheet .rl-es,.sheet .rl-en p,.sheet .rl-es p{text-align:start}.sheet .rl-he{direction:rtl}.sheet .rk-ln .free p{text-align:center;font-size:1.18em}.sheet .blk .free p b{font-weight:800}";document.head.appendChild(st)}
 /* ---------- UI ---------- */
 const STEPN=["בחירה","נושא","תבנית","תוכן","תצוגה"];
 function steps(){if(S.bar){$("#steps").innerHTML="";return}$("#steps").innerHTML=STEPN.map((n,i)=>'<li class="'+(i+1<S.step?"done":i+1===S.step?"cur":"")+'"'+(i+1===S.step?' aria-current="step"':"")+"><i></i>"+n+"</li>").join("")}
@@ -820,7 +851,7 @@ function render(){steps();const m=$("#main");m.onchange=null;m.oninput=null;m.on
 function r1(m){$("#bar").style.display="none";
   m.innerHTML='<h2 class="q">מה בונים היום?</h2><p class="lead">בחרו אחת משלוש הדרכים, והמערכת תוביל אתכם צעד אחר צעד. אפשר לחזור בכל רגע, ומה שעשיתם נשמר.</p>'+
   '<button type="button" class="big" data-mode="kuntres">'+ICON_K+'<span><b>פרשת השבוע</b><small>בוחרים פרשה, ומקבלים שלב אחרי שלב: פסוקים נבחרים עם רש״י, שאלות לשולחן השבת וזמני שבת, בעיצוב מוכן להדפסה</small></span></button>'+
-  '<button type="button" class="big b2" data-mode="shiur">'+ICON_S+'<span><b>בנה שיעור</b><small>נושא חופשי, קטעים משלכם, מקורות מספרי מוסר (אמונה, לשון הרע, מידות), ואם רוצים גם פסוקים ורש״י מהפרשה</small></span></button>'+
+  '<button type="button" class="big b2" data-mode="shiur">'+ICON_S+'<span><b>בנה שיעור</b><small>'+RT("שיעורים שלמים מוכנים לעריכה ולהדפסה: שמירת העיניים, שמירת הברית, אמונה, ולימוד עם הבן. או שיעור משלכם מתוך ספרי המוסר","Complete lessons ready to edit and print: guarding the eyes, holiness, faith, and learning with your son. Or a lesson of your own from the books of mussar","Clases completas para editar e imprimir: cuidado de los ojos, santidad, fe y estudio con el hijo. O una clase propia con los libros de musar")+'</small></span></button>'+
   '<button type="button" class="big" data-mode="bar">'+ICON_K+'<span><b>קונטרס לשבת</b><small>בוחרים נושא, ומוסיפים פסוקים עם רש״י, ביאור פשוט ורעיונות על הפרשה מפי הרבנים שאתם אוהבים. הקונטרס מתעצב לבד בתבנית קודשא</small></span></button>'+
   '<a class="big b2" href="https://kudshatorah.com/?a=kd-print" style="text-decoration:none">'+ICON_S+'<span><b>עלונים ודפים מוכנים להדפסה</b><small>עלון שבת אישי, הלכות השבוע, סיפורי צדיקים ופינת הילדים: בוחרים, רואים תצוגה ומדפיסים בלחיצה</small></span></a>'+
   (S.mode?'<p class="hint" style="text-align:center">יש עבודה שמורה ('+(S.mode==="kuntres"?"פרשת השבוע":S.mode==="bar"?"קונטרס לשבת":"בנה שיעור")+'). בחירה באותו סוג תמשיך אותה.</p>':"");
@@ -837,16 +868,18 @@ function r2(m){
   const kun=S.mode==="kuntres",w=weekPI(S.loc);
   const books=[...new Set(PIDX.map(p=>p[1]))];
   const sel='<select id="par" aria-label="פרשה">'+(kun?"":'<option value="">ללא פרשה</option>')+books.map(b=>'<optgroup label="'+b+'">'+PIDX.map((p,i)=>p[1]===b?'<option value="'+i+'"'+(S.pi===i?" selected":"")+">"+p[0]+"</option>":"").join("")+"</optgroup>").join("")+"</select>";
-  let h='<h2 class="q">'+(kun?"איזו פרשה?":"על מה השיעור?")+"</h2>";
+  let h=kun?'<h2 class="q">איזו פרשה?</h2>':rdGallery()+'<h2 class="q rown">'+RT("או שיעור משלכם","Or a lesson of your own","O una clase propia")+"</h2>";
   if(!kun)h+='<div class="field"><span>בחרו נושא</span></div><div class="chips" role="group" aria-label="נושאי שיעור">'+MTOP.map(t=>'<button type="button" class="chip" data-tp="'+esc(t[1])+'" aria-pressed="'+(S.topic===t[1])+'">'+esc(t[1])+"</button>").join("")+'</div><label class="field"><span>או נושא אחר (לא חובה)</span><input type="text" id="topic" value="'+esc(S.topic)+'" placeholder="למשל: כבוד הבריות" maxlength="90"><small>הנושא שנבחר יהיה הכותרת. אפשר לשנות אחר כך.</small></label>';
   h+='<label class="field"><span>'+(kun?"פרשה":"פרשה קשורה (לא חובה)")+"</span>"+sel+(kun?"":"<small>בחירת פרשה תאפשר לצרף פסוקים ורש״י מתוכן שמור.</small>")+"</label>";
+  if(!kun)h+='<button type="button" class="btn kit" id="rkit"'+(rdTopic()?"":" hidden")+">"+RT("הרכב לי שיעור בנושא מהספרים שבאפליקציה","Put together a lesson on this topic from the books in the app","Preparar una clase sobre este tema con los libros de la aplicación")+"</button>";
   if(w){const nm=PIDX[w.p][0]+(w.dbl?" ו"+PIDX[w.p+1][0]:"");h+='<div class="chips"><button type="button" class="chip" id="wk">פרשת השבוע: '+nm+'</button><button type="button" class="chip" id="loc" aria-pressed="'+(S.loc==="il")+'">'+(S.loc==="il"?"לפי ארץ ישראל":"לפי חוץ לארץ")+"</button></div>"}
   m.innerHTML=h;
   const ok=()=>kun||S.topic.trim().length>0;
   bar(true,"לתבניות",ok(),async()=>{if(!ok())return;await ensureData();setStep(3)});
+  if(!kun)rdBind(m);
   const par=$("#par");par.onchange=()=>{S.pi=par.value===""?null:+par.value;clearIdeas();S.picks=[];S.sumAl=[];S.al=0;saveNow()};
   const tp=$("#topic");if(tp)tp.oninput=()=>{S.topic=tp.value;save();bar(true,"לתבניות",ok(),async()=>{if(!ok())return;await ensureData();setStep(3)})};
-  m.querySelectorAll("[data-tp]").forEach(c=>c.onclick=()=>{S.topic=c.dataset.tp;if(tp)tp.value=S.topic;m.querySelectorAll("[data-tp]").forEach(x=>x.setAttribute("aria-pressed",x===c));save();bar(true,"לתבניות",ok(),async()=>{if(!ok())return;await ensureData();setStep(3)})});
+  m.querySelectorAll("[data-tp]").forEach(c=>c.onclick=()=>{S.topic=c.dataset.tp;if(tp)tp.value=S.topic;const rk=$("#rkit");if(rk)rk.hidden=!rdTopic();m.querySelectorAll("[data-tp]").forEach(x=>x.setAttribute("aria-pressed",x===c));save();bar(true,"לתבניות",ok(),async()=>{if(!ok())return;await ensureData();setStep(3)})});
   const wk=$("#wk");if(wk){wk.onclick=()=>{S.pi=w.p;par.value=w.p;clearIdeas();S.picks=[];S.sumAl=[];saveNow()};$("#loc").onclick=()=>{S.loc=S.loc==="il"?"di":"il";saveNow();r2(m)}}}
 
 function thumbState(){const s=JSON.parse(JSON.stringify(S));s.title=S.title;s.on={verses:false,summary:false,f1:false,times:false,questions:false};
@@ -919,7 +952,7 @@ function r4(m){
     if(isI&&!ipc)return;
     const isM=id[0]==="m",mm=isM?S.mus[id]:null,md=mm?mData(mm):null;
     if(isM&&(!mm||!MLIB))return;
-    let title=isF?"קטע משלי":isI?srcName(im.s)+(ipc.ref?" · "+ipc.ref:""):isM?mName(mm.b,mm.c):BN[id];
+    let title=isF?(S.free[id]&&S.free[id].k?esc(S.free[id].t):"קטע משלי"):isI?srcName(im.s)+(ipc.ref?" · "+ipc.ref:""):isM?mName(mm.b,mm.c):BN[id];
     h+='<div class="card" data-id="'+id+'"><div class="ch"><label class="ck"><input type="checkbox" data-on="'+id+'"'+(on?" checked":"")+"><span>"+title+'</span></label><span class="mv"><button type="button" data-mv="'+id+'" data-d="-1" aria-label="הזז למעלה"'+(ix===0?" disabled":"")+'>▲</button><button type="button" data-mv="'+id+'" data-d="1" aria-label="הזז למטה"'+(ix===ids.length-1?" disabled":"")+">▼</button>"+((isF||isI||isM)?'<button type="button" class="del" data-del="'+id+'" aria-label="הסר קטע">✕</button>':"")+'</span></div><div class="cb"'+(on?"":" hidden")+">";
     if(isI)h+='<p class="hint">'+esc(firstWords(ipc,14))+'</p><p class="hint">הטקסט יופיע כלשונו, בלי עריכה.</p>';
     else if(isM){if(!md){h+='<p class="hint">טוען את הפרק…</p>';mEnsure(mm).then(()=>{if(S.step===4){const y=window.scrollY;r4(m);window.scrollTo(0,y)}}).catch(()=>{})}
@@ -939,7 +972,7 @@ function r4(m){
       else h+='<p class="hint">ביאור קצר שנכתב מראש לפי פשט ורש״י, לכל עלייה. אינו מחליף לימוד עם רב.</p><div class="chips">'+ALN.map((n,a)=>'<button type="button" class="chip" data-sa="'+a+'" aria-pressed="'+S.sumAl.includes(a)+'">'+n+"</button>").join("")+"</div>"}
     else if(id==="times")h+='<label class="field"><span>עיר</span><input type="text" id="tc" maxlength="40" value="'+esc(S.times.city)+'"></label><div class="row2"><label class="field"><span>הדלקת נרות</span><input type="text" id="ti" maxlength="20" value="'+esc(S.times.cin)+'" placeholder="16:25"></label><label class="field"><span>צאת השבת</span><input type="text" id="to" maxlength="20" value="'+esc(S.times.cout)+'" placeholder="17:30"></label></div><p class="hint">הקלידו את הזמנים בעצמכם, מלוח מקומי מוסמך. הקונטרס לא מחשב זמנים.</p>';
     else if(id==="questions")h+='<label class="field"><span>שאלות לשולחן השבת, שאלה בכל שורה</span><textarea id="qq" maxlength="2000">'+esc(S.q)+"</textarea></label>";
-    else{const f=S.free[id]||{t:"",x:""};h+='<label class="field"><span>כותרת הקטע</span><input type="text" data-ft="'+id+'" maxlength="80" value="'+esc(f.t)+'"></label><label class="field"><span>הטקסט שלכם</span><textarea data-fx="'+id+'" maxlength="6000">'+esc(f.x)+"</textarea><small>שורה ריקה מפרידה בין פסקאות.</small></label>"}
+    else{const f=S.free[id]||{t:"",x:""};h+='<label class="field"><span>כותרת הקטע</span><input type="text" data-ft="'+id+'" maxlength="80" value="'+esc(f.t)+'"></label><label class="field"><span>הטקסט שלכם</span><textarea data-fx="'+id+'" maxlength="9000"'+(f.k?' class="rta" dir="'+(f.l==="he"?"rtl":"ltr")+'"':"")+'>'+esc(f.x)+"</textarea><small>שורה ריקה מפרידה בין פסקאות.</small><small>"+RT("טקסט בין ** ל-** יודפס מודגש.","Text between ** and ** prints in bold.","El texto entre ** y ** se imprime en negrita.")+"</small></label>"}
     h+="</div></div>"});
   h+='<button type="button" class="btn sec" id="addf" style="width:100%;margin-bottom:10px">+ הוסף קטע משלי</button>';
   if(S.bar)h+=det;
@@ -1019,9 +1052,10 @@ $("#restart").onclick=()=>{if(!confirm("להתחיל מחדש ולמחוק את 
   const h=(location.hash||"").replace("#","");
   if(S.pi!=null)await ensureData();
   if(h==="shiur"||h==="kuntres"||h==="bar"||h==="parasha"){await pickMode(h==="kuntres"?"bar":h==="parasha"?"kuntres":h,true);if(S.pi!=null)await ensureData();render();return}
+  if(await rdHash(h))return;
   if(S.mode&&S.step>1&&S.step<=5){if(S.pi!=null)await ensureData();await mEnsureAll();render()}else{S.step=1;render()}
 })();
-window.addEventListener("hashchange",async()=>{const h=(location.hash||"").replace("#","");if(h==="shiur"||h==="kuntres"||h==="bar"||h==="parasha"){S.step=1;await pickMode(h==="kuntres"?"bar":h==="parasha"?"kuntres":h,true);if(S.pi!=null)await ensureData();render()}});
+window.addEventListener("hashchange",async()=>{const h=(location.hash||"").replace("#","");if(await rdHash(h))return;if(h==="shiur"||h==="kuntres"||h==="bar"||h==="parasha"){S.step=1;await pickMode(h==="kuntres"?"bar":h==="parasha"?"kuntres":h,true);if(S.pi!=null)await ensureData();render()}});
 </script>
 <script>/*kd-ltr*/(function(){
 var st=document.createElement('style');st.textContent='.sheet p,.sheet li,.sheet h1,.sheet h3,.sheet .vref,.sheet .vt,.sheet .src,.sheet .sub,.sheet .ded,.sheet .byl,.sheet .iref,.sheet .it,.sheet .it>div,.sheet .tm span,.sheet .ktm>div,.sheet .empty,.sheet .ve,.sheet .lb{unicode-bidi:plaintext}.sheet.im .ic,.sheet.im .sidebox .qs{text-align:start}html:not([dir=ltr]) .steps li::before{right:-50%;left:50%}';document.head.appendChild(st);
