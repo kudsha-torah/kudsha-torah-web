@@ -20,6 +20,8 @@ hy/2027-09.json
 hy/2027-10.json
 idx.wasm
 index.html
+kx/guide.js
+kx/guide.json
 kx/kx-hill.json
 kx/kx.css
 kx/kx.js
