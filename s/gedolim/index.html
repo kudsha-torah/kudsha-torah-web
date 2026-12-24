@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>גדולי הדורות</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700&display=swap">
+<style>
+/* design/DESIGN-LINE.md: same variables and class names as the shared layer, which takes over the look when the page opens inside the app. ../../ = app root */
+:root{--kd-bg:#0C1626;--kd-card:#13233B;--kd-card2:#1B3156;--kd-ink:#F1EADB;--kd-mut:#C9D3E3;--kd-line:#3A5078;--kd-gold:#E3BC6A;--kd-goldt:#F2D08A;--kd-veil:12,22,38;--kd-tt:#FFF3D2;--kd-shade:rgba(0,0,0,.5);--kd-img:url(../../pic/beit.jpg);--kd-pan:linear-gradient(rgba(27,49,86,.55),rgba(14,27,48,.75)) #13233B}
+:root[data-theme=light]{--kd-bg:#F6EFDF;--kd-card:#FFFCF4;--kd-card2:#F3E7CB;--kd-ink:#1F1B16;--kd-mut:#5A4E3A;--kd-line:#D3BC86;--kd-gold:#A67A1E;--kd-goldt:#7A5712;--kd-veil:250,243,226;--kd-tt:#2A1E08;--kd-shade:rgba(80,55,15,.22);--kd-pan:linear-gradient(#FFFDF7,#FBF3E0) #FFFCF4;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--kd-bg);-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;color:var(--kd-ink);font:17px/1.65 Heebo,Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:"Frank Ruhl Libre",Georgia,serif;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:3px solid var(--kd-gold);outline-offset:3px}
+main{outline:0;max-width:1120px;margin:auto;padding:14px 16px 72px}
+section{margin-top:42px}
+section>h2{font-size:clamp(1.65rem,4.4vw,2.2rem);font-weight:900;color:var(--kd-goldt)}
+section>h2+*{margin-top:16px!important}section>h2+.lead{margin-top:6px!important}
+.lead{color:var(--kd-mut);max-width:62ch;margin:0 0 16px}
+.note{font-size:.92rem;color:var(--kd-mut);margin-top:14px}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin:0 0 12px;border-radius:22px;border:1px solid var(--kd-line);background:var(--kd-card2);font-weight:500}
+
+.kd-cover{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;text-align:center;min-height:clamp(210px,34vh,340px);padding:64px 20px 26px;border:1.5px solid var(--kd-gold);border-radius:20px;background:linear-gradient(to top,rgba(var(--kd-veil),.97) 6%,rgba(var(--kd-veil),.72) 42%,rgba(var(--kd-veil),.06) 88%),var(--kd-img) center/cover;box-shadow:inset 0 0 0 5px rgba(var(--kd-veil),.45),inset 0 0 0 6px var(--kd-gold),0 18px 34px -12px var(--kd-shade)}
+.kd-cover h1{color:var(--kd-tt);font-weight:900;font-size:clamp(2rem,7vw,3rem)}.kd-cover p{max-width:56ch;font-weight:500}
+.kd-cover .yr{color:var(--kd-goldt)!important;font-weight:700}
+.kd-panel{background:var(--kd-pan);border:1px solid var(--kd-gold);border-radius:18px;color:var(--kd-ink);box-shadow:0 10px 22px -10px var(--kd-shade)}
+.kd-tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:120px;padding:14px 16px;border-radius:18px;border:1.5px solid var(--kd-gold);color:var(--kd-tt);text-align:start;background:linear-gradient(to top,rgba(var(--kd-veil),.96) 14%,rgba(var(--kd-veil),.6) 52%,rgba(var(--kd-veil),.04)),var(--im) center/cover;box-shadow:inset 0 0 0 4px rgba(var(--kd-veil),.5),inset 0 0 0 5px var(--kd-gold),0 10px 20px -6px var(--kd-shade)}
+.kd-tile b{font:900 1.35rem/1.15 "Frank Ruhl Libre",serif}.kd-tile small{color:var(--kd-ink);font-size:.9rem;font-weight:500}
+.kd-btn,.kd-btn2{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:24px;font:700 1.05rem/1 "Frank Ruhl Libre",serif;text-decoration:none}
+.kd-btn{border:1.5px solid #8A6414;color:#2A1C05;background:linear-gradient(100deg,#D9A94A,#FBE7AB 30%,#E3BC6A 55%,#FBE7AB 78%,#C9993A)}
+.kd-btn2{border:1.5px solid var(--kd-gold);color:var(--kd-tt);background:var(--kd-pan)}
+.kd-tile:active,.kd-btn:active,.kd-btn2:active{transform:translateY(1px)}
+
+/* entry */
+.wings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wings .kd-tile{min-height:150px;padding:18px 20px}
+.wings .kd-tile[aria-pressed=true]{border-color:var(--kd-gold);outline:3px solid var(--kd-gold);outline-offset:2px}
+.auth{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.auth .kd-tile{min-height:190px;padding:18px}
+.auth small{line-height:1.4;margin-top:3px}
+.auth .yy{color:var(--kd-goldt)}
+
+.in{padding:22px 24px;margin-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.life{list-style:none;padding:20px 24px;margin:0}
+.life li{padding:14px 0;border-top:1px solid var(--kd-line)}
+.life li:first-child{border:0;padding-top:0}.life li:last-child{padding-bottom:0}
+.life.t li{display:grid;grid-template-columns:172px minmax(0,1fr);gap:4px 26px}
+.life time{font-weight:700;color:var(--kd-goldt);font-size:1rem}.life h3{font-size:1.35rem;font-weight:700}.life.t p{grid-column:2}
+.src{display:block;font-size:.85rem;color:var(--kd-mut);margin-top:4px;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.story{padding:22px 24px}.story h3{font-size:1.5rem;font-weight:900;color:var(--kd-goldt)}.story p{margin-top:10px}
+.kind{display:inline-block;margin-top:14px;font-size:.86rem;font-weight:700;padding:3px 12px;border-radius:20px;border:1px solid var(--kd-gold);color:var(--kd-goldt)}
+.path{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.book{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 22px;align-items:center;padding:20px 24px}
+.book h3{font-size:1.6rem;font-weight:900;color:var(--kd-goldt)}
+.act{grid-column:2;grid-row:1/4;text-align:center}
+.act .st{font-size:.92rem;color:var(--kd-mut);margin-top:6px}
+.wv{font-size:.92rem;font-weight:700;color:var(--kd-goldt)}
+.r{color:var(--kd-mut)}
+@media(max-width:900px){.auth{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){
+ main{padding:10px 14px 72px}
+ .wings,.auth{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .wings .kd-tile{min-height:140px;padding:14px}.auth .kd-tile{min-height:180px;padding:14px}
+ .wings b,.auth b{font-size:1.2rem!important}
+ .two{grid-template-columns:minmax(0,1fr)}
+ .in,.life,.story,.book{padding:18px}
+ .life.t li{grid-template-columns:minmax(0,1fr)}.life.t p{grid-column:1}
+ .book{grid-template-columns:minmax(0,1fr)}.act{grid-column:1;grid-row:auto;text-align:start;margin-top:12px}
+}
+</style>
+<script>try{var t=parent!==window&&parent.document.documentElement.dataset.theme;if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<main id="v" tabindex="-1"></main>
+<script>{
+/* every text is [he, en, es]. Life, stories and works come at run time from the hillula section (one source, no copies); the Ramchal has his own fuller page in ramchal.js */
+const WING=[
+ ['kab',['חכמת הסוד','Kabbalah','Cabalá'],['כתבי הרמ״ק, האר״י והרמח״ל','The Ramak, the Arizal and the Ramchal','El Ramak, el Arizal y el Ramjal'],'pic/meron.jpg'],
+ ['cha',['חסידות','Chassidut','Jasidut'],['מתלמידי המגיד ועד השפת אמת','From the Maggid’s disciples to the Sfat Emet','De los discípulos del Maguid al Sfat Emet'],'pic/forest.jpg'],
+ ['tor',['פירוש התורה','Torah commentary','Comentario de la Torá'],['רש״י, אבן עזרא ואור החיים','Rashi, Ibn Ezra and Or HaChaim','Rashi, Ibn Ezra y Or HaJaim'],'pic/sinai.jpg'],
+ ['emu',['אמונה ומחשבה','Faith and thought','Fe y pensamiento'],['הרמב״ם והרמח״ל','The Rambam and the Ramchal','El Rambam y el Ramjal'],'pic/hills.jpg'],
+ ['hal',['הלכה','Halacha','Halajá'],['הרמב״ם, הבית יוסף והחפץ חיים','The Rambam, Beit Yosef and Chafetz Chaim','El Rambam, Beit Yosef y Jafetz Jaim'],'pic/k-halacha.jpg'],
+ ['mus',['מוסר ומידות','Mussar and character','Musar y cualidades'],['לעבוד על המידות, צעד אחר צעד','Working on character, step by step','Trabajar las cualidades, paso a paso'],'pic/k-middot.jpg']];
+const IN={mid:['במדור תורת המידות','In the Middot section','En la sección de Midot'],chas:['במדור החסידות','In the Chassidut section','En la sección de Jasidut'],sod:['במדור תורת הסוד','In the Sod section','En la sección de Sod'],par:['במדור פרשת השבוע','In the weekly parasha section','En la sección de la parashá semanal'],hal:['במדור ההלכות המבוארות','In the explained halacha section','En la sección de halajá explicada'],tal:['במדור סיפורי מעשיות','In the Tales section','En la sección de los Cuentos']};
+const PARN=n=>['קטעים מ״'+n[0]+'״ על פרשת השבוע, מתחלפים בכל שבוע.','Passages from '+n[1]+' on the weekly parasha, new every week.','Pasajes de '+n[2]+' sobre la parashá semanal, nuevos cada semana.'];
+/* id = id in the hillula data. b: [name, what it is, section, how to open, woven] */
+const A={
+ ramchal:{w:['kab','emu','mus'],im:'pic/stairs.jpg',own:1,n:['הרמח״ל','The Ramchal','El Ramjal'],f:['רבי משה חיים לוצאטו','Rabbi Moshe Chaim Luzzatto','Rabí Moshé Jaim Luzzatto'],y:['תס״ז–תק״ו · 1707–1746','1707–1746','1707–1746']},
+ ramak:{w:['kab','mus'],im:'pic/tzfat.jpg',n:['הרמ״ק','The Ramak','El Ramak'],f:['רבי משה קורדובירו','Rabbi Moshe Cordovero','Rabí Moshé Cordovero'],y:['רפ״ב–ש״ל · 1522–1570','1522–1570','1522–1570'],
+  i:['מחכמי צפת, שסידר את תורת הקבלה שלפניו למערכת אחת ברורה. ספרו הקטן ״תומר דבורה״ מלמד איך האדם מידמה לבוראו במעשים של כל יום, והוא השער הנוח ביותר אל כתביו.','A sage of Safed who arranged the Kabbalah before him into one clear system. His short book Tomer Devorah teaches how a person resembles his Creator in everyday deeds, and it is the easiest gate into his writings.','Sabio de Tzfat que ordenó la Cabalá anterior a él en un sistema claro. Su breve libro Tomer Devorá enseña cómo la persona se asemeja a su Creador en los actos de cada día, y es la puerta más accesible a sus escritos.'],
+  b:[[['תומר דבורה','Tomer Devorah','Tomer Devorá'],['ספר קצר על המידות, לפי עשר הספירות. מתאים גם למי שלא למד קבלה.','A short book on character, following the ten sefirot. Suitable even for one who has not learned Kabbalah.','Un libro breve sobre las cualidades, según las diez sefirot. Apto también para quien no ha estudiado Cabalá.'],'mid','#book-td',1]]},
+ arizal:{w:['kab'],im:'pic/meron.jpg',n:['האר״י ורבי חיים ויטאל','The Arizal and Rabbi Chaim Vital','El Arizal y Rabí Jaim Vital'],f:['רבי יצחק לוריא, ותלמידו שכתב את תורתו','Rabbi Yitzchak Luria, and the disciple who wrote down his teaching','Rabí Itzjak Luria, y el discípulo que escribió su enseñanza'],y:['האר״י: רצ״ד–של״ב · 1534–1572. רח״ו: 1542–1620','Arizal: 1534–1572. Rabbi Chaim Vital: 1542–1620','Arizal: 1534–1572. Rabí Jaim Vital: 1542–1620'],
+  i:['האר״י כמעט לא כתב בעצמו. את תורתו כתב תלמידו רבי חיים ויטאל, ובנו רבי שמואל סידר אותה לשמונה שערים. מתחילים ב״שערי קדושה״, ספר ההכנה של רח״ו, ורק אחריו נכנסים לכתבים עצמם.','The Arizal wrote almost nothing himself. His disciple Rabbi Chaim Vital wrote down his teaching, and Rabbi Chaim’s son Rabbi Shmuel arranged it in Eight Gates. Begin with Sha’arei Kedushah, Rabbi Chaim Vital’s book of preparation, and only then enter the writings themselves.','El Arizal casi no escribió por sí mismo. Su discípulo Rabí Jaim Vital puso por escrito su enseñanza, y el hijo de este, Rabí Shmuel, la ordenó en Ocho Puertas. Se comienza con Shaarei Kedushá, el libro de preparación de Rabí Jaim Vital, y solo después se entra en los escritos mismos.'],
+  b:[[['שערי קדושה','Sha’arei Kedushah','Shaarei Kedushá'],['ספר ההכנה של רח״ו: תיקון המידות וטהרת הלב לפני לימוד הסוד.','Rabbi Chaim Vital’s book of preparation: mending character and purifying the heart before the hidden Torah.','El libro de preparación de Rabí Jaim Vital: corregir las cualidades y purificar el corazón antes de la Torá oculta.'],'mid','#book-shk',1],
+   [['שמונה שערים','The Eight Gates','Las Ocho Puertas'],['ההקדמות, ביאורי הזוהר והפסוקים, המצוות, הכוונות, רוח הקודש והגלגולים.','The introductions, the Zohar and the verses, the mitzvot, the kavanot, ruach hakodesh and the gilgulim.','Las introducciones, el Zóhar y los versículos, las mitzvot, las kavanot, rúaj hakódesh y los guilgulim.'],'sod','ktav',0],
+   [['עץ חיים','Etz Chaim','Etz Jaim'],['ספר היסוד של קבלת האר״י, מן הצמצום ועד עולם העשייה. ללומד שכבר מכיר את המושגים.','The foundation of the Arizal’s Kabbalah, from the tzimtzum to the World of Action. For one who already knows the terms.','El fundamento de la Cabalá del Arizal, desde el tzimtzum hasta el mundo de la Acción. Para quien ya conoce los conceptos.'],'sod','ktav:8',0]]},
+ 'ben-ish-chai':{w:['kab','hal'],im:'pic/lamp.jpg',n:['הבן איש חי','The Ben Ish Chai','El Ben Ish Jai'],f:['רבי יוסף חיים מבגדאד','Rabbi Yosef Chaim of Baghdad','Rabí Yosef Jaim de Bagdad'],y:['תקצ״ה–תרס״ט · 1835–1909','1835–1909','1835–1909'],
+  i:['חכמה של בגדאד ומורה הדרך של עדות המזרח. בכל שבת דרש לפני קהלו, פתח באגדה ובסוד על הפרשה וסיים בהלכה למעשה. כך בנוי גם ספרו ״בן איש חי״.','The sage of Baghdad and guide of the Sephardic and Eastern communities. Every Shabbat he taught his congregation, opening with aggadah and the inner meaning of the parasha and ending with practical halacha. His book Ben Ish Chai is built the same way.','El sabio de Bagdad y guía de las comunidades sefardíes y orientales. Cada Shabat enseñaba a su comunidad: abría con agadá y el sentido interior de la parashá y terminaba con halajá práctica. Así está construido también su libro Ben Ish Jai.'],
+  b:[[['בן איש חי על הפרשה','Ben Ish Chai on the parasha','Ben Ish Jai sobre la parashá'],['הדרשה וההלכות של פרשת השבוע, עם ביאור משולב.','The derashah and the halachot of the weekly parasha, with a woven explanation.','La derashá y las halajot de la parashá semanal, con explicación entretejida.'],'par','ideas',1]]},
+ 'baal-hatanya':{w:['cha'],im:'pic/k-chassidut.jpg',n:['בעל התניא','The Baal HaTanya','El Baal HaTania'],f:['רבי שניאור זלמן מליאדי','Rabbi Shneur Zalman of Liadi','Rabí Shneur Zalman de Liadi'],y:['תק״ה–תקע״ג · 1745–1812','1745–1812','1745–1812'],
+  i:['מצעירי תלמידי המגיד ומייסד חסידות חב״ד. ב״תניא״ הוא מסביר לאדם הרגיל, ה״בינוני״, איך השכל מוליד אהבה ויראה, ואיך עובדים את ה׳ גם בלי להיות צדיק.','One of the younger disciples of the Maggid, and founder of Chabad. In the Tanya he explains to the ordinary person, the “beinoni”, how the mind gives birth to love and awe, and how to serve Hashem even without being a tzaddik.','Uno de los discípulos jóvenes del Maguid y fundador de Jabad. En el Tania explica a la persona común, el «beinoní», cómo la mente da a luz amor y temor, y cómo servir a Hashem aun sin ser un tzadik.'],
+  b:[[['תניא','Tanya','Tania'],['כל חמשת חלקי הספר, פרק אחר פרק. התחילו ב״ליקוטי אמרים״, פרק א׳.','All five parts of the book, chapter by chapter. Begin with Likkutei Amarim, chapter 1.','Las cinco partes del libro, capítulo a capítulo. Comience con Likutei Amarim, capítulo 1.'],'chas','tanya',0]]},
+ 'rebbe-nachman':{w:['cha','mus'],im:'pic/forest.jpg',n:['רבי נחמן מברסלב','Rebbe Nachman of Breslov','Rebe Najmán de Breslov'],f:['נין הבעל שם טוב','Great-grandson of the Baal Shem Tov','Bisnieto del Baal Shem Tov'],y:['תקל״ב–תקע״א · 1772–1810','1772–1810','1772–1810'],
+  i:['שלושים ושמונה שנה חי, והשאיר תורה של שמחה, תפילה בלשון האדם ואמונה גם בחושך. מתחילים במעשיות ובספר המידות, ומשם נכנסים ל״ליקוטי מוהר״ן״.','He lived thirty-eight years, and left a teaching of joy, of prayer in one’s own words, and of faith even in darkness. Begin with the Tales and Sefer HaMiddot, and from there enter Likutei Moharan.','Vivió treinta y ocho años y dejó una enseñanza de alegría, de oración con las propias palabras y de fe aun en la oscuridad. Se comienza con los Cuentos y Séfer HaMidot, y de allí se entra en Likutei Moharán.'],
+  b:[[['סיפורי מעשיות','The Tales','Los Cuentos'],['שלוש עשרה מעשיות שבתוכן סודות עמוקים, בסרט ובטקסט.','Thirteen tales with deep secrets inside them, on film and in text.','Trece cuentos con secretos profundos, en video y en texto.'],'tal','',0],
+   [['ספר המידות','Sefer HaMiddot','Séfer HaMidot'],['מאמרים קצרים על כל מידה, לפי סדר האלף בית.','Short sayings on every trait, in alphabetical order.','Dichos breves sobre cada cualidad, en orden alfabético.'],'mid','#book-shm',0],
+   [['ליקוטי מוהר״ן','Likutei Moharan','Likutei Moharán'],['ספר התורות המרכזי שלו, שני חלקים, עם ביאור משולב.','His central book of teachings, in two parts, with a woven explanation.','Su libro central de enseñanzas, en dos partes, con explicación entretejida.'],'chas','lm',1]]},
+ 'reb-noson':{w:['cha'],im:'pic/k-print.jpg',n:['רבי נתן מברסלב','Rabbi Natan of Breslov','Rabí Natán de Breslov'],f:['רבי נתן שטרנהרץ, תלמידו וסופרו של רבי נחמן','Rabbi Natan Sternhartz, Rebbe Nachman’s disciple and scribe','Rabí Natán Sternhartz, discípulo y escriba de Rebe Najmán'],y:['תק״ם–תר״ה · 1780–1844','1780–1844','1780–1844'],
+  i:['בזכותו יש בידינו תורת רבי נחמן: הוא כתב, סידר והדפיס. בספרו הגדול ״ליקוטי הלכות״ הוא הולך לפי סדר השולחן ערוך, ומגלה בכל הלכה עבודת ה׳ וחיזוק.','It is thanks to him that we have Rebbe Nachman’s teaching: he wrote, arranged and printed it. In his great work Likutei Halachot he follows the order of the Shulchan Aruch, and finds in every halacha service of Hashem and encouragement.','Gracias a él tenemos la enseñanza de Rebe Najmán: la escribió, la ordenó y la imprimió. En su gran obra Likutei Halajot sigue el orden del Shulján Aruj, y halla en cada halajá servicio a Hashem y aliento.'],
+  b:[[['ליקוטי הלכות','Likutei Halachot','Likutei Halajot'],['ארבעת חלקי השולחן ערוך לאור תורת רבי נחמן.','The four parts of the Shulchan Aruch in the light of Rebbe Nachman’s teaching.','Las cuatro partes del Shulján Aruj a la luz de la enseñanza de Rebe Najmán.'],'chas','lh',0]]},
+ 'bnei-yissaschar':{w:['cha'],im:'pic/k-shabbat.jpg',n:['הבני יששכר','The Bnei Yissaschar','El Bnei Isasjar'],f:['רבי צבי אלימלך שפירא מדינוב','Rabbi Tzvi Elimelech Shapira of Dinov','Rabí Tzvi Elimélej Shapira de Dinov'],y:['תקמ״ג–תר״א · 1783–1841','1783–1841','1783–1841'],
+  i:['ספרו מלווה את הלומד לאורך השנה: השבת, ואחריה חודש אחר חודש על מועדיו. מי שרוצה להיכנס לחג מוכן, פותח כאן את החודש שבו הוא נמצא.','His book goes with the learner through the year: Shabbat first, and then month after month with its festivals. Whoever wants to enter a festival prepared opens here the month he is in.','Su libro acompaña al estudiante durante el año: primero el Shabat, y luego mes tras mes con sus festividades. Quien quiera llegar preparado a una fiesta abre aquí el mes en que se encuentra.'],
+  b:[[['בני יששכר','Bnei Yissaschar','Bnei Isasjar'],['מאמרים על השבת ועל חודשי השנה. התחילו במאמרי השבתות.','Essays on Shabbat and the months of the year. Begin with the essays on Shabbat.','Ensayos sobre el Shabat y los meses del año. Comience con los ensayos sobre el Shabat.'],'mid','#book-by',0]]},
+ 'noam-elimelech':{w:['cha'],im:'pic/study.jpg',n:['הנועם אלימלך','The Noam Elimelech','El Nóam Elimélej'],f:['רבי אלימלך מליז׳נסק','Rabbi Elimelech of Lizhensk','Rabí Elimélej de Lizhensk'],y:['תע״ז–תקמ״ז · 1717–1787','1717–1787','1717–1787'],
+  i:['מגדולי תלמידי המגיד ומייסד החסידות בגליציה. ספרו על התורה מלמד מהו צדיק, ואיך כל אדם מתקרב לה׳ דרך הפרשה.','One of the leading disciples of the Maggid and founder of Chassidut in Galicia. His book on the Torah teaches what a tzaddik is, and how every person draws close to Hashem through the parasha.','Uno de los principales discípulos del Maguid y fundador del jasidut en Galitzia. Su libro sobre la Torá enseña qué es un tzadik, y cómo cada persona se acerca a Hashem a través de la parashá.'],
+  b:[[['נועם אלימלך על הפרשה','Noam Elimelech on the parasha','Nóam Elimélej sobre la parashá'],PARN(['נועם אלימלך','Noam Elimelech','Nóam Elimélej']),'par','ideas',1]]},
+ berditchever:{w:['cha'],im:'pic/k-shalom.jpg',n:['הקדושת לוי','The Kedushat Levi','El Kedushat Leví'],f:['רבי לוי יצחק מברדיצ׳ב','Rabbi Levi Yitzchak of Berditchev','Rabí Leví Itzjak de Berdichev'],y:['ת״ק–תק״ע · 1740–1809','1740–1809','1740–1809'],
+  i:['סנגורם של ישראל: בכל יהודי חיפש את הזכות, ובכל פרשה מצא אהבה בין ה׳ לעמו. זו גם הרוח של ספרו.','The defender of Israel: in every Jew he looked for merit, and in every parasha he found the love between Hashem and His people. That is the spirit of his book as well.','El defensor de Israel: en cada judío buscaba el mérito, y en cada parashá hallaba el amor entre Hashem y Su pueblo. Ese es también el espíritu de su libro.'],
+  b:[[['קדושת לוי על הפרשה','Kedushat Levi on the parasha','Kedushat Leví sobre la parashá'],PARN(['קדושת לוי','Kedushat Levi','Kedushat Leví']),'par','ideas',1]]},
+ 'sfas-emes':{w:['cha'],im:'pic/k-bavli.jpg',n:['השפת אמת','The Sfat Emet','El Sfat Emet'],f:['רבי יהודה אריה לייב אלטר מגור','Rabbi Yehudah Aryeh Leib Alter of Gur','Rabí Iehudá Arie Leib Alter de Gur'],y:['תר״ז–תרס״ה · 1847–1905','1847–1905','1847–1905'],
+  i:['האדמו״ר השני מגור. דרשותיו לשבתות נאמרו שנה אחר שנה, וכל אחת קצרה ומכוונת אל הנקודה הפנימית שבכל דבר.','The second Rebbe of Gur. His Shabbat teachings were given year after year, each one short and aimed at the inner point found in everything.','El segundo Rebe de Gur. Sus enseñanzas de Shabat se dieron año tras año, cada una breve y dirigida al punto interior que hay en todo.'],
+  b:[[['שפת אמת על הפרשה','Sfat Emet on the parasha','Sfat Emet sobre la parashá'],PARN(['שפת אמת','Sfat Emet','Sfat Emet']),'par','ideas',1]]},
+ izhbitza:{w:['cha'],im:'pic/candles.jpg',n:['מי השילוח','The Mei HaShiloach','El Mei HaShilóaj'],f:['רבי מרדכי יוסף ליינר מאיז׳ביצא','Rabbi Mordechai Yosef Leiner of Izhbitza','Rabí Mordejai Yosef Leiner de Izhbitza'],y:['תקס״א–תרי״ד · 1801–1854','1801–1854','1801–1854'],
+  i:['תלמידם של רבי בונים ושל הרבי מקוצק. תורותיו קצרות וחדות, ודורשות מן האדם לברר מה רצון ה׳ ממנו דווקא. ספר עמוק, שטוב ללמוד אחרי יסודות החסידות.','A disciple of Rebbe Bunim and of the Kotzker Rebbe. His teachings are short and sharp, and ask each person to clarify what Hashem wants of him in particular. A deep book, best learned after the foundations of Chassidut.','Discípulo de Rebe Bunim y del Rebe de Kotzk. Sus enseñanzas son breves y agudas, y piden a cada uno aclarar qué quiere Hashem de él en particular. Un libro profundo, para estudiar después de los fundamentos del jasidut.'],
+  b:[[['מי השילוח על הפרשה','Mei HaShiloach on the parasha','Mei HaShilóaj sobre la parashá'],PARN(['מי השילוח','Mei HaShiloach','Mei HaShilóaj']),'par','ideas',1]]},
+ rashi:{w:['tor'],im:'pic/k-ancient.jpg',n:['רש״י','Rashi','Rashi'],f:['רבי שלמה יצחקי','Rabbi Shlomo Yitzchaki','Rabí Shlomo Itzjaki'],y:['ד׳ת״ת–ד׳תתס״ה · 1040–1105','1040–1105','1040–1105'],
+  i:['המורה של כל לומד. במילים מעטות הוא פותח את הפסוק ואת הסוגיה, ולכן מתחילים ממנו גם ילד בן חמש וגם תלמיד חכם.','The teacher of every learner. In few words he opens up the verse and the sugya, and so both a five-year-old child and a Torah scholar begin with him.','El maestro de todo estudiante. Con pocas palabras abre el versículo y la sugiá, y por eso tanto un niño de cinco años como un erudito comienzan con él.'],
+  b:[[['רש״י על הפרשה','Rashi on the parasha','Rashi sobre la parashá'],['פירושו על כל פרשות התורה, ליד הפסוק.','His commentary on every parasha of the Torah, beside the verse.','Su comentario a todas las parashiot de la Torá, junto al versículo.'],'par','cmt',0]]},
+ 'ibn-ezra':{w:['tor'],im:'pic/books.jpg',n:['אבן עזרא','Ibn Ezra','Ibn Ezra'],f:['רבי אברהם אבן עזרא','Rabbi Avraham Ibn Ezra','Rabí Abraham Ibn Ezra'],y:['1089 בערך–1167 בערך','c. 1089–c. 1167','c. 1089–c. 1167'],
+  i:['פרשן, מדקדק ומשורר מספרד, שכתב את רוב ספריו בנדודים. הוא מחפש את פשט המילה לפי הלשון, בקיצור רב, ולכן טוב ללמוד אותו אחרי רש״י.','A commentator, grammarian and poet from Spain who wrote most of his books while wandering. He seeks the plain sense of the word through language, very briefly, and so he is best learned after Rashi.','Comentarista, gramático y poeta de España, que escribió la mayoría de sus libros en sus viajes. Busca el sentido llano de la palabra según el idioma, con gran brevedad, y por eso conviene estudiarlo después de Rashi.'],
+  b:[[['אבן עזרא על הפרשה','Ibn Ezra on the parasha','Ibn Ezra sobre la parashá'],['פירושו על התורה, ליד הפסוק.','His commentary on the Torah, beside the verse.','Su comentario a la Torá, junto al versículo.'],'par','cmt',0]]},
+ 'ohr-hachaim':{w:['tor'],im:'pic/kotel.jpg',n:['אור החיים הקדוש','The Holy Or HaChaim','El santo Or HaJaim'],f:['רבי חיים בן עטר','Rabbi Chaim ben Attar','Rabí Jaim ben Atar'],y:['תנ״ו–תק״ג · 1696–1743','1696–1743','1696–1743'],
+  i:['מחכמי מרוקו, שעלה לירושלים והקים בה ישיבה. פירושו שואל על כל מילה בפסוק, ועונה בפשט, ברמז, בדרש ובסוד. לומדים אותו בקהילות ישראל בכל העולם.','A sage of Morocco who went up to Jerusalem and founded a yeshiva there. His commentary questions every word in the verse, and answers in pshat, remez, drash and sod. It is learned in Jewish communities the world over.','Sabio de Marruecos que subió a Jerusalén y fundó allí una ieshivá. Su comentario pregunta por cada palabra del versículo, y responde con pshat, rémez, drash y sod. Se estudia en comunidades judías de todo el mundo.'],
+  b:[[['אור החיים על הפרשה','Or HaChaim on the parasha','Or HaJaim sobre la parashá'],['פירושו על התורה, ליד הפסוק.','His commentary on the Torah, beside the verse.','Su comentario a la Torá, junto al versículo.'],'par','cmt',0]]},
+ rambam:{w:['emu','hal','mus'],im:'pic/k-heal.jpg',n:['הרמב״ם','The Rambam','El Rambam'],f:['רבי משה בן מימון','Rabbi Moshe ben Maimon','Rabí Moshé ben Maimón'],y:['ד׳תתצ״ח–ד׳תתקס״ה · 1138–1204','1138–1204','1138–1204'],
+  i:['פוסק, רופא ומורה של העם כולו. הוא סידר את כל התורה שבעל פה ב״משנה תורה״. מתחילים אצלו במידות: קודם ״שמונה פרקים״ על נפש האדם, ואחר כך ״הלכות דעות״ על הדרך הישרה.','Halachic authority, physician and teacher of the whole people. He set the entire Oral Torah in order in his Mishneh Torah. Begin with him on character: first the Eight Chapters, on the human soul, and then Hilchot De’ot, on the straight path.','Autoridad halájica, médico y maestro de todo el pueblo. Ordenó toda la Torá oral en su Mishné Torá. Se comienza con él por las cualidades: primero los Ocho Capítulos, sobre el alma humana, y después Hiljot Deot, sobre el camino recto.'],
+  b:[[['שמונה פרקים','Shemonah Perakim','Shemoná Perakim'],['הקדמתו לפרקי אבות: כוחות הנפש, המידה הממוצעת והבחירה החופשית.','His introduction to Pirkei Avot: the powers of the soul, the middle way and free choice.','Su introducción a Pirkei Avot: las fuerzas del alma, el término medio y el libre albedrío.'],'mid','#book-shp',1],
+   [['הלכות דעות','Hilchot De’ot','Hiljot Deot'],['מתוך ״משנה תורה״: איך אדם הולך בדרך הישרה, במידות, בדיבור ובשמירת הגוף.','From Mishneh Torah: how a person walks the straight path, in character, in speech and in care of the body.','De la Mishné Torá: cómo se anda por el camino recto, en las cualidades, en el habla y en el cuidado del cuerpo.'],'mid','#book-deot',1]]},
+ 'beis-yosef':{w:['hal'],im:'pic/k-halacha.jpg',n:['מרן הבית יוסף','Maran the Beit Yosef','Maran el Beit Yosef'],f:['רבי יוסף קארו','Rabbi Yosef Karo','Rabí Yosef Karo'],y:['רמ״ח–של״ה · 1488–1575','1488–1575','1488–1575'],
+  i:['מגולי ספרד, שהגיע לצפת וכתב בה את ספר ההלכה של עם ישראל. ב״בית יוסף״ בירר את המקורות, וב״שולחן ערוך״ כתב את הפסק בלשון קצרה. על פי הכרעתו נוהגות קהילות ספרד ועדות המזרח.','One of the exiles from Spain, he came to Safed and there wrote the Jewish people’s book of halacha. In the Beit Yosef he clarified the sources, and in the Shulchan Aruch he wrote the ruling in few words. The Sephardic and Eastern communities follow his decision.','Uno de los expulsados de España, llegó a Tzfat y allí escribió el libro de halajá del pueblo judío. En el Beit Yosef aclaró las fuentes, y en el Shulján Aruj escribió el fallo en pocas palabras. Las comunidades sefardíes y orientales siguen su decisión.'],
+  b:[[['שולחן ערוך','Shulchan Aruch','Shulján Aruj'],['כל ארבעת החלקים, עם הרמ״א ונושאי הכלים. התחילו ב״אורח חיים״, סימן א׳.','All four parts, with the Rema and the commentaries. Begin with Orach Chaim, siman 1.','Las cuatro partes, con el Remá y los comentarios. Comience con Oraj Jaim, simán 1.'],'hal','#oc-1',0]]},
+ 'chafetz-chaim':{w:['hal','mus'],im:'pic/k-mishnah.jpg',n:['החפץ חיים','The Chafetz Chaim','El Jafetz Jaim'],f:['רבי ישראל מאיר הכהן מראדין','Rabbi Yisrael Meir HaKohen of Radin','Rabí Israel Meir HaKohén de Radin'],y:['תקצ״ח–תרצ״ג · 1838–1933','1838–1933','1838–1933'],
+  i:['פשוט בהליכותיו וגדול בפסיקתו. הוא לימד את עם ישראל שגם לדיבור יש הלכות, וכתב את ״משנה ברורה״ כדי שכל יהודי ידע מה לעשות בכל יום.','Simple in his ways and great in his rulings. He taught the Jewish people that speech, too, has its halachot, and wrote the Mishnah Berurah so that every Jew would know what to do each day.','Sencillo en su trato y grande en sus fallos. Enseñó al pueblo judío que también el habla tiene sus halajot, y escribió la Mishná Berurá para que cada judío supiera qué hacer cada día.'],
+  b:[[['חפץ חיים','Chafetz Chaim','Jafetz Jaim'],['הלכות לשון הרע ורכילות, כלל אחר כלל.','The laws of lashon hara and rechilut, principle by principle.','Las leyes de lashón hará y rejilut, principio por principio.'],'mid','#book-chc',0],
+   [['משנה ברורה','Mishnah Berurah','Mishná Berurá'],['על ״אורח חיים״, ליד השולחן ערוך.','On Orach Chaim, beside the Shulchan Aruch.','Sobre Oraj Jaim, junto al Shulján Aruj.'],'hal','#oc-1',0]]}
+};
+const ORDER=['ramchal','ramak','arizal','ben-ish-chai','noam-elimelech','berditchever','baal-hatanya','rebbe-nachman','reb-noson','bnei-yissaschar','izhbitza','sfas-emes','rashi','ibn-ezra','ohr-hachaim','rambam','beis-yosef','chafetz-chaim'];
+
+const LIFE=[
+[['תס״ז · 1707','1707','1707'],['פדובה','Padua','Padua'],['נולד בגטו של פדובה שבאיטליה, לרבי יעקב ולדיאמנטה לוצאטו. רבו המובהק היה רבי ישעיה באסאן, ולצדו לימד אותו רבי יצחק חיים קנטריני.','Born in the ghetto of Padua, Italy, to Rabbi Yaakov and Diamante Luzzatto. His main teacher was Rabbi Yeshaya Bassan; Rabbi Yitzchak Chaim Cantarini taught him as well.','Nació en el gueto de Padua, Italia, hijo de Rabí Iaakov y Diamante Luzzatto. Su maestro principal fue Rabí Ieshaiá Bassan; también le enseñó Rabí Itzjak Jaim Cantarini.']],
+[['תפ״ז · 1727','1727','1727'],['המגיד','The maggid','El maguid'],['בגיל עשרים, לפי מכתבו, התחיל מגיד מן השמיים ללמד אותו. באותה שנה נדפס במנטובה ספרו ״לשון לימודים״.','At twenty, according to his own letter, a heavenly maggid began to teach him. That same year his book Leshon Limudim was printed in Mantua.','A los veinte años, según su propia carta, un maguid celestial comenzó a enseñarle. Ese mismo año se imprimió en Mantua su libro Leshón Limudim.']],
+[['ת״צ · 1730','1730','1730'],['קבלת הדין','He accepts the ruling','Acepta el fallo'],['הפולמוס סביבו גבר. הוא התחייב להפסיק לכתוב את דברי המגיד וללמד קבלה, והפקיד את כתביו בידי רבו.','The dispute around him grew. He undertook to stop writing the maggid’s words and teaching Kabbalah, and left his writings with his teacher.','La disputa en torno a él creció. Se comprometió a dejar de escribir las palabras del maguid y de enseñar Cabalá, y entregó sus escritos a su maestro.']],
+[['תצ״א · 1731','1731','1731'],['נישואין','Marriage','Matrimonio'],['נשא את ציפורה, בת רבי דוד פינצי.','He married Tzipporah, daughter of Rabbi David Finzi.','Se casó con Tziporá, hija de Rabí David Finzi.']],
+[['תצ״ה–תק״ג · 1735–1743','1735–1743','1735–1743'],['אמסטרדם','Amsterdam','Ámsterdam'],['התקבל בכבוד בקהילה הפורטוגזית ולמד בישיבת ״עץ חיים״. שם הדפיס את ״מסילת ישרים״ (1740) ואת ״דרך תבונות״ (1742).','He was received with honor in the Portuguese community and learned at the Etz Chaim yeshiva. There he printed Mesillat Yesharim (1740) and Derech Tevunot (1742).','Fue recibido con honor en la comunidad portuguesa y estudió en la ieshivá Etz Jaim. Allí imprimió Mesilat Iesharim (1740) y Dérej Tevunot (1742).']],
+[['תק״ג · 1743','1743','1743'],['עכו','Acre','Aco'],['עלה עם אשתו ובנו לארץ ישראל והתיישב בעכו.','He went up to the Land of Israel with his wife and son and settled in Acre.','Subió a la Tierra de Israel con su esposa y su hijo y se estableció en Aco.']],
+[['כ״ו באייר תק״ו · 1746','26 Iyar 5506 · 1746','26 de Iyar de 5506 · 1746'],['פטירתו','His passing','Su fallecimiento'],['נפטר במגפה עם אשתו ובנו, לפני שמלאו לו ארבעים.','He passed away in a plague with his wife and son, before he turned forty.','Falleció en una peste junto con su esposa y su hijo, antes de cumplir cuarenta años.']]
+];
+
+/* k: d = documented, t = tradition */
+const STORIES=[
+{k:'d',t:['הקול ששמע ולא ראה','The voice he heard and did not see','La voz que oyó y no vio'],p:['ראש חודש סיון תפ״ז. הרמח״ל בן עשרים, עסוק בייחוד, ונרדם כמתעלף. כשהתעורר שמע קול שאמר שירד לגלות לו סודות. במכתבו לרבי בנימין הכהן הוא מספר שאת הדובר לא ראה מעולם, רק שמע את הקול מדבר מתוך פיו. הוא גם מסביר שם למה הסתיר את הדבר, עד שנודע ברבים.','Rosh Chodesh Sivan 5487. The Ramchal, twenty years old, was occupied with a yichud and fell into a kind of trance. When he awoke he heard a voice say that it had come down to reveal secrets to him. In his letter to Rabbi Binyamin HaKohen he writes that he never saw the speaker, only heard the voice speaking through his own mouth. He also explains there why he had kept it hidden until it became known.','Rosh Jódesh Siván de 5487. El Ramjal, de veinte años, estaba ocupado en un ijud y cayó en una especie de trance. Al despertar oyó una voz que decía que había descendido para revelarle secretos. En su carta a Rabí Biniamín HaCohén escribe que nunca vio a quien hablaba; solo oyó la voz que hablaba por su propia boca. Allí también explica por qué lo mantuvo oculto hasta que se supo.'],s:['מכתב הרמח״ל לרבי בנימין הכהן, לפי התרגום לאנגלית באתר הרב זלש','The Ramchal’s letter to Rabbi Binyamin HaKohen, as translated on Rabbi Zalesch’s site','Carta del Ramjal a Rabí Biniamín HaCohén, según la traducción del sitio de Rabí Zalesch']},
+{k:'d',t:['לשתוק כשאפשר להשיב','To be silent when one could answer','Callar cuando se podría responder'],p:['בקיץ 1729 שלח תלמידו יקותיאל גורדון מכתב נלהב על רבו, והמכתב הגיע לידי רבי משה חאגיז. הפצע של שבתי צבי עוד היה פתוח, וגדולי הדור חששו לכל גילוי חדש. רבו, רבי ישעיה באסאן, עמד לצדו וגם הזהיר אותו. בשנת 1730 קיבל עליו הרמח״ל את הדרישה: להפסיק לכתוב מפי המגיד, ולא ללמד קבלה.','In the summer of 1729 his student Yekutiel Gordon sent an excited letter about his teacher, and it reached Rabbi Moshe Chagiz. The wound of Shabbetai Tzvi was still open, and the leaders of the generation feared any new revelation. His teacher, Rabbi Yeshaya Bassan, stood by him and also warned him. In 1730 the Ramchal accepted what was asked: to stop writing from the maggid and not to teach Kabbalah.','En el verano de 1729 su alumno Iekutiel Gordon envió una carta entusiasta sobre su maestro, y llegó a manos de Rabí Moshé Jaguiz. La herida de Shabetai Tzví seguía abierta, y los grandes de la generación temían toda nueva revelación. Su maestro, Rabí Ieshaiá Bassan, lo apoyó y también le advirtió. En 1730 el Ramjal aceptó lo que se le pedía: dejar de escribir de boca del maguid y no enseñar Cabalá.'],s:['מאמר מחקר על הפולמוס (Project MUSE, 913349)','Research article on the controversy (Project MUSE, 913349)','Artículo de investigación sobre la disputa (Project MUSE, 913349)']},
+{k:'d',t:['הספר שהתחיל כשיחה','The book that began as a conversation','El libro que comenzó como una conversación'],p:['לפני ״מסילת ישרים״ שאנחנו מכירים היה נוסח אחר. בכתב יד מכ״ה באלול תצ״ח (1738) הספר בנוי כוויכוח בין חכם לחסיד. בדפוס, בשנת 1740, נעלמו הדוברים ונשאר הסולם: מדרגה אחרי מדרגה. כתב היד שמור במוסקבה, ונדפס רק בשנת 1995.','Before the Mesillat Yesharim we know there was another version. In a manuscript dated 25 Elul 5498 (1738), the book is built as a debate between a wise man and a pious man. In print, in 1740, the speakers disappeared and the ladder remained: one step after another. The manuscript is kept in Moscow and was first printed only in 1995.','Antes del Mesilat Iesharim que conocemos hubo otra versión. En un manuscrito del 25 de Elul de 5498 (1738), el libro está construido como un debate entre un sabio y un piadoso. En la imprenta, en 1740, los interlocutores desaparecieron y quedó la escalera: un peldaño tras otro. El manuscrito se conserva en Moscú y se imprimió recién en 1995.'],s:['ד׳ סקלאר, AJS Review 2016; כתב יד גינצבורג 1206','D. Sclar, AJS Review 2016; MS Günzburg 1206','D. Sclar, AJS Review 2016; ms. Günzburg 1206']},
+{k:'t',t:['״הייתי הולך אליו ברגל״','“I would have walked to him”','“Habría ido a pie hasta él”'],p:['מסופר שהגאון מווילנה אמר על ״מסילת ישרים״ שבפרקיו הראשונים אין מילה מיותרת, ושאילו היה המחבר חי היה הולך אליו ברגל ללמוד ממנו. הסיפור נמסר בכמה נוסחים: יש שאומרים שמונה פרקים ויש שאומרים עשרה.','It is told that the Vilna Gaon said of Mesillat Yesharim that its first chapters hold not one extra word, and that had the author been alive he would have walked to him to learn from him. The story is told in several versions: some say eight chapters, some say ten.','Se cuenta que el Gaón de Vilna dijo de Mesilat Iesharim que en sus primeros capítulos no sobra ni una palabra, y que si el autor viviera habría ido a pie a aprender de él. El relato tiene varias versiones: unos dicen ocho capítulos y otros diez.'],s:['מסורת בעל פה, מובאת אצל הרב זלש, הרב מ׳ לוין ואחרים','Oral tradition, brought by Rabbi Zalesch, Rabbi M. Levine and others','Tradición oral, citada por Rabí Zalesch, Rabí M. Levine y otros']},
+{k:'t',t:['התפילה ממעמקים','Prayer from the depths','La oración desde las profundidades'],p:['בבית הכנסת שעל שמו בעכו יש שקע ברצפה, באמצע החדר. לפי המסורת ירד לשם הרמח״ל לקרוא בתורה, במקום לעלות לבימה, לקיים ״ממעמקים קראתיך״ (תהלים ק״ל, א׳). הבניין של היום ניתן לקהילה אחרי שדאהר אל־עומר לקח את בית הכנסת הקודם, ובשנת 1758 נבנה שם מסגד.','In the synagogue named for him in Acre there is a hollow in the floor, in the middle of the room. By tradition the Ramchal went down there to read from the Torah, instead of going up to a platform, to fulfill “From the depths I called to You” (Tehillim 130:1). The building of today was given to the community after Daher al-Umar took the earlier synagogue, where a mosque was built in 1758.','En la sinagoga que lleva su nombre en Aco hay un hueco en el suelo, en medio de la sala. Según la tradición, el Ramjal bajaba allí a leer la Torá, en vez de subir a una tarima, para cumplir “Desde las profundidades Te llamé” (Tehilim 130:1). El edificio actual se entregó a la comunidad después de que Daher al-Omar tomara la sinagoga anterior, donde en 1758 se construyó una mezquita.'],s:['אוצרות הגליל; ויקיפדיה האנגלית, ערך Al-Muallaq Mosque','Ozrot HaGalil; English Wikipedia, Al-Muallaq Mosque','Ozrot HaGalil; Wikipedia en inglés, Al-Muallaq Mosque']},
+{k:'t',t:['שלושה מקומות ציון','Three places of burial','Tres lugares de sepultura'],p:['איש אינו יודע בוודאות היכן נטמן. המסורת הנפוצה מצביעה על טבריה, ליד רבי עקיבא. מסורת אחרת אומרת כפר יאסיף, שבו יש בית קברות יהודי עתיק, ושלישית אומרת למרגלות תל עכו.','No one knows for certain where he was laid to rest. The common tradition points to Tiberias, near Rabbi Akiva. Another says Kafr Yasif, where there is an old Jewish cemetery, and a third says the foot of the mound of Acre.','Nadie sabe con certeza dónde fue sepultado. La tradición más difundida señala Tiberíades, junto a Rabí Akiva. Otra dice Kafr Yasif, donde hay un antiguo cementerio judío, y una tercera dice al pie del montículo de Aco.'],s:['אוצרות הגליל; ויקיפדיה האנגלית','Ozrot HaGalil; English Wikipedia','Ozrot HaGalil; Wikipedia en inglés']}
+];
+
+/* st: live | now | soon | later */
+const BOOKS=[
+{id:'my',st:'live',n:['מסילת ישרים','Mesillat Yesharim','Mesilat Iesharim'],w:['סולם העבודה, מזהירות ועד קדושה','The ladder of avodah, from watchfulness to holiness','La escalera del servicio, del cuidado a la santidad'],r:['כאן מתחילים. הקדמה ו־26 פרקים קצרים.','Start here. An introduction and 26 short chapters.','Empieza aquí. Una introducción y 26 capítulos breves.']},
+{id:'ik',st:'soon',n:['מאמר העיקרים','Ma’amar HaIkarim','Maamar HaIkarim'],w:['עיקרי האמונה במאמר אחד קצר','The principles of faith in one short essay','Los principios de la fe en un ensayo breve'],r:['הכנה ל״דרך ה׳״, שמרחיב את אותם נושאים.','Preparation for Derech Hashem, which expands the same topics.','Preparación para Dérej Hashem, que amplía los mismos temas.']},
+{id:'dh',st:'live',n:['דרך ה׳','Derech Hashem','Dérej Hashem'],w:['למה נברא העולם, ומה תפקיד האדם בו','Why the world was created, and man’s task in it','Para qué fue creado el mundo y cuál es la tarea del hombre'],r:['התמונה השלמה, מסודרת בארבעה חלקים.','The whole picture, set out in four parts.','El panorama completo, en cuatro partes.']},
+{id:'dt',st:'now',n:['דעת תבונות','Da’at Tevunot','Dáat Tevunot'],w:['שיחה בין השכל לנשמה על הנהגת הבורא','A conversation between the intellect and the soul on how the Creator guides the world','Una conversación entre el intelecto y el alma sobre cómo el Creador guía el mundo'],r:['אחרי ״דרך ה׳״. הביאור המשולב נכתב עכשיו.','After Derech Hashem. The woven explanation is being written now.','Después de Dérej Hashem. La explicación entretejida se está escribiendo ahora.']},
+{id:'ec',st:'soon',n:['דרך עץ חיים','Derech Etz Chaim','Dérej Etz Jaim'],w:['הקדמה ללימוד הקבלה: על כוחו של השכל ועל אור התורה','An introduction to learning Kabbalah: the power of the mind and the light of the Torah','Introducción al estudio de la Cabalá: la fuerza de la mente y la luz de la Torá'],r:['המפתח לספר הבא.','The key to the next book.','La llave del libro siguiente.']},
+{id:'kl',st:'soon',n:['קל״ח פתחי חכמה','Kalach Pitchei Chochmah','Kalaj Pitjei Jojmá'],w:['138 פתחים לתורת האר״י','138 openings into the teaching of the Arizal','138 aperturas a la enseñanza del Arizal'],r:['ללומדים מתקדמים.','For advanced learners.','Para estudiantes avanzados.']},
+{id:'tv',st:'later',n:['דרך תבונות','Derech Tevunot','Dérej Tevunot'],w:['איך חושבים נכון בלימוד הגמרא','How to think clearly when learning Gemara','Cómo pensar con claridad al estudiar Guemará'],r:['מחפשים נוסח דיגיטלי פתוח.','We are looking for an open digital text.','Buscamos un texto digital abierto.']}
+];
+
+
+const $=i=>document.getElementById(i),R=document.documentElement,V=$('v');
+const lang=()=>{try{const l=localStorage.getItem('lang');return l==='en'?1:l==='es'?2:0}catch(e){return 0}};
+let L=lang(),wing='',from='',HIL=null;
+const T=a=>typeof a==='string'?a:a[L],esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const im=p=>`url(../../${p})`;
+const U={
+ ged:['גדולי הדורות','Giants of the Generations','Los grandes de las generaciones'],
+ gedS:['לומדים מתוך כתבי המחבר: מי היה, מה עבר עליו, ובאיזה סדר ללמוד את ספריו','Learn from an author’s own writings: who he was, what he went through, and in what order to learn his books','Aprende de los escritos del propio autor: quién fue, qué vivió y en qué orden estudiar sus libros'],
+ what:['מה תרצו ללמוד?','What would you like to learn?','¿Qué te gustaría estudiar?'],
+ all:['כל המחברים','All the authors','Todos los autores'],
+ allN:['מסודרים מן הסוד והחסידות ועד הפרשנות, ההלכה והמוסר. מחברים נוספים יתווספו.','From Kabbalah and Chassidut to Torah commentary, halacha and mussar. More authors will be added.','De la Cabalá y el jasidut al comentario de la Torá, la halajá y el musar. Se añadirán más autores.'],
+ showAll:['להציג את כולם','Show all','Mostrar todos'],
+ bck:['חזרה','Back','Volver'],
+ toB:['לספרים','To his books','A sus libros'],toS:['לסיפורים','To the stories','A los relatos'],
+ life:['חייו','His life','Su vida'],stories:['סיפורים','Stories','Relatos'],
+ stN:['ליד כל סיפור כתוב אם הוא מתועד או עובר במסורת.','Each story says whether it is documented or handed down by tradition.','Cada relato indica si está documentado o si se transmite por tradición.'],
+ d:['מתועד','Documented','Documentado'],t:['מסופר במסורת','Told by tradition','Contado por tradición'],
+ books:['ללמוד את ספריו','Learn his books','Estudiar sus libros'],
+ bN:['הסדר הוא הצעה שלנו, מן הקל אל העמוק. כל ספר נפתח במקום שבו הוא כבר נמצא באפליקציה.','The order is our suggestion, from the easier to the deeper. Each book opens where it already lives in the app.','El orden es una sugerencia nuestra, de lo más accesible a lo más profundo. Cada libro se abre donde ya está en la aplicación.'],
+ b1:['הספר נפתח במקום שבו הוא כבר נמצא באפליקציה.','The book opens where it already lives in the app.','El libro se abre donde ya está en la aplicación.'],
+ works:['כל כתביו','All his writings','Todos sus escritos'],
+ worksN:['סקירה של מה שכתב, גם ספרים שעוד אינם באפליקציה.','A survey of what he wrote, including books that are not yet in the app.','Un panorama de lo que escribió, incluidos libros que aún no están en la aplicación.'],
+ learn:['ללימוד','Learn','Estudiar'],wov:['עם ביאור משולב','With a woven explanation','Con explicación entretejida'],
+ now:['נכתב עכשיו','Being written now','Se está escribiendo'],soon:['יתווסף בהמשך','Coming later','Más adelante'],later:['בבדיקה','Being checked','En revisión'],
+ rn:['פחות מארבעים שנה חי, ובהן כתב את הספר שכמעט כל ישיבה לומדת, ״מסילת ישרים״, ולצדו ספרי אמונה, קבלה, היגיון ושירה. הוא מסדר דברים עמוקים לפי סדר ברור, צעד אחר צעד.','He lived less than forty years, and in them wrote the book that almost every yeshiva learns, Mesillat Yesharim, along with works of faith, Kabbalah, logic and poetry. He sets deep matters in clear order, step by step.','Vivió menos de cuarenta años, y en ellos escribió el libro que se estudia en casi toda ieshivá, Mesilat Iesharim, junto con obras de fe, Cabalá, lógica y poesía. Ordena lo profundo con claridad, paso a paso.'],
+ port:['לא מצאנו דיוקן שאפשר לסמוך על ייחוסו לרמח״ל, ולכן אין כאן תמונת פנים.','We found no portrait that can reliably be attributed to the Ramchal, so no face is shown here.','No encontramos un retrato que pueda atribuirse con certeza al Ramjal, por eso aquí no se muestra un rostro.'],
+ src:['המקורות לדף','Sources for this page','Fuentes de esta página'],
+ srcT:['תולדותיו: Encyclopaedia Judaica (ערך Luzzatto, Moses Hayyim), ד׳ סקלאר על שנות אמסטרדם (AJS Review 2016), מאמר על הפולמוס (Project MUSE 913349), וספריית פוזן. פרטי ההדפסה: ספריא. בספריית פוזן שנת הפטירה מובאת כ־1746 או 1747.','His life: Encyclopaedia Judaica (Luzzatto, Moses Hayyim), D. Sclar on the Amsterdam years (AJS Review 2016), an article on the controversy (Project MUSE 913349), and the Posen Library. Printing details: Sefaria. The Posen Library gives the year of his passing as 1746 or 1747.','Su vida: Encyclopaedia Judaica (Luzzatto, Moses Hayyim), D. Sclar sobre los años de Ámsterdam (AJS Review 2016), un artículo sobre la disputa (Project MUSE 913349) y la Biblioteca Posen. Datos de impresión: Sefaria. La Biblioteca Posen da como año de su fallecimiento 1746 o 1747.'],
+ hil:['ליום ההילולה שלו','To his hillula page','A su página de hilulá'],
+ load:['טוען את תולדותיו…','Loading his life…','Cargando su vida…'],
+ err:['תולדות חייו לא נטענו. בדקו את החיבור ונסו שוב.','His life story did not load. Check the connection and try again.','Su historia no se cargó. Revisa la conexión e inténtalo de nuevo.'],retry:['לנסות שוב','Try again','Intentar de nuevo']};
+/* one source for lives and stories: the bundle of the hillula section */
+async function hillula(){
+ if(HIL)return HIL;
+ const B='../hillula/b/',ok=r=>{if(!r.ok)throw Error(r.status);return r};
+ const ix=await fetch(B+'index.json').then(ok).then(r=>r.json()),out={};
+ for(const n of new Set(Object.keys(ix).filter(k=>/^data\/\w+\.json$/.test(k)).map(k=>ix[k]))){
+  const ab=await fetch(B+n+'.wasm').then(ok).then(r=>r.arrayBuffer());
+  const b=JSON.parse(await new Response(new Blob([ab]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+  for(const k in b){const j=typeof b[k]==='string'?JSON.parse(b[k]):b[k];(j.entries||[]).forEach(e=>{if(A[e.id])out[e.id]=e})}}
+ return HIL=out}
+const J=x=>x[['he','en','es'][L]]||x.he,S=x=>[x.src,x.srcen||x.src,x.srces||x.srcen||x.src][L];
+const tile=(id)=>{const a=A[id];return `<button type="button" class="kd-tile" data-a="${id}" style="--im:${im(a.im)}"><b>${T(a.n)}</b><small>${T(a.f)}</small><small class="yy">${T(a.y).split('. ')[0]}</small></button>`};
+const list=()=>ORDER.filter(i=>!wing||A[i].w.includes(wing));
+function vHome(){const w=WING.find(x=>x[0]===wing);
+ return `<header class="kd-cover"><h1>${T(U.ged)}</h1><p>${T(U.gedS)}</p></header>
+<section><h2>${T(U.what)}</h2><div class="wings">${WING.map(x=>`<button type="button" class="kd-tile" data-w="${x[0]}" aria-pressed="${x[0]===wing}" style="--im:${im(x[3])}"><b>${T(x[1])}</b><small>${T(x[2])}</small></button>`).join('')}</div></section>
+<section id="list"><h2>${w?T(w[1]):T(U.all)}</h2>${w?'':`<p class="lead">${T(U.allN)}</p>`}<div class="auth">${list().map(tile).join('')}</div>${w?`<div class="row"><button type="button" class="kd-btn2" data-w="">${T(U.showAll)}</button></div>`:''}</section>`}
+const bookLi=(n,p,sec,how,wv,st,r)=>`<li class="book kd-panel"><h3>${T(n)}</h3><p>${T(p)}</p>${r?`<p class="r">${T(r)}</p>`:wv?`<p class="wv">${T(U.wov)}</p>`:''}<div class="act">${sec?`<button type="button" class="kd-btn" data-o="${sec}" data-h="${how}" aria-label="${esc(T(U.learn)+': '+T(n))}">${T(U.learn)}</button><div class="st">${T(IN[sec])}</div>`:`<div class="st">${T(U[st])}</div>`}</div></li>`;
+const story=(t,p,k,s)=>`<article class="story kd-panel"><h3>${esc(t)}</h3><p>${esc(p)}</p><span class="kind">${T(U[k])}</span><small class="src">${esc(s)}</small></article>`;
+function lifeH(id){
+ if(A[id].own)return `<section><h2>${T(U.life)}</h2><ol class="life t kd-panel">${LIFE.map(x=>`<li><time>${T(x[0])}</time><h3>${T(x[1])}</h3><p>${T(x[2])}</p></li>`).join('')}</ol></section>
+<section id="stories"><h2>${T(U.stories)}</h2><p class="lead">${T(U.stN)}</p><div class="two">${STORIES.map(s=>story(T(s.t),T(s.p),s.k,T(s.s))).join('')}</div></section>`;
+ const e=HIL&&HIL[id];if(!e)return `<section><p class="lead" role="status">${T(HIL===0?U.err:U.load)}</p>${HIL===0?`<button type="button" class="kd-btn2" data-retry>${T(U.retry)}</button>`:''}</section>`;
+ return `<section><h2>${T(U.life)}</h2><ol class="life kd-panel">${e.life.map(x=>`<li><p>${esc(J(x))}</p><small class="src">${esc(S(x))}</small></li>`).join('')}</ol></section>
+<section id="stories"><h2>${T(U.stories)}</h2><p class="lead">${T(U.stN)}</p><div class="two">${e.stories.map(x=>story([x.t,x.ten||x.t,x.tes||x.ten||x.t][L],J(x),x.k==='doc'?'d':'t',S(x))).join('')}</div></section>`}
+function worksH(id){const e=!A[id].own&&HIL&&HIL[id];return e&&e.works.length?`<section><h2>${T(U.works)}</h2><p class="lead">${T(U.worksN)}</p><ul class="life kd-panel">${e.works.map(x=>`<li><p>${esc(J(x))}</p><small class="src">${esc(S(x))}</small></li>`).join('')}</ul></section>`:''}
+function vAuthor(id){const a=A[id],own=a.own,n=own?BOOKS.length:a.b.length;
+ return `<button type="button" class="back" data-back>${T(U.bck)}</button>
+<header class="kd-cover" style="--kd-img:${im(a.im)}"><h1>${T(a.n)}</h1><p>${T(a.f)}</p><p class="yr">${T(a.y)}</p></header>
+<div class="in kd-panel"><p>${T(own?U.rn:a.i)}</p>${own?`<p class="note">${T(U.port)}</p>`:''}<div class="row"><button type="button" class="kd-btn" data-to="books">${T(U.toB)}</button><button type="button" class="kd-btn2" data-to="stories">${T(U.toS)}</button></div></div>
+<div id="lf">${lifeH(id)}</div>
+<section id="books"><h2>${T(U.books)}</h2><p class="lead">${T(n>1?U.bN:U.b1)}</p><ol class="path">${own?BOOKS.map(b=>bookLi(b.n,b.w,b.st==='live'?'mid':'','#book-'+b.id,1,b.st,b.r)).join(''):a.b.map(b=>bookLi(...b)).join('')}</ol></section>
+<div id="wk">${worksH(id)}</div>
+${own?`<section><h2>${T(U.src)}</h2><p class="lead">${T(U.srcT)}</p></section>`:''}
+<div class="row"><button type="button" class="kd-btn2" data-o="hil" data-h="#t-${id}">${T(U.hil)}</button></div>`}
+const cur=()=>{const h=location.hash.slice(1);return Object.hasOwn(A,h)?h:''};
+function draw(){const c=cur(),l=['he','en','es'][L];R.lang=l;R.dir=L?'ltr':'rtl';document.title=T(U.ged);
+ V.innerHTML=c?vAuthor(c):vHome();
+ if(c&&!A[c].own&&!HIL)hillula().catch(()=>{HIL=0}).then(()=>{if(cur()===c){$('lf').innerHTML=lifeH(c);$('wk').innerHTML=worksH(c)}})}
+/* a book opens in its own section */
+const DIR={mid:'middot',chas:'chassidut',sod:'sod',par:'parasha',hal:'halacha',tal:'tales',hil:'hillula'};
+function openBook(o,h){
+ try{if(parent!==window&&parent.kdBook&&parent.kdBook(DIR[o],h))return}catch(e){}
+ location.href='../'+DIR[o]+'/index.html'+(h[0]==='#'?h:'')}
+function go(h){location.replace('#'+h);draw();if(h){scrollTo(0,0);V.focus({preventScroll:true})}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.a){from=scrollY;go(d.a)}
+ else if('w' in d){wing=d.w;draw();$('list').scrollIntoView({block:'start'});const n=document.querySelector(wing?`[data-w="${wing}"]`:'[data-w]');n&&n.focus({preventScroll:true})}
+ else if('back' in d){const c=cur();go('');scrollTo(0,from||0);const n=document.querySelector(`[data-a="${c}"]`);n&&n.focus({preventScroll:true})}
+ else if('retry' in d){HIL=null;draw()}
+ else if(d.to){const n=$(d.to);if(n)n.scrollIntoView({block:'start'})}
+ else if(d.o)openBook(d.o,d.h)});
+addEventListener('hashchange',()=>{if((cur()||'')!==(V.dataset.c||''))draw()});
+addEventListener('storage',e=>{if(e.key==='lang'&&lang()!==L){L=lang();draw()}});
+addEventListener('message',e=>{const h=e.data&&e.data.hash;if(e.source===parent&&typeof h==='string'&&Object.hasOwn(A,h.slice(1)))go(h.slice(1))});
+draw();
+
+}</script>
+</body>
+</html>

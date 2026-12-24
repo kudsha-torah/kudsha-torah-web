@@ -358,6 +358,7 @@ var BOOKS=[
 ['חשבון הנפש','Cheshbon HaNefesh','רבי מנחם מנדל לפין. שיטת עבודה: מידה אחת בשבוע ורישום יומי.','Rabbi Menachem Mendel Lefin. A working method: one trait a week with daily notes.','chn'],
 ['בני יששכר','Bnei Yissaschar','רבי צבי אלימלך מדינוב. עבודת המידות לפי חודשי השנה והמועדים.','Rabbi Tzvi Elimelech of Dinov. Character work through the months and festivals.','by'],
 ['דרך ה׳','Derekh Hashem','רבי משה חיים לוצאטו. מבנה הנפש, הבחירה ותכלית העבודה.','Rabbi Moshe Chaim Luzzatto. The structure of the soul, free choice and the purpose of service.','dh'],
+['דעת תבונות','Da\'at Tevunot','רבי משה חיים לוצאטו. שיחה בין הנשמה והשכל על תכלית הבריאה, השגחת ה׳, שכר ועונש והגאולה. בביאור משולב.','Rabbi Moshe Chaim Luzzatto. A conversation between the Soul and the Intellect on the purpose of creation, providence, reward and redemption. With woven explanation.','dtv'],
 ['חובות הלבבות','Chovot HaLevavot','רבנו בחיי אבן פקודה. שערי הביטחון, הכניעה, חשבון הנפש ואהבת ה׳.','Rabbenu Bachya ibn Paquda. The gates of trust, submission, self-accounting and love of Hashem.','chl'],
 ['שערי תשובה','Shaarei Teshuvah','רבנו יונה מגירונדי. עיקרי התשובה ומדרגות העבירות.','Rabbenu Yonah of Gerona. The principles of repentance and the levels of sins.','sht'],
 ['שמונה פרקים','Shemonah Perakim','הקדמת הרמב״ם למסכת אבות: כוחות הנפש ורפואתה.','The Rambam\'s introduction to Avot: the powers of the soul and its healing.','shp'],
@@ -565,18 +566,21 @@ function vBooks(){
   var h='<h2>'+T3('לימוד','Study','Estudio')+'</h2>'+lseg('books')+'<p class="lead">'+T('ספריית המוסר של המדור. כל ספר נפתח לקריאה מלאה, פרק אחר פרק.','The section\'s mussar library. Every book opens for full reading, chapter by chapter.')+'</p><div class="card">';
   BOOKS.forEach(function(b){var id=b[4];h+='<div class="bk"><div><b>'+T(b[0],b[1])+'</b><small>'+T(b[2],b[3])+'</small></div>'+(id==='ig'?'<button type="button" class="btn" data-act="read" data-u="x/iggeret.json" data-b="books">'+T('לפתוח','Open')+'</button>':id?'<button type="button" class="btn" data-act="book" data-id="'+id+'">'+T('לפתוח','Open')+'</button>':'<span class="tg">'+T('בשלב הבא','Next stage')+'</span>')+'</div>'});
   return h+'</div><p class="note">'+T('נוסח הספרים מתוך ספריא. בחלק מהספרים יש גם תרגום לאנגלית ותצוגה דו לשונית, לפי הרישיון של כל תרגום.','Texts from Sefaria. Several books also have an English translation and a bilingual view, each under its own licence.')+'</p>'}
+var ABT={my:'ramchal',dh:'ramchal',td:'ramak',shk:'arizal',shm:'rebbe-nachman',by:'bnei-yissaschar',shp:'rambam',deot:'rambam',chc:'chafetz-chaim'};
+/* "about the author": opens his page in s/gedolim */
+function abt(id){return ABT[id]?'<button type="button" class="btn" style="margin:10px 0" data-act="abt" data-id="'+ABT[id]+'">'+T3('על המחבר','About the author','Sobre el autor')+'</button>':''}
 function vBook(){
   var h='<button type="button" class="btn back" data-act="tab" data-n="books">'+T('→ כל הספרים','← All books')+'</button>';
   if(!LIB)return h+'<p class="lead">'+T('טוען…','Loading…')+'</p>';
   if(LIB==='err')return h+'<p class="lead">'+T('לא הצלחתי לטעון את הספרייה. נסה שוב.','Could not load the library. Try again.')+'</p>';
-  var bk=LIBY[view.id];h+='<h2>'+T(bk.he,bk.en)+'</h2><p class="lead">'+bk.toc.length+' '+T('פרקים','chapters')+'</p>';
+  var bk=LIBY[view.id];h+='<h2>'+T(bk.he,bk.en)+'</h2><p class="lead">'+bk.toc.length+' '+T('פרקים','chapters')+'</p>'+abt(view.id);
   if(bk.toc.length>30)h+='<input id="bq" type="search" dir="rtl" placeholder="'+T('חיפוש בשמות הפרקים','Search chapter names')+'" value="'+esc(view.q||'')+'" style="width:100%;min-height:44px;font:1rem Heebo,sans-serif;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);color:var(--ink);margin-top:10px">';
-  loadBx(view.id);h+='<div class="card" id="toc" dir="rtl" lang="he">'+tocHtml(bk)+'</div>';return h}
-function tocHtml(bk){var q=nk(view.q||''),h='';bk.toc.forEach(function(c,i){if(q&&nk(c[0]).indexOf(q)<0)return;h+='<button type="button" class="tc" data-act="chap" data-i="'+i+'">'+esc(c[0])+(bxHas(bk.id,i)?'<span class="bxm" data-en="Explained">'+T('מבואר','Explained')+'</span>':'')+'</button>'});return h||'<p class="lead">'+T('לא נמצא','Nothing found')+'</p>'}
+  loadBx(view.id);var tl=L!=='he'&&bk.toc[0][3];h+='<div class="card" id="toc" dir="'+(tl?'ltr':'rtl')+'" lang="'+(tl?L:'he')+'">'+tocHtml(bk)+'</div>';return h}
+function tocHtml(bk){var q=nk(view.q||''),h='';bk.toc.forEach(function(c,i){if(q&&nk(ct(c)).toLowerCase().indexOf(q.toLowerCase())<0)return;h+='<button type="button" class="tc" data-act="chap" data-i="'+i+'">'+esc(ct(c))+(bxHas(bk.id,i)||wHas(bk.id,i)?'<span class="bxm" data-en="Explained">'+T('מבואר','Explained')+'</span>':'')+'</button>'});return h||'<p class="lead">'+T('לא נמצא','Nothing found')+'</p>'}
 function nk(s){return s.replace(/[\u0591-\u05C7]/g,'')}
 function vChap(){
   var bk=LIBY[view.id],c=bk.toc[view.i],h=view.lad?'<button type="button" class="btn back" data-act="tab" data-n="traits">'+T3('→ סולם המעלות','← The ladder','← La escalera')+'</button>':view.from&&BY[view.from]?'<button type="button" class="btn back" data-act="mid" data-id="'+view.from+'">'+T('→ חזרה אל ','← Back to ')+T(BY[view.from].he,BY[view.from].en)+'</button>':'<button type="button" class="btn back" data-act="book" data-id="'+view.id+'">'+T('→ ','← ')+T(bk.he,bk.en)+'</button>';
-  h+='<h2 dir="rtl" lang="he">'+esc(c[0])+'</h2>';
+  h+=L!=='he'&&c[3]?'<h2>'+esc(ct(c))+'</h2>':'<h2 dir="rtl" lang="he">'+esc(c[0])+'</h2>';
   if(!view.d)return h+'<p class="lead">'+T('טוען…','Loading…')+'</p>';
   if(view.d==='err')return h+'<p class="lead">'+T('לא הצלחתי לטעון את הטקסט. נסה שוב.','Could not load the text. Try again.')+'</p>';
   var wv=wHas(view.id,view.i)&&WM==='w';h+=wBar(view.id,view.i)+bxHtml(view.id,view.i)+(wv?wHtml(view.id,view.i):rmBar(view.id)+readHtml(view.id,view.i,view.d)+credHtml(view.id))+'<div class="row">';
@@ -616,9 +620,11 @@ function bxHtml(id,i){loadBxe(id);var ed=BXE[L+id];if(L!=='he'&&ed&&ed!=='err'&&
     else h+='<p>'+esc(l)+'</p>'});
   if(inl)h+='</ul>';
   return h+'<p class="bxn" data-en="Simple explanation according to the commentators. The full original is below.">'+T('ביאור פשוט לפי דברי המפרשים. המקור המלא למטה.','Simple explanation according to the commentators. The full original is below.')+'</p></div></details>'}
-/*woven biur*/var WB=['my','dh','td','shp','deot','sht','ot','shk','chin'],W={},WM='w';try{WM=localStorage.getItem('kd_wmode')||'w'}catch(e){}
+/*chapter titles in the reader's language (toc entry [he,part,idx,en,es])*/function ct(c){return L==='en'&&c[3]||L==='es'&&c[4]||c[0]}
+ESD['Rabbi Moshe Chaim Luzzatto. A conversation between the Soul and the Intellect on the purpose of creation, providence, reward and redemption. With woven explanation.']='Rabí Moshé Jaim Luzzatto. Una conversación entre el Alma y el Intelecto sobre el propósito de la creación, la providencia, la recompensa y la redención. Con explicación entrelazada.';
+/*woven biur*/var WB=['my','dh','td','shp','deot','sht','ot','shk','chin','dtv'],W={},WM='w';try{WM=localStorage.getItem('kd_wmode')||'w'}catch(e){}
 function T3(he,en,es){return L==='es'?es:L==='en'?en:he}
-function loadW(id){if(WB.indexOf(id)<0||W[id]!==undefined)return;W[id]=0;fetch('w/'+id+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){W[id]=d;if(view.id===id&&view.n==='chap')render()}).catch(function(){W[id]='err'})}
+function loadW(id){if(WB.indexOf(id)<0||W[id]!==undefined)return;W[id]=0;fetch('w/'+id+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){W[id]=d;if(view.id===id&&(view.n==='chap'||view.n==='book'&&!view.q))render()}).catch(function(){W[id]='err'})}
 function wHas(id,i){var d=W[id];return !!(d&&d!=='err'&&d[i])}
 function wBar(id,i){if(!wHas(id,i))return '';var o=[['w',T3('ביאור משולב','Woven explanation','Explicación entrelazada')],['src',T3('מקור','Source','Fuente')]];
   return '<div class="rmb" role="group" aria-label="'+T3('אופן הקריאה','Reading mode','Modo de lectura')+'">'+o.map(function(x){return '<button type="button" class="chip" data-act="wmode" data-m="'+x[0]+'" aria-pressed="'+(WM===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'}
@@ -671,6 +677,7 @@ document.addEventListener('click',function(e){
   else if(a==='read'){var bk=b.dataset.b;go({n:'read',b:bk,au:b.dataset.u==='x/iggeret.json'?'a/ig.mp3':null});fetch(b.dataset.u).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(view.n==='read'){view.d=d;render()}}).catch(function(){if(view.n==='read'){view.d='err';render()}})}
   else if(a==='spd'){rate=Math.min(2,Math.max(0.5,rate+(+b.dataset.d)));try{localStorage.setItem('gem_rate',rate)}catch(x){}var au=document.getElementById('au');if(au)au.playbackRate=rate;document.getElementById('spv').textContent=T('מהירות ','Speed ')+rate+'×'}
   else if(a==='book'){var bid=b.dataset.id;go({n:'book',id:bid});loadLib(function(){if(view.n==='book')render()})}
+  else if(a==='abt'){var ah='#'+b.dataset.id;try{if(parent!==window&&parent.kdBook&&parent.kdBook('gedolim',ah))return}catch(x){}location.href='../gedolim/index.html'+ah}
   else if(a==='chap')openChap(view.id,+b.dataset.i)
   else if(a==='wmode'){WM=b.dataset.m;try{localStorage.setItem('kd_wmode',WM)}catch(e){}var y=window.scrollY;render();window.scrollTo(0,y)}
   else if(a==='rmode'){RM=b.dataset.m;try{localStorage.setItem('kd_rmode',RM)}catch(e){}var y=window.scrollY;render();window.scrollTo(0,y)}
@@ -679,7 +686,7 @@ document.addEventListener('click',function(e){
 });
 document.addEventListener('play',function(e){if(e.target.id==='au')e.target.playbackRate=rate},true);
 document.addEventListener('input',function(e){if(e.target.id==='bq'){view.q=e.target.value;document.getElementById('toc').innerHTML=tocHtml(LIBY[view.id]);return}if(e.target.id==='note'){S.notes[today()]=e.target.value;save()}});
-(function(){var q=/^#ladder(?:-(\d))?$/.exec(location.hash);if(q){view={n:'traits'};tseg='lad';if(q[1])openR=+q[1]}else if(location.hash==='#traits')view={n:'traits'}})();
+(function(){var q=/^#ladder(?:-(\d))?$/.exec(location.hash);if(q){view={n:'traits'};tseg='lad';if(q[1])openR=+q[1]}else if(location.hash==='#traits')view={n:'traits'};else if((q=/^#book-([a-z]+)$/.exec(location.hash))&&BXB.concat('chin').indexOf(q[1])>-1){view={n:'book',id:q[1]};loadLib(function(){if(view.n==='book')render()})}})();
 render();if(openR>=0){var r0=document.getElementById('rg'+openR);if(r0)r0.scrollIntoView({block:'center'})}
 })();
 </script>

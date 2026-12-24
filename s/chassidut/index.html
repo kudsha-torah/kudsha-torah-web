@@ -471,4 +471,10 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
 applyLang();
 </script>
 
+<script id="kd-abt">/* "about the author" under the tabs: opens his page in s/gedolim */
+(function(){var N=document.querySelector('nav.tabs');if(!N)return;var A={tanya:'baal-hatanya',lm:'rebbe-nachman',lh:'reb-noson'},b=document.createElement('button'),s='';b.type='button';b.id='abt';
+b.style.cssText='display:block;margin:12px auto 0;min-height:44px;padding:8px 18px;border-radius:22px;border:1px solid var(--gold2,#D2A244);background:var(--paper,#FFFCF4);color:var(--ink,#1F1B16);font:500 1rem Heebo,sans-serif;cursor:pointer';
+function draw(){var t=N.querySelector('[aria-selected=true]'),l=document.documentElement.lang,x=l==='en'?'About the author':l==='es'?'Sobre el autor':'על המחבר';s=t&&A[t.dataset.tab]||'';b.hidden=!s;if(b.textContent!==x)b.textContent=x}
+b.addEventListener('click',function(){try{if(parent!==window&&parent.kdBook&&parent.kdBook('gedolim','#'+s))return}catch(e){}location.href='../gedolim/index.html#'+s});
+N.parentNode.insertBefore(b,N.nextSibling);draw();var m=new MutationObserver(draw);m.observe(N,{attributes:true,subtree:true,attributeFilter:['aria-selected']});m.observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})();</script>
 </body></html></untrusted-document-7ea3a09eefd0>
