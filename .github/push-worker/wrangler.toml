@@ -1,0 +1,15 @@
+name = "kudsha-evening"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+SITE = "https://kudshatorah.com"
+VAPID_PUBLIC = "" # filled in at deployment; the private key is the secret VAPID_JWK
+
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kudsha-evening"
+database_id = "" # filled in at deployment
