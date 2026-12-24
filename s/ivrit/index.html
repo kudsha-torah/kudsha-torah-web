@@ -83,6 +83,8 @@ function get(u){return cache[u]||(cache[u]=IVB[u]?ivz(IVB[u]).then(function(o){r
 function $(s,r){return (r||document).querySelector(s)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function noNik(s){return s.replace(/[֑-ׇ]/g,'')}
+/* e[6] = Spanish gloss */
+function esLem(l){if(ESL&&!l.es){l.forEach(function(e){if(e[6]){e[1]=e[6];e[5]='c'}});l.es=1}return l}
 function gl(i){var e=LEM[i];return e[5]==='c'?e[1]:(e[5]||e[1])}
 function bkName(b){for(var i=0;i<BK.length;i++)if(BK[i][0]===b)return bn(BK[i]);return b}
 /* audio */
@@ -124,7 +126,7 @@ function readView(){
   var m=$('#main');
   m.innerHTML='<div class="card"><div class="row"><label>'+t('book')+' <select id="bk">'+BK.map(function(b){return '<option value="'+b[0]+'"'+(b[0]===S.book?' selected':'')+'>'+bn(b)+'</option>'}).join('')+'</select></label><label>'+t('chap')+' <select id="chs"></select></label><button class="btn'+(S.nik?' on':'')+'" id="nk">'+t('nik')+'</button><button class="btn" id="all">🔊 '+t('all')+'</button></div><div class="chips">'+QUICK.map(function(q,i){return '<button class="btn" data-q="'+i+'">'+qn(q,i)+'</button>'}).join('')+'</div><div class="muted">'+t('tap')+'</div></div><div id="txt" class="card '+(S.nik?'':'nonik')+'">'+t('loading')+'</div>';
   var n=BK.filter(function(b){return b[0]===S.book})[0];
-  get('d/lemmas.json').then(function(l){LEM=l;return get('d/'+S.book+'.json')}).then(function(bk){
+  get('d/lemmas.json').then(function(l){LEM=esLem(l);return get('d/'+S.book+'.json')}).then(function(bk){
     var cs=$('#chs');cs.innerHTML=bk.map(function(_,i){return '<option value="'+(i+1)+'"'+(i+1===S.ch?' selected':'')+'>'+(i+1)+'</option>'}).join('');
     cs.onchange=function(){S.ch=+cs.value;S.r1=S.r2=null;readView()};
     var ch=bk[S.ch-1]||bk[0],h='';
@@ -150,7 +152,7 @@ function showWord(w){
   h+='</dl><div class="row" style="margin-top:12px"><button class="btn" id="cl">✕</button></div>';
   sheet.innerHTML=h;sheet.hidden=false;$('#cl').onclick=function(){sheet.hidden=true};$('#pw').onclick=function(){speak(tx)}}
 /* VOCAB */
-function vocabLoad(){return Promise.all([get('d/lemmas.json'),get('d/vocab.json')]).then(function(a){LEM=a[0];VOC=a[1]})}
+function vocabLoad(){return Promise.all([get('d/lemmas.json'),get('d/vocab.json')]).then(function(a){LEM=esLem(a[0]);VOC=a[1]})}
 function vocabView(){
   var m=$('#main');m.innerHTML='<div class="card">'+t('loading')+'</div>';
   vocabLoad().then(function(){

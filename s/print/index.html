@@ -215,7 +215,7 @@ en:{dir:'ltr',home:'⌂ Home',h1:'Print Center',lead:'Booklets and sheets in Kud
 
  thisWeek:'This week',sh:'Shabbat Parashat',alonOf:'Shabbat leaflet',day:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'],
  keep:'This leaflet contains words of Torah. Please treat it with respect and do not throw it away.',madeBy:'Plain explanation based on the commentators.',loading:'Loading…',nohal:'No halacha saved for this date.',
- heOnly:'The parasha texts are in Hebrew.',src:'Source',docs:'Documented',trad:'Tradition'},
+ heOnly:'',src:'Source',docs:'Documented',trad:'Tradition'},
 es:{dir:'ltr',home:'⌂ Inicio',h1:'Centro de impresión',lead:'Cuadernillos y hojas, diseño Kudsha',tabs:['Hoja de Shabat personal','Hojas listas'],bkT:'Armar un cuadernillo',bkP:'Tres maneras de armar un cuadernillo diseñado, con las fuentes en su original. Todo se guarda en tu dispositivo.',quickT:'Listo para imprimir, con un toque',quickP:'Una hoja de Shabat personal o una hoja lista: elige, mira la vista previa e imprime.',bk:[['p','Parashá de la semana','Elige la parashá y avanza paso a paso: versículos con Rashí, preguntas para la mesa y horarios.','Parashá'],['s','Armar una clase','Tu propio tema y textos, más fuentes de musar, en una plantilla diseñada.','Clase'],['k','Cuadernillo de Shabat','Tema, versículos, explicación sencilla e ideas de los rabinos; el cuadernillo se diseña solo.','Shabat']],go:'Empezar',resume:'Continúa el cuadernillo que empezaste',resumeB:'Continuar',resumeM:{kuntres:'Parashá de la semana',bar:'Cuadernillo de Shabat',shiur:'Armar una clase'},styles:['Kudsha real','Clásico','Sefaradí','Jasídico'],unt:'Cuadernillo sin título',
  fam:'Nombre de la familia o comunidad',famPh:'p. ej. Familia Cohen',dedT:'Dedicatoria',ded:['Ninguna','En memoria de','Por la curación de','Por el éxito de'],dedN:'Nombre',par:'Parashá',loc:'Lugar',il:'Tierra de Israel',di:'Fuera de Israel',parts:'Qué incluye la hoja',
  P:{sum:'La parashá en breve',cm:'De los comentaristas',hal:'Halajot de la semana',story:'Una historia de un tzadik',kids:'Rincón de los niños',women:'Para la mesa de Shabat'},len:'Extensión',short:'Corta',full:'Completa',style:'Estilo',size:'Tamaño de página',
@@ -224,7 +224,7 @@ es:{dir:'ltr',home:'⌂ Inicio',h1:'Centro de impresión',lead:'Cuadernillos y h
 
  thisWeek:'Esta semana',sh:'Shabat Parashat',alonOf:'Hoja de Shabat',day:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes'],
  keep:'Esta hoja contiene palabras de Torá. Por favor trátala con respeto y no la tires.',madeBy:'Explicación sencilla según los comentaristas.',loading:'Cargando…',nohal:'No hay halajá guardada para esta fecha.',
- heOnly:'Los textos de la parashá están en hebreo.',src:'Fuente',docs:'Documentado',trad:'Tradición'}};
+ heOnly:'',src:'Fuente',docs:'Documentado',trad:'Tradición'}};
 const PIDX=["בראשית","נח","לך לך","וירא","חיי שרה","תולדות","ויצא","וישלח","וישב","מקץ","ויגש","ויחי","שמות","וארא","בא","בשלח","יתרו","משפטים","תרומה","תצוה","כי תשא","ויקהל","פקודי","ויקרא","צו","שמיני","תזריע","מצורע","אחרי מות","קדושים","אמור","בהר","בחוקותי","במדבר","נשא","בהעלותך","שלח","קרח","חוקת","בלק","פינחס","מטות","מסעי","דברים","ואתחנן","עקב","ראה","שופטים","כי תצא","כי תבוא","נצבים","וילך","האזינו","וזאת הברכה"];
 const PEN=["Bereshit","Noach","Lech Lecha","Vayera","Chayei Sarah","Toldot","Vayetze","Vayishlach","Vayeshev","Miketz","Vayigash","Vayechi","Shemot","Va'era","Bo","Beshalach","Yitro","Mishpatim","Terumah","Tetzaveh","Ki Tisa","Vayakhel","Pekudei","Vayikra","Tzav","Shemini","Tazria","Metzora","Acharei Mot","Kedoshim","Emor","Behar","Bechukotai","Bamidbar","Naso","Beha'alotecha","Shelach","Korach","Chukat","Balak","Pinchas","Matot","Masei","Devarim","Va'etchanan","Eikev","Re'eh","Shoftim","Ki Teitzei","Ki Tavo","Nitzavim","Vayelech","Haazinu","Vezot Haberachah"];
 const PES=["Bereshit","Noaj","Lej Lejá","Vayerá","Jayei Sará","Toldot","Vayetzé","Vayishlaj","Vayéshev","Miketz","Vayigash","Vayejí","Shemot","Vaerá","Bo","Beshalaj","Yitró","Mishpatim","Terumá","Tetzavé","Ki Tisá","Vayakhel","Pekudei","Vayikrá","Tzav","Sheminí","Tazría","Metzorá","Ajarei Mot","Kedoshim","Emor","Behar","Bejukotai","Bamidbar","Nasó","Behaalotejá","Shelaj","Kóraj","Jukat","Balak","Pinjás","Matot","Masei","Devarim","Vaetjanán","Ékev","Reé","Shoftim","Ki Tetzé","Ki Tavó","Nitzavim","Vayélej","Haazinu","Vezot Haberajá"];
@@ -297,8 +297,8 @@ function readForm(){const v=id=>{const e=$('#'+id);return e?e.value:null};if(!$(
  document.querySelectorAll('[data-part]').forEach(c=>O.parts[c.dataset.part]=c.checked?1:0);sv('pr-opt2',JSON.stringify(O))}
 function weekDates(sat){const a=[];for(let k=6;k>=1;k--){const d=new Date(sat);d.setDate(sat.getDate()-k);a.push(d)}return a}
 function halSec(H,sat){const u=U[L];return weekDates(sat).map((d,i)=>{const x=H[iso(d)];return `<p><b>${u.day[i]}${x&&x.t?': '+esc(tx(x.t)):''}</b><br>${x?esc(tx(x.b)):`<span class="src">${u.nohal}</span>`}</p>`}).join('')}
-function storySec(S,idx,n){const u=U[L];let h='';for(let k=0;k<n;k++){const s=S[(idx*7+k*61)%S.length];const he=L==='he'||!s.b[1];
- h+=`<p><b>${esc(he?s.t[0]:s.t[1])}</b>${s.n&&(s.n.he||s.n.en)?' · '+esc(he?s.n.he:(s.n[L]||s.n.en)):''}</p><p${he?' lang="he" dir="rtl"':''}>${esc(he?s.b[0]:s.b[1])}</p><p class="src">${u.src}: ${esc(he?s.s[0]:s.s[1])} · ${s.k==='doc'?u.docs:u.trad}</p>`}return h}
+function storySec(S,idx,n){const u=U[L];let h='';for(let k=0;k<n;k++){const s=S[(idx*7+k*61)%S.length];const he=L==='he'||!s.b[1],z=he?0:L==='es'&&s.b[2]?2:1;
+ h+=`<p><b>${esc(s.t[z])}</b>${s.n&&(s.n.he||s.n.en)?' · '+esc(he?s.n.he:(s.n[L]||s.n.en)):''}</p><p${he?' lang="he" dir="rtl"':''}>${esc(s.b[z])}</p><p class="src">${u.src}: ${esc(s.s[z])} · ${s.k==='doc'?u.docs:u.trad}</p>`}return h}
 
 function fitFs(t,w,h,fs){const n=t.length||1;while(fs>13){const per=Math.max(1,Math.floor(w/(fs*.5))),lines=Math.ceil(n/per);if(lines*fs*1.18<=h)break;fs-=2}return fs}
 function fitRoyal(){const a=$('#sw .sheet.im');if(!a)return;a.style.zoom='';a.style.zoom=Math.min(1,($('#sw').clientWidth-24)/794)}
@@ -330,12 +330,12 @@ function royal(title,sub,ded,body,foot,dir,cont){
  fitRoyal()}
 async function sheet(kind){const u=U[L],sw=$('#sw');sw.innerHTML=`<p class="note">${u.loading}</p>`;
  try{const p=TAB==='alon'?O.p:(weekP(O.loc)||{p:0}).p;const sat=satForP(p,O.loc);
-  const need=[get('d/p.json').then(a=>a[p])];const P=O.parts;const wantH=kind?kind==='halw':P.hal,wantS=kind?kind==='stories':P.story;
+  const need=[L==='he'||kind==='halw'||kind==='stories'?get('d/p.json').then(a=>a[p]):Promise.all([get('x/'+p+'.json'),get('mx/'+p+'.json')]).then(([x,m])=>({a:x[L],...m[L]}))];const P=O.parts;const wantH=kind?kind==='halw':P.hal,wantS=kind?kind==='stories':P.story;
   const [D,H,S]=await Promise.all([need[0],wantH?get('d/h.json'):null,wantS?get('d/s.json'):null]);
   const title=kind?u.ready.find(r=>r[0]===kind)[1]:(u.alonOf+(O.fam?' · '+O.fam:''));
-  const he=' lang="he" dir="rtl"';let body='';
+  const he=L==='he'?' lang="he" dir="rtl"':'';let body='';
   const sec=(t,c,heb)=>`<section><h3>${t}</h3><div${heb?he:''}>${c}</div></section>`;
-  const sumC=D.a.map((t,i)=>`<p><b>${ALN[i]}:</b> ${esc(O.len==='full'&&!kind?t:(kind==='sumk'?t:first(t,2)))}</p>`).join('');
+  const sumC=D.a.map((t,i)=>`<p><b>${L==='he'?ALN[i]:L==='es'?(i+1)+'.ª aliá':'Aliyah '+(i+1)}:</b> ${esc(O.len==='full'&&!kind?t:(kind==='sumk'?t:first(t,2)))}</p>`).join('');
   if(!kind){if(P.sum)body+=sec(u.P.sum,sumC,1);
    if(P.cm)body+=sec(u.P.cm,String(D.cm[0]||'').split('\n').slice(0,4).map(l=>`<p>${esc(l)}</p>`).join(''),1);
    if(P.hal)body+=sec(u.P.hal,halSec(H,sat));
