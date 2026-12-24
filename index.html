@@ -5664,6 +5664,7 @@ new MutationObserver(function(){if(!document.body.classList.contains('sh-open'))
 var sh=document.getElementById('shell');if(sh)new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.id==='shell-f')n.addEventListener('load',function(){setup(n)})})})}).observe(sh,{childList:true});
 })();
 </script>
+<script src="kx/guide.js" id="kd-guide-js"></script>
 <script id="kd-web">/* kd-web: web-site layer (deep links + shareable section URLs). Added by the site build, not part of the app. */
 (function(){
  if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
