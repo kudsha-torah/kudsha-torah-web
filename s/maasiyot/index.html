@@ -72,6 +72,15 @@ h2::before,h2::after{content:"";height:1px;background:var(--rule);flex:1}
 .fig svg{direction:ltr;display:block;width:100%;height:auto;max-width:100%}
 .fig img.pic{display:block;width:100%;height:auto;border-radius:6px}.sch{margin-top:6px}.sch>summary,.sayfold>summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--accent);min-height:40px;display:flex;align-items:center}.sayfold{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:4px 12px;margin:10px 0}
 .fig figcaption{font-size:.78rem;color:var(--muted);margin-top:4px}
+.fig.vid{padding:0;background:none;overflow:visible;max-width:760px;margin-inline:auto}
+.fig.vid video{display:block;width:100%;aspect-ratio:5/4;border-radius:10px;background:#0c1626}
+.cues{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px}
+.cues li{margin:0;padding:0}.cues li::before,.cues li::marker{content:none}
+.cues button{width:100%;min-height:44px;display:flex;align-items:center;gap:10px;text-align:start;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--rule);padding:8px 6px;cursor:pointer;border-radius:0}
+.cues li:last-child button{border-bottom:0}
+.cues .cue-n{flex:none;min-width:1.4em;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.cues button[aria-current]{background:var(--wash);font-weight:700}
+.cues button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .srcline{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;margin-top:8px}
 .src{font-family:var(--f-rashi);color:var(--muted);font-size:.86rem}
 .note{font-size:.88rem;color:var(--muted);background:var(--wash);border-inline-start:3px solid var(--ask);border-radius:2px;padding:6px 10px;margin-top:8px}
@@ -286,7 +295,7 @@ const G={
     s:L("שולחן ערוך אורח חיים כה (ברכה אחת לשתיהן; עובר לעשייתן; הניקוד); סידור עדות המזרח","Shulchan Aruch, Orach Chaim 25 (one blessing for both; bless before acting; vocalization); Siddur Edot HaMizrach"),st:"ok"},
    {t:L("מהדקים וכורכים שבע כריכות","Tighten and wind seven times"),
     d:L("מהדקים היטב, וקושרים את היו״ד ברצועה. לא כורכים על הקיבורת עצמה. אחר כך כורכים שבע כריכות שלמות על הזרוע. המשיכה הראשונה של הרצועה לאורך הזרוע אינה נחשבת כריכה. רק אחרי שבע הכריכות קמים להניח את של ראש. בשעה זו אין אמירה.","Tighten well and tie the yud with the strap. Do not wind on the bicep itself. Then wind seven full turns around the forearm. The first pull of the strap along the arm does not count as a turn. Only after the seven turns do you stand for the head tefillin. Nothing is said at this point."),
-    anim:"tefillin",s:L("בן איש חי, שנה א, וירא טו; כף החיים כז, ס״ק לה, בשם שער הכוונות","Ben Ish Chai, Year 1, Vayera 15; Kaf HaChaim 27:35, citing Sha'ar HaKavanot"),st:"ok"},
+    fig:"wind",anim:"tefillin",s:L("בן איש חי, שנה א, וירא טו; כף החיים כז, ס״ק לה, בשם שער הכוונות","Ben Ish Chai, Year 1, Vayera 15; Kaf HaChaim 27:35, citing Sha'ar HaKavanot"),st:"ok"},
    {t:L("לא מפסיקים","Do not interrupt"),
     d:L("מהברכה ועד שמניחים את התפילין של ראש אסור לדבר. מי שהפסיק בדבר שנחשב הפסק מברך על של ראש ״על מצות תפילין״.","From the blessing until the head tefillin are on, do not speak. Someone who made a real interruption blesses on the head tefillin with \"al mitzvat tefillin\"."),
     b:"בָּרוּךְ אַתָּה ה׳ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ עַל מִצְוַת תְּפִלִּין.",bnote:L("רק אם הפסיק","Only after an interruption"),
@@ -297,7 +306,7 @@ const G={
    {t:L("כורכים על האצבע ואומרים ״וארשתיך״","Wind the finger and say \"Ve'erastich\""),
     d:L("מיד אחרי של ראש כורכים את רצועת של יד שלוש כריכות סביב האצבע האמצעית: אחת בפרק האמצעי ושתיים בפרק התחתון, ואומרים בשעת הכריכה:","Right after the head tefillin, wind the hand strap three times around the middle finger: once on the middle segment and twice on the lower segment, saying while winding:"),
     say:{t:"וְאֵרַשְׂתִּיךְ לִי לְעוֹלָם, וְאֵרַשְׂתִּיךְ לִי בְּצֶדֶק וּבְמִשְׁפָּט וּבְחֶסֶד וּבְרַחֲמִים. וְאֵרַשְׂתִּיךְ לִי בֶּאֱמוּנָה, וְיָדַעַתְּ אֶת ה׳.",c:L("הושע ב, כא-כב","Hosea 2:21-22")},
-    fig:"hand",s:L("סידור עדות המזרח, סדר הנחת תפילין; בן איש חי, שנה א, וירא טז; כף החיים כה, ס״ק ע; כז, ס״ק לד","Siddur Edot HaMizrach, Order of Tefillin; Ben Ish Chai, Year 1, Vayera 16; Kaf HaChaim 25:70; 27:34"),st:"ok",
+    fig:["hand","wrist"],s:L("סידור עדות המזרח, סדר הנחת תפילין; בן איש חי, שנה א, וירא טז; כף החיים כה, ס״ק ע; כז, ס״ק לד","Siddur Edot HaMizrach, Order of Tefillin; Ben Ish Chai, Year 1, Vayera 16; Kaf HaChaim 25:70; 27:34"),st:"ok",
     n:L("אחרי שלוש הכריכות שעל האצבע, את עודף הרצועה כורכים סביב כף היד ותוחבים את הקצה. אין לכך צורה מחויבת, וכל אחד כמנהגו.","After the three turns on the finger, the remaining strap is wound around the palm and the end tucked in. There is no required pattern; each follows his custom.")},
    {t:L("קוראים ״קדש״ ו״והיה כי יביאך״","Read \"Kadesh\" and \"Vehaya Ki Yeviacha\""),
     d:L("אחרי שהניחו את התפילין קוראים את שתי הפרשיות שבתפילין שאינן בקריאת שמע, כדי להשלים את ארבע הפרשיות. מי שאינו יכול לפני התפילה, קורא אותן אחריה, כשהתפילין עדיין עליו.","After putting on tefillin, read the two passages in the tefillin that are not part of the Shema, to complete all four. If you cannot before prayer, read them after prayer while still wearing tefillin."),
@@ -1165,11 +1174,29 @@ const $=id=>document.getElementById(id);
 function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
 const chip=st=>`<span class="status ${st}">${UI[lang].st[st]}</span>`;
-/* on hold until approved: set HOLD=false to show the tallit/tefillin videos and step photos */
+/* tallit film and photos on hold until approved: set HOLD=false. The tefillin film was approved 24.12 */
 const HOLD=true;
-const HERO={tzitzit:HOLD?"../bg/tallit":"tallit-pray",tefillin:HOLD?"../bg/tallit":"tefillin-head",mezuzah:"mezuzah",shofar:"shofar",arbaminim:"arbaminim",matzah:"matzah",chanukah:"chanukah",chametz:"chametz",sukkah:"sukkah",netilat:"netilat",eruv:"eruv"};
-const VID=HOLD?{}:{tzitzit:["vid/tallit.mp4","tallit-spread"],tefillin:["vid/tefillin.mp4","tefillin-head"]};
-const PIC={...(HOLD?{}:{check:"tallit-check",spread:"tallit-spread",wrap:"tallit-wrap",arm:"tefillin-arm",head:"tefillin-head",knot:"tefillin-knot",hand:"tefillin-hand",wrapF:"tallit-pray"}),door:"mezuzah",lulav:"arbaminim",chanukiya:"chanukah",sukkah:"sukkah",netila:"netilat2",sbuild:"sukkah-build",swalls:"sukkah-ropes",sschach:"sukkah-schach"};
+const HERO={tzitzit:HOLD?"../bg/tallit":"tallit-pray",tefillin:"tefillin-head",mezuzah:"mezuzah",shofar:"shofar",arbaminim:"arbaminim",matzah:"matzah",chanukah:"chanukah",chametz:"chametz",sukkah:"sukkah",netilat:"netilat",eruv:"eruv"};
+const VID={...(HOLD?{}:{tzitzit:["vid/tallit.mp4","tallit-spread"]}),tefillin:["vid/tefillin.mp4","tefillin-head"]};
+/* film chapters: start second, he, en, es */
+const CUES={tefillin:[
+ [0,"מהדקים את הרצועה, וסיבוב אחד על הבסיס","Tighten the strap, then one turn over the base","Se ajusta la correa y se da una vuelta sobre la base"],
+ [3.2,"באלכסון אל האמה, ואינו נמנה בכריכות","Diagonally down to the forearm, not counted as a turn","En diagonal hacia el antebrazo, no se cuenta como vuelta"],
+ [6.8,"שבע כריכות על האמה, אחת אחרי אחת","Seven turns around the forearm, one by one","Siete vueltas en el antebrazo, una por una"],
+ [23.5,"של ראש: הבית בתחילת שורש השיער, והקשר מאחור","Head tefillin: box at the hairline, knot at the back","La de la cabeza: la caja donde empieza el cabello, el nudo atrás"],
+ [31,"כריכה אחת על הפרק האמצעי של האצבע האמצעית","One turn on the middle segment of the middle finger","Una vuelta en la falange media del dedo medio"],
+ [36.2,"ושתיים על הפרק התחתון","And two on the lower segment","Y dos en la falange inferior"],
+ [40.6,"חוזרים אל כף היד, וכורכים סביב פרק היד עד סוף הרצועה","Back over the hand, and around the wrist until the strap ends","Se vuelve sobre la mano y se enrolla en la muñeca hasta terminar la correa"]]};
+const filmBox=()=>{const v=VID[guide],q=CUES[guide]||[],n={he:1,en:2,es:3}[lang];if(!v)return "";
+ return `<figure class="fig vid"><video id="film" controls playsinline preload="metadata" poster="pic/${v[1]}.jpg" src="${v[0]}"></video>${q.length?`<ol class="cues" id="cues">${q.map((c,i)=>`<li><button type="button" data-t="${c[0]}"><span class="cue-n">${i+1}</span><span>${c[n]}</span></button></li>`).join("")}</ol>`:""}</figure>`};
+function initFilm(){const v=$("film"),box=$("cues");if(!v||!box)return;const q=CUES[guide],n={he:1,en:2,es:3}[lang],bs=[...box.querySelectorAll("button")];
+ const mark=()=>{let k=0;q.forEach((c,i)=>{if(v.currentTime>=c[0]-.05)k=i});const on=v.currentTime>0;bs.forEach((b,i)=>{if(on&&i===k)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")})};
+ v.addEventListener("timeupdate",mark);v.addEventListener("seeked",mark);
+ box.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;v.currentTime=+b.dataset.t;const p=v.play();if(p&&p.catch)p.catch(()=>{})});
+ /* captions over the picture only in full screen, where the list is not visible */
+ try{const tr=v.addTextTrack("captions","",lang);tr.mode="hidden";const C=window.VTTCue;q.forEach((c,i)=>tr.addCue(new C(c[0],q[i+1]?q[i+1][0]:600,c[n])));
+  const f=on=>{tr.mode=on?"showing":"hidden"};v.addEventListener("webkitbeginfullscreen",()=>f(true));v.addEventListener("webkitendfullscreen",()=>f(false));v.addEventListener("fullscreenchange",()=>f(!!document.fullscreenElement))}catch(e){}}
+const PIC={...(HOLD?{}:{check:"tallit-check",spread:"tallit-spread",wrap:"tallit-wrap",wrapF:"tallit-pray"}),arm:"tefillin-arm",wind:"tefillin-wind",head:"tefillin-head",hand:"tefillin-hand",wrist:"tefillin-wrist",/* "pic/tefillin-wind.jpg" "pic/tefillin-wrist.jpg" */door:"mezuzah",lulav:"arbaminim",chanukiya:"chanukah",sukkah:"sukkah",netila:"netilat2",sbuild:"sukkah-build",swalls:"sukkah-ropes",sschach:"sukkah-schach"};
 const SCH=()=>lang==="he"?"סכמה עם סימונים":"Labelled diagram";
 const fig=id=>{const fx=FIG(id,lang);return PIC[id]?`<figure class="fig"><img class="pic" loading="lazy" src="pic/${PIC[id]}.jpg" alt=""><figcaption>${lang==="he"?"איור להמחשה":lang==="es"?"Ilustración":"Illustration"}</figcaption></figure>`:""};
 
@@ -1183,7 +1210,7 @@ function render(){
  const review=[...g.steps.map(s=>({k:s.t,st:s.st,n:s.n||s.s})),...g.compare.map(r=>({k:r.k,st:r.st,n:r.s})),...(g.extra||[])].filter(x=>x.st!=="ok");
  $("main").innerHTML=`
   <section class="ark" style="background-image:linear-gradient(to bottom,rgba(12,22,38,.18),rgba(12,22,38,.3) 38%,rgba(18,44,80,.9) 72%,var(--techelet)),url(pic/${HERO[guide]||"tallit-pray"}.jpg)"><div class="crumbs">${u.crumbs}</div><h1>${g.title[lang]}</h1><p class="lead">${g.lead[lang]}</p></section>
-  <div class="sill"></div>${VID[guide]?`<figure class="fig vid"><video controls playsinline preload="metadata" poster="pic/${VID[guide][1]}.jpg" src="${VID[guide][0]}" style="width:100%;display:block;aspect-ratio:16/9;border-radius:10px;background:#0c1626"></video><figcaption>${lang==="he"?"סרטון קצר":lang==="es"?"Video breve":"Short video"}</figcaption></figure>`:""}
+  <div class="sill"></div>${filmBox()}
   <div class="legend"><span>${u.draft}</span> ${chip("ok")} ${chip("partial")} ${chip("review")}</div>
   <details class="sayfold"><summary>${u.sayH}</summary>
   <ol class="saylist">${g.steps.map((s,i)=>{const w=s.say?firstWords(s.say.t):s.b?firstWords(s.b):"";return `<li><span class="n">${i+1}</span><span>${s.t[lang]}<br>${w?`<span class="w">${w}</span>`:`<span class="none">${u.none}</span>`}</span></li>`}).join("")}</ol></details>
@@ -1203,7 +1230,7 @@ function render(){
   <div class="checked"><h2>${u.checkedH}</h2><ul>${CHECKED[lang].map(c=>`<li>${c}</li>`).join("")}</ul></div>
   <button type="button" class="dbtn" id="doneBtn" aria-pressed="${!!DN[guide]}">${DN[guide]?(lang==="he"?"✓ השלמתי את המדריך":lang==="es"?"✓ Completado":"✓ Completed"):(lang==="he"?"השלמתי את המדריך":lang==="es"?"He completado esta guía":"I completed this guide")}</button>
   <div class="srcfoot"><b>${lang==="he"?"מקורות מדריך זה":"Sources for this guide"}:</b> <span class="src">${[...new Set([...g.steps,...g.compare].map(x=>x.s[lang]))].join(" · ")}</span></div>`;
- initAnims();
+ initAnims();initFilm();
  if(lang==="es"){esDom(document.body);if(esObs)esObs.observe(document.body,{childList:true,subtree:true,characterData:true})}else if(esObs)esObs.disconnect();
 }
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b||b.disabled)return;guide=b.dataset.g;store("guide",guide);render()});
