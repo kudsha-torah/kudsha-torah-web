@@ -388,7 +388,18 @@ function renderGrid(){
 }
 const ESD={"The source text": "El texto de la fuente", "The main source of today's halacha, in full.": "La fuente principal de la halajá de hoy, completa.", "The whole se'if. Maran first; the Rema's words open with the word “Rema”.": "El seif completo. Primero Marán; las palabras del Remá comienzan con la palabra «Ramá».", " of ": " de ", "notes on this se'if": "notas sobre este seif", "Mishnah Berurah": "Mishná Berurá", "Ba'er Hetev": "Beer Hetev", "Kaf HaChayim": "Kaf HaJaim", "The commentaries": "Los comentaristas", "Each source in its own words. Tap a name to fold it.": "Cada fuente con sus propias palabras. Toca un nombre para plegarla.", "Plain explanation": "Explicación sencilla", "The halacha in plain words, each detail with its source.": "La halajá en palabras sencillas, cada detalle con su fuente (el texto aparece en inglés).", "Comparison of customs": "Comparación de costumbres", "EDOT HAMIZRACH": "EDOT HAMIZRAJ", "ASHKENAZ": "ASQUENAZ", "No difference of custom is recorded for this day. If the se'if has words of the Rema, they are marked above with the word “Rema”.": "Para este día no se registró diferencia de costumbre. Si el seif contiene palabras del Remá, están marcadas arriba con la palabra «Ramá».", "Layers": "Capas", "open": "abrir", "✓ Learned today's halacha": "✓ Aprendí la halajá de hoy", "I finished today's halacha": "Terminé la halajá de hoy", "Tap again to undo.": "Toca otra vez para deshacer."};
 const FULL={};
-function getFull(g){const k=g.slice(0,7);if(FULL[k]===undefined){FULL[k]=null;fetch("full/"+k+".json").then(r=>r.ok?r.json():{}).then(x=>{FULL[k]=x;if(cur&&cur.slice(0,7)===k)render()}).catch(()=>{FULL[k]={}})}return FULL[k]&&FULL[k][g]}
+function getFull(g){const k=g.slice(0,7);if(FULL[k]===undefined){FULL[k]=null;fetch("full/"+k+".json").then(r=>r.ok?r.json():{}).then(x=>{FULL[k]=x;if(cur&&cur.slice(0,7)===k)render()}).catch(()=>{FULL[k]={}})}if(lang!=="he"&&FULL[k])loadTr(k);return FULL[k]&&FULL[k][g]}
+const TRD={};
+function loadTr(k){
+  const l=lang,q=l+k;if(TRD[q])return;TRD[q]=1;
+  fetch("tr/"+l+"/"+k+".json").then(r=>r.ok?r.json():{}).then(x=>{
+    for(const d in x){const f=FULL[k][d],t=x[d];if(!f)continue;
+      if(t.sa&&f.sa)f.sa[l]=t.sa;
+      for(const a of ["mb","bh","kh"])(t[a]||[]).forEach((v,i)=>{if(v&&f[a]&&f[a][i])f[a][i][l]=v});
+    }
+    if(lang===l&&cur&&cur.slice(0,7)===k)render();
+  }).catch(()=>{delete TRD[q]});
+}
 let mode="simple",font="reg",DONE={};
 const saveDone=()=>store("dh-done",JSON.stringify(DONE));
 function streak(){let n=0;const t=new Date();if(!DONE[TODAY])t.setDate(t.getDate()-1);for(;;){const k=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;if(!DONE[k])break;n++;t.setDate(t.getDate()-1)}return n}
