@@ -30,6 +30,7 @@ kd-line.js
 kd-pardes.js
 kx/guide.js
 kx/guide.json
+kx/pages.json
 kx/kx-hill.json
 kx/kx.css
 kx/kx.js
