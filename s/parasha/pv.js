@@ -116,6 +116,51 @@ function pard(){var el=$1('#p-pardes'),p=PI,key=p+LG();if(el.dataset.k===key)ret
  }).catch(function(){el.innerHTML='<div class="lesson">'+T(['הלימוד לא נטען. בדקו את החיבור לאינטרנט ונסו שוב.','The study did not load. Check your connection and try again.','El estudio no se cargó. Revisa la conexión e inténtalo de nuevo.'])+'</div>'})}
 var lp=null;
 window.kdPV=function(){var k=PI+LG();if(k!==lp){lp=k;$1('#vids').innerHTML='';D=null}
- if(TAB==='vid'){if(!D)paint();else if(!F){var f=$1('#vids .kv-b');if(f)warm(D[f.dataset.g][f.dataset.k][0][0])}}if(TAB==='pardes')pard()};
+ if(TAB==='vid'){if(!D)paint();else if(!F){var f=$1('#vids .kv-b');if(f)warm(D[f.dataset.g][f.dataset.k][0][0])}}if(TAB==='pardes')pard();intr()};
+
+/* ---------- opening: what this parasha is about (hero + first tab) ----------
+   pd/<book>.json["<parasha>"].i = {r:[range x3], h:[lines x3], s:[story x3], m:[{h:[3],x:[3]}], l:[3], n:[3]} */
+var INC=document.createElement('style');INC.textContent=`
+.ark .lead.kin{max-width:none;opacity:1}.ark .lead.kin span{display:block;font:500 1.22rem/1.5 "Frank Ruhl Libre",serif;text-wrap:balance}
+@media(min-width:1000px){.tabs.tabs{max-width:1120px!important}.ark .lead.kin span{font-size:1.45rem}}
+.pick.kin label+label{display:none}
+.kinx{max-width:860px;margin:18px auto 0;color:var(--kd-ink,var(--ink))}
+.kinx section{border:1.5px solid var(--kd-gold,#A67A1E);border-radius:20px;background:var(--kd-pan,var(--paper));box-shadow:0 14px 28px -14px rgba(0,0,0,.45);padding:22px clamp(18px,4vw,36px) 14px;margin:0 0 18px}
+.kinx h2{font:900 clamp(1.45rem,5vw,1.8rem)/1.25 "Frank Ruhl Libre",serif;color:var(--kd-goldt,var(--accent));margin:0 0 12px;text-wrap:balance}
+.kinx h2::after{content:"";display:block;width:64px;height:2px;margin-top:8px;background:var(--kd-gold,#A67A1E)}
+.kinx h3{font:900 1.26rem/1.35 "Frank Ruhl Libre",serif;color:var(--kd-goldt,var(--accent));margin:0 0 4px;text-wrap:balance}
+.kinx p{margin:0 0 14px;font:400 1.17rem/1.85 "Frank Ruhl Libre","Times New Roman",serif}
+.kinx p b{font-weight:700;color:var(--kd-goldt,var(--accent))}
+.kinx ol{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.kinx li{padding:14px 0 2px;border-top:1px solid var(--kd-line,var(--rule))}.kinx li:first-child{border:0;padding-top:2px}
+.kinx .two{display:grid;gap:18px}.kinx .two section{margin:0}
+@media(min-width:900px){.kinx .two{grid-template-columns:1fr 1fr}}
+.kin-go{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 6px}
+.kinx .kin-go button{all:unset;box-sizing:border-box;flex:1 1 150px;min-height:54px;padding:6px 18px;border-radius:27px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;font:700 1.1rem/1.2 "Frank Ruhl Libre",serif;border:1.5px solid #8A6414;color:#2A1C05;background:linear-gradient(100deg,#D9A94A,#FBE7AB 30%,#E3BC6A 55%,#FBE7AB 78%,#C9993A)}
+.kinx .kin-go button:focus-visible{outline:3px solid #2F7BD0;outline-offset:2px}
+.kin-f{text-align:center;font:400 .88rem/1.6 Heebo,Arial,sans-serif!important;color:var(--kd-mut,var(--muted))}`;
+document.head.appendChild(INC);
+var H0={};
+function wv(x){return E(x).split('\n').map(function(p){return '<p>'+p.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')+'</p>'}).join('')}
+function hero(d){var c=$1('.ark .crumbs'),h=$1('.ark h1'),l=$1('.ark .lead'),he=LG()==='he';
+ h.textContent=pname();if(!c.dataset.he)c.dataset.he=c.textContent;
+ if(!d){c.textContent=he?c.dataset.he:c.dataset.en;l.classList.remove('kin');l.textContent=he?l.dataset.he||(l.dataset.he=l.textContent):l.dataset.en;return}
+ c.textContent=T(d.r);l.classList.add('kin');l.innerHTML=T(d.h).split('\n').map(function(x){return '<span>'+E(x)+'</span>'}).join('')}
+function intr(){var el=$1('#p-intro'),p=PI,key=p+LG();$1('.pick').classList.toggle('kin',TAB==='intro');
+ get('../../pd/'+bk(p)+'.json').then(function(j){if(PI!==p||key!==PI+LG())return;var d=j[p]&&j[p].i;hero(d);if(el.dataset.k===key)return;
+  if(!d){el.innerHTML='';el.dataset.k='';if(TAB==='intro'&&!intr.t){intr.t=1;document.querySelector('[data-tab=smot]').click();intr.t=0}return}
+  el.dataset.k=key;var B=function(t,x){return '<section><h2>'+t+'</h2>'+x+'</section>'};
+  el.innerHTML='<div class="kinx" dir="'+(LG()==='he'?'rtl':'ltr')+'" lang="'+LG()+'">'+B(T(['הסיפור','The story','El relato']),wv(T(d.s)))
+   +B(T(['המסרים המרכזיים','The central messages','Los mensajes centrales']),'<ol>'+d.m.map(function(m){return '<li><h3>'+E(T(m.h))+'</h3>'+wv(T(m.x))+'</li>'}).join('')+'</ol>')
+   +'<div class="two">'+B(T(['מה אפשר ללמוד','What we can learn','Qué podemos aprender']),wv(T(d.l)))+B(T(['ואצלנו היום','In our lives today','En nuestra vida hoy']),wv(T(d.n)))+'</div>'
+   +'<div class="kin-go"><button type="button" data-go="smot">'+T(['לשניים מקרא','To Shnayim Mikra','A Shnayim Mikrá'])+'</button><button type="button" data-go="pardes">'+T(['ללימוד הפרד״ס','To the Pardes study','Al estudio de Pardés'])+'</button></div>'
+   +'<p class="kin-f">'+T(['לשון התורה מודגשת, ולצידה ביאור פשוט לפי דברי המפרשים','The words of the Torah are in bold, with a plain explanation following the commentators','Las palabras de la Torá están en negrita, con una explicación sencilla según los comentaristas'])+'</p></div>'
+ }).catch(function(){if(PI===p&&!el.dataset.k)el.innerHTML='<div class="lesson">'+T(['הלימוד לא נטען. בדקו את החיבור לאינטרנט ונסו שוב.','The study did not load. Check your connection and try again.','El estudio no se cargó. Revisa la conexión e inténtalo de nuevo.'])+'</div>'})}
+window.kdIN=intr;
+function tab(t){document.querySelector('.tabs [data-tab='+t+']').click()}
+$1('#p-intro').addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!b)return;tab(b.dataset.go);scrollTo(0,$1('.tabs').getBoundingClientRect().top+scrollY-6)});
+/* "continue where you stopped" leads to the verses, and the first look at the verses opens at the next unread one */
+$1('#wk').addEventListener('click',function(e){var b=e.target.closest('[data-wk=res]');if(b)tab('smot')},true);
+
 kdPV();
 })();
