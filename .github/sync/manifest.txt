@@ -180,6 +180,8 @@ s/chok/b/index.json
 s/chok/bg/study.jpg
 s/chok/index.html
 s/daily/b/0.wasm
+s/daily/b/1.wasm
+s/daily/b/2.wasm
 s/daily/b/index.json
 s/daily/index.html
 s/daily/pic/hills.jpg
