@@ -17,3 +17,8 @@ The artifact host stopped redirecting old version URLs (they now return 403), so
 can no longer discover the live version by itself. After publishing a new version of the home
 app (682c47d0), write its version id to `.github/sync/live` on main: the push triggers a sync.
 A manual run can also pass the version as the `version` input of the workflow.
+
+## lib/ (site-only heavy libraries, since 2026-12-24)
+`lib/` is NOT part of the app copy and the sync never touches it. `lib/bavli/<tractate>-<chunk>.bin` is the
+gzipped woven explanation of a finished tractate (same JSON as the app's uploaded assets listed in
+`s/bavli/lib.json`; chunk = amud // 32). Add the files here before publishing a new `s/bavli/lib.json`.

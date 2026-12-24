@@ -111,6 +111,7 @@ s/bavli/b/7.wasm
 s/bavli/b/8.wasm
 s/bavli/b/index.json
 s/bavli/index.html
+s/bavli/lib.json
 s/bavli/pic/study.jpg
 s/bircat/index.html
 s/chain/index.html
