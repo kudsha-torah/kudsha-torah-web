@@ -27,6 +27,7 @@ idx.wasm
 index.html
 kd-entry.js
 kd-line.js
+kd-pardes.js
 kx/guide.js
 kx/guide.json
 kx/kx-hill.json
@@ -401,6 +402,7 @@ s/parasha/b/v5.json
 s/parasha/b/zw.wasm
 s/parasha/bg/sinai.jpg
 s/parasha/index.html
+s/parasha/pv.js
 s/print/b/0.wasm
 s/print/b/index.json
 s/print/index.html
