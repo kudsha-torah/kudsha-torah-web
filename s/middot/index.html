@@ -566,7 +566,7 @@ function vBooks(){
   var h='<h2>'+T3('לימוד','Study','Estudio')+'</h2>'+lseg('books')+'<p class="lead">'+T('ספריית המוסר של המדור. כל ספר נפתח לקריאה מלאה, פרק אחר פרק.','The section\'s mussar library. Every book opens for full reading, chapter by chapter.')+'</p><div class="card">';
   BOOKS.forEach(function(b){var id=b[4];h+='<div class="bk"><div><b>'+T(b[0],b[1])+'</b><small>'+T(b[2],b[3])+'</small></div>'+(id==='ig'?'<button type="button" class="btn" data-act="read" data-u="x/iggeret.json" data-b="books">'+T('לפתוח','Open')+'</button>':id?'<button type="button" class="btn" data-act="book" data-id="'+id+'">'+T('לפתוח','Open')+'</button>':'<span class="tg">'+T('בשלב הבא','Next stage')+'</span>')+'</div>'});
   return h+'</div><p class="note">'+T('נוסח הספרים מתוך ספריא. בחלק מהספרים יש גם תרגום לאנגלית ותצוגה דו לשונית, לפי הרישיון של כל תרגום.','Texts from Sefaria. Several books also have an English translation and a bilingual view, each under its own licence.')+'</p>'}
-var ABT={my:'ramchal',dh:'ramchal',td:'ramak',shk:'arizal',shm:'rebbe-nachman',by:'bnei-yissaschar',shp:'rambam',deot:'rambam',chc:'chafetz-chaim'};
+var ABT={my:'ramchal',dh:'ramchal',dtv:'ramchal',td:'ramak',shk:'arizal',shm:'rebbe-nachman',by:'bnei-yissaschar',shp:'rambam',deot:'rambam',chc:'chafetz-chaim'};
 /* "about the author": opens his page in s/gedolim */
 function abt(id){return ABT[id]?'<button type="button" class="btn" style="margin:10px 0" data-act="abt" data-id="'+ABT[id]+'">'+T3('על המחבר','About the author','Sobre el autor')+'</button>':''}
 function vBook(){
@@ -591,7 +591,7 @@ var LIB=null,LIBY={},FC={};
 var BXB=['my','ot','td','sht','shp','chn','shk','deot','dh','chl','sc','sm','ky','shm','py','rc','by','chc'],BX={};
 /* English translations (en/<id>.json, aligned paragraph by paragraph) and English simple explanations (bxe/<id>.json) */
 var ENB={chin:['Sefer HaChinukh, trans. Rabbi Francis Nataf (Sefaria 2018)','CC0'],my:['Path of the Just, trans. Rabbi Yosef Sebag','CC-BY'],ot:['Orchot Tzaddikim, trans. Seymour J. Cohen, with Sefaria community corrections','CC-BY'],td:['Sefaria Community Translation','CC0'],dh:['Derekh Hashem, trans. Rabbi Francis Nataf (Sefaria Edition 2019)','CC-BY'],chl:['Duties of the Heart, trans. Rabbi Yosef Sebag; gaps from Rabbi Moses Hyamson (1925)','CC-BY / Public Domain'],py:['Sefaria Community Translation (partial)','CC0'],chc:['Chofetz Chaim, trans. Rabbi Shraga Silverstein','CC-BY']},EN={},BXE={},BXEB=['my','deot','shp','ot','dh','td','shk','sht','chn','chc','chl','sc','sm','ky','rc','by','shm','py'];
-var HEB={chc:'נוסח: ויקיטקסט דרך ספריא (CC-BY-SA)'};
+var HEB={dtv:'נוסח: ויקיטקסט (CC-BY-SA), בהשוואה לנוסח נוסף ובתיקון טעויות דפוס',chc:'נוסח: ויקיטקסט דרך ספריא (CC-BY-SA)'};
 var RM='he';try{RM=localStorage.getItem('kd_rmode')||(L==='he'?'he':'both')}catch(e){RM=L==='he'?'he':'both'}
 function loadEn(id){if(!ENB[id]||EN[id]!==undefined)return;EN[id]=0;fetch('en/'+id+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){EN[id]=d;if(view.id===id&&view.n==='chap')render()}).catch(function(){EN[id]='err';if(view.id===id&&view.n==='chap')render()})}
 function loadBxe(id){var k=L+id;if(L==='he'||BXEB.indexOf(id)<0||BXE[k]!==undefined)return;BXE[k]=0;fetch((L==='es'?'bxs/':'bxe/')+id+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){BXE[k]=d;if(view.id===id&&view.n==='chap')render()}).catch(function(){BXE[k]='err'})}
@@ -686,7 +686,7 @@ document.addEventListener('click',function(e){
 });
 document.addEventListener('play',function(e){if(e.target.id==='au')e.target.playbackRate=rate},true);
 document.addEventListener('input',function(e){if(e.target.id==='bq'){view.q=e.target.value;document.getElementById('toc').innerHTML=tocHtml(LIBY[view.id]);return}if(e.target.id==='note'){S.notes[today()]=e.target.value;save()}});
-(function(){var q=/^#ladder(?:-(\d))?$/.exec(location.hash);if(q){view={n:'traits'};tseg='lad';if(q[1])openR=+q[1]}else if(location.hash==='#traits')view={n:'traits'};else if((q=/^#book-([a-z]+)$/.exec(location.hash))&&BXB.concat('chin').indexOf(q[1])>-1){view={n:'book',id:q[1]};loadLib(function(){if(view.n==='book')render()})}})();
+(function(){var q=/^#ladder(?:-(\d))?$/.exec(location.hash);if(q){view={n:'traits'};tseg='lad';if(q[1])openR=+q[1]}else if(location.hash==='#traits')view={n:'traits'};else if((q=/^#book-([a-z]+)$/.exec(location.hash))&&BXB.concat('chin','dtv').indexOf(q[1])>-1){view={n:'book',id:q[1]};loadLib(function(){if(view.n==='book')render()})}})();
 render();if(openR>=0){var r0=document.getElementById('rg'+openR);if(r0)r0.scrollIntoView({block:'center'})}
 })();
 </script>

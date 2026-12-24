@@ -902,7 +902,7 @@ async function rdHash(h){const q=/^L-([\w-]+)$/.exec(h);if(!q)return false;await
 /* ---------- UI ---------- */
 let IOPEN="",UT=null;
 /* ---------- parasha leaflets: one file per book of the Torah ---------- */
-const LFF=["lf/1.json"];const LFA={11:0};const LFD={};
+const LFF=["lf/1.json","lf/2.json"];const LFA={11:0,12:1};const LFD={};
 async function lfLoad(pi){if(LFD[pi])return LFD[pi];if(!(pi in LFA))return null;const r=await fetch(LFF[LFA[pi]]);if(!r.ok)throw 0;Object.assign(LFD,await r.json());return LFD[pi]}
 const KN={ps:["פשט","Peshat","Peshat"],rm:["רמז","Remez","Rémez"],dr:["דרש","Derash","Derash"],sd:["סוד","Sod","Sod"],story:["סיפור","Story","Relato"],kid:["לילדים","For children","Para los niños"],ec:["אשת חיל","Eshet Chayil","Éshet Jáil"],kl:["כלי לחיים","A tool for life","Herramienta"],tf:["תפילה","Prayer","Plegaria"],hal:["הלכה","Halacha","Halajá"],q:["לשולחן","For the table","Para la mesa"]};
 const KHALF={kid:1,ec:1,kl:1,tf:1,hal:1,q:1,talk:1,do:1,st:1};
