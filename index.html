@@ -5511,6 +5511,73 @@ function start(){run();pad=document.querySelector('#v-home .pad');if(pad&&window
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 window.addEventListener('message',function(e){if(e.data!=='kd-gem')return;var g=document.getElementById('gem');if(!g)return;try{if(g.showModal){if(!g.open)g.showModal()}else g.setAttribute('open','')}catch(x){}});
 })();</script>
+<style id="kd-veil-css">
+#kd-veil{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:32vh;gap:16px;background:#F4EEDF;color:#1B3156;pointer-events:none;opacity:1}
+#kd-veil.off{opacity:0;transition:opacity .22s ease-out}
+#kd-veil b{font:900 1.7rem/1.2 "Frank Ruhl Libre",serif;text-align:center;padding:0 24px}
+#kd-veil.off b,#kd-veil.off i{visibility:hidden}
+#kd-veil i{display:block;width:120px;height:2px;background:linear-gradient(90deg,transparent,#B8893A,transparent);animation:kdv 1.1s ease-in-out infinite alternate}
+@keyframes kdv{from{transform:scaleX(.35)}to{transform:scaleX(1)}}
+#shell iframe{background:#F4EEDF!important}
+#shell .sh-bar{position:relative;z-index:2}#shell .sh-fb{z-index:3}
+body[data-g="f"] #kd-veil,body[data-g="f"] #shell iframe{background:#FBF1F4!important}body[data-g="f"] #kd-veil{color:#581641}
+@media (prefers-reduced-motion:reduce){#kd-veil.off{transition:none}#kd-veil i{animation:none}}
+</style>
+<script id="kd-veil-js">
+/* kd-veil: while a section loads, one calm title screen instead of a white flash and a page that rearranges itself. Lifts when the section is styled and filled. */
+(function(){
+var sh=document.getElementById('shell');if(!sh)return;var run=0,el=null,path='';
+function clean(f){return(f.getAttribute('src')||'').split('#')[0]}
+function busy(d){var t=(d.body.innerText||'').slice(-160);return /(טוען|Loading|Cargando)[^\n]{0,14}(…|\.\.\.)\s*$/.test(t)}
+function show(f){var id=++run,t0=Date.now(),lt=0;path=clean(f);
+ if(!el){el=document.createElement('div');el.id='kd-veil';el.setAttribute('aria-hidden','true');el.innerHTML='<b></b><i></i>'}
+ el.className='';el.querySelector('b').textContent=document.getElementById('shell-t').textContent;
+ var bar=sh.querySelector('.sh-bar');el.style.top=(bar.offsetTop+bar.offsetHeight)+'px';sh.appendChild(el);
+ setTimeout(function(){if(id===run&&el.parentNode)el.querySelector('b').textContent=document.getElementById('shell-t').textContent},0);
+ function done(){if(id!==run)return;el.className='off';setTimeout(function(){if(id===run&&el.parentNode)el.remove()},260)}
+ function ld(){lt=Date.now()}f.addEventListener('load',ld,{once:true});
+ (function tick(){if(id!==run)return;if(!f.isConnected){el.remove();return}
+  var n=Date.now(),ok=false;if(n-t0>7000)return done();
+  if(!lt)try{var e0=f.contentDocument;if(e0.readyState==='interactive'&&e0.location.href!=='about:blank'&&e0.body)f.dispatchEvent(new Event('load'))}catch(e){}
+  if(lt)try{var d=f.contentDocument,h=d.documentElement,a=n-lt;ok=a>120&&(h.scrollHeight>h.clientHeight*1.05||a>900)&&(!d.fonts||d.fonts.status==='loaded'||a>600)&&!busy(d)||a>2000}catch(e){ok=true}
+  if(ok)requestAnimationFrame(function(){requestAnimationFrame(done)});else setTimeout(tick,40)})()}
+new MutationObserver(function(ms){ms.forEach(function(m){
+ if(m.type==='attributes'){if(m.target.id==='shell-f'&&clean(m.target)!==path)show(m.target);return}
+ [].forEach.call(m.addedNodes,function(n){if(n.id==='shell-f')show(n)});
+ [].forEach.call(m.removedNodes,function(n){if(n.id==='shell-f'&&!document.getElementById('shell-f')){run++;if(el&&el.parentNode)el.remove()}})})}).observe(sh,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+})();
+</script>
+<script id="kd-flow">
+/* kd-flow: movement inside a section. 1) the phone's Back goes up one level inside the section before it leaves to the home page.
+   2) inside a chapter the large cover folds away so the text is near the top. 3) next/previous lands on the text itself. */
+(function(){
+var CSS='html.kd-in :is(.ark,.khero){padding:10px 14px!important;min-height:0!important;display:flex!important;flex-flow:row nowrap!important;justify-content:flex-end!important;align-items:center!important;gap:8px;height:auto!important;aspect-ratio:auto!important;border-radius:14px!important}html.kd-in :is(.ark,.khero)::before,html.kd-in :is(.ark,.khero)::after,html.kd-in :is(.ark,.khero) :is(h1,p,.crumbs,#crumb),html.kd-in :is(.sill,.orn,#kd-gemb){display:none!important}html.kd-in :is(.ark,.khero) .top{display:flex!important;position:static!important;margin:0!important;min-height:44px;flex:1;justify-content:flex-end}html:is([lang=en],[lang=es]) .wvl{direction:ltr;text-align:left}html.kd-in :is(.ark,.khero) :is(.langbtn,#lang){position:static!important;margin:0!important}';
+var HERO=/\/s\/(mishnah|bavli|yerushalmi)\//,TXT=/^[→←‹«]\s*(כל |חזרה|לכל |All |Back|Tod[oa]s|Volver)|^(חזרה|Back|Volver|Atrás)$/,HOME=/דף הבית|home|inicio/i;
+function vis(e){return !!(e&&e.getClientRects().length)&&e.ownerDocument.defaultView.getComputedStyle(e).visibility!=='hidden'}
+function up(d){var l=d.querySelectorAll('#s2-back,#back,#gback,#bk,.back,[data-act=back],[data-back],[data-home],.eibk,button,a'),i,e,t;
+ for(i=0;i<l.length;i++){e=l[i];if(!vis(e)||e.disabled)continue;t=(e.textContent||'').trim();if(t.length>40||HOME.test(t)||e.hasAttribute('data-done'))continue;
+  if(e.matches('#s2-back,#back,#gback,#bk,.back,[data-act=back],[data-back],[data-home],.eibk')?/^(button|a)$/i.test(e.tagName):TXT.test(t))return e}return null}
+function dlg(d){return d.querySelector('dialog[open]')}
+/* true = the section handled Back itself */
+window.kdBackIn=function(f){try{var d=f.contentDocument,g=dlg(d),b;if(g){g.close();return true}b=up(d);if(!b)return false;b.click();return true}catch(e){return false}};
+var ALL='html{padding-top:0!important}.kbk{display:none!important}@media (max-width:900px){.toggle,.vbtn,.about-btn,#allR,.num,.pill,.loc,summary{min-height:42px}.toggle,.vbtn,.about-btn,#allR{display:inline-flex;align-items:center}}';
+/* on a phone the round music button steps aside while reading down, and returns on the first scroll up */
+function shy(on){var n=document.getElementById('nigfab');if(n)n.classList.toggle('kd-shy',on)}
+function setup(f){try{var d=f.contentDocument,w=f.contentWindow;if(!d||!d.body||d.__kdflow)return;d.__kdflow=1;
+ var s0=d.createElement('style');s0.textContent=ALL;d.head.appendChild(s0);var y0=0;shy(false);
+ w.addEventListener('scroll',function(){var y=w.scrollY;if(Math.abs(y-y0)<24)return;shy(y>y0&&y>120);y0=y},{passive:true});
+ if(!HERO.test(d.location.pathname))return;
+ var s=d.createElement('style');s.textContent=CSS;d.head.appendChild(s);var q=0;
+ function sync(){q=0;d.documentElement.classList.toggle('kd-in',!!d.querySelector('article.mi,article.daf'))}
+ new w.MutationObserver(function(){if(!q){q=1;w.queueMicrotask(sync)}}).observe(d.body,{childList:true,subtree:true});sync();
+ function land(){var n=0,a0=d.querySelector('article.mi,article.daf');(function t(){var a=d.querySelector('article.mi,article.daf');if(a&&a!==a0)w.scrollTo(0,Math.max(0,w.scrollY+a.getBoundingClientRect().top-22));else if(n++<90)w.requestAnimationFrame(t)})()}
+ d.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.nav2 [data-go],.chs [data-go],.chs button'))land()},true);
+ d.addEventListener('change',function(e){if(e.target.id==='dsel')land()},true)}catch(e){}}
+var st=document.createElement('style');st.textContent='#nigfab{transition:transform .25s,opacity .25s}@media (max-width:900px){body.sh-open #nigfab.kd-shy{opacity:0;transform:translateX(-60px);pointer-events:none}}';document.head.appendChild(st);
+new MutationObserver(function(){if(!document.body.classList.contains('sh-open'))shy(false)}).observe(document.body,{attributes:true,attributeFilter:['class']});
+var sh=document.getElementById('shell');if(sh)new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.id==='shell-f')n.addEventListener('load',function(){setup(n)})})})}).observe(sh,{childList:true});
+})();
+</script>
 <script id="kd-web">/* kd-web: web-site layer (deep links + shareable section URLs). Added by the site build, not part of the app. */
 (function(){
  if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
