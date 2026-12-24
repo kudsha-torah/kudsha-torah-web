@@ -8,6 +8,9 @@ bg/study-night.jpg
 bg/study.jpg
 brand/icon.png
 brand/logo.webp
+ft/frl-he.woff2
+ft/frl-la.woff2
+ft/nsh-he.woff2
 gk/likk.json
 gk/likk2.json
 hy/2026-10.json
@@ -28,12 +31,14 @@ index.html
 kd-entry.js
 kd-line.js
 kd-pardes.js
+kx/go.js
 kx/guide.js
 kx/guide.json
 kx/kx-hill.json
 kx/kx.css
 kx/kx.js
 kx/learn.json
+kx/pages.json
 nig/1.mp3
 nig/10.mp3
 nig/11.mp3
@@ -180,6 +185,8 @@ s/chok/b/index.json
 s/chok/bg/study.jpg
 s/chok/index.html
 s/daily/b/0.wasm
+s/daily/b/1.wasm
+s/daily/b/2.wasm
 s/daily/b/index.json
 s/daily/index.html
 s/daily/pic/hills.jpg
@@ -390,6 +397,7 @@ s/shmita/tr.json
 s/siddur/b/0.wasm
 s/siddur/b/1.wasm
 s/siddur/b/2.wasm
+s/siddur/b/3.wasm
 s/siddur/b/index.json
 s/siddur/index.html
 s/siddur/pic/kotel.jpg

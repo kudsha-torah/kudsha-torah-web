@@ -1,0 +1,282 @@
+{
+"chok": [
+"לימוד יומי קבוע / לפי פרשת השבוע // תורה נביאים וכתובים / משנה גמרא וזוהר / הלכה ומוסר / מעט מכל אחד בכל יום",
+"A steady daily study / following the weekly parasha // Torah, Prophets and Writings / Mishnah, Gemara and Zohar / Halacha and mussar / A little of each, every day",
+"Un estudio diario constante / según la parashá de la semana // Torá, Profetas y Escritos / Mishná, Guemará y Zóhar / Halajá y musar / Un poco de cada uno, cada día"
+],
+"daily": [
+"הלכה אחת / בכל יום // קודם מה עושים / אחר כך המקור / ולבסוף מנהגי העדות והמפרשים",
+"One halacha / every day // First what to do / then the source / then the customs and the commentators",
+"Una halajá / cada día // Primero qué se hace / después la fuente / y luego las costumbres y los comentaristas"
+],
+"parasha": [
+"מן הפשט ועד הסוד / לאורך השבוע כולו // [על הפרשה] סיפור הפרשה ומסריה / מקרא ותרגום לפי עליות / המפרשים לצד הפסוק / ורעיונות לשולחן שבת",
+"From the plain meaning to the hidden / all through the week // [About the parasha] its story and its message / Verse and Targum by aliyah / The commentators beside the verse / and ideas for the Shabbat table",
+"Del sentido simple al oculto / a lo largo de toda la semana // [Sobre la parashá] su relato y su mensaje / Texto y Targum por aliá / Los comentaristas junto al versículo / e ideas para la mesa de Shabat"
+],
+"tehillim": [
+"שירתו של דוד המלך / פסוק אחר פסוק // מאה וחמישים מזמורים בניקוד ובטעמים / רש״י מבואר לצד הפסוק / וחלוקה לימי החודש והשבוע",
+"The songs of King David / verse by verse // All 150 chapters with vowels and cantillation / Rashi explained beside the verse / Divided by the days of the month and the week",
+"Los cantos del rey David / versículo a versículo // Los 150 capítulos con vocales y cantilación / Rashi explicado junto al versículo / Dividido por los días del mes y de la semana"
+],
+"mitzvot": [
+"המצוות של היום / מן הבוקר ועד הלילה // מה שקיימת מסומן ונשמר במכשיר / הרשימה מתאימה לאיש ולאישה / ולמי שגר בארץ או בחוץ לארץ",
+"The mitzvot of the day / from morning to night // What you have kept is marked and saved on your device / The list fits men and women / in the Land of Israel and outside it",
+"Las mitzvot del día / de la mañana a la noche // Lo que cumpliste queda marcado en tu dispositivo / La lista se adapta a hombres y mujeres / en la Tierra de Israel y fuera de ella"
+],
+"kria": [
+"לקרוא בתורה / בדיוק ובטעם הנכון // ניקוד טעמים והטעמה / האזנה לכל פרשה / בנוסח עדות המזרח או אשכנז / ומעבר הדרגתי לקריאה בלי ניקוד",
+"To read from the scroll / accurately and with the right trope // Vowels, cantillation and stress / A recording for every parasha / in the Edot HaMizrach or Ashkenaz tradition / and a gradual move to reading without vowels",
+"Leer del Séfer / con precisión y con su melodía // Vocales, cantilación y acento / Audio para cada parashá / según Edot HaMizraj o Ashkenaz / y un paso gradual a la lectura sin vocales"
+],
+"quick": [
+"שאלה מעשית / ותשובה קצרה עם מקור // חיפוש במילה אחת / או עיון לפי נושא // במקרה מורכב שואלים רב",
+"A practical question / and a short answer with its source // Search with a single word / or browse by topic // In a complex case ask a rabbi",
+"Una pregunta práctica / y una respuesta breve con su fuente // Busca con una sola palabra / o recorre por tema // En un caso complejo se consulta a un rabino"
+],
+"maasiyot": [
+"כיצד מקיימים / את המצווה בפועל // ציצית תפילין ומזוזה / שופר ארבעת המינים ועוד / הסדר המלא של כל מצווה / עם הברכות והפסוקים",
+"How a mitzvah / is actually performed // Tzitzit, tefillin and mezuzah / shofar, the four species and more / The full order of each mitzvah / with its blessings and verses",
+"Cómo se cumple / la mitzvá en la práctica // Tzitzit, tefilín y mezuzá / shofar, las cuatro especies y más / El orden completo de cada mitzvá / con sus bendiciones y versículos"
+],
+"shabbat": [
+"מלאכת המשכן / ושביתת השבת בבית // לכל מלאכה מקורה במשכן / תולדותיה / וההלכה למעשה",
+"The work of the Mishkan / and the rest of Shabbat at home // For each one its source in the Mishkan / its derivatives / and the halacha in practice",
+"El trabajo del Mishkán / y el descanso de Shabat en el hogar // De cada una su origen en el Mishkán / sus derivadas / y la halajá en la práctica"
+],
+"moadim": [
+"הלכות החגים / לפי סדר השנה // בכל הלכה קודם המעשה / ואחריו המקור ומנהגי העדות",
+"The laws of the festivals / in the order of the year // In every halacha first the practice / then the source and the customs of each community",
+"Las leyes de las festividades / según el orden del año // En cada halajá primero la práctica / y después la fuente y las costumbres de cada comunidad"
+],
+"shmita": [
+"השנה השביעית / בהלכה ובמקורות // מנוחת הארץ ופירות שביעית / שמיטת כספים והיובל / מן התורה ועד ימינו",
+"The seventh year / in halacha and in the sources // The land at rest and the fruit of the seventh year / the release of debts and the Yovel / from the Torah to our own time",
+"El séptimo año / en la halajá y en las fuentes // El descanso de la tierra y sus frutos / la remisión de deudas y el Yovel / desde la Torá hasta nuestros días"
+],
+"aveilut": [
+"ליווי הלכתי / בשעת אבל // לפי שלבים / מן הפטירה ועד יום השנה / אפשר לפתוח רק את השלב הנוכחי",
+"Halachic guidance / in a time of mourning // Arranged by stages / from the passing to the yahrzeit / You can open only the stage you are in",
+"Acompañamiento halájico / en el tiempo de duelo // Ordenado por etapas / desde el fallecimiento hasta el aniversario / Puedes abrir solo la etapa en la que estás"
+],
+"giyur": [
+"הדרך אל הגיור / ויסודות האמונה // מה דורשת ההלכה / כיצד מקבלים את הגר / ושלושה עשר העיקרים",
+"The path to conversion / and the foundations of faith // What halacha requires / how the convert is received / and the thirteen principles",
+"El camino a la conversión / y los fundamentos de la fe // Lo que exige la halajá / cómo se recibe al converso / y los trece principios"
+],
+"tahara": [
+"חשבון הימים והלכות הטבילה / בפרטיות מלאה // החישוב לפי המנהג שלך / שבעה נקיים והכנה לטבילה / וההלכות עצמן / הכול נשמר רק במכשיר שלך // המחשבון אינו פוסק / בכל ספק שואלים רב",
+"The count of days and the laws of immersion / in complete privacy // Calculated by your custom / the seven clean days and preparing for the mikveh / and the halachot themselves / Everything stays on your device only // The calculator does not rule / In any doubt ask a rabbi",
+"La cuenta de los días y las leyes de la inmersión / con total privacidad // Calculado según tu costumbre / los siete días limpios y la mikve / y las halajot mismas / Todo queda solo en tu dispositivo // La calculadora no dictamina / Ante cualquier duda se consulta a un rabino"
+],
+"middot": [
+"תיקון המידות / מידה אחת בכל פעם // דברי חכמים על המידה / מעשה אחד לשבוע / יומן אישי וספריית המוסר",
+"Refining character / one middah at a time // The words of the Sages on the middah / one practice for the week / a personal journal and the mussar library",
+"Refinar el carácter / una midá a la vez // Las palabras de los Sabios sobre la midá / una práctica para la semana / un diario personal y la biblioteca de musar"
+],
+"derech": [
+"לדעת היכן {אתה עומד|את עומדת} / ולהתקדם משם // תשובה והתבודדות / שמירת העיניים וסרגל המידות / י״ג המידות והעיקרים / הכול פרטי ונשמר במכשיר שלך",
+"To know where you stand / and to move forward from there // Teshuva and hitbodedut / guarding the eyes and the middot tracker / the Thirteen Attributes and the principles / All private and kept on your device",
+"Saber dónde estás / y avanzar desde ahí // Teshuvá e hitbodedut / el cuidado de los ojos y el registro de midot / los Trece Atributos y los principios / Todo privado y guardado en tu dispositivo"
+],
+"einayim": [
+"קדושת המבט / בבית וברחוב ובמסך // ברגע קשה [עזרה עכשיו] / מסלולים לטלפון לרחוב לעבודה וללילה / סימון יומי ותזכורות // אחרי נפילה פשוט ממשיכים / והכול פרטי",
+"Holiness in what we look at / at home, in the street and on the screen // In a hard moment [Help now] / A path for each situation / a daily mark and reminders // After a fall you simply go on / and everything is private",
+"Santidad en la mirada / en casa, en la calle y en la pantalla // En un momento difícil [Ayuda ahora] / Rutas para cada situación / y un registro diario // Después de una caída simplemente se sigue / y todo es privado"
+],
+"hitbodedut": [
+"זמן שקט / לדבר עם הבורא במילים שלך // לפי דרכו של רבי נחמן מברסלב / בוחרים כמה זמן / והשעון מלווה בשקט // גם כשאין מילים / אפשר לומר לפניו בדיוק את זה",
+"Quiet time / to speak with the Creator in your own words // In the way of Rebbe Nachman of Breslov / Choose how long / and a quiet timer keeps you company // Even when there are no words / you can tell Him exactly that",
+"Un tiempo de silencio / para hablar con el Creador con tus propias palabras // Según el camino de Rebe Najmán de Breslov / Eliges cuánto tiempo / y un reloj silencioso te acompaña // Incluso cuando no hay palabras / puedes decirle justamente eso"
+],
+"sargel": [
+"מידה אחת / והתבוננות בסוף היום // בכל ערב סימון כן וקצר / ולאורך זמן רואים את הדרך / לצד מקורות מדברי חכמים",
+"One middah / and a look back at the end of the day // An honest short mark each evening / Over time the path becomes visible / beside sources from the Sages",
+"Una midá / y una mirada al final del día // Cada noche una marca breve y sincera / Con el tiempo se ve el camino / junto a fuentes de los Sabios"
+],
+"yud13": [
+"מידות הרחמים / ועיקרי האמונה // כל מידה וכל עיקר בביאור / סדר תשליך לפי מיכה / והדרך להידמות אליהן במעשה",
+"The Thirteen Attributes of Mercy / and the thirteen principles of faith // Each one explained / the order of Tashlich from Michah / and how to follow them in deed",
+"Los Trece Atributos de Misericordia / y los trece principios de la fe // Cada uno explicado / el orden de Tashlij según Mijá / y cómo seguirlos en la práctica"
+],
+"teshuva": [
+"לשוב אל ה׳ / בקצב שלך // לפי שערי תשובה לרבינו יונה / ארבעה שלבים עם מקורות / ומה כדאי ללמוד בהתחלה",
+"To return to Hashem / at your own pace // Following Shaarei Teshuva of Rabbeinu Yonah / four stages with their sources / and what is worth learning first",
+"Volver a Hashem / a tu propio ritmo // Según Shaarei Teshuvá de Rabenu Yoná / cuatro etapas con sus fuentes / y qué conviene estudiar primero"
+],
+"tales": [
+"שלוש עשרה המעשיות / של רבי נחמן מברסלב // לשון המעשה במלואה / סרט מאויר / והביאור לפי מפרשי ברסלב",
+"The thirteen tales / of Rebbe Nachman of Breslov // The tale in its full wording / an illustrated film / and the explanation of the Breslov commentators",
+"Los trece cuentos / de Rebe Najmán de Breslov // El cuento en su texto completo / un video ilustrado / y la explicación de los comentaristas de Breslov"
+],
+"stories": [
+"מאה חמישים ואחד צדיקים / ומעשים מחייהם // חיפוש לפי שם / ולכל סיפור המקור שלו / מן הסיפור ממשיכים אל תורתו של הצדיק",
+"One hundred and fifty-one tzaddikim / and episodes from their lives // Search by name / with a source for every story / and from the story on to the tzaddik’s teachings",
+"Ciento cincuenta y un tzadikim / y episodios de sus vidas // Búsqueda por nombre / con la fuente de cada relato / y del relato a las enseñanzas del tzadik"
+],
+"chizuk": [
+"סיפורי ישועה ואמונה / מן התנ״ך ועד ימינו // בטחון תשובה ושמחה / וחיזוק בעת צרה / כל סיפור עם המקור שלו",
+"Stories of salvation and faith / from the Tanakh to our own day // Trust, teshuva and joy / and strength in times of trouble / every story with its source",
+"Relatos de salvación y de fe / desde el Tanaj hasta hoy // Confianza, teshuvá y alegría / y fuerza en tiempos difíciles / cada relato con su fuente"
+],
+"kav": [
+"להודות על ישועה / ולבקש רחמים // מי שנושע מספר ומפרסם / ומי שמבקש מקבל על עצמו להודות // בינתיים הדברים נשמרים רק במכשיר שלך / אין לכתוב פרטים מזהים של אחרים",
+"To give thanks for salvation / and to ask for mercy // Those who were saved tell of it / and those who ask take on to give thanks // For now what you write stays only on your device / Please do not write details that identify others",
+"Agradecer una salvación / y pedir misericordia // Quien fue salvado lo cuenta / y quien pide se compromete a agradecer // Por ahora lo que escribes queda solo en tu dispositivo / No escribas datos que identifiquen a otros"
+],
+"shalom": [
+"בניין הבית / לפי דברי חכמים // כבוד ואהבה / דיבור כעס ופיוס / והנהגה אחת למעשה בכל יום",
+"Building the home / by the words of the Sages // Honor and love / speech, anger and reconciliation / and one practice for each day",
+"Construir el hogar / según las palabras de los Sabios // Honor y amor / palabra, enojo y reconciliación / y una práctica para cada día"
+],
+"chinuch": [
+"יסודות החינוך / בלשון המקורות // שמונה יסודות / מקיצור שולחן ערוך הרמב״ם ופלא יועץ / כל אחד בביאור קצר",
+"The foundations of education / in the words of the sources // Eight foundations / from the Kitzur Shulchan Aruch, the Rambam and Pele Yoetz / each briefly explained",
+"Los fundamentos de la educación / en las palabras de las fuentes // Ocho fundamentos / del Kitzur Shulján Aruj, el Rambam y Pele Yoetz / cada uno con una explicación breve"
+],
+"heal": [
+"רפואת הנפש והגוף / מן המקורות // תפילה אישית לחולה / נשימה עם פסוק / ניגון וצלילים שקטים // המדור אינו תחליף לרופא",
+"Healing of soul and body / from the sources // A personal prayer for the sick / breathing with a verse / a niggun and quiet sounds // This section does not replace a doctor",
+"La curación del alma y del cuerpo / desde las fuentes // Una oración personal por el enfermo / respiración con un versículo / un nigún y sonidos tranquilos // Esta sección no reemplaza al médico"
+],
+"mishnah": [
+"ששה סדרי משנה / בביאור משולב // שישים ושלוש מסכתות / הביאור שזור בלשון המשנה / ופירוש רבי עובדיה מברטנורא לצידה",
+"The six orders of the Mishnah / with a woven explanation // Sixty-three tractates / the explanation woven into the words of the Mishnah / with the commentary of the Bartenura beside it",
+"Los seis órdenes de la Mishná / con explicación entrelazada // Sesenta y tres tratados / la explicación entrelazada con las palabras de la Mishná / y el comentario de Bartenura a su lado"
+],
+"bavli": [
+"התלמוד הבבלי / דף אחר דף // שלושים ושבע מסכתות / ביאור משולב בדפים שכבר נכתבו / ולימוד מודרך למי שמתחיל בגמרא",
+"The Babylonian Talmud / page after page // Thirty-seven tractates / a woven explanation on the pages already written / and guided study for those new to Gemara",
+"El Talmud de Babilonia / página tras página // Treinta y siete tratados / explicación entrelazada en las páginas ya escritas / y estudio guiado para quien empieza con la Guemará"
+],
+"yerushalmi": [
+"תלמודה / של ארץ ישראל // שלושים ותשע מסכתות / לפי פרקים והלכות / בנוסח מנוקד // הלשון קצרה / ומומלץ ללמוד קודם את המשנה",
+"The Talmud / of the Land of Israel // Thirty-nine tractates / by chapters and halachot / with vowels // Its language is terse / and it helps to learn the Mishnah first",
+"El Talmud / de la Tierra de Israel // Treinta y nueve tratados / por capítulos y halajot / con vocales // Su lenguaje es conciso / y conviene estudiar antes la Mishná"
+],
+"gem": [
+"פרק בגמרא / שורה אחר שורה // כל קטע נפתח לביאור / עם רש״י ותוספות / מילים בארמית וחזרה בסוף הלימוד",
+"A chapter of Gemara / line after line // Every passage opens to its explanation / with Rashi and Tosafot / Aramaic words and a review at the end",
+"Un capítulo de Guemará / línea tras línea // Cada pasaje se abre a su explicación / con Rashi y Tosafot / palabras en arameo y un repaso al final"
+],
+"gem0": [
+"הסוגיה הראשונה בש״ס / מבוא ללימוד גמרא // משנה קושיא ותירוץ / תפקידו של כל משפט / ומושגי היסוד בארמית",
+"The first sugya of the Talmud / an introduction to learning Gemara // Mishnah, question and answer / the role of every sentence / and the basic terms in Aramaic",
+"La primera sugyá del Talmud / una introducción al estudio de la Guemará // Mishná, pregunta y respuesta / la función de cada frase / y los términos básicos en arameo"
+],
+"chain": [
+"ממשה רבנו / ועד פוסקי דורנו // לכל חכם שנותיו / ממי קיבל ומה כתב / ומן הגמרא עד השולחן ערוך / דרכה של הפסיקה",
+"From Moshe Rabbeinu / to the poskim of our time // For each sage his years / from whom he received and what he wrote / And from the Gemara to the Shulchan Aruch / how halacha is decided",
+"Desde Moshé Rabenu / hasta los poskim de nuestro tiempo // De cada sabio sus años / de quién recibió y qué escribió / Y de la Guemará al Shulján Aruj / cómo se decide la halajá"
+],
+"dorot": [
+"תולדות עם ישראל / מאדם הראשון ועד ימינו // דור אחר דור עם שנותיו / לפי הפסוקים וסדר עולם רבה / ומחלוקות בתאריכים מסומנות",
+"The history of Israel / from Adam to our own time // Generation after generation with its years / by the verses and Seder Olam Rabbah / Disputed dates are marked",
+"La historia de Israel / desde Adán hasta nuestros días // Generación tras generación con sus años / según los versículos y Seder Olam Rabá / Las fechas en disputa están señaladas"
+],
+"sod": [
+"מבוא מסודר / לחכמת הקבלה // תחילה עשר הספירות והעולמות / ואחריהם כתבי האר״י והזוהר / בביאור משולב // לימוד במתינות וביראת שמיים / ואחרי לימוד הנגלה",
+"An ordered introduction / to the hidden Torah // First the ten sefirot and the worlds / then the writings of the Arizal and the Zohar / with a woven explanation // Learn it slowly, with awe of Heaven / and after the revealed Torah",
+"Una introducción ordenada / a la Torá oculta // Primero las diez sefirot y los mundos / después los escritos del Arizal y el Zóhar / con explicación entrelazada // Se estudia despacio, con temor del Cielo / y después de la Torá revelada"
+],
+"ancient": [
+"ספרי הקבלה הקדומים / בלשונם // ספר יצירה הבהיר ועוד / תקציר לכל פרק / והביאור שזור בתוך המקור",
+"The earliest books of Kabbalah / in their own words // Sefer Yetzirah, the Bahir and more / a summary of each chapter / and the explanation woven into the source",
+"Los libros más antiguos de la Cabalá / en sus propias palabras // Séfer Yetzirá, el Bahir y más / un resumen de cada capítulo / y la explicación entrelazada con la fuente"
+],
+"chassidut": [
+"ספרי היסוד / של החסידות // תניא / ליקוטי מוהר״ן / ליקוטי הלכות / תקציר לכל פרק וביאור בתוך הדברים",
+"The foundational books / of Chassidut // Tanya / Likutei Moharan / Likutei Halachot / A summary of each chapter and an explanation within the text",
+"Los libros fundamentales / del Jasidut // Tania / Likutei Moharán / Likutei Halajot / Un resumen de cada capítulo y una explicación dentro del texto"
+],
+"shiurim": [
+"שיעורי וידאו / מפי רבנים // אמונה וביטחון / מידות ותשובה / שלום בית וחינוך / בעברית באנגלית ובספרדית",
+"Video lessons / from rabbis // Faith and trust / middot and teshuva / the home and raising children / in Hebrew, English and Spanish",
+"Clases en video / de rabinos // Fe y confianza / midot y teshuvá / el hogar y la educación de los hijos / en hebreo, inglés y español"
+],
+"library": [
+"כל ספרי האפליקציה / במקום אחד // חיפוש לפי ספר או מחבר / או עיון לפי נושא / וכל ספר נפתח במדור שלו",
+"Every book in the app / in one place // Search by book or author / or browse by subject / and each book opens in its own section",
+"Todos los libros de la aplicación / en un solo lugar // Búsqueda por libro o autor / o por tema / y cada libro se abre en su sección"
+],
+"print": [
+"דפי לימוד לשבת / בעיצוב ובהדפסה // עלון אישי למשפחה / קונטרס שבונים לבד / ודפים מוכנים להדפסה מיד",
+"Study pages for Shabbat / designed and ready to print // A personal leaflet for the family / a booklet you build yourself / and sheets to print right away",
+"Páginas de estudio para Shabat / con diseño y listas para imprimir // Una hoja personal para la familia / un cuadernillo que armas tú / y páginas para imprimir de inmediato"
+],
+"kuntres": [
+"עלון לשבת או שיעור / מוכנים להדפסה // פשט רמז דרש וסוד / רעיונות לבית והלכה / וכל מילה פתוחה לעריכה // העבודה נשמרת במכשיר שלך",
+"A Shabbat leaflet or a lesson / ready to print // Peshat, remez, derash and sod / ideas for the home and halacha / and every word can be edited // Your work is saved on your device",
+"Una hoja de Shabat o una clase / lista para imprimir // Peshat, rémez, derash y sod / ideas para la casa y halajá / y cada palabra se puede editar // Tu trabajo se guarda en tu dispositivo"
+],
+"kashrut": [
+"ליווי לקניות / ולמטבח כשר // סריקת ברקוד ובירור רכיבים / הכרת סמלי הכשרות / ומסעדות כשרות בסביבה // האפליקציה אינה פוסקת / ההכרעה לפי ההכשר שעל האריזה ולפי רב",
+"Support for shopping / and a kosher kitchen // Barcode scanning and ingredient checks / a guide to kosher symbols / and kosher restaurants nearby // The app does not rule / Go by the hechsher on the package and by a rabbi",
+"Apoyo para las compras / y la cocina kosher // Lectura del código de barras y de ingredientes / una guía de sellos de kashrut / y restaurantes kosher cercanos // La aplicación no dictamina / Decide el sello del envase y un rabino"
+],
+"hillula": [
+"לזכור את הצדיק / וללמוד מתורתו // הצדיק של היום / תולדותיו כתביו וסיפורים עליו / ולימוד לעילוי נשמתו",
+"To remember the tzaddik / and learn from his Torah // The tzaddik of the day / his life, his writings and stories about him / and study in his merit",
+"Recordar al tzadik / y estudiar su Torá // El tzadik del día / su vida, sus escritos y relatos sobre él / y estudio por el mérito de su alma"
+],
+"ivrit": [
+"להבין את המילים / שבתורה ובתפילה // פירוש ושורש לכל מילה / המילים השכיחות בתפילה / ותרגול קצר בכל יום",
+"To understand the words / of the Torah and the prayers // The meaning and root of every word / the most common words in prayer / and short daily practice",
+"Entender las palabras / de la Torá y de la oración // El significado y la raíz de cada palabra / las palabras más frecuentes de la oración / y una práctica breve cada día"
+],
+"nutrition": [
+"אכילה ובריאות / לפי הרמב״ם וחז״ל // הנהגות קצרות למעשה / ורשימה לבדיקה יומית // בכל שינוי בתזונה מתייעצים עם רופא",
+"Eating and health / by the Rambam and the Sages // Short practical guidance / and a list for daily review // Consult a doctor before any change in diet",
+"Alimentación y salud / según el Rambam y los Sabios // Pautas breves para la práctica / y una lista de revisión diaria // Ante cualquier cambio en la dieta se consulta al médico"
+],
+"nashim": [
+"לימוד יומי / לבת ישראל // שיעור של חמש דקות / הלכות לשון הרע / ולימוד בצניעות",
+"Daily learning / for the Jewish woman // A five-minute lesson / the laws of lashon hara / and learning in tzniut",
+"Estudio diario / para la mujer judía // Una lección de cinco minutos / las leyes de lashón hará / y estudio sobre tzniut"
+],
+"game": [
+"מסלול לימוד אישי / לפי המטרה שבחרת // שיעורים קצרים עם שאלות / וחזרה במרווחים קבועים / כדי שהלימוד יישאר איתך",
+"A personal course of study / for the goal you chose // Short lessons with questions / and review at set intervals / so that the learning stays with you",
+"Un recorrido de estudio personal / según el objetivo que elegiste // Lecciones breves con preguntas / y repaso a intervalos fijos / para que lo estudiado permanezca"
+],
+"basis": [
+"היסודות / של הבית היהודי // חדר אחר חדר / כשלוש דקות לכל נושא / הלכה תרגול ומעשה בבית / ולצידם שאלות ותשובות",
+"The foundations / of a Jewish home // Room by room / about three minutes for each topic / halacha, practice and a task at home / with questions and answers beside them",
+"Los fundamentos / de un hogar judío // Cuarto por cuarto / unos tres minutos por tema / halajá, práctica y una tarea en casa / junto a preguntas y respuestas"
+],
+"halacha": [
+"השולחן ערוך / מן המקור ועד המעשה // ארבעת החלקים עם ביאור פשוט / לימוד כולל בסימנים שכבר נכתבו / והבדלי המנהגים בין העדות",
+"The Shulchan Aruch / from the source to the practice // All four parts with a plain explanation / kollel study on the simanim already written / and the differences between customs",
+"El Shulján Aruj / de la fuente a la práctica // Las cuatro partes con una explicación sencilla / estudio de kolel en los simanim ya escritos / y las diferencias entre las costumbres"
+],
+"hiyun": [
+"מהלכות שבת ועד הלכות פורים / מן הגמרא ועד הפסיקה // גמרא וראשונים / טור ובית יוסף / שולחן ערוך ונושאי כליו / וההכרעה למעשה // המקורות כאן בלשונם בעברית",
+"From Shabbat to Purim / from the Gemara to the ruling // Gemara and Rishonim / Tur and Beit Yosef / Shulchan Aruch and its commentators / and the ruling in practice // The sources here are in the original Hebrew",
+"De Shabat a Purim / de la Guemará a la decisión // Guemará y Rishonim / Tur y Beit Yosef / el Shulján Aruj y sus comentaristas / y la decisión práctica // Las fuentes están aquí en su hebreo original"
+],
+"bircat": [
+"הברכה שאחרי האוכל / לפי הנוסח שלך // ברכת המזון / מעין שלוש / בורא נפשות / תוספות היום משולבות מעצמן",
+"The blessing after eating / in your own rite // Birkat HaMazon / Me'ein Shalosh / Borei Nefashot / The additions of the day are already in place",
+"La bendición después de comer / según tu rito // Birkat HaMazón / Meéin Shalosh / Boré Nefashot / Los agregados del día ya están en su lugar"
+],
+"siddur": [
+"להתפלל / ולהבין כל מילה // תפילות החול השבת והמועדים / פשט טעם הלכה וכוונה / בנוסח שבפרופיל שלך // הביאור כתוב כעת לנוסח עדות המזרח",
+"To pray / and understand every word // Weekday, Shabbat and festival prayers / meaning, reason, halacha and kavanah / in the rite of your profile // The explanation is written for now for the Edot HaMizrach rite",
+"Rezar / y entender cada palabra // Rezos de la semana, de Shabat y de las festividades / sentido, motivo, halajá y kavaná / en el rito de tu perfil // Por ahora la explicación sigue el rito Edot HaMizraj"
+],
+"banim": [
+"לימוד משותף / של הורה וילד // לפי הגיל של הילד / סיפור מקור לקח ומעשה / ולהורים שיעורים משלהם // שם הילד וגילו נשמרים רק במכשיר שלך",
+"A parent and a child / learning together // By the age of the child / a story, a source, a lesson and a deed / with lessons for the parents too // The child’s name and age stay on your device only",
+"Padres e hijos / que estudian juntos // Según la edad del hijo / un relato, una fuente, una enseñanza y una acción / y también clases para los padres // El nombre y la edad quedan solo en tu dispositivo"
+],
+"gedolim": [
+"להכיר את הרב / וללמוד בספריו // חייו של המחבר / סיפורים עליו / וסדר הלימוד המומלץ בספריו",
+"To know the author / and learn his books // The life of the author / stories about him / and the recommended order for learning his books",
+"Conocer al maestro / y estudiar sus libros // La vida del autor / relatos sobre él / y el orden recomendado para estudiar sus libros"
+],
+"agadta": [
+"עשרה סיפורי הגמרא / בסרטים // כל סיפור נלמד גם במקורו / בביאור משולב ובפרד״ס / וממנו ממשיכים אל הסוגיה כולה // סרט חדש בכל יום ראשון / החל מ־4 באפריל 2027",
+"Ten stories of the Gemara / on film // Each story is also studied at its source / with a woven explanation and in PaRDeS / and from there to the whole sugya // A new film every Sunday / from April 4, 2027",
+"Diez relatos de la Guemará / en video // Cada relato se estudia también en su fuente / con explicación entrelazada y en PaRDéS / y de ahí a toda la sugyá // Un video nuevo cada domingo / desde el 4 de abril de 2027"
+]
+}
