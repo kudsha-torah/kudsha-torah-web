@@ -29,4 +29,11 @@ jobs:
           echo "$VER" > .github/sync/version
           git config user.name "Kudsha sync"; git config user.email "sync@users.noreply.github.com"
           git add -A
-          git commit -q -m "Sync live app $VER" && git push || echo "no changes"
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -q -m "Sync live app $VER"
+          # main may have moved during the download (a new pin): put this commit on top and retry
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            git fetch -q origin main && git rebase FETCH_HEAD
+          done
+          exit 1
