@@ -38,6 +38,17 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .tab[disabled]{cursor:default;opacity:.6;font-weight:500}
 .tab small{display:block;font-family:var(--f-ui);font-size:.72rem;font-weight:500}
 .tab[aria-selected="true"]{color:var(--ink);border-color:var(--gold);box-shadow:inset 0 -3px 0 var(--gold)}
+/* Yedidya's invitation */
+.yedi{margin-top:14px}
+.yedi-b{display:grid;grid-template-columns:124px 1fr;gap:14px;align-items:center;width:100%;padding:8px;text-align:start;background:var(--paper);border:1px solid var(--gold);border-radius:10px;cursor:pointer}
+.yedi-p{position:relative;display:block;border-radius:6px;overflow:hidden;line-height:0}
+.yedi-p img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.yedi-p svg{position:absolute;inset:0;margin:auto;width:38px;height:38px}
+.yedi-t{display:block;font-family:var(--f-display);font-weight:900;font-size:1.22rem;line-height:1.25;color:var(--ink);text-wrap:balance}
+.yedi-s{display:block;margin-top:4px;font-size:.88rem;line-height:1.4;color:var(--muted)}
+.yedi video{display:block;width:100%;aspect-ratio:4/3;border-radius:10px;background:#0c1626}
+.yedi-c{min-height:3em;margin:8px 4px 0;text-align:center;line-height:1.5;color:var(--ink)}
+@media(min-width:900px){.yedi video{max-width:640px;margin-inline:auto}.yedi-b{max-width:560px;margin-inline:auto}}
 /* ark arch */
 .ark{position:relative;margin-top:18px;background:var(--techelet);color:var(--techelet-ink);border-radius:999px 999px 0 0/180px 180px 0 0;padding:44px 24px 22px;text-align:center;overflow:hidden}
 .ark::before{content:"";position:absolute;inset:8px 8px 0;border:1.5px solid var(--gold);border-bottom:0;border-radius:999px 999px 0 0/172px 172px 0 0;pointer-events:none}
@@ -202,6 +213,7 @@ select{min-height:52px;border:1.5px solid var(--edge) !important;border-radius:1
     </div>
   </header>
   <div class="section-h" id="sectionH"></div>
+  <div class="yedi" id="yedi"></div>
   <div class="tabs" role="tablist" id="tabs">
   </div>
   <main id="main"></main>
@@ -1210,12 +1222,23 @@ const PIC={spread:"tallit-spread",wrap:"tallit-wrap",wrap2:"tallit-wrap2",wrap3:
 const SCH=()=>lang==="he"?"סכמה עם סימונים":"Labelled diagram";
 const fig=id=>{const fx=FIG(id,lang);return PIC[id]?`<figure class="fig"><img class="pic" loading="lazy" src="${pc(PIC[id])}" alt=""><figcaption>${lang==="he"?"תמונה להמחשה":lang==="es"?"Imagen ilustrativa":"Illustrative image"}</figcaption></figure>`:""};
 
+/* Yedidya's invitation film: Hebrew speech, a line of translation under it in EN and ES */
+const YD={t:{he:"ידידיה מזמין אתכם ללמוד",en:"Yedidya invites you to learn",es:"Yedidya los invita a estudiar"},s:{he:"סרטון קצר, חצי דקה",en:"A short film, half a minute, in Hebrew with English subtitles",es:"Un video corto, medio minuto, en hebreo con subtítulos en español"},
+ c:[[0,2.3,"Shalom! I'm Yedidya, and...","¡Shalom! Soy Yedidya, y..."],[3.7,6.3,"Oops! Sorry, that was the ladder.","¡Ups! Perdón, era la escalera."],[6.6,9.1,"I built a sukkah. Alone. No instructions.","Construí una sucá. Solo. Sin instrucciones."],[9.3,13.2,"It came out a wardrobe. A nice wardrobe... but a wardrobe.","Me salió un armario. Un lindo armario... pero un armario."],[13.4,18.1,"For the search for chametz I hid ten crumbs, and found eleven!","Para la búsqueda del jametz escondí diez migas, ¡y encontré once!"],[18.4,20.1,"So I sat down to learn.","Así que me senté a estudiar."],[20.3,24,"Step by step, with films, pictures and sources.","Paso a paso, con videos, imágenes y fuentes."],[24.2,27.4,"Come learn practical halacha with me, in the Kudsha app.","Vengan a estudiar conmigo halajá práctica, en la app Kudsha."],[27.6,30.6,"And if you find another crumb... it's mine.","Y si encuentran otra miga... es mía."]]};
+let ydL="";
+function yedi(){const b=$("yedi");if(!b||ydL===lang)return;ydL=lang;const n={he:0,en:2,es:3}[lang];
+ b.innerHTML=`<button type="button" class="yedi-b"><span class="yedi-p"><img src="vid/yedidya.jpg" width="496" height="372" alt=""><svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="rgba(12,22,38,.72)" stroke="#D9AE55" stroke-width="1.5"/><path d="M15 11.5v15l12-7.5z" fill="#F3ECDD"/></svg></span><span><span class="yedi-t">${YD.t[lang]}</span><span class="yedi-s">${YD.s[lang]}</span></span></button>`;
+ b.firstChild.addEventListener("click",()=>{b.innerHTML=`<video controls playsinline autoplay src="vid/yedidya.mp4" poster="vid/yedidya.jpg" aria-label="${YD.t[lang]}"></video>${n?`<p class="yedi-c" lang="${lang}"></p>`:""}`;
+  const v=b.querySelector("video"),p=b.querySelector(".yedi-c");if(p)v.addEventListener("timeupdate",()=>{const k=YD.c.find(x=>v.currentTime>=x[0]&&v.currentTime<x[1]);p.textContent=k?k[n]:""});
+  if(n)try{const tr=v.addTextTrack("captions","",lang);tr.mode="hidden";YD.c.forEach(x=>tr.addCue(new VTTCue(x[0],x[1],x[n])));const f=on=>{tr.mode=on?"showing":"hidden"};v.addEventListener("webkitbeginfullscreen",()=>f(true));v.addEventListener("webkitendfullscreen",()=>f(false));v.addEventListener("fullscreenchange",()=>f(!!document.fullscreenElement))}catch(e){}
+  const q=v.play();if(q&&q.catch)q.catch(()=>{});v.focus()})}
+
 function render(){
  const u=UI[lang], g=G[guide];
  document.documentElement.lang=lang; document.documentElement.dir=u.dir;
  $("brand").textContent=u.brand; $("foot").textContent=u.foot;
  $("langHe").setAttribute("aria-pressed",lang==="he"); $("langEn").setAttribute("aria-pressed",lang==="en");$("langEs").setAttribute("aria-pressed",lang==="es");
- $("sectionH").textContent=u.section;
+ $("sectionH").textContent=u.section;yedi();
  $("tabs").innerHTML=Object.keys(G).map(k=>`<button class="tab" role="tab" id="tab-${k}" data-g="${k}" aria-selected="${k===guide}">${DN[k]?"✓ ":""}${u.tabs[k]}</button>`).join("");
  const review=[...g.steps.map(s=>({k:s.t,st:s.st,n:s.n||s.s})),...g.compare.map(r=>({k:r.k,st:r.st,n:r.s})),...(g.extra||[])].filter(x=>x.st!=="ok");
  $("main").innerHTML=`
