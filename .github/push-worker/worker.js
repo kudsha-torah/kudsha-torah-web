@@ -69,7 +69,7 @@ export default {
     await Promise.all(results.map(async r => {
       if (now - r.next_at > 90 * 6e4) return; /* more than 90 minutes late: do not wake anyone */
       try {
-        const x = await fetch(r.endpoint, { method: 'POST', headers: { TTL: '3600', Urgency: 'normal', Topic: 'kd-evening', Authorization: `vapid t=${await jwt(new URL(r.endpoint).origin, env, now)}, k=${env.VAPID_PUBLIC}` } });
+        const x = await fetch(r.endpoint, { method: 'POST', headers: { TTL: '3600', Urgency: 'normal', Topic: 'kd-evening', Authorization: 'vapid t=' + await jwt(new URL(r.endpoint).origin, env, now) + ', k=' + env.VAPID_PUBLIC } });
         if (x.status === 404 || x.status === 410) gone.push(r.endpoint);
         else if (!x.ok) console.log('push', x.status, new URL(r.endpoint).hostname);
       } catch (e) { console.log('push failed', String(e)); }

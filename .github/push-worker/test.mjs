@@ -32,7 +32,7 @@ await W.scheduled({}, env); assert.equal(sent.length, 0);
 for (const r of T.values()) r.next_at = Date.now() - 6e4;
 await W.scheduled({}, env); assert.equal(sent.length, 2); assert.ok(!T.has(E2)); assert.ok(T.get(E1).next_at > Date.now());
 await W.scheduled({}, env); assert.equal(sent.length, 2); // never twice
-const [h, p, s] = sent[0][1].headers.Authorization.match(/t=([^,]+)/)[1].split('.');
+const [h, p, s] = sent.find(x => x[0] === E1)[1].headers.Authorization.match(/t=([^,]+)/)[1].split('.');
 assert.ok(await c.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, k.publicKey, Buffer.from(s, 'base64url'), Buffer.from(h + '.' + p)));
 assert.equal(JSON.parse(Buffer.from(p, 'base64url')).aud, 'https://fcm.googleapis.com');
 T.get(E1).next_at = Date.now() - 3 * 36e5; await W.scheduled({}, env); assert.equal(sent.length, 2); // too late: skipped
