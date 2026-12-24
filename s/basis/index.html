@@ -51,11 +51,64 @@ html[lang=en] .qi summary,html[lang=es] .qi summary{font-family:Georgia,serif;fo
 .nt{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;font-size:16px;color:var(--mut)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(max-width:420px){.tc{padding:14px 11px}.tc h3{font-size:1.14em}.st li{grid-template-columns:40px minmax(0,1fr);gap:4px 11px;padding:14px 12px}.st li:before{width:38px;height:38px}.pill{padding:0 12px}}
+/* journey */
+:root{--n1:#1D4A7C;--n2:#0E2A4A}:root[data-kdg="f"]{--n1:#7A1F52;--n2:#471136}
+.tabs2{display:flex;gap:6px;margin:0 0 16px;padding:5px;border:1.5px solid var(--edge);border-radius:16px;background:var(--card);max-width:520px}
+.tabs2 a{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:11px;text-decoration:none;font-weight:700;font-size:17px;padding:4px 10px;color:var(--ink)}
+.tabs2 a[aria-current]{background:linear-gradient(var(--n1),var(--n2));color:#F8E2A6}
+.jh{display:grid;gap:20px}
+.jt h1{font-weight:900;font-size:clamp(2rem,7vw,3.1rem);color:var(--blue);text-wrap:balance}
+.jt>p{margin:8px 0 0;max-width:36em}
+.jv{font-family:FrankK,'Frank Ruhl Libre',Georgia,serif;font-size:1.08em;color:var(--gold);margin:6px 0 0!important}
+.pg2{margin:18px 0 0;font-weight:700}.pg2 i{display:block;height:12px;border-radius:7px;background:var(--b2);border:1px solid var(--edge);overflow:hidden;margin-top:7px}.pg2 i b{display:block;height:100%;background:linear-gradient(#F8E2A6,#D2A244);transition:width .8s}
+.go{display:flex;align-items:center;gap:14px;width:100%;text-align:start;margin:18px 0 0;padding:16px 18px;border:1.5px solid #D9B45C;border-radius:18px;background:linear-gradient(100deg,var(--n2),var(--n1));color:#FFF8E7;box-shadow:0 8px 18px var(--ks)}
+.go span{flex:1;min-width:0}.go b{display:block;font:900 1.32em/1.25 FrankK,'Frank Ruhl Libre',Georgia,serif;color:#F8E2A6}.go small{display:block;font-size:16px;margin-top:3px}.go em{font-style:normal;font-size:1.6em;color:#F1D58E}
+.wk{margin:10px 0 0;border:0;background:none;padding:8px 0;min-height:44px;text-align:start;font-weight:700;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.hs{position:relative;border-radius:20px;overflow:hidden;border:1.5px solid #D9B45C;background:#0E2440;box-shadow:0 12px 26px var(--ks);aspect-ratio:990/1270;direction:ltr;width:100%;max-width:640px;justify-self:center}
+.hs img{display:block;width:100%;height:100%}
+.rm{position:absolute;border:0;padding:0;border-radius:3px;background:none;display:flex;align-items:flex-end;justify-content:center;isolation:isolate}
+.rm:before{content:"";position:absolute;inset:0;z-index:-1;background:#081226;opacity:var(--d);transition:opacity 1.6s}
+.rm:hover:before{opacity:calc(var(--d)*.6)}.rm:focus-visible{outline:3px solid #F8E2A6;outline-offset:-3px}
+.rm span{margin:0 4px 6px;padding:5px 11px;border-radius:12px;background:rgba(8,18,38,.9);border:1px solid rgba(241,213,142,.75);color:#FFF8E7;font-weight:700;font-size:15px;line-height:1.25;text-align:center}
+.rm small{display:block;font-size:14px;color:#F8E2A6;font-weight:500}.rm.full span{background:#F8E2A6;border-color:#8A6412}.rm.full,.rm.full small{color:#2A1C05}.rm.full span{color:#2A1C05}.rm.full small{color:#4A3408}
+@media(min-width:900px){.jh{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start;gap:34px}.jt{position:sticky;top:18px}.rm span{font-size:17px}}
+.ls{display:grid;gap:10px}@media(min-width:900px){.ls{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.sb{display:flex;gap:14px;align-items:center;width:100%;text-align:start;min-height:72px;padding:12px 16px;border:1.5px solid var(--edge);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 4px 10px var(--ks)}
+.sb:hover{border-color:var(--gold)}.sb>span{flex:1;min-width:0}.sb b{display:block;font:700 1.16em/1.3 FrankK,'Frank Ruhl Libre',Georgia,serif;color:var(--blue)}.sb small{display:block;font-size:16px;color:var(--mut);line-height:1.4}
+html[lang=en] :is(.sb,.go) b,html[lang=es] :is(.sb,.go) b{font-family:Georgia,serif}
+.nm2{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--edge);font-weight:900;color:var(--gold);background:var(--b1)}
+.nm2.l{border-color:#D2A244;background:linear-gradient(to top,#E9C774 50%,var(--b1) 50%);color:var(--ink)}:root[data-theme="dark"] .nm2.l{color:#fff;text-shadow:0 1px 3px #000}
+.nm2.h{background:linear-gradient(#F8E2A6,#D2A244);color:#2A1C05;border-color:#8A6412}
+.rh{display:grid;gap:16px;margin:16px 0 20px}.rp{aspect-ratio:1.69;border-radius:18px;border:1.5px solid #D9B45C;background-image:url(house.webp);background-repeat:no-repeat;box-shadow:0 8px 18px var(--ks)}
+.rh h1{font-weight:900;font-size:clamp(1.9rem,6vw,2.8rem);color:var(--blue)}.rh p{margin:6px 0 0}
+@media(min-width:900px){.rh{grid-template-columns:minmax(0,520px) 1fr;align-items:center;gap:30px}}
+.pl{max-width:720px;margin:0 auto}
+.stp{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;list-style:none;margin:14px 0 20px;padding:0;font-size:15px;text-align:center;color:var(--mut);font-weight:700;line-height:1.25}.stp li:before{content:"";display:block;height:7px;border-radius:4px;background:var(--b2);border:1px solid var(--g2);margin-bottom:6px}.stp li.y:before{background:linear-gradient(#F8E2A6,#D2A244)}.stp li[aria-current]{color:var(--blue)}
+.pl h1{font-weight:900;font-size:clamp(1.8rem,6vw,2.5rem);color:var(--blue);text-wrap:balance;outline:0}.pl h2{font-size:1.4em;font-weight:900;color:var(--blue);margin:22px 0 10px;outline:0}
+.sit{font:500 1.28em/1.6 FrankK,'Frank Ruhl Libre',Georgia,serif;margin:16px 0}html[lang=en] .sit,html[lang=es] .sit{font-family:Georgia,serif;font-size:1.16em}
+.lr{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:l}.lr li{counter-increment:l;display:grid;grid-template-columns:38px minmax(0,1fr);gap:13px;padding:15px 16px;border:1px solid var(--edge);border-radius:16px;background:var(--card);line-height:1.6;animation:up .45s both}.lr li:before{content:counter(l);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:linear-gradient(var(--n1),var(--n2));color:#F8E2A6}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.yb{margin:18px 0 0;padding:18px;border-radius:18px;border:1.5px solid #D9B45C;background:var(--hl);text-align:center}.yb .hb{font:700 1.45em/1.7 'Noto Serif Hebrew','Frank Ruhl Libre',FrankK,serif;margin:0;color:var(--ink)}.yb p{margin:10px 0 0}.yb small{display:block;margin-top:10px;font-size:15px;color:var(--mut)}
+.as{margin:16px 0 0;padding:13px 16px;border:1px dashed var(--edge);border-radius:14px;font-size:.97em}.as b{color:var(--gold)}.as.me{border-style:solid;background:var(--hl)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}.bg,.b2{min-height:54px;padding:8px 26px;border-radius:27px;font-weight:700;font-size:1.05em}.bg{flex:1 1 220px;border:1.5px solid #8A6414;background:linear-gradient(#FBE7AB,#DDB04F);color:#2A1C05;box-shadow:0 5px 12px var(--ks)}.b2{border:1.5px solid var(--edge);background:var(--card);color:var(--ink);flex:1 1 160px}
+.bg:disabled{opacity:.45;cursor:default}
+.qz{font:700 1.4em/1.4 FrankK,'Frank Ruhl Libre',Georgia,serif;text-align:center;margin:0;padding:24px 16px;border-radius:18px;border:1.5px solid #D9B45C;background:linear-gradient(100deg,var(--n2),var(--n1));color:#FFF8E7;min-height:104px;display:grid;place-items:center}html[lang=en] .qz,html[lang=es] .qz{font-family:Georgia,serif;font-size:1.25em}
+.ct{margin:0 0 8px;font-weight:700;color:var(--mut);font-size:16px}
+.op{display:grid;gap:10px;margin:14px 0 0}.op.k2,.op.k3,.op.k4,.op.k6{grid-template-columns:repeat(2,minmax(0,1fr))}.op.k3 button:last-child{grid-column:1/-1}@media(min-width:700px){.op.k4{grid-template-columns:repeat(4,minmax(0,1fr))}.op.k6,.op.k3{grid-template-columns:repeat(3,minmax(0,1fr))}.op.k3 button:last-child{grid-column:auto}}
+.op button{min-height:58px;padding:10px 14px;border:1.5px solid var(--edge);border-radius:15px;background:linear-gradient(var(--b1),var(--b2));color:var(--ink);font-weight:700;line-height:1.35;text-align:center}.op button:hover:enabled{border-color:var(--gold)}.op button:disabled{cursor:default;opacity:.55}
+.op button.y{opacity:1;background:#1F6B45;border-color:#1F6B45;color:#fff}.op button.n{opacity:1;border-color:var(--red);border-style:dashed}
+.fb{margin:14px 0 0;padding:14px 16px;border-radius:15px;background:var(--hl);border:1px solid var(--g2);animation:up .3s both}.fb b{display:block;color:var(--blue)}
+.or{list-style:none;margin:0;padding:0;display:grid;gap:8px}.or li{display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 14px;border-radius:14px;border:1.5px dashed var(--line);color:var(--mut)}.or li i{font-style:normal;font-weight:900;color:var(--gold);min-width:1.2em}.or li.y{border:1.5px solid #1F6B45;background:var(--card);color:var(--ink);font-weight:700}
+.shk{animation:shk .35s}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ck{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}.ck label{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;padding:14px 16px;border:1.5px solid var(--edge);border-radius:15px;background:var(--card);cursor:pointer;line-height:1.5}.ck input{width:26px;height:26px;margin:1px 0 0;accent-color:#1F6B45}.ck input:checked+span{color:var(--mut)}
+.dn{text-align:center;padding:8px 0}.dn .rp{max-width:460px;margin:18px auto;position:relative;overflow:hidden}.dn .rp:before{content:"";position:absolute;inset:0;background:#081226;opacity:var(--d);animation:lit 2s .3s both}@keyframes lit{from{opacity:var(--f)}to{opacity:var(--d)}}.dn .cta{justify-content:center}
+.srl{margin:22px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:16px;color:var(--mut)}.srl b{color:var(--gold)}
+@media(prefers-reduced-motion:reduce){.lr li,.fb,.shk,.dn .rp:before{animation:none!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style><style id="kd-emb">html.emb{scroll-padding-top:54px}/* inside the app shell a floating feedback button sits over the top centre on phones: keep the controls below it */@media (max-width:700px){html.emb .top{padding-top:50px}}</style><script>try{if(parent!==window)document.documentElement.classList.add("emb")}catch(e){}</script></head><body><div class="wrap">
 <div class="top"><a class="pill" id="home" href="../../index.html"></a><div><button class="pill" id="fm" type="button">א−</button><button class="pill" id="fp" type="button">א+</button><button class="pill" id="lg" type="button"></button></div></div>
-<header class="hero" id="hero"><h1 id="ttl"></h1><p id="sub"></p></header>
-<label class="qs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocomplete="off"></label>
+<nav class="tabs2" id="tb"></nav><header class="hero" id="hero"><h1 id="ttl"></h1><p id="sub"></p></header>
+<label class="qs" id="qw"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocomplete="off"></label>
 <main id="m"></main><p class="nt" id="nt"></p></div>
 <script>
 var L='he',D=null,B={},IT={},TP={},fs=0,view='',R=document.documentElement;
@@ -84,25 +137,132 @@ function card(i,op){var x=get(i),n=LI[L];if(!x)return '';return '<details class=
 function list(a,op){a=a.filter(get);if(innerWidth<900)return '<div class="two">'+a.map(function(i){return card(i,i==op)}).join('')+'</div>';
   var c=['',''];a.forEach(function(i,k){c[k%2]+=card(i,i==op)});return '<div class="two"><div class="col">'+c[0]+'</div><div class="col">'+c[1]+'</div></div>'}
 function pn(){return '<div class="pn"><b>'+U('pn')+'</b> '+U('pt')+' <button type="button" data-q="276">'+U('pm')+'</button></div>'}
+/* ---- journey: a house of eight rooms; learn, practise, do at home ---- */
+var RP={bed:[5.25,12.3,44.05,20.3],pray:[50.9,12.3,43.85,20.3],living:[5.25,33.85,44.05,20.2],door:[50.9,33.85,43.85,20.2],kitchen:[5.25,55.3,44.05,20.1],table:[50.9,55.3,43.85,20.1],friday:[5.25,76.7,44.05,20.6],shabbat:[50.9,76.7,43.85,20.6]};
+var ME={};try{ME=(JSON.parse(localStorage.getItem('home:p')||'{}').me)||{}}catch(e){}
+function jl(k){try{var v=JSON.parse(localStorage.getItem(k)||'{}');return v&&typeof v==='object'?v:{}}catch(e){return{}}}
+function js(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var JD=jl('basis-done'),JC=jl('basis-c'),JR=jl('basis-r'),SX={},RX={},PL=null;
+function t3(a){return a[LI[L]]}
+var JW={
+tj:['המסע בבית','The house journey','El recorrido'],tq:['שאלות ותשובות','Questions and answers','Preguntas y respuestas'],
+h:['הלכות בסיס, חדר אחר חדר','Halacha basics, room by room','Halajá básica, cuarto por cuarto'],v:['״ודברת בם בשבתך בביתך״ (דברים ו, ז)','"Speak of them when you sit in your home" (Devarim 6:7)','"Hablarás de ellas cuando estés en tu casa" (Devarim 6:7)'],
+p:['נכנסים לחדר, לומדים הלכה קצרה, מתרגלים, ואז עושים אותה בבית. ככל שלומדים ועושים, החדר נדלק.','Enter a room, learn a short halacha, practise it, then do it at home. The more you learn and do, the brighter the room.','Entra a un cuarto, aprende una halajá breve, practícala y luego hazla en casa. Cuanto más aprendes y haces, más se ilumina.'],
+c1:['להתחיל','Begin','Empezar'],c2:['להמשיך','Continue','Continuar'],mi:['כשלוש דקות','About three minutes','Unos tres minutos'],
+wk:['השבת מתקרבת. לחדר ערב שבת','Shabbat is near. To the Friday room','Se acerca Shabat. Al cuarto del viernes'],
+al:['למדתם את כל התחנות. אפשר לחזור לכל חדר בכל עת.','You have learned every station. Return to any room at any time.','Completaste todas las estaciones. Vuelve a cualquier cuarto cuando quieras.'],
+hm:['מחכה לכם לעשות בבית','Waiting for you to do at home','Te espera para hacer en casa'],rv:['חזרה קצרה','A quick review','Un repaso breve'],rvp:['שאלה אחת מתוך מה שכבר למדתם','One question from what you have already learned','Una pregunta de lo que ya aprendiste'],
+br:['→ חזרה לבית','← Back to the house','← Volver a la casa'],bs:['→ חזרה לחדר','← Back to the room','← Volver al cuarto'],
+st:[['מה קורה','The moment','El momento'],['לומדים','Learn','Aprender'],['מתרגלים','Practise','Practicar'],['עושים בבית','Do at home','En casa']],
+s0:['עוד לא נלמד','Not learned yet','Aún no estudiado'],s1:['נלמד. נשאר לעשות בבית','Learned. Now do it at home','Estudiado. Falta hacerlo en casa'],s2:['נלמד ונעשה','Learned and done','Estudiado y hecho'],
+b0:['בואו נראה מה עושים','Let us see what to do','Veamos qué hacer'],b1:['הבנתי, הלאה','Got it, next','Entendido, sigamos'],b2:['לתרגול','To practice','A practicar'],
+br2:['הברכה','The blessing','La bendición'],tx:['הנוסח','The words','Las palabras'],bn:['כאן השם נכתב בקיצור. כשמברכים אומרים אותו במלואו, כמו בסידור. בתרגול אומרים ״השם״.','Here the Name is abbreviated. When actually blessing, say it in full as in the siddur. When practising, say "Hashem."','Aquí el Nombre está abreviado. Al bendecir de verdad se dice completo, como en el sidur. Al practicar se dice "Hashem".'],
+nt2:['מנהגים: ','Customs: ','Costumbres: '],
+ksort:['לאן זה שייך?','Where does it belong?','¿Dónde va?'],korder:['לחצו על הצעדים לפי הסדר','Tap the steps in order','Toca los pasos en orden'],kpick:['מה עושים?','What would you do?','¿Qué harías?'],of:[' מתוך ',' of ',' de '],
+ok:['נכון.','Correct.','Correcto.'],no:['עוד לא. ','Not quite. ','Todavía no. '],an:['התשובה: ','The answer: ','La respuesta: '],nx:['הלאה','Next','Siguiente'],od:['זה הסדר.','That is the order.','Ese es el orden.'],hin:['יש צעד שבא לפניו. נסו שוב.','Another step comes first. Try again.','Hay un paso anterior. Prueba otra vez.'],
+dh:['עכשיו אצלכם בבית','Now in your own home','Ahora en tu casa'],ws:['מכינים לפני שבת, ומסמנים כאן אחרי שהשבת יוצאת.','Prepare before Shabbat, and mark it here after Shabbat ends.','Se prepara antes de Shabat y se marca aquí cuando sale Shabat.'],
+d1:['עשיתי את זה בבית','I did this at home','Lo hice en casa'],d2:['אעשה אחר כך','I will do it later','Lo haré después'],undo:['ביטול הסימון','Undo','Deshacer'],
+src:['מקורות: ','Sources: ','Fuentes: '],mr:['שאלות שקשורות לתחנה','Related questions','Preguntas relacionadas'],
+f1:['למדתם, והחדר מתחיל להאיר','You learned it, and the room begins to glow','Lo aprendiste y el cuarto empieza a brillar'],f2:['למדתם ועשיתם','You learned it and did it','Lo aprendiste y lo hiciste'],f3:['החדר הזה מאיר כולו','This room is fully lit','Este cuarto está todo iluminado'],
+fn:['לתחנה הבאה: ','Next station: ','Siguiente estación: '],fh:['לראות את הבית','See the house','Ver la casa'],
+l1:['נלמדו ','Learned ','Estudiadas '],l2:['נעשו בבית ','Done at home ','Hechas en casa '],ask:['התשובות כלליות. במקרה מעשי או בספק שואלים רב.','These are general answers. For an actual case or a doubt, ask a rabbi.','Son respuestas generales. Ante un caso real o una duda, consulta a un rabino.'],
+again:['עוד שאלה','Another question','Otra pregunta'],start:['לשאלה','Show me','Ver la pregunta'],lk:['ללמוד שוב','Learn it again','Repasarla']};
+function V(k){return JW[k][LI[L]]}
+function sts(r){return r.s.filter(function(s){return!(s.m&&ME.g==='f')})}
+function lv(s){return JD[s.i+'_h']?2:JD[s.i+'_l']?1:0}
+function dark(r,x){var a=sts(r),n=0;a.forEach(function(s){var l=lv(s);if(x&&s.i===x.i)l=x.l;n+=l===2?1:l?.55:0});return(.62*Math.pow(1-n/a.length,1.4)).toFixed(3)}
+function all(){var o=[];D.j.forEach(function(r){sts(r).forEach(function(s){o.push(s)})});return o}
+function crop(k){var p=RP[k];return 'background-size:'+(1e4/p[2]).toFixed(2)+'% '+(1e4/p[3]).toFixed(2)+'%;background-position:'+(p[0]/(100-p[2])*100).toFixed(2)+'% '+(p[1]/(100-p[3])*100).toFixed(2)+'%'}
+function nextS(a){var d=new Date().getDay(),o=a||all(),c=JR._last,i,k=0;
+ for(i=0;i<o.length;i++)if(o[i].i===c)k=i+1;
+ for(i=0;i<o.length;i++){var s=o[(k+i)%o.length];if(!lv(s))return s}return null}
+function row(s,n){var l=lv(s);return '<button class="sb" type="button" data-s="'+s.i+'"><i class="nm2 ser'+(l===2?' h':l?' l':'')+'" style="font-style:normal" aria-hidden="true">'+(l===2?'✓':n)+'</i><span><b>'+esc(t3(s.t))+'</b><small>'+V('s'+l)+'</small></span></button>'}
+function jhome(){var A=all(),nl=A.filter(function(s){return lv(s)}).length,nh=A.filter(function(s){return lv(s)===2}).length,x=nextS(),wd=new Date().getDay(),h='<div class="jh"><div class="jt"><h1>'+V('h')+'</h1><p class="jv">'+V('v')+'</p><p>'+V('p')+'</p>';
+ if(nl)h+='<div class="pg2">'+V('l1')+nl+V('of')+A.length+' · '+V('l2')+nh+'<i><b style="width:'+Math.round((nl*.55+nh*.45)/A.length*100)+'%"></b></i></div>';
+ h+=x?'<button class="go" type="button" data-s="'+x.i+'"><span><b>'+V(nl?'c2':'c1')+': '+esc(t3(x.t))+'</b><small>'+esc(t3(RX[x.i].n))+' · '+V('mi')+'</small></span><em aria-hidden="true">'+(L==='he'?'‹':'›')+'</em></button>':'<p class="fb">'+V('al')+'</p>';
+ var fr=D.j.filter(function(r){return r.i==='friday'})[0];
+ if(wd>=3&&wd<=5&&(!x||RX[x.i]!==fr)&&sts(fr).some(function(s){return lv(s)<2}))h+='<button class="wk" type="button" data-r="friday">'+V('wk')+'</button>';
+ h+='</div><div class="hs"><img src="house.webp" width="1240" height="1591" alt="">';
+ D.j.forEach(function(r){var p=RP[r.i],a=sts(r),l=a.filter(lv).length,f=a.every(function(s){return lv(s)===2});h+='<button class="rm'+(f?' full':'')+'" type="button" data-r="'+r.i+'" style="left:'+p[0]+'%;top:'+p[1]+'%;width:'+p[2]+'%;height:'+p[3]+'%;--d:'+dark(r)+'"><span dir="'+(L==='he'?'rtl':'ltr')+'">'+esc(t3(r.n))+'<small>'+(f?'✓ ':'')+l+V('of')+a.length+'</small></span></button>'});
+ h+='</div></div>';
+ var w=A.filter(function(s){return lv(s)===1});
+ if(nl)h+='<h2 class="sec">'+V('rv')+'</h2><div id="rv" class="pl" style="margin:0"><button class="go" type="button" data-rv="1" style="margin:0"><span><b>'+V('start')+'</b><small>'+V('rvp')+'</small></span><em aria-hidden="true">'+(L==='he'?'‹':'›')+'</em></button></div>';
+ if(w.length)h+='<h2 class="sec">'+V('hm')+'</h2><div class="ls">'+w.slice(-6).map(function(s){return '<button class="sb" type="button" data-s="'+s.i+'" data-at="3"><i class="nm2 l" aria-hidden="true"></i><span><b>'+esc(t3(s.d))+'</b><small>'+esc(t3(s.t))+'</small></span></button>'}).join('')+'</div>';
+ return h}
+function jroom(r){var a=sts(r);return '<button class="pill back" type="button" data-t="0">'+V('br')+'</button><div class="rh"><div class="rp" role="img" aria-label="'+esc(t3(r.n))+'" style="'+crop(r.i)+'"></div><div><h1>'+esc(t3(r.n))+'</h1><p class="jv">'+esc(t3(r.v))+'</p><p>'+esc(t3(r.x))+'</p></div></div><div class="ls">'+a.map(function(s,i){return row(s,i+1)}).join('')+'</div>'+(r.i==='shabbat'||r.i==='friday'?pn():'')}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var k=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[k];a[k]=x}return a}
+function open(s,at){PL={s:s,at:at||0,n:0,q:null}}
+function qs(s){if(s.k==='order'){var o=shuf(s.z.map(function(_,i){return i})),g=0;while(g++<9&&o.every(function(v,i){return v===i}))o=shuf(o);return{o:o,d:0}}
+ return{a:(s.k==='sort'?shuf(s.z):s.z).map(function(z){return{z:z,p:s.k==='pick'?(/^\d/.test(z.o[0][0])?z.o.map(function(_,i){return i}):shuf(z.o.map(function(_,i){return i}))):null}}),n:0,r:null}}
+function opts(s,c,r){var z=c.z,b=s.k==='sort'?s.b:z.o,ix=c.p||b.map(function(_,i){return i}),k=s.k==='sort'&&b.length<7?' k'+b.length:'';
+ return '<p class="qz">'+esc(t3(z.t))+'</p><div class="op'+k+'">'+ix.map(function(i){return '<button type="button" data-o="'+i+'"'+(r!=null?' disabled class="'+(i===z.g?'y':i===r?'n':'')+'"':'')+'>'+esc(t3(b[i]))+'</button>'}).join('')+'</div>'+(r!=null?'<div class="fb" role="status"><b>'+(r===z.g?V('ok'):V('no')+V('an')+esc(t3(b[z.g])))+'</b>'+esc(t3(z.e))+'</div>':'')}
+function jplay(){var s=PL.s,r=RX[s.i],at=PL.at,h='<div class="pl"><button class="pill back" type="button" data-r="'+r.i+'">'+V('bs')+'</button>';
+ if(at===4){var l=lv(s),fu=sts(r).every(function(x){return lv(x)===2}),a=sts(r),nx=nextS(a)||nextS();
+  h+='<div class="dn"><h1 tabindex="-1">'+V(fu?'f3':l===2?'f2':'f1')+'</h1><div class="rp" style="'+crop(r.i)+';--d:'+dark(r)+';--f:'+dark(r,{i:s.i,l:PL.was})+'"></div><p><b>'+esc(t3(r.n))+'</b><br>'+V('l1')+a.filter(lv).length+V('of')+a.length+' · '+V('l2')+a.filter(function(x){return lv(x)===2}).length+'</p><div class="cta">'+(nx?'<button class="bg" type="button" data-s="'+nx.i+'">'+V('fn')+esc(t3(nx.t))+'</button>':'')+'<button class="b2" type="button" data-t="0">'+V('fh')+'</button></div></div>';return h+'</div>'}
+ h+='<ol class="stp">'+JW.st.map(function(x,i){return '<li'+(i<=at?' class="y"':'')+(i===at?' aria-current="step"':'')+'>'+x[LI[L]]+'</li>'}).join('')+'</ol>';
+ if(at===0)h+='<h1 tabindex="-1">'+esc(t3(s.t))+'</h1><p class="sit">'+esc(t3(s.s))+'</p><div class="rp" style="'+crop(r.i)+'" role="img" aria-label="'+esc(t3(r.n))+'"></div><div class="cta"><button class="bg" type="button" data-n="1">'+V('b0')+'</button></div>';
+ if(at===1){var f=PL.n>=s.l.length-1;h+='<h1 tabindex="-1">'+esc(t3(s.t))+'</h1><ol class="lr" style="margin-top:16px">'+s.l.slice(0,PL.n+1).map(function(x,i){return '<li'+(i<PL.n?' style="animation:none"':'')+'>'+esc(t3(x))+'</li>'}).join('')+'</ol>';
+  if(f&&s.y){var y=t3(s.y).split(' | ');h+='<div class="yb"><p class="hb kd-nk" lang="he" dir="rtl">'+esc(s.y[0])+'</p>'+(L!=='he'?'<p><i>'+esc(y[0])+'</i></p><p>'+esc(y[1]||'')+'</p>':'')+(s.y[0].indexOf('ה׳')>=0?'<small>'+V('bn')+'</small>':'')+'</div>'}
+  if(f&&s.a)h+=ash(s);
+  h+='<div class="cta"><button class="bg" type="button" data-n="1">'+V(f?'b2':'b1')+'</button></div>'}
+ if(at===2){if(!PL.q)PL.q=qs(s);var q=PL.q;h+='<h1 tabindex="-1" style="font-size:1.6em;margin-bottom:12px">'+V('k'+s.k)+'</h1>';
+  if(s.k==='order'){h+='<ol class="or">'+s.z.map(function(z,i){return i<q.d?'<li class="y"><i>'+(i+1)+'</i>'+esc(t3(z.t))+'</li>':'<li><i>'+(i+1)+'</i></li>'}).join('')+'</ol>';
+   if(q.d<s.z.length)h+='<div class="op">'+q.o.filter(function(i){return i>=q.d}).map(function(i){return '<button type="button" data-k="'+i+'">'+esc(t3(s.z[i].t))+'</button>'}).join('')+'</div><div id="hin" role="status"></div>';
+   else h+='<div class="fb" role="status"><b>'+V('od')+'</b>'+esc(t3(s.e))+'</div><div class="cta"><button class="bg" type="button" data-n="1">'+V('nx')+'</button></div>'}
+  else{var c=q.a[q.n];h+='<p class="ct">'+(q.n+1)+V('of')+q.a.length+'</p>'+opts(s,c,q.r)+(q.r!=null?'<div class="cta"><button class="bg" type="button" data-n="1">'+V('nx')+'</button></div>':'')}}
+ if(at===3){var ck=JC[s.i]||[],h2=lv(s)===2;h+='<h2 style="margin-top:0" tabindex="-1">'+V('dh')+'</h2><h1>'+esc(t3(s.d))+'</h1>'+(s.w?'<p class="as">'+V('ws')+'</p>':'')+'<ul class="ck">'+s.c.map(function(c,i){return '<li><label><input type="checkbox" data-c="'+i+'"'+(ck[i]||h2?' checked':'')+'><span>'+esc(t3(c))+'</span></label></li>'}).join('')+'</ul><div class="cta">'+(h2?'<button class="b2" type="button" data-u="1">'+V('undo')+'</button><button class="bg" type="button" data-t="0">'+V('fh')+'</button>':'<button class="bg" type="button" data-d="2">'+V('d1')+'</button><button class="b2" type="button" data-d="1">'+V('d2')+'</button>')+'</div>';
+  if(PL.from)h+='<button class="wk" type="button" data-n="-3">'+V('lk')+'</button>';
+  if(s.a)h+=ash(s);
+  h+='<p class="srl"><b>'+V('src')+'</b>'+esc(t3(s.r))+'<br>'+V('ask')+'</p>';var rq=s.q.filter(get);if(rq.length)h+='<h2>'+V('mr')+'</h2><div class="rf">'+rq.map(function(i){return '<button type="button" data-q="'+i+'">'+esc(get(i).q[LI[L]])+'</button>'}).join('')+'</div>'}
+ return h+'</div>'}
+function ash(s){return '<p class="as'+(ME.eda==='a'?' me':'')+'"><b>'+V('nt2')+'</b>'+esc(t3(s.a))+'</p>'}
+function draw(foc){var M=$('m');M.innerHTML=jplay();if(foc){var e=M.querySelector('[tabindex="-1"]');scrollTo(0,0);if(e)e.focus({preventScroll:true})}}
+function learned(s){var l=lv(s);PL.was=l;if(!l){JD[s.i+'_l']=Date.now();}JR._last=s.i;js('basis-r',JR);js('basis-done',JD)}
+function rvq(){var c=[];all().forEach(function(s){if(lv(s)&&s.k!=='order')s.z.forEach(function(z,i){c.push({s:s,i:i,t:JR[s.i+i]||0})})});if(!c.length)return null;c.sort(function(a,b){return a.t-b.t||Math.random()-.5});return c[Math.floor(Math.random()*Math.min(4,c.length))]}
+var RV=null;
+function rvdraw(){var e=$('rv');if(!e)return;if(!RV){e.innerHTML='<p>'+V('al')+'</p>';return}
+ e.innerHTML=opts(RV.s,RV.c,RV.r)+(RV.r!=null?'<div class="cta"><button class="bg" type="button" data-rv="1">'+V('again')+'</button><button class="b2" type="button" data-s="'+RV.s.i+'">'+V('lk')+'</button></div>':'')}
+function jclick(b){var x=b.dataset,s;
+ if(x.r){go('#r-'+x.r);return true}
+ if(x.s){s=x.at?3:0;PL=null;if(location.hash==='#s-'+x.s){open(SX[x.s],s);PL.from=s;draw(1)}else{JAT=s;go('#s-'+x.s)}return true}
+ if(x.rv){var c=rvq();if(c){var y=qs({k:c.s.k,z:[c.s.z[c.i]]});RV={s:c.s,i:c.i,c:y.a[0],r:null}}else RV=null;rvdraw();return true}
+ if(x.o!=null){if(b.closest('#rv')){RV.r=+x.o;JR[RV.s.i+RV.i]=Date.now();js('basis-r',JR);rvdraw();return true}
+  PL.q.r=+x.o;var q=PL.q,c2=q.a[q.n];if(PL.s.k==='sort'&&q.r!==c2.z.g&&!c2.again)q.a.push({z:c2.z,p:null,again:1});draw();var n=document.querySelector('.cta .bg');if(n){n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'})}return true}
+ if(x.k){var k=+x.k;q=PL.q;if(k===q.d){q.d++;draw();if(q.d===PL.s.z.length){n=document.querySelector('.cta .bg');if(n)n.scrollIntoView({block:'nearest'})}}else{b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk');$('hin').innerHTML='<p class="fb">'+V('hin')+'</p>'}return true}
+ if(x.n){s=PL.s;if(x.n==='-3'){open(s,0);draw(1);return true}
+  if(PL.at===1&&PL.n<s.l.length-1){PL.n++;draw();n=document.querySelector('.cta .bg');if(n){n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'})}return true}
+  if(PL.at===2&&s.k!=='order'&&PL.q.n<PL.q.a.length-1){PL.q.n++;PL.q.r=null;draw(1);return true}
+  PL.at++;if(PL.at===3)learned(s);draw(1);return true}
+ if(x.d){s=PL.s;if(PL.was==null)PL.was=lv(s);if(x.d==='2'){JD[s.i+'_h']=Date.now();js('basis-done',JD)}PL.at=4;draw(1);return true}
+ if(x.u){s=PL.s;delete JD[s.i+'_h'];delete JC[s.i];js('basis-done',JD);js('basis-c',JC);draw();return true}
+ return false}
+var JAT=0;
+document.addEventListener('change',function(e){var c=e.target;if(c.dataset&&c.dataset.c!=null&&PL){var a=JC[PL.s.i]||[];a[+c.dataset.c]=c.checked?1:0;JC[PL.s.i]=a;js('basis-c',JC)}});
 function hub(){var n=LI[L],T=D.topics,h='<button class="ft" type="button" data-t="1">'+ic(0)+'<span><h2>'+esc(T[0].n[n])+'</h2><p>'+esc(T[0].d[n])+'</p></span><i aria-hidden="true">'+(L==='he'?'‹':'›')+'</i></button><div class="grid">';
   T.forEach(function(t,k){if(k)h+='<button class="tc" type="button" data-t="'+(k+1)+'">'+ic(k)+'<h3>'+esc(t.n[n])+'</h3><p>'+esc(t.d[n])+'</p><small>'+t.items.filter(get).length+U('n')+'</small></button>'});
   h+='<button class="tc" type="button" data-quick="1">'+ic(3)+'<h3>'+['הלכות מהירות','Quick Halacha','Halajá rápida'][n]+'</h3><p>'+['כל השאלות הקצרות, גם מעבר לבסיס','All the short questions, beyond the basics','Todas las preguntas breves, más allá de lo básico'][n]+'</p></button>';
   return h+'</div><h2 class="sec">'+U('most')+'</h2>'+list(D.top)+pn()}
-function topic(k,op){var n=LI[L],t=D.topics[k-1],h='<button class="pill" type="button" data-t="0">'+U('back')+'</button><div class="thead">'+ic(k-1)+'<div><h1>'+esc(t.n[n])+'</h1><p>'+esc(t.d[n])+'</p></div></div>';
+function topic(k,op){var n=LI[L],t=D.topics[k-1],h='<button class="pill" type="button" data-t="qa">'+U('back')+'</button><div class="thead">'+ic(k-1)+'<div><h1>'+esc(t.n[n])+'</h1><p>'+esc(t.d[n])+'</p></div></div>';
   if(k<=3)h+=pn();
   if(k==1){h+='<ol class="st">'+D.steps.map(function(s){return '<li><h3>'+esc(s.n[n])+'</h3><p>'+esc(s.x[n])+'</p><p class="s">'+esc(s.s[n])+'</p><div class="rf">'+s.r.filter(get).map(function(i){return '<button type="button" data-q="'+i+'">'+esc(get(i).q[n])+'</button>'}).join('')+'</div></li>'}).join('')+'</ol><h2 class="sec">'+U('qa')+'</h2>'}else h+='<div style="height:12px"></div>';
   return h+list(t.items,op)}
 function find(v){var ws=norm(v).split(' ').filter(Boolean),r=[];Object.keys(KX).forEach(function(i){var x=KX[i],s=0,ok=ws.every(function(w){if(x.q.indexOf(w)>=0){s+=5;return true}return x.a.indexOf(w)>=0});if(ok)r.push([+i,s+(i>500?3:0)+(TP[i]?2:0)])});r.sort(function(a,b){return b[1]-a[1]});return r.slice(0,40).map(function(x){return x[0]})}
 var KX={};
 function chrome(){R.lang=L;R.dir=L==='he'?'rtl':'ltr';['ttl','sub','home','nt'].forEach(function(k){$(k).textContent=U(k)});document.title=U('ttl');$('q').placeholder=U('ph');$('q').setAttribute('aria-label',U('ph'));$('fm').textContent=(L==='he'?'א':'A')+'−';$('fp').textContent=(L==='he'?'א':'A')+'+';$('lg').textContent=L==='he'?'EN':L==='en'?'ES':'עב';R.style.setProperty('--z',hz*(1+fs*.07))}
-function route(sc){if(!D)return;var h=location.hash,m=h.match(/^#t([1-8])$/),q=h.match(/^#q(\d+)$/),v=$('q').value.trim(),M=$('m');
-  if(v){$('hero').hidden=true;var r=find(v);M.innerHTML='<button class="pill" type="button" data-t="0">'+U('back')+'</button><h2 class="sec">'+U('res')+'</h2>'+(r.length?list(r):'<p>'+U('none')+'</p>');return}
-  if(q&&get(+q[1])){var i=+q[1],t=TP[i];$('hero').hidden=true;M.innerHTML=t?topic(t,i):'<button class="pill" type="button" data-t="0">'+U('back')+'</button><div style="height:14px"></div>'+list([i],i);if(sc!==0)setTimeout(function(){var e=$('q'+i);if(e)e.scrollIntoView({block:'start'})},80);return}
+function route(sc){if(!D)return;var h=location.hash,m=h.match(/^#t([1-8])$/),q=h.match(/^#q(\d+)$/),v=$('q').value.trim(),M=$('m'),r=h.match(/^#r-(\w+)$/),s=h.match(/^#s-(\w+)$/),qa=!!(v||m||q||h==='#qa');
+  $('qw').hidden=!qa;$('nt').hidden=!qa;$('tb').hidden=!!s;
+  $('tb').innerHTML='<a href="#"'+(qa?'':' aria-current="page"')+' data-t="0">'+V('tj')+'</a><a href="#qa"'+(qa?' aria-current="page"':'')+' data-t="qa">'+V('tq')+'</a>';
+  if(!qa){$('hero').hidden=true;document.title=U('ttl');
+    if(s&&SX[s[1]]){if(!PL||PL.s!==SX[s[1]]){open(SX[s[1]],JAT);PL.from=JAT;JAT=0;draw(sc!==0);return}draw(sc!==0);return}PL=null;
+    r=r&&D.j.filter(function(x){return x.i===r[1]})[0];M.innerHTML=r?jroom(r):jhome();if(sc!==0)scrollTo(0,0);return}PL=null;
+  if(v){$('hero').hidden=true;var r=find(v);M.innerHTML='<button class="pill" type="button" data-t="qa">'+U('back')+'</button><h2 class="sec">'+U('res')+'</h2>'+(r.length?list(r):'<p>'+U('none')+'</p>');return}
+  if(q&&get(+q[1])){var i=+q[1],t=TP[i];$('hero').hidden=true;M.innerHTML=t?topic(t,i):'<button class="pill" type="button" data-t="qa">'+U('back')+'</button><div style="height:14px"></div>'+list([i],i);if(sc!==0)setTimeout(function(){var e=$('q'+i);if(e)e.scrollIntoView({block:'start'})},80);return}
   if(m){$('hero').hidden=true;M.innerHTML=topic(+m[1]);if(sc!==0)scrollTo(0,0);return}
   $('hero').hidden=false;M.innerHTML=hub();if(sc!==0)scrollTo(0,0)}
 function go(h){$('q').value='';if(location.hash===h||(h==='#'&&!location.hash))route();else location.hash=h}
 document.addEventListener('click',function(e){var b=e.target.closest('button,a');if(!b)return;
-  if(b.dataset.t!=null)go(b.dataset.t==='0'?'#':'#t'+b.dataset.t);
+  if(b.dataset.t!=null){e.preventDefault();go(b.dataset.t==='0'?'#':b.dataset.t==='qa'?'#qa':'#t'+b.dataset.t)}
+  else if(jclick(b)){}
   else if(b.dataset.q)go('#q'+b.dataset.q);
   else if(b.dataset.quick){if(parent!==window)parent.postMessage({kd:'open',id:'kd-quick',hash:''},'*');else location.href='../quick/index.html'}
   else if(b.dataset.cp){var u='https://kudshatorah.com/?a=kd-basis#q'+b.dataset.cp;try{navigator.clipboard.writeText(u).then(function(){b.textContent=U('ok');setTimeout(function(){b.textContent=U('cp')},1800)},function(){prompt('',u)})}catch(x){prompt('',u)}}
@@ -112,12 +272,12 @@ function z(d){fs=Math.max(-1,Math.min(6,fs+d));try{localStorage.setItem('basis-f
 $('fp').onclick=function(){z(1)};$('fm').onclick=function(){z(-1)};
 $('q').addEventListener('input',function(){route(0)});
 addEventListener('hashchange',function(){$('q').value='';route()});
-addEventListener('message',function(e){var d=e.data;if(d&&typeof d.hash==='string'&&/^#(q\d+|t[1-8])$/.test(d.hash))go(d.hash)});
+addEventListener('message',function(e){var d=e.data;if(d&&typeof d.hash==='string'&&/^#(q\d+|qa|t[1-8]|[rs]-\w+)$/.test(d.hash))go(d.hash)});
 var mq=matchMedia('(min-width:900px)');mq.addEventListener&&mq.addEventListener('change',function(){route(0)});
 chrome();
 function j(u){return fetch(u).then(function(r){return r.json()})}
 Promise.all([j('d.json'),j('../quick/d.json').catch(function(){return{items:[]}})]).then(function(r){D=r[0];
   D.items.forEach(function(x){IT[x.i]=x;KX[x.i]={q:norm(x.q.join(' ')),a:norm(x.b.join(' ')+' '+x.a.join(' '))}});
   r[1].items.forEach(function(x){B[x.i]=x;KX[x.i]={q:norm(x.q.join(' ')),a:norm(x.a.join(' '))}});
-  D.topics.forEach(function(t,k){t.items.forEach(function(i){TP[i]=k+1})});route()}).catch(function(){$('m').textContent=U('none')});
+  D.topics.forEach(function(t,k){t.items.forEach(function(i){TP[i]=k+1})});D.j.forEach(function(r){r.s.forEach(function(s){SX[s.i]=s;RX[s.i]=r})});route()}).catch(function(){$('m').textContent=U('none')});
 </script></body></html>
