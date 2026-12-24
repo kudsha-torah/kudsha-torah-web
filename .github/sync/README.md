@@ -22,3 +22,7 @@ A manual run can also pass the version as the `version` input of the workflow.
 `lib/` is NOT part of the app copy and the sync never touches it. `lib/bavli/<tractate>-<chunk>.bin` is the
 gzipped woven explanation of a finished tractate (same JSON as the app's uploaded assets listed in
 `s/bavli/lib.json`; chunk = amud // 32). Add the files here before publishing a new `s/bavli/lib.json`.
+
+`lib/s/...` holds copies of app files that moved out of the app's file list into app assets
+(`/am.json` in the app maps the old path to its asset id). The site reads the same path under `lib/`.
+When such a file changes, update the asset id in `am.json` and the copy here together.
