@@ -431,6 +431,18 @@ let LAST={};try{LAST=JSON.parse(localStorage.getItem("sid_last")||"{}")||{}}catc
 function setLast(k){LAST[nus]=k;store("sid_last",JSON.stringify(LAST))}
 function getSec(pi,si){const s=DATA.prayers[pi]&&DATA.prayers[pi].sections[si];if(!s)return Promise.resolve();
   if(!s._p)s._p=getJSON(`d/${pi}-${si}.json`).then(x=>{s.passages=x}).catch(e=>{s._p=null;throw e});return s._p}
+/* full translation of the prayer text (24.12.2026): t/<lang>-<prayer>.json = {passage id: [html per <br> line | 0]} */
+const TRD={},trKey=pi=>lang+"-"+pi;
+let TRM=load("sid_tr");if(!["both","tr","he"].includes(TRM))TRM="both";
+const needTR=pi=>lang!=="he"&&!TRD[trKey(pi)];
+function getTR(pi){const k=trKey(pi);if(lang==="he")return Promise.resolve();return getJSON(`t/${k}.json`).then(x=>{TRD[k]=x},()=>{TRD[k]={}})}
+function prayHTML(id,text,pi){
+  const a=lang!=="he"&&TRD[trKey(pi)]&&TRD[trKey(pi)][id];if(!a)return `<div class="prayer" lang="he">${text}</div>`;
+  const S=text.split(/<br\s*\/?>/);let h="",buf=[];const fl=()=>{if(buf.length){h+=`<div class="prayer" lang="he">${buf.join("<br>")}</div>`;buf=[]}};
+  S.forEach((s,i)=>{const t=a[i];buf.push(t?`<span class="tr-h">${s}</span>`:s);if(t){fl();h+=`<p class="ptr" lang="${lang}" dir="ltr">${t}</p>`}});fl();return `<div class="ptx">${h}</div>`;
+}
+const trBar=()=>lang==="he"?"":`<div class="trm" role="group" aria-label="${RS[lang].trl}">${["both","tr","he"].map((m,i)=>`<button type="button" data-rd="trm" data-m="${m}" aria-pressed="${TRM===m}">${RS[lang].tr[i]}</button>`).join("")}</div>`;
+const trCls=()=>{for(const m of["both","tr","he"])document.body.classList.toggle("tr-"+m,lang!=="he"&&TRM===m)};
 function getFlow(pi){if(!FLOW[pi])FLOW[pi]=getJSON(`tx/${pi}.json`).catch(e=>{FLOW[pi]=null;throw e});return FLOW[pi]}
 function later(p,v){p.then(()=>{if(view===v)render(true)},()=>{if(view===v)$("view").querySelector(".wait").outerHTML=failHTML()})}
 const NX={"ash":[["שחרית לחול","Weekday Shacharit",[["השכמת הבוקר וברכות השחר","Preparatory Prayers"],["פסוקי דזמרה","Pesukei Dezimra"],["קריאת שמע וברכותיה","Blessings of the Shema"],["עמידה","Amidah"],["תחנון ואחר העמידה","Post Amidah"],["קריאת התורה","Torah Reading"],["סיום התפילה","Concluding Prayers"],["אחר התפילה","Post Service"]]],["מנחה לחול","Weekday Mincha",[["אשרי","Ashrei"],["עמידה","Amida"],["תחנון ואחר העמידה","Post Amidah"],["סיום התפילה","Concluding Prayers"]]],["ערבית לחול","Weekday Maariv",[["והוא רחום","Vehu Rachum"],["ברכו","Barchu"],["קריאת שמע וברכותיה","Blessings of the Shema"],["עמידה","Amidah"],["קדיש שלם","Kaddish Shalem"],["למוצאי שבת","Additions for Motza'ei Shabbat"],["ספירת העומר","Sefirat HaOmer"],["עלינו","Alenu"],["קדיש יתום","Mourner's Kaddish"],["לדוד ה׳ אורי","LeDavid"],["ברכת הלבנה","Birkat HaLevana"],["קריאת שמע על המיטה","Keri'at Shema al Hamita"]]],["קבלת שבת","Kabbalat Shabbat",[["ידיד נפש","Yedid Nefesh"],["מזמור צ״ה","Psalm 95"],["מזמור צ״ו","Psalm 96"],["מזמור צ״ז","Psalm 97"],["מזמור צ״ח","Psalm 98"],["מזמור צ״ט","Psalm 99"],["מזמור כ״ט","Psalm 29"],["אנא בכוח","Ana Bekoach"],["לכה דודי","Lekha Dodi"],["מזמור צ״ב","Psalm 92"],["מזמור צ״ג","Psalm 93"],["קדיש יתום","Mourner's Kaddish"],["במה מדליקין","Bameh Madlikin"],["קדיש דרבנן","Kaddish DeRabbanan"]]],["ערבית לשבת","Shabbat Maariv",[["ברכו","Barchu"],["קריאת שמע וברכותיה","Blessings of the Shema"],["ושמרו","Veshamru"],["חצי קדיש","Half Kaddish"],["עמידה","Amidah"],["ויכולו","Vay'chulu"],["מעין שבע","Me'ein Sheva"],["קדיש שלם","Kaddish Shalem"],["ספירת העומר","Sefirat HaOmer"],["עלינו","Aleinu"],["קדיש יתום","Mourner's Kaddish"],["לדוד ה׳ אורי","LeDavid"],["יגדל","Yigdal"],["אדון עולם","Adon Olam"]]],["שחרית לשבת","Shabbat Shacharit",[["השכמת הבוקר וברכות השחר","Preparatory Prayers"],["פסוקי דזמרה","Pesukei Dezimra"],["קריאת שמע וברכותיה","Blessings of the Shema"],["עמידה","Amidah"],["קריאת התורה","Torah Reading"],["תפילות הציבור","Communal Prayers"],["אשרי","Ashrei"],["הכנסת ספר תורה","Returning Sefer to Aron"],["חצי קדיש","Half Kaddish"]]],["מוסף לשבת","Shabbat Musaf",[["עמידה","Amidah"],["קדיש שלם","Kaddish Shalem"],["אין כאלוהינו","Ein Keloheinu"],["פיטום הקטורת","Pitum Haketoret"],["קדיש דרבנן","Kaddish Derabbanan"],["עלינו","Alenu"],["מזמור שיר ליום השבת","Mizmor Shir L'Yom HaShabbat"],["לדוד ה׳ אורי","LeDavid"],["שיר הכבוד","Shir HaKavod"],["אדון עולם","Adon Olam"]]],["מנחה לשבת","Shabbat Mincha",[["אשרי","Ashrei"],["ובא לציון","Uva Letzion"],["חצי קדיש","Half Kaddish"],["קריאת התורה","Torah Reading"],["עמידה","Amidah"],["צדקתך צדק","Tzidkatkhah Tzedek"],["קדיש שלם","Kaddish Shalem"],["עלינו","Alenu"],["קדיש יתום","Mourner's Kaddish"],["ברכי נפשי","Barchi Nafshi"]]],["הבדלה","Havdalah",[["הבדלה","Havdalah"]]],["ברכת המזון","Birkat HaMazon",[["ברכת המזון","Birkat HaMazon"]]]],"sf":[["השכמת הבוקר","Upon Arising",[["מודה אני","Modeh Ani"],["עטיפת טלית","Tallit"],["הנחת תפילין","Tefilin"],["תפילות קודם התפילה","Introductory Prayers"],["בכניסה לבית הכנסת","Upon Entering Synagogue"]]],["שחרית לחול","Weekday Shacharit",[["ברכות השחר","Morning Blessings"],["ברכות התורה","Blessings on Torah"],["תפילת השחר","Morning Prayer"],["קרבנות","Korbanot"],["ברייתא דרבי ישמעאל","B'raita d'Rabi Yishmael"],["הודו ופסוקי דזמרה","Hodu"],["ישתבח","Yishtabach"],["קריאת שמע וברכותיה","The Shema"],["עמידה","Amidah"],["תחנון","Tachanun"],["אבינו מלכנו","Avinu Malkeinu"],["לשני ולחמישי","For Monday & Thursday"],["קריאת התורה","Torah Reading"],["אשרי","Ashrei"],["בית יעקב","Beit Yaakov"],["שיר של יום","Song of the Day"],["ברכי נפשי","Barchi Nafshi"],["לדוד ה׳ אורי","L'David Hashem"],["קוה","Kaveh"],["עלינו","Aleinu"]]],["מנחה לחול","Weekday Mincha",[["קרבנות","Korbanot"],["קריאה לתענית ציבור","Torah Reading for Fast Day"],["עמידה","Amidah"],["תחנון","Tachanun"],["אבינו מלכנו","Avinu Malkeinu"]]],["ערבית לחול","Weekday Maariv",[["קריאת שמע וברכותיה","The Shema"],["עמידה","Amidah"],["למוצאי שבת","Motzaei Shabbat"],["ספירת העומר","Sefirat HaOmer"]]],["קריאת שמע על המיטה","Bedtime Shema",[["קריאת שמע על המיטה","Bedtime Shema"]]],["קבלת שבת","Kabbalat Shabbat",[["קבלת שבת","Kabbalat Shabbat"]]],["ערבית לשבת","Shabbat Maariv",[["ערבית לשבת","Shabbat Eve Maariv"],["קריאת שמע וברכותיה","Shema & Blessings"],["עמידה","Amidah"],["ויכולו","Vayechulu"]]],["שחרית לשבת","Shabbat Shacharit",[["פסוקי דזמרה","Pesukei D'Zimrah"],["קריאת שמע וברכותיה","Shema & Blessings"],["עמידה","Amidah"],["קריאת התורה","Shabbat Torah Reading"],["אב הרחמים","Av HaRachamim"]]],["מוסף לשבת","Shabbat Musaf",[["מוסף לשבת","Shabbat Musaf"]]],["מנחה לשבת","Shabbat Mincha",[["קרבנות","Korbanot"],["עמידה","Amidah"],["פרקי אבות","Pirkei Avot"]]],["הבדלה","Havdalah",[["הבדלה","Havdala"],["המבדיל","Hamavdil"]]],["ברכת המזון","Birkat HaMazon",[["ברכת המזון","Birchat HaMazon"],["לברית מילה","Brit Milah"],["ברכות הנהנין","Blessing on Foods"]]]],"chabad":[["שחרית לחול","Weekday Shacharit",[["השכמת הבוקר","Upon Arising"],["ברכות השחר","Morning Blessings"],["ציצית וטלית","Tzitzit and Tallit"],["הנחת תפילין","Tefillin"],["תפילת השחר","Morning Prayer"],["קדיש דרבנן","Kaddish DeRabbanan"],["הודו ופסוקי דזמרה","Hodu"],["פסוקי דזמרה","Pesukei Dezimra"],["קריאת שמע וברכותיה","Blessings of the Shema"],["עמידה","The Amidah"],["תחנון","Tachnun"],["קריאת התורה","Torah Reading"],["אשרי ובא לציון","Ashrei Uva LeZion"],["שיר של יום","Song of the Day"],["קדיש יתום","Mourner's Kaddish"],["קוה","Kaveh"],["עלינו","Aleinu"],["תפילין דרבנו תם","Rabbenu Tam"],["שש זכירות","Six Remembrances"]]],["מנחה לחול","Weekday Mincha",[["קרבנות","Korbanot"],["אשרי","Ashrei"],["עמידה","Amidah"],["תחנון","Tachanun"],["עלינו","Aleinu"]]],["ערבית לחול","Weekday Maariv",[["ערבית לחול","Weekday Maariv"]]],["קריאת שמע על המיטה","Bedtime Shema",[["קריאת שמע על המיטה","Bedtime Shema"]]],["ברכת המזון","Birkat HaMazon",[["ברכת המזון","Birkat HaMazon"]]],["ברכה אחרונה","Berakha Acharona",[["ברכה אחרונה","Berakha Acharona"]]],["ספירת העומר","Sefirat HaOmer",[["ספירת העומר","Sefirat HaOmer"]]],["קידוש לבנה","Kiddush Levanah",[["קידוש לבנה","Kiddush Levanah"]]],["הלל","Hallel",[["הלל","Hallel"]]],["ראש חודש","Rosh Chodesh",[["ראש חודש","Rosh Chodesh"]]]]};
@@ -458,12 +470,12 @@ function dafBox(cls,title,parts,shut){
 }
 function dafRow(p){
   const u=UI[lang],L=p.layers||{},P=L.pardes||{},he=lang==="he";
-  return `<div class="df" id="D-${p.id}"><div class="df-m"><div class="seg-label">${esc(T(p.label))}</div><div class="prayer" lang="he">${p.text}</div>${T(p.summary)?`<p class="summary">${esc(T(p.summary))}</p>`:""}`
+  return `<div class="df" id="D-${p.id}"><div class="df-m"><div class="seg-label">${esc(T(p.label))}</div>${prayHTML(p.id,p.text,view.p)}${T(p.summary)?`<p class="summary">${esc(T(p.summary))}</p>`:""}`
     +dafBox("x",he?"רמז, דרש וסוד":"Remez, derash and sod",[[u.pardes.remez,P.remez],[u.pardes.derash,P.derash],[u.pardes.sod,P.sod],[u.ari,L.ari]],true)+`</div>`
     +dafBox("ra",he?"ביאור":"Commentary",[[u.pardes.peshat,P.peshat],[u.layers.why,L.why],[u.kavana,L.kavana]])
     +dafBox("to",he?"הלכה ומנהג":"Halacha and custom",[[u.layers.halacha,L.halacha],[u.layers.practice,L.practice,true],[u.layers.minhag,L.minhag]])+`</div>`;
 }
-function flowLight(ps){return ps.map(p=>`<div class="flow-p"><div class="seg-label">${esc(T(p[1]))}</div><div class="prayer" lang="he">${p[2]}</div>${T(p[3])||(p[4]&&p[4].length)?`<div class="flow-x">${T(p[3])?`<p>${esc(T(p[3]))}</p>`:""}${(p[4]||[]).map(x=>T(x)?`<p class="px">${esc(T(x))}</p>`:"").join("")}</div>`:""}</div>`).join("")}
+function flowLight(ps){return ps.map(p=>`<div class="flow-p"><div class="seg-label">${esc(T(p[1]))}</div>${prayHTML(p[0],p[2],view.p)}${T(p[3])||(p[4]&&p[4].length)?`<div class="flow-x">${T(p[3])?`<p>${esc(T(p[3]))}</p>`:""}${(p[4]||[]).map(x=>T(x)?`<p class="px">${esc(T(x))}</p>`:"").join("")}</div>`:""}</div>`).join("")}
 function flowHead(pi,si){return `<h2><span>${esc(T(DATA.prayers[pi].sections[si].title))}</span><button data-act="section" data-p="${pi}" data-s="${si}">${lang==="he"?"לביאור":"Explained"}</button></h2>`}
 let dafIO=null;
 function dafWatch(pi,v){
@@ -477,6 +489,7 @@ function renderFlow(pi){
   const u=UI[lang],pr=DATA.prayers[pi],v=view;
   let h=backBtn()+arch(u.home,T(pr.title),"");
   if(!v.data){const pf=getFlow(pi);pf.then(x=>{v.data=x});later(pf,v);return h+waitHTML()}
+  if(needTR(pi)){later(getTR(pi),v);return h+waitHTML()}h+=trBar();
   h+=`<nav class="flow-nav" aria-label="${lang==="he"?"חלקי התפילה":"Sections"}">`+pr.sections.map((s,i)=>`<button data-act="jump" data-s="${i}">${esc(T(s.title))}</button>`).join("")+`</nav>`;
   h+=v.data.map((ps,si)=>{const s=pr.sections[si];return s.passages?`<section class="flow-sec" id="F-${si}">${flowHead(pi,si)}${s.passages.map(dafRow).join("")}</section>`:`<section class="flow-sec" id="F-${si}" data-lazy="${si}">${flowHead(pi,si)}${flowLight(ps)}</section>`}).join("");
   setTimeout(()=>dafWatch(pi,v),0);
@@ -490,9 +503,9 @@ function pagerHTML(pi,si,last){
 const RS={
  he:{pray:"תפילה",study:"לימוד",mode:"תצוגה",learn:"לימוד",toc:"חלקי התפילה",daf:"תצוגת דף: התפילה במרכז והביאורים סביבה",none:"לקטע זה אין ביאור נוסף.",close:"סגירה",prev:"הקטע הקודם",next:"הקטע הבא",see:"ראו גם",topics:"נושאי הלימוד",
   t:{peshat:"פשט",why:"טעם",halacha:"הלכה",practice:"למעשה",minhag:"מנהגים",kavana:"כוונה",ari:"האר״י",remez:"רמז",derash:"דרש",sod:"סוד"}},
- en:{pray:"Prayer",study:"Study",mode:"View",learn:"Study",toc:"Parts of the prayer",daf:"Page view: the prayer in the centre, the commentary around it",none:"There is no further explanation for this passage.",close:"Close",prev:"Previous passage",next:"Next passage",see:"See also",topics:"Study topics",
+ en:{pray:"Prayer",study:"Study",mode:"View",learn:"Study",toc:"Parts of the prayer",daf:"Page view: the prayer in the centre, the commentary around it",none:"There is no further explanation for this passage.",close:"Close",prev:"Previous passage",next:"Next passage",trl:"Prayer text",tr:["Hebrew and English","English only","Hebrew only"],see:"See also",topics:"Study topics",
   t:{peshat:"Peshat",why:"Reason",halacha:"Halacha",practice:"How to",minhag:"Customs",kavana:"Kavana",ari:"Arizal",remez:"Remez",derash:"Derash",sod:"Sod"}},
- es:{pray:"Rezo",study:"Estudio",mode:"Vista",learn:"Estudiar",toc:"Partes del rezo",daf:"Vista de página: el rezo en el centro y los comentarios alrededor",none:"No hay más explicación para este pasaje.",close:"Cerrar",prev:"Pasaje anterior",next:"Pasaje siguiente",see:"Ver también",topics:"Temas de estudio",
+ es:{pray:"Rezo",study:"Estudio",mode:"Vista",learn:"Estudiar",toc:"Partes del rezo",daf:"Vista de página: el rezo en el centro y los comentarios alrededor",none:"No hay más explicación para este pasaje.",close:"Cerrar",prev:"Pasaje anterior",next:"Pasaje siguiente",trl:"Texto del rezo",tr:["Hebreo y español","Solo español","Solo hebreo"],see:"Ver también",topics:"Temas de estudio",
   t:{peshat:"Peshat",why:"Motivo",halacha:"Halajá",practice:"Práctica",minhag:"Costumbre",kavana:"Kavaná",ari:"Arizal",remez:"Rémez",derash:"Derash",sod:"Sod"}}};
 const TOPICS=["peshat","why","halacha","practice","minhag","kavana","ari","remez","derash","sod"];
 const topicArr=(p,k)=>{const L=p.layers||{};return (["peshat","remez","derash","sod"].includes(k)?(L.pardes||{})[k]:L[k])||[]};
@@ -512,7 +525,7 @@ function topicsHTML(p,lead){
 function readTitle(top,title,nx){return `<div class="rd-h${nx?" nx":""}">${top?`<p>${esc(top)}</p>`:""}<h${nx?2:1}>${esc(title)}</h${nx?2:1}></div>`}
 function passageHTML(p,si){
   const n=topicKeys(p).length;
-  return `<article class="ps" id="P-${p.id}" data-id="${p.id}" data-si="${si}"><div class="ps-h"><h3>${esc(T(p.label))}</h3>${n?`<button type="button" class="ps-l" data-rd="learn">${RS[lang].learn}</button>`:""}</div><div class="prayer" lang="he">${p.text}</div>${T(p.summary)?`<p class="summary">${esc(T(p.summary))}</p>`:""}</article>`;
+  return `<article class="ps" id="P-${p.id}" data-id="${p.id}" data-si="${si}"><div class="ps-h"><h3>${esc(T(p.label))}</h3>${n?`<button type="button" class="ps-l" data-rd="learn">${RS[lang].learn}</button>`:""}</div>${prayHTML(p.id,p.text,view.p)}${T(p.summary)?`<p class="summary">${esc(T(p.summary))}</p>`:""}</article>`;
 }
 function secPartHTML(pi,si,first){
   const pr=DATA.prayers[pi],s=pr.sections[si];
@@ -525,9 +538,9 @@ function tocHTML(pi,si){
 function renderSection(pi,si){
   const r=RS[lang],pr=DATA.prayers[pi],s=pr.sections[si],v=view;RD.cur=null;
   let h=`<div class="rd ${RD.mode}"><div class="rd-bar">${backBtn()}<button type="button" class="rd-name" data-rd="toc" aria-label="${r.toc}: ${esc(T(s.title))}"><span>${esc(T(s.title))}</span><i aria-hidden="true">▾</i></button><div class="rd-mode" role="group" aria-label="${r.mode}">${["pray","study"].map(m=>`<button type="button" data-rd="mode" data-m="${m}" aria-pressed="${RD.mode===m}">${r[m]}</button>`).join("")}</div></div>`;
-  if(!s.passages){later(getSec(pi,si),view);return h+waitHTML()+`</div>`}
+  if(!s.passages||needTR(pi)){later(Promise.all([getSec(pi,si),needTR(pi)?getTR(pi):0]),view);return h+waitHTML()+`</div>`}
   getSec(pi,si+1).catch(()=>{});
-  h+=`<div class="rd-cv">${arch(T(pr.title),T(s.title))}</div><div class="rd-grid"><div class="rd-main"><div id="secs">`+secPartHTML(pi,si,true);
+  h+=`<div class="rd-cv">${arch(T(pr.title),T(s.title))}</div>${trBar()}<div class="rd-grid"><div class="rd-main"><div id="secs">`+secPartHTML(pi,si,true);
   let last=si;
   while(v.last>last&&pr.sections[last+1]&&pr.sections[last+1].passages){last++;h+=secPartHTML(pi,last,false)}
   v.last=last;
@@ -579,6 +592,7 @@ document.addEventListener("click",e=>{
   if(k==="close")return b.closest("dialog").close();
   if(k==="topic"){RD.topic=b.dataset.k;const bx=b.closest(".rd-dl,.rd-side");if(bx._to)bx._to(RD.topic);return}
   if(k==="toc"){const d=$("rdToc");d.innerHTML=tocHTML(view.p,RD.cur?+RD.cur.dataset.si:view.s);rdEs(d);d.showModal();const c=d.querySelector('[aria-current]');if(c)c.scrollIntoView({block:"center"});return}
+  if(k==="trm"){const w=[...document.querySelectorAll(".ptx")].find(x=>x.getBoundingClientRect().bottom>90),y=w&&w.getBoundingClientRect().top;TRM=b.dataset.m;store("sid_tr",TRM);trCls();b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));if(w&&window.scrollY>40)window.scrollBy(0,w.getBoundingClientRect().top-y);return}
   if(k==="mode"){
     const rd=document.querySelector(".rd"),el=RD.cur,y=el?el.getBoundingClientRect().top:0;RD.mode=b.dataset.m;store("sid_mode",RD.mode);
     rd.classList.toggle("pray",RD.mode==="pray");rd.classList.toggle("study",RD.mode==="study");
@@ -635,7 +649,7 @@ function render(keep){
   $("nusach").value=nus;
   $("langHe").setAttribute("aria-pressed",lang==="he"); $("langEn").setAttribute("aria-pressed",lang==="en");$("langEs").setAttribute("aria-pressed",lang==="es");
   $("fontDown").textContent=lang==="he"?"א-":"A-"; $("fontUp").textContent=lang==="he"?"א+":"A+";
-  const v=view;document.body.classList.toggle("daf",v.name==="flow");
+  const v=view;document.body.classList.toggle("daf",v.name==="flow");trCls();
   $("view").innerHTML = v.name==="home"?renderHome():v.name==="prayer"?renderPrayer(v.p):v.name==="section"?renderSection(v.p,v.s):v.name==="flow"?renderFlow(v.p):v.name==="nflow"?renderNFlow(v.n,v.k):renderReview();
   if(lang==="es"){esDom(document.body);if(esObs)esObs.observe(document.body,{childList:true,subtree:true,characterData:true})}else if(esObs)esObs.disconnect();
   RD.pin=null;if(v.name==="section"){const el=v.open&&document.getElementById("P-"+v.open);if(el)rdJump(el);else rdTrack()}
@@ -776,6 +790,17 @@ body:not(.daf) .app:has(.rd.pray){max-width:820px}
 @media (max-width:430px){.rd-mode button{padding:0 9px;font-size:.88rem}.rd-bar{gap:4px}.rd-name{font-size:1rem}.rd-h h1,.rd-h h2{font-size:1.7rem}.ps{padding-inline:10px}}
 @media (prefers-reduced-motion:reduce){.sti summary::after{transition:none}}
 .prayer small small{font-size:1em}
+.ptx{text-align:start}.ptx .prayer{margin-top:10px}
+.ptr{font-family:var(--f-ui);font-size:calc(var(--prayer-size)*.66);line-height:1.62;color:var(--ink);margin:6px 0 16px;text-align:left;max-width:68ch;text-wrap:pretty;overflow-wrap:break-word}
+.ptr small{font-size:.86em;color:var(--muted)}.ptr b{font-family:var(--f-display);font-size:1.12em;color:var(--accent)}
+.ptr .gl{color:var(--muted)}.rd.pray .ptr .gl{display:none}
+.tr-tr .ptx .prayer:has(+.ptr),.tr-he .ptr{display:none}
+.tr-tr .ptr{font-size:calc(var(--prayer-size)*.74);margin:0 0 14px}
+.trm{display:flex;width:fit-content;max-width:100%;margin:16px auto 4px;border:1px solid var(--edge);border-radius:12px;overflow:hidden;background:var(--paper)}
+.trm button{flex:1 1 auto;min-height:44px;margin:0;border:0;border-radius:0;box-shadow:none;transform:none;background:none;color:var(--ink);font:500 .92rem/1.2 var(--f-ui);padding:4px 12px;cursor:pointer}
+.trm button+button{border-inline-start:1px solid var(--edge)}
+.trm button[aria-pressed="true"]{background:var(--techelet);color:var(--techelet-ink)}
+.trm button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 .rd-dl:focus,.rd-dl:focus-visible{outline:none}
 .rd .lead,.rd-dl .lead{text-align:start;max-width:none;font-size:1rem}
 @media (max-width:620px){

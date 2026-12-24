@@ -72,6 +72,7 @@ h2::before,h2::after{content:"";height:1px;background:var(--rule);flex:1}
 .fig svg{direction:ltr;display:block;width:100%;height:auto;max-width:100%}
 .fig img.pic{display:block;width:100%;height:auto;border-radius:6px}.sch{margin-top:6px}.sch>summary,.sayfold>summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--accent);min-height:40px;display:flex;align-items:center}.sayfold{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:4px 12px;margin:10px 0}
 .fig figcaption{font-size:.78rem;color:var(--muted);margin-top:4px}
+/* whole photo of the mitzvah, title under it */.ark.ark-ph{padding:0 24px 26px;min-height:0;justify-content:flex-start;background:var(--techelet)}.ark-img{display:block;width:calc(100% + 48px);max-width:none;height:auto;margin:0 -24px -14px;-webkit-mask-image:linear-gradient(to bottom,#000 86%,transparent);mask-image:linear-gradient(to bottom,#000 86%,transparent)}
 .fig.vid{padding:0;background:none;overflow:visible;max-width:760px;margin-inline:auto}
 .fig.vid video{display:block;width:100%;aspect-ratio:5/4;border-radius:10px;background:#0c1626}
 .cues{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px}
@@ -480,7 +481,7 @@ Object.assign(G,{
     d:L("תוקעים בעמידה. התוקע מכסה את השופר עד סוף הברכות ומחזיק אותו בידו, מכוון להוציא את הציבור, ומברך שתי ברכות:","The shofar is blown standing. The blower keeps the shofar covered until the blessings are done, holding it, intends to fulfil the obligation for the congregation, and says two blessings:"),
     b:BA+"לִשְׁמֹעַ קוֹל שׁוֹפָר.<br>"+SHEHE,
     s:L("שולחן ערוך תקפה, א-ב; בן איש חי, נצבים יד-טו","Shulchan Aruch 585:1-2; Ben Ish Chai, Nitzavim 14-15"),st:"ok"},
-   {t:L("אוחזים ביד ימין","Hold it in the right hand"),
+   {t:L("אוחזים ביד ימין","Hold it in the right hand"),fig:"blow",
     d:L("אוחזים את השופר ביד ימין, ואם אפשר מעמידים אותו בצד ימין של הפה. המקריא קורא לתוקע גם את התקיעה הראשונה. בין התקיעות שמיושב לתקיעות שמעומד לא מדברים.","Hold the shofar in the right hand and, if possible, place it at the right side of the mouth. The caller announces even the first tekiah. Do not speak between the seated and the standing blasts."),
     s:L("בן איש חי, נצבים יד, טז","Ben Ish Chai, Nitzavim 14, 16"),st:"ok"},
    {t:L("סדר התקיעות","The order of blasts"),
@@ -572,7 +573,7 @@ Object.assign(G,{
    {t:L("ידיים וכלים","Hands and tools"),
     d:L("מי שמצננת את ידיה במים לא תרטיב את העיסה באותם מים, כי הם מתחממים. מגרדים את הכלים והסכין כל הזמן, שלא יידבק בהם בצק, ואחרי העשייה מנקים אותם היטב. עיסה רכה: לא מוסיפים לה קמח.","Someone cooling her hands in water should not moisten the dough with that same water, since it warms up. Scrape the tools and knife constantly so dough does not stick, and clean them well afterwards. A soft dough: do not add flour to it."),
     s:L("שולחן ערוך ורמ״א תנט, ג-ד, ו","Shulchan Aruch and Rema 459:3-4, 6"),st:"ok"},
-   {t:L("אפייה","Baking"),
+   {t:L("אפייה","Baking"),fig:"bake",
     d:L("לא אופים פת עבה טפח. תנור שאפו בו חמץ צריך היסק שהגחלים יעברו על כולו, ולא די בלהבה. נוהגים שלא ללוש את מצת המצוה בערב פסח עד אחר שש שעות, וראוי לכל אדם להשתדל בעשייתה בעצמו.","Do not bake bread a tefach thick. An oven used for chametz needs firing until coals pass over all of it; a flame is not enough. The custom is not to knead the mitzvah matzah on Erev Pesach until after six hours, and everyone should try to make it himself."),
     s:L("שולחן ערוך תס, ה; תסא, א; תנח, א; בן איש חי, צו כב","Shulchan Aruch 460:5; 461:1; 458:1; Ben Ish Chai, Tzav 22"),st:"ok"},
    {t:L("מצה עשירה","Enriched matzah"),
@@ -612,7 +613,7 @@ Object.assign(G,{
    {t:L("לעניים, או פדיון בכסף","To the poor, or redeemed with money"),
     d:L("נהגו לתת את הכפרות לעניים, או לפדות אותן בממון שנותנים לעניים. המשנה ברורה כותב שעדיף לפדות, שלא יתביישו העניים. כף החיים מביא בשם שער הכוונות שהכוונה אינה לתת לעניים אלא למתק את הדינים.","The custom is to give the kaparot to the poor, or to redeem them with money given to the poor. The Mishnah Berurah prefers redeeming them, so the poor are not embarrassed. The Kaf HaChaim cites Sha'ar HaKavanot that the intent is not giving to the poor but sweetening the judgments."),
     s:L("רמ״א תרה, א; משנה ברורה שם ס״ק ה-ו; כף החיים שם ס״ק ו","Rema 605:1; Mishnah Berurah 605:5-6; Kaf HaChaim 605:6"),st:"ok"},
-   {t:L("כפרות בכסף במקום תרנגול","Kaparot with money instead of a bird"),
+   {t:L("כפרות בכסף במקום תרנגול","Kaparot with money instead of a bird"),fig:"money",
     d:L("אפשר לעשות כפרות בכסף לכתחילה: מסובבים את הכסף על הראש ונותנים אותו לצדקה. הרמ״א מביא פדיון הכפרות בממון לעניים, וכף החיים כותב שעדיף לסבב במעות מאשר לבוא לידי דוחק ושחיטה בחיפזון בקהילות גדולות.","Kaparot may be done with money from the outset: circle the money over the head and give it to charity. The Rema mentions redeeming the kaparot with money for the poor, and the Kaf HaChaim writes that circling with coins is better than the crowding and hurried slaughter of large communities."),
     s:L("שו״ע ורמ״א תרה, א; כף החיים תרה, ס״ק יא, כז","SA and Rema 605:1; Kaf HaChaim 605:11, 27"),st:"ok"}
   ],
@@ -684,7 +685,7 @@ Object.assign(G,{
    {t:L("מתי","When"),
     d:L("בתחילת ליל י״ד בניסן. לא מתחילים מלאכה ולא אוכלים עד שבודקים. טעימה של פירות, או פחות מכביצה פת, מותרת.","At the start of the night of 14 Nisan. Do not start work or eat until the search is done. Tasting fruit, or less than an egg's volume of bread, is permitted."),
     s:L("שולחן ערוך תלא, א-ב; בן איש חי, צו ד","Shulchan Aruch 431:1-2; Ben Ish Chai, Tzav 4"),st:"ok"},
-   {t:L("לאור נר","By candlelight"),
+   {t:L("לאור נר","By candlelight"),fig:"candle",
     d:L("בודקים לאור הנר ולא לאור הלבנה. נר אחד של שעווה, ולא שני נרות יחד, כי זה כאבוקה. בודקים בחורים ובסדקים, בכל מקום שמכניסים אליו חמץ.","Search by candlelight, not moonlight. A single wax candle, not two together, since that is like a torch. Search holes and cracks, wherever chametz is brought."),
     s:L("שולחן ערוך תלא, א; תלג, א; בן איש חי, צו ב-ג","Shulchan Aruch 431:1; 433:1; Ben Ish Chai, Tzav 2-3"),st:"ok"},
    {t:L("מברכים","The blessing"),
@@ -790,7 +791,7 @@ Object.assign(G,{
    {t:L("למה צריך","Why it is needed"),
     d:L("יום טוב שחל בערב שבת, לא מבשלים בו לכתחילה לצורך שבת. על ידי עירוב תבשילין מותר לבשל ביום טוב לשבת. העירוב אינו מתיר לבשל ביום טוב הראשון לשבת, כשיום טוב חל בחמישי ושישי.","When Yom Tov falls on Friday, one may not cook on it from the outset for Shabbat. An eruv tavshilin permits cooking on Yom Tov for Shabbat. It does not permit cooking for Shabbat on the first day when Yom Tov falls on Thursday and Friday."),
     s:L("שולחן ערוך תקכז, א, יג; בן איש חי, שנה א, צו נה","Shulchan Aruch 527:1, 13; Ben Ish Chai, Year 1, Tzav 55"),st:"ok"},
-   {t:L("במה מערבים","What it is made of"),
+   {t:L("במה מערבים","What it is made of"),fig:"tavshil",
     d:L("עושים את העירוב בפת ובתבשיל, ובדיעבד מותר בתבשיל לבד. התבשיל צריך להיות דבר שמלפתים בו פת, ולא דייסא, ואפילו צלי, כבוש או מעושן. לפי הבן איש חי שיעור הפת 18 דרהם והתבשיל 9 דרהם, ופחות מזה לא מועיל. טוב לעשות את התבשיל מביצים קשות, שלא יתקלקלו עד שבת.","The eruv is made with bread and a cooked dish; after the fact a cooked dish alone suffices. The dish must be something eaten with bread, not porridge, but even roasted, pickled or smoked food. Per the Ben Ish Chai the bread is 18 dirhams and the dish 9 dirhams, and less does not work. It is good to use hard-boiled eggs, which keep until Shabbat."),
     s:L("שולחן ערוך תקכז, ב-ה; בן איש חי, צו נא","Shulchan Aruch 527:2-5; Ben Ish Chai, Tzav 51"),n:L("כף החיים: לכתחילה עדיף תבשיל שבושל באש. על כבוש או מלוח סומכים בדיעבד ובשעת הדחק, ואז נכון להניח בלי ברכה (כף החיים תקכז, ס״ק לב). ונכון לקחת פת הראויה לסעודת שבת ותבשיל חשוב (שם, ס״ק כ).","The Kaf HaChaim: ideally use a dish cooked on fire. Pickled or salted food is relied on only after the fact or when pressed, and then it is better to set it without a blessing (Kaf HaChaim 527:32). It is proper to take bread fit for the Shabbat meal and a respectable dish (there, 527:20)."),st:"ok"},
    {t:L("מתי","When"),
@@ -1174,7 +1175,10 @@ const $=id=>document.getElementById(id);
 function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
 const chip=st=>`<span class="status ${st}">${UI[lang].st[st]}</span>`;
-const HERO={tzitzit:"tallit-pray",tefillin:"tefillin-head",mezuzah:"mezuzah",shofar:"shofar",arbaminim:"arbaminim",matzah:"matzah",chanukah:"chanukah",chametz:"chametz",sukkah:"sukkah",netilat:"netilat",eruv:"eruv"};
+/* pictures kept as app assets (name to asset id); the web site reads them from lib/ */
+var PCA={"arbaminim":"02e5e80a3f813541b3017957cc97bb9a","chametz":"97873f49ac697948a87284eb03d2fbb3","chanukah":"eb5d4701dba1f2b50ac047999997dcba","eruv":"27682b1ea6bae8de644eb08c9906735f","m-chametz":"d20808c4b8bde178c6a7f8f0ce74dce7","m-chanukah":"3a2d29e407358a9f8cec52dc4c03c954","m-eruv":"e1d06d4d70b72cd2d88aeb35a9686988","m-kaparot":"6287147c6e64db12f4b34b1e929b3b64","m-matzah":"48d0225ef938b1a2fdb0e688b7372a26","m-mezuzah-door":"cf9f517d1fb198d46edd5b26e1722b27","m-mezuzah":"6673a43d99aee59724dc060818ee706c","m-minim":"0f0c53f55ea30c89d74444097a392f69","m-netilat":"7bd0c4b2f246d37fe06ac1f2ef30266f","m-shechita":"82af8a897fc80e32900c8d43deda0d8f","m-shofar":"f92a9af0865a8951692c343fec4617db","m-sukkah-in":"8007feda38544b146ab8b082105330dd","m-sukkah-roof":"fd9b386ac9b33ec0d32bc4c30245caf9","m-sukkah":"012f80a37165c0b8e9e83f141a76ca5c","matzah":"575e27f51b65479257c83064d58e453e","mezuzah":"0fd07d1dc45af508f401046447001dda","netilat":"96b291ad42ddaeb1d2fa878619a4f2d4","netilat2":"d2d64bb74860d96581624dd980b73cc4","sukkah-build":"e93d5505d64a0087ee92b4e88cd1c593","sukkah-ropes":"6292002badcc9efe9651202b39b35d83","sukkah-schach":"83788ad4365fc7237aa7ce4bf5a9cba7","tallit-check":"f911f3d91c903cf8b170f9274a4d2d7f","tallit-poster":"75ae3eec191eb1999e375bd273a47eb5","tallit-pray":"99bb27e36ffc8062aa45670dac17b266","tallit-spread":"1b472806515e3b899ba2595429648a72","tallit-wrap":"3a26468f11244b8aecb97e51f34a9267","tallit-wrap2":"73ab68ecf629762f0ca21635c12cee4c","tallit-wrap3":"a258d1dc4c53822f6a6fdde504de04a7","tefillin-arm":"e4ca07a8b5ade549fcb11ceeadb19f03","tefillin-hand":"1961ec2a1b80b58dcaf8a9d0bf5579da","tefillin-head":"2cee18c784a120f1362dc869fa4d6ea6","tefillin-knot":"c7ccb445574f8759c0ca3b0f5864f879","tefillin-wind":"7acf5eb0716b612d8f0f8c443145d17a","tefillin-wrist":"929a4975df963084fa2a6da3d025710d"};
+function pc(n){var a=PCA[n];return !a?'pic/'+n+'.jpg':/(^|\.)claudeusercontent\.com$/.test(location.hostname)?'/_blob/'+a:'../../lib/s/maasiyot/pic/'+n+'.jpg'}
+const HERO={tzitzit:"tallit-pray",tefillin:"tefillin-head",mezuzah:"m-mezuzah",shechita:"m-shechita",shofar:"m-shofar",arbaminim:"m-minim",matzah:"m-matzah",kaparot:"m-kaparot",chanukah:"m-chanukah",chametz:"m-chametz",sukkah:"m-sukkah",netilat:"m-netilat",eruv:"m-eruv"};
 const VID={tzitzit:["vid/tallit.mp4","tallit-poster","4/5"],tefillin:["vid/tefillin.mp4","tefillin-head"]};
 /* film chapters: start second, he, en, es */
 const CUES={tzitzit:[
@@ -1194,7 +1198,7 @@ const CUES={tzitzit:[
  [36.2,"ושתיים על הפרק התחתון","And two on the lower segment","Y dos en la falange inferior"],
  [40.6,"חוזרים אל כף היד, וכורכים סביב פרק היד עד סוף הרצועה","Back over the hand, and around the wrist until the strap ends","Se vuelve sobre la mano y se enrolla en la muñeca hasta terminar la correa"]]};
 const filmBox=()=>{const v=VID[guide],q=CUES[guide]||[],n={he:1,en:2,es:3}[lang];if(!v)return "";
- return `<figure class="fig vid"><video id="film" controls playsinline preload="metadata" poster="pic/${v[1]}.jpg" src="${v[0]}"${v[2]?` style="aspect-ratio:${v[2]};max-width:480px;margin-inline:auto"`:""}></video>${q.length?`<ol class="cues" id="cues">${q.map((c,i)=>`<li><button type="button" data-t="${c[0]}"><span class="cue-n">${i+1}</span><span>${c[n]}</span></button></li>`).join("")}</ol>`:""}</figure>`};
+ return `<figure class="fig vid"><video id="film" controls playsinline preload="metadata" poster="${pc(v[1])}" src="${v[0]}"${v[2]?` style="aspect-ratio:${v[2]};max-width:480px;margin-inline:auto"`:""}></video>${q.length?`<ol class="cues" id="cues">${q.map((c,i)=>`<li><button type="button" data-t="${c[0]}"><span class="cue-n">${i+1}</span><span>${c[n]}</span></button></li>`).join("")}</ol>`:""}</figure>`};
 function initFilm(){const v=$("film"),box=$("cues");if(!v||!box)return;const q=CUES[guide],n={he:1,en:2,es:3}[lang],bs=[...box.querySelectorAll("button")];
  const mark=()=>{let k=0;q.forEach((c,i)=>{if(v.currentTime>=c[0]-.05)k=i});const on=v.currentTime>0;bs.forEach((b,i)=>{if(on&&i===k)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")})};
  v.addEventListener("timeupdate",mark);v.addEventListener("seeked",mark);
@@ -1202,9 +1206,9 @@ function initFilm(){const v=$("film"),box=$("cues");if(!v||!box)return;const q=C
  /* captions over the picture only in full screen, where the list is not visible */
  try{const tr=v.addTextTrack("captions","",lang);tr.mode="hidden";const C=window.VTTCue;q.forEach((c,i)=>tr.addCue(new C(c[0],q[i+1]?q[i+1][0]:600,c[n])));
   const f=on=>{tr.mode=on?"showing":"hidden"};v.addEventListener("webkitbeginfullscreen",()=>f(true));v.addEventListener("webkitendfullscreen",()=>f(false));v.addEventListener("fullscreenchange",()=>f(!!document.fullscreenElement))}catch(e){}}
-const PIC={spread:"tallit-spread",wrap:"tallit-wrap",wrap2:"tallit-wrap2",wrap3:"tallit-wrap3",wrapF:"tallit-pray",/* "pic/tallit-poster.jpg" "pic/tallit-wrap2.jpg" "pic/tallit-wrap3.jpg" */arm:"tefillin-arm",wind:"tefillin-wind",head:"tefillin-head",hand:"tefillin-hand",wrist:"tefillin-wrist",/* "pic/tefillin-wind.jpg" "pic/tefillin-wrist.jpg" */door:"mezuzah",lulav:"arbaminim",chanukiya:"chanukah",sukkah:"sukkah",netila:"netilat2",sbuild:"sukkah-build",swalls:"sukkah-ropes",sschach:"sukkah-schach"};
+const PIC={spread:"tallit-spread",wrap:"tallit-wrap",wrap2:"tallit-wrap2",wrap3:"tallit-wrap3",wrapF:"tallit-pray",arm:"tefillin-arm",wind:"tefillin-wind",head:"tefillin-head",hand:"tefillin-hand",wrist:"tefillin-wrist",door:"m-mezuzah-door",knife:"m-shechita",blow:"m-shofar",lulav:"m-minim",bake:"m-matzah",money:"m-kaparot",chanukiya:"m-chanukah",candle:"m-chametz",netila:"m-netilat",tavshil:"m-eruv",sbuild:"m-sukkah",swalls:"m-sukkah-in",sschach:"m-sukkah-roof"};
 const SCH=()=>lang==="he"?"סכמה עם סימונים":"Labelled diagram";
-const fig=id=>{const fx=FIG(id,lang);return PIC[id]?`<figure class="fig"><img class="pic" loading="lazy" src="pic/${PIC[id]}.jpg" alt=""><figcaption>${lang==="he"?"איור להמחשה":lang==="es"?"Ilustración":"Illustration"}</figcaption></figure>`:""};
+const fig=id=>{const fx=FIG(id,lang);return PIC[id]?`<figure class="fig"><img class="pic" loading="lazy" src="${pc(PIC[id])}" alt=""><figcaption>${lang==="he"?"תמונה להמחשה":lang==="es"?"Imagen ilustrativa":"Illustrative image"}</figcaption></figure>`:""};
 
 function render(){
  const u=UI[lang], g=G[guide];
@@ -1215,7 +1219,7 @@ function render(){
  $("tabs").innerHTML=Object.keys(G).map(k=>`<button class="tab" role="tab" id="tab-${k}" data-g="${k}" aria-selected="${k===guide}">${DN[k]?"✓ ":""}${u.tabs[k]}</button>`).join("");
  const review=[...g.steps.map(s=>({k:s.t,st:s.st,n:s.n||s.s})),...g.compare.map(r=>({k:r.k,st:r.st,n:r.s})),...(g.extra||[])].filter(x=>x.st!=="ok");
  $("main").innerHTML=`
-  <section class="ark" style="background-image:linear-gradient(to bottom,rgba(12,22,38,.18),rgba(12,22,38,.3) 38%,rgba(18,44,80,.9) 72%,var(--techelet)),url(pic/${HERO[guide]||"tallit-pray"}.jpg)"><div class="crumbs">${u.crumbs}</div><h1>${g.title[lang]}</h1><p class="lead">${g.lead[lang]}</p></section>
+  <section class="ark${VID[guide]?"":" ark-ph"}" style="background-image:${VID[guide]?`linear-gradient(to bottom,rgba(12,22,38,.18),rgba(12,22,38,.3) 38%,rgba(18,44,80,.9) 72%,var(--techelet)),url(${pc(HERO[guide])})`:"none"}">${VID[guide]?"":`<img class="ark-img" src="${pc(HERO[guide])}" width="1200" height="900" alt="${g.title[lang]}">`}<div class="crumbs">${u.crumbs}</div><h1>${g.title[lang]}</h1><p class="lead">${g.lead[lang]}</p></section>
   <div class="sill"></div>${filmBox()}
   <div class="legend"><span>${u.draft}</span> ${chip("ok")} ${chip("partial")} ${chip("review")}</div>
   <details class="sayfold"><summary>${u.sayH}</summary>
