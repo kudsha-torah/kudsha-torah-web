@@ -8,6 +8,9 @@ bg/study-night.jpg
 bg/study.jpg
 brand/icon.png
 brand/logo.webp
+ft/frl-he.woff2
+ft/frl-la.woff2
+ft/nsh-he.woff2
 gk/likk.json
 gk/likk2.json
 hy/2026-10.json
