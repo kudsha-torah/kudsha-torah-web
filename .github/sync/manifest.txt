@@ -114,6 +114,7 @@ pic/tzfat.jpg
 s/ancient/b/0.wasm
 s/ancient/b/1.wasm
 s/ancient/b/2.wasm
+s/ancient/b/3.wasm
 s/ancient/b/index.json
 s/ancient/bg/lamp.jpg
 s/ancient/books/kanah.wasm
@@ -302,6 +303,7 @@ s/kuntres/b/9.wasm
 s/kuntres/b/index.json
 s/kuntres/index.html
 s/kuntres/lf/1.json
+s/kuntres/lf/2.json
 s/kuntres/ready.json
 s/kuntres/tpl/alon_first.jpg
 s/kuntres/tpl/alon_inner.jpg
@@ -455,4 +457,3 @@ tx/klaf.webp
 tx/leather.webp
 tx/velvet.webp
 z.js
-s/ancient/b/3.wasm
