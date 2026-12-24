@@ -457,3 +457,4 @@ tx/klaf.webp
 tx/leather.webp
 tx/velvet.webp
 z.js
+s/ancient/b/4.wasm
