@@ -649,7 +649,7 @@ var S=[
 ['shmita','kd-shmita','שמיטה','Shmita','הלכות שמיטה לפי המקורות','Shmita laws from the sources','halacha','book'],
 ['aveilut','kd-aveilut','אבלות','Mourning','דיני אבלות וקדיש','Laws of mourning and Kaddish','halacha','book'],
 ['moadim','kd-moadim','מועדים','Holidays','הלכות החגים לפי המקורות','Holiday laws from the sources','halacha','book'],
-['game','G19ZBLcTYMmTgjQ4sBX9k4','מסע הלימוד','Learning Game','מבחנים ומשחקונים','Quizzes and mini-games','mesora','star'],
+['game','G19ZBLcTYMmTgjQ4sBX9k4','מסע הלימוד','The Learning Journey','מסלול אישי, משחקים וחזרות','Personal path, games and review','mesora','star'],
 ['mitzvot','kd-mitzvot','סולם המצוות','Ladder of Mitzvot','מצוות היום, מעקב ורצף','Today\'s mitzvot, tracking and streak','daily','ladder'],
 ['library','kd-library','ספריית היסוד','Foundation Library','כל הספרים הקלאסיים במדף אחד','All the classic books on one shelf','limud','book'],
 ['tehillim','kd-tehillim','תהילים עם רש״י','Psalms with Rashi','150 מזמורים, עם רש״י על כל פסוק','All 150 chapters, with Rashi on each verse','tefila','book'],
@@ -962,7 +962,7 @@ function openGem(){if(gem.showModal)gem.showModal();else gem.setAttribute('open'
 document.getElementById('gem-x').onclick=function(){gem.close()};
 gem.addEventListener('click',function(e){if(e.target===gem)gem.close()});
 
-ESD['Halacha Basics']='Halajá básica';ESD['Shabbat, prayer, blessings and kashrut, from the start']='Shabat, tefilá, bendiciones y kashrut, desde el principio';ESD['Lessons to Listen']='Clases para escuchar';ESD['Emunah, middot, teshuvah and shalom bayit, from rabbis']='Emuná, midot, teshuvá y shalom bait, de boca de rabinos';ESD['For Women']='Para mujeres';ESD['Five minutes a day, guarding speech, and modesty']='Cinco minutos al día, cuidado del habla y recato';ESD['Open Halacha Basics']='Abrir Halajá básica';ESD['Open Lessons to Listen']='Abrir Clases para escuchar';
+ESD['The Learning Journey']='El viaje de estudio';ESD['Personal path, games and review']='Camino personal, juegos y repaso';ESD['Halacha Basics']='Halajá básica';ESD['Shabbat, prayer, blessings and kashrut, from the start']='Shabat, tefilá, bendiciones y kashrut, desde el principio';ESD['Lessons to Listen']='Clases para escuchar';ESD['Emunah, middot, teshuvah and shalom bayit, from rabbis']='Emuná, midot, teshuvá y shalom bait, de boca de rabinos';ESD['For Women']='Para mujeres';ESD['Five minutes a day, guarding speech, and modesty']='Cinco minutos al día, cuidado del habla y recato';ESD['Open Halacha Basics']='Abrir Halajá básica';ESD['Open Lessons to Listen']='Abrir Clases para escuchar';
 ESD['The first questions of someone starting to keep mitzvot: a first Shabbat, cooking and food on Shabbat, prayer, blessings, tefillin and tzitzit, kashrut and the synagogue. Each answer opens with the bottom line, and the source is cited above it.']='Las primeras preguntas de quien empieza a cuidar mitzvot: un primer Shabat, cocina y comida en Shabat, tefilá, bendiciones, tefilín y tzitzit, kashrut y la sinagoga. Cada respuesta abre con la conclusión práctica, y la fuente se cita encima.';
 ESD['Torah lessons to listen to, by topic: emunah and trust, working on the middot, teshuvah, prayer, shalom bayit, raising children and Chassidut. "Make your ear like a funnel" (Chagigah 3b).']='Clases de Torá para escuchar, por tema: emuná y confianza, trabajo de las midot, teshuvá, tefilá, shalom bait, educación de los hijos y jasidut. «Haz tu oído como un embudo» (Jaguigá 3b).';
 var INFO={
@@ -1372,7 +1372,7 @@ function closeShell(fromPop){
 (function(){var G=['TdNCurK798SfcW7iG6wL3f','CEv88SpR7xqs1HXVg2Rv1U','2Xy1GLh5Lur5UjHjBzrvAC','2kVuk2TuJVRU181wanwSqF','DnszVmjGFjkMK93J2R7LAr','292g6F47omXK7R7iz2emWG','XY2ZEetJx3RHPm4yALrYKL','BmQ5oDHdAbQc5XtU1UFnMd','EoLHygbuQWqRvLn4xETpwh','Ln1GcNWA4zMSXKNdCGpT7G','HriuZ7XJvnZRVV2skBv7h6','TCYmX6R7jwsVnARHbXZLdo','AhHJJm34XBMKYRSmhQAMqv'];
 G.forEach(function(id,i){SHELL[id]={p:'s/gem/c'+i+'.html',t:'גמרא',u:id}});
 var HIY={p:'s/hiyun/index.html',t:'הלכה בעיון',u:'EH3X96n3F93KLQU1zCuwVf',n:'hiyun'},ANC={p:'s/ancient/index.html',t:'ספרים עתיקים',u:'G9TrNYBqTDBxJiRYMCJnrB',n:'ancient'};
-SHELL['EH3X96n3F93KLQU1zCuwVf']=HIY;SHELL['6b844174-d211-4d90-8da2-f6634fb49506']=HIY;var GAM={p:'s/game/index.html',t:'משחק הלמידה',u:'G19ZBLcTYMmTgjQ4sBX9k4',n:'game'};SHELL['G19ZBLcTYMmTgjQ4sBX9k4']=GAM;SHELL['G9TrNYBqTDBxJiRYMCJnrB']=ANC;SHELL['7aa793e5-5836-48dd-8a92-1792dcfbe410']=ANC})();
+SHELL['EH3X96n3F93KLQU1zCuwVf']=HIY;SHELL['6b844174-d211-4d90-8da2-f6634fb49506']=HIY;var GAM={p:'s/game/index.html',t:'מסע הלימוד',te:'The Learning Journey',ts:'El viaje de estudio',u:'G19ZBLcTYMmTgjQ4sBX9k4',n:'game'};SHELL['G19ZBLcTYMmTgjQ4sBX9k4']=GAM;SHELL['G9TrNYBqTDBxJiRYMCJnrB']=ANC;SHELL['7aa793e5-5836-48dd-8a92-1792dcfbe410']=ANC})();
 SHELL['kd-quick']={p:'s/quick/index.html',t:'הלכות מהירות',u:'kd-quick',n:'quick'};SHELL['kd-shmita']={p:'s/shmita/index.html',t:'שמיטה',u:'kd-shmita',n:'shmita'};SHELL['kd-aveilut']={p:'s/aveilut/index.html',t:'אבלות',u:'kd-aveilut',n:'aveilut'};SHELL['kd-moadim']={p:'s/moadim/index.html',t:'מועדים',u:'kd-moadim',n:'moadim'};
 SHELL['kd-mitzvot']={p:'s/mitzvot/index.html',t:'סולם המצוות',u:'kd-mitzvot',n:'mitzvot'};
 SHELL['kd-basis']={p:'s/basis/index.html',t:'הלכות בסיס',te:'Halacha Basics',ts:'Halajá básica',u:'kd-basis',n:'basis'};SHELL['kd-shiurim']={p:'s/shiurim/index.html',t:'שיעורים לשמיעה',te:'Lessons to Listen',ts:'Clases para escuchar',u:'kd-shiurim',n:'shiurim'};SHELL['kd-nashim']={p:'s/nashim/index.html',t:'לנשים',te:'For Women',ts:'Para mujeres',u:'kd-nashim',n:'nashim'};
@@ -5137,7 +5137,7 @@ function countDay(){var P=K.P,k=today();if(P.days.indexOf(k)>=0)return;P.days.pu
  toast(n>1?t('היום נספר. '+n+' ימים ברצף','Today counts. '+n+' days in a row','El día de hoy cuenta. '+n+' días seguidos'):t('היום נספר. הרצף התחיל','Today counts. Your streak has begun','El día de hoy cuenta. Tu racha ha comenzado'));swPrefs()}
 function tick(s){var a=tms(),k=today(),was=a.d[k]||0,now=was+s,G=goal()*60;a.d[k]=now;var ks=Object.keys(a.d);if(ks.length>70)delete a.d[ks[0]];js('kd_tm',a);
  if(now>=60)countDay();if(was<G&&now>=G)toast(t('השלמת את היעד היומי: '+goal()+' דקות של תורה','Daily goal reached: '+goal()+' minutes of Torah','Meta diaria cumplida: '+goal()+' minutos de Torá'))}
-var DK=[['shabbat-done'],['chinuch1','done'],['sb-done'],['chok-done'],['mish1','done'],['bavli1','done'],['yeru1','done'],['ch-done'],['anc-done'],['dh-done'],['tales-done'],['tales-biur'],['kd_ts','done']],dn0=null;
+var DK=[['shabbat-done'],['chinuch1','done'],['sb-done'],['chok-done'],['mish1','done'],['bavli1','done'],['yeru1','done'],['ch-done'],['anc-done'],['dh-done'],['tales-done'],['tales-biur'],['kd_ts','done'],['kd_journey','done']],dn0=null;
 function marks(){var n=0;DK.forEach(function(x){var o=jl(x[0],null);if(o&&x[1])o=o[x[1]];if(o&&typeof o==='object')n+=Object.keys(o).length});var m=jl('mitzvot:today',null);if(m&&m.k===today())n+=+m.nd||0;return n}
 setInterval(function(){var f=document.getElementById('shell-f'),n=marks();if(dn0!==null&&n>dn0)countDay();dn0=n;
  if(!f||document.hidden)return;var long=/\/s\/(shiurim|tales)\//.test(f.src);if(Date.now()-lastAct<(long?9e5:15e4))tick(5)},5000);
@@ -5381,7 +5381,7 @@ var G=[
  X={kuntres:['בניית קונטרס','Build a kuntres','Crear un kuntrés'],hiyun:['הלכה בעיון','Halacha in depth','Halajá en profundidad'],sargel:['סרגל המידות','Middot tracker','Registro de midot'],einayim:['שמירת עיניים','Guarding the eyes','Guardar los ojos'],hitbodedut:['התבודדות','Hitbodedut','Hitbodedut'],yud13:['י״ג מידות ועיקרים','Thirteen','Trece'],teshuva:['תהליך התשובה','Path of teshuva','Camino de teshuvá']};
 var ROW={};K.S.forEach(function(r){ROW[r[0]]=r});
 function sec(id){var m=kdShell.map,k;if(m['kd-'+id])return m['kd-'+id];if(ROW[id]&&m[ROW[id][1]])return m[ROW[id][1]];for(k in m)if(m[k].n===id)return m[k];return null}
-function label(id){if(X[id])return T(X[id]);var b=D.querySelector('.tile[data-id="'+id+'"] b');if(b&&b.textContent.trim())return b.textContent.trim();var r=ROW[id];return r?(lg()?r[3]:r[2]):id}
+function label(id){if(X[id])return T(X[id]);var b=D.querySelector('.tile[data-id="'+id+'"] b');if(b&&b.textContent.trim())return b.textContent.trim();var r=ROW[id];return r?K.T(r[2],r[3]):id}
 function cur(){var f=D.getElementById('shell-f');if(!f)return'';var s=(f.getAttribute('src')||''),p=s.split(/[?#]/)[0],h=(s.split('#')[1]||'').split('/')[0],k,b='';
  for(k in ROW){var x=sec(k);if(!x)continue;var q=x.p.split(/[?#]/)[0];if(q!==p)continue;var hh=x.p.split('#')[1]||'';if(hh&&hh===h)return k;if(!hh)b=b||k}
  return b||(/s\/kuntres\//.test(p)?'kuntres':/s\/hiyun\//.test(p)?'hiyun':'')}
