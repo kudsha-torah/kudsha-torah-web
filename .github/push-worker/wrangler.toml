@@ -4,7 +4,11 @@ compatibility_date = "2026-12-01"
 
 [vars]
 SITE = "https://kudshatorah.com"
-VAPID_PUBLIC = "" # filled in at deployment; the private key is the secret VAPID_JWK
+VAPID_PUBLIC = "BD9W4c93IJ40Y3G5SnjsWVnWfiDbWSNgUDAFgMxf00I-HNcqFzxZPFks3BYHWktV5fkS3FkztIH0K_XeaoTZhqs" # the private key is the secret VAPID_JWK
+
+[observability.logs]
+enabled = true
+invocation_logs = false # request logs would hold IP addresses
 
 [triggers]
 crons = ["* * * * *"]
@@ -12,4 +16,4 @@ crons = ["* * * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "kudsha-evening"
-database_id = "" # filled in at deployment
+database_id = "25d0b3cf-d02b-4f97-85b3-02f87d0c93fd"
