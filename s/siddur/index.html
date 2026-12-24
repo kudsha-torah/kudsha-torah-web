@@ -144,7 +144,7 @@ body.daf .app{max-width:1240px}
 .df-ra,.df-to{max-height:70vh;overflow:auto;scrollbar-width:thin}
 .df-ra>summary,.df-to>summary{position:sticky;top:0;background:var(--wash);z-index:1}
 }
-.app:has(.flow-nav) .top{position:static}
+.app:has(.flow-nav,.sid-way) .top{position:static}
 /* kd-desktop: wide screens */
 @media (min-width:1000px){
 body:not(.daf) .app{max-width:1080px}
@@ -405,7 +405,7 @@ function renderHome(){
   if(nus!=="em")return renderNHome();
   let ok=0,ask=0,pass=0;
   for(const pr of DATA.prayers)for(const s of pr.sections){ok+=s.counts.ok;ask+=s.counts.ask;pass+=s.n;}
-  let h=arch(u.crumbHome,u.home,u.homeLead);
+  let h=arch(u.crumbHome,u.home,u.homeLead)+wayHome();
   let lastG=null,n=0;
   h+=DATA.prayers.map((pr,i)=>{
     const c=pr.sections.reduce((a,s)=>({ok:a.ok+s.counts.ok,ask:a.ask+s.counts.ask}),{ok:0,ask:0});
@@ -451,7 +451,7 @@ let nus="em";try{const x=localStorage.getItem("sid_nus");if(x&&NX[x])nus=x}catch
 const NF={};function getN(n,k){const id=n+"-"+k;if(!NF[id])NF[id]=getJSON(`n/${id}.json`).catch(e=>{NF[id]=null;throw e});return NF[id]}
 function renderNHome(){
   const he=lang==="he",nm=UI[lang].nusach.find(x=>x[0]===nus)[1];
-  let h=arch(he?'סידור':lang==='es'?'Sidur':'Siddur',nm,he?"נוסח התפילה המלא, בגלילה אחת לכל תפילה. הביאור המפורט נמצא כרגע בנוסח עדות המזרח.":"The full text, one scroll per prayer. The detailed explanation is currently in the Edot HaMizrach rite.");
+  let h=arch(he?'סידור':lang==='es'?'Sidur':'Siddur',nm,he?"נוסח התפילה המלא, בגלילה אחת לכל תפילה. הביאור המפורט נמצא כרגע בנוסח עדות המזרח.":"The full text, one scroll per prayer. The detailed explanation is currently in the Edot HaMizrach rite.")+wayHome();
   h+=`<div class="toc">`+NX[nus].map((p,i)=>`<button class="toc-item" data-act="nflow" data-k="${i}"${LAST[nus]===i?' aria-current="true"':""}><span class="toc-num">${i+1}</span><span class="toc-main"><span class="toc-title">${esc(he?p[0]:p[1])}</span><span class="toc-sub"> · ${p[2].length} ${UI[lang].sections}</span></span></button>`).join("")+`</div>`;
   h+=`<p class="wait" style="text-align:start;font-size:.8rem">${he?(nus==="chabad"?"מקור הנוסח: סידור חב״ד לימות החול כפי שהוא בספריית ספריא (מתוך ויקיטקסט). תפילות השבת בנוסח חב״ד עדיין אינן במקור הזה.":"מקור הנוסח: סידור אשכנז וסידור ספרד כפי שהם בספריית ספריא (מהדורת תורת אמת)."):(nus==="chabad"?"Text source: the Weekday Siddur Chabad as found in the Sefaria library (from Wikisource). Shabbat prayers in Nusach Chabad are not yet in this source.":"Text source: Siddur Ashkenaz and Siddur Sefard as found in the Sefaria library (Torat Emet edition).")}</p>`;
   return h;
@@ -460,11 +460,110 @@ function renderNFlow(n,k){
   const he=lang==="he",pr=NX[n][k],v=view;
   let h=backBtn()+`<div class="rd-cv">${arch(UI[lang].nusach.find(x=>x[0]===n)[1],he?pr[0]:pr[1])}</div>`;
   const tk=n+"-"+k;if(!v.data||needTR(tk)){const pn=getN(n,k);pn.then(x=>{v.data=x});later(Promise.all([pn,needTR(tk)?getTR(tk):0]),v);return h+waitHTML()}h+=trBar();
-  if(pr[2].length>1)h+=`<nav class="flow-nav" aria-label="${he?"חלקי התפילה":"Sections"}">`+pr[2].map((s,i)=>`<button data-act="jump" data-s="${i}">${esc(he?s[0]:s[1])}</button>`).join("")+`</nav>`;
-  h+=v.data.map((t,si)=>`<section class="flow-sec" id="F-${si}"><h2><span>${esc(he?pr[2][si][0]:pr[2][si][1])}</span></h2><div class="flow-p">${prayHTML(si,t,tk)}</div></section>`).join("");
+  h+=wayStrip(k,pr[2].length>1)+`<dialog class="rd-dl" id="rdToc" aria-label="${RS[lang].toc}"></dialog>`;
+  h+=v.data.map((t,si)=>`<section class="flow-sec" id="F-${si}"><h2><span>${esc(he?pr[2][si][0]:pr[2][si][1])}</span></h2><div class="flow-p">${prayHTML(si,wayMark(k,si,t),tk)}</div></section>`).join("");
   return h;
 }
 const WIDE=matchMedia("(min-width:1000px)");
+/* waymarks: quick jumps to the well-known places of every prayer (24.12.2026) */
+const WAY={"L":{"bs":["ברכות השחר","Morning Blessings","Birjot HaShájar"],"bt":["ברכות התורה","Torah Blessings","Birjot HaTorá"],"tal":["עטיפת טלית","Tallit","Talit"],"tef":["הנחת תפילין","Tefillin","Tefilín"],"tam":["פרשת התמיד","The Tamid","El Tamid"],"kor":["קרבנות","Korbanot","Korbanot"],"ket":["פטום הקטורת","Ketoret","Ketóret"],"hod":["הודו","Hodu","Hodú"],"bsh":["ברוך שאמר","Baruch She'amar","Baruj Sheamar"],"ash":["אשרי","Ashrei","Ashrei"],"yis":["ישתבח","Yishtabach","Yishtabaj"],"yot":["יוצר אור","Yotzer Or","Yotzer Or"],"she":["קריאת שמע","Shema","Shemá"],"am":["עמידה","Amidah","Amidá"],"tac":["תחנון","Tachanun","Tajanún"],"tor":["קריאת התורה","Torah Reading","Lectura de la Torá"],"ubz":["אשרי ובא לציון","Ashrei, Uva LeTzion","Ashrei, Uvá LeTzión"],"uvl":["ובא לציון","Uva LeTzion","Uvá LeTzión"],"shr":["שיר של יום","Song of the Day","Cántico del día"],"kav":["קוה","Kaveh","Kavé"],"al":["עלינו","Aleinu","Aleinu"],"rt":["רבנו תם","Rabbenu Tam","Rabenu Tam"],"vr":["והוא רחום","Vehu Rachum","Vehú Rajum"],"bar":["ברכו","Barchu","Barejú"],"om":["ספירת העומר","Sefirat HaOmer","Cuenta del Ómer"],"msh":["מוצאי שבת","Motza'ei Shabbat","Salida de Shabat"],"lev":["ברכת הלבנה","Birkat HaLevana","Birkat HaLevaná"],"bed":["שמע על המיטה","Bedtime Shema","Shemá al acostarse"],"map":["ברכת המפיל","HaMapil","HaMapil"],"yos":["יושב בסתר","Yoshev BeSeter","Yoshev BeSéter"],"vid":["וידוי","Vidui","Viduy"],"ana":["אנא בכח","Ana BeKoach","Ana Bejóaj"],"rah":["תיקון רחל","Tikkun Rachel","Tikún Rajel"],"lea":["תיקון לאה","Tikkun Leah","Tikún Leá"],"can":["הדלקת נרות","Candle Lighting","Encendido de velas"],"sis":["שיר השירים","Shir HaShirim","Shir HaShirim"],"lnr":["לכו נרננה","Lechu Neranena","Lejú Neranená"],"mld":["מזמור לדוד","Mizmor LeDavid","Mizmor LeDavid"],"ld":["לכה דודי","Lecha Dodi","Lejá Dodí"],"msy":["מזמור שיר","Mizmor Shir","Mizmor Shir"],"bam":["במה מדליקין","Bameh Madlikin","Bamé Madlikín"],"yed":["ידיד נפש","Yedid Nefesh","Yedid Néfesh"],"vay":["ויכולו","Vayechulu","Vayejulu"],"mag":["מגן אבות","Magen Avot","Maguén Avot"],"yig":["יגדל","Yigdal","Yigdal"],"ado":["אדון עולם","Adon Olam","Adón Olam"],"sha":["שלום עליכם","Shalom Aleichem","Shalom Aleijem"],"esh":["אשת חיל","Eshet Chayil","Éshet Jáyil"],"kid":["קידוש","Kiddush","Kidush"],"ban":["ברכת הבנים","Blessing the Children","Bendición de los hijos"],"mot":["המוציא","HaMotzi","HaMotzí"],"zem":["שירי שבת","Shabbat Songs","Cantos de Shabat"],"nis":["נשמת כל חי","Nishmat","Nishmat"],"ela":["אל אדון","El Adon","El Adón"],"haf":["ההפטרה","Haftarah","Haftará"],"bch":["ברכת החודש","Blessing the Month","Bendición del mes"],"ked":["קדושת כתר","Keter","Kéter"],"ein":["אין כאלהינו","Ein Keloheinu","Ein Kelohenu"],"mis":["משניות","Mishnayot","Mishnayot"],"atk":["אתקינו סעודתא","Atkinu Seudata","Atkinu Seudatá"],"tzi":["צדקתך","Tzidkatcha","Tzidkatejá"],"ss":["סעודה שלישית","Third Meal","Tercera comida"],"pir":["פרקי אבות","Pirkei Avot","Pirkei Avot"],"eli":["אליהו הנביא","Eliyahu HaNavi","Eliyahu HaNaví"],"hav":["הבדלה","Havdalah","Havdalá"],"ham":["המבדיל","HaMavdil","HaMavdil"],"vyl":["ויתן לך","VeYiten Lecha","VeYitén Lejá"],"mel":["מלווה מלכה","Melaveh Malkah","Melavé Malká"],"hal":["הלל","Hallel","Halel"],"mus":["מוסף","Musaf","Musaf"],"bnf":["ברכי נפשי","Barchi Nafshi","Barejí Nafshí"],"bro":["ברכת הספירה","The Blessing","La bendición"],"har":["הרחמן","HaRachaman","HaRajamán"],"lam":["למנצח בנגינות","Lamnatzeach","Lamnatzéaj"],"han":["ברכות ההדלקה","The Blessings","Las bendiciones"],"hnr":["הנרות הללו","HaNerot Halalu","HaNerot Halalu"],"mao":["מעוז צור","Maoz Tzur","Maoz Tzur"],"zac":["פרשת זכור","Parashat Zachor","Parashat Zajor"],"mik":["מי כמוך","Mi Chamocha","Mi Jamoja"],"mgb":["ברכות המגילה","Megillah Blessings","Bendiciones de la Meguilá"],"mgl":["קריאת המגילה","The Megillah","La Meguilá"],"mle":["מתנות לאביונים","Gifts to the Poor","Regalos a los pobres"],"mma":["משלוח מנות","Mishloach Manot","Mishlóaj Manot"],"bm":["ברכת המזון","Birkat HaMazon","Birkat HaMazón"],"mee":["מעין שלוש","Me'ein Shalosh","Me'ein Shalosh"],"neh":["ברכות הנהנין","Blessings on Foods","Bendiciones de los alimentos"],"ks":["קבלת שבת","Kabbalat Shabbat","Kabalat Shabat"],"kls":["קידוש ליל שבת","Friday Night Kiddush","Kidush del viernes"],"ssh":["שחרית לשבת","Shabbat Shacharit","Shajarit de Shabat"],"smu":["מוסף לשבת","Shabbat Musaf","Musaf de Shabat"],"smi":["מנחה לשבת","Shabbat Mincha","Minjá de Shabat"],"sar":["ערבית לשבת","Shabbat Maariv","Arvit de Shabat"]},"S":{"em":[[[0,1],[["bs",0,1,"preparatory-mb-01"],["bt",0,2,"preparatory-torah-01"],["tal",1,1,"shacharit-talit-01"],["tef",1,2,"shacharit-tefillin-01"],["tam",1,4,"shacharit-morning-12"],["ket",1,5,"shacharit-ketoret-01"],["hod",1,6,"shacharit-hodu-01"],["bsh",1,7,"shacharit-pdz-01"],["ash",1,7,"shacharit-pdz-04"],["yis",1,7,"shacharit-pdz-14"],["yot",1,8,"shacharit-shema-01"],["she",1,8,"shacharit-shema-05"],["am",1,9,"shacharit-amida-01"],["tac",1,10,"shacharit-vidui-01"],["tor",1,11,"shacharit-torah-reading-01"],["ubz",1,12,"shacharit-ashrei-01"],["shr",1,15,"shacharit-song-of-the-day-01|shacharit-song-of-the-day-02|shacharit-song-of-the-day-03|shacharit-song-of-the-day-04|shacharit-song-of-the-day-05|shacharit-song-of-the-day-06"],["kav",1,16,"shacharit-kaveh-01"],["al",1,17,"shacharit-alenu-01"]]],[[3],[["tam",3,0,"mincha-off-03"],["ket",3,0,"mincha-off-04"],["ash",3,0,"mincha-off-06"],["am",3,1,"mincha-amida-01"],["tac",3,2,"mincha-vidui-01"],["al",3,3,"mincha-alenu-01"]]],[[4],[["vr",4,0,"arvit-barchu-05"],["bar",4,0,"arvit-barchu-06"],["she",4,1,"arvit-shema-03"],["am",4,2,"arvit-amidah-01"],["om",20,0,"omer-02"],["al",4,3,"arvit-alenu-01"]]],[[5],[["map",5,0,"bedtime-04"],["she",5,0,"bedtime-05"],["yos",5,0,"bedtime-10"],["vid",5,0,"bedtime-11"],["ana",5,0,"bedtime-12"]]],[[6],[["vid",6,0,"chatzot-02"],["rah",6,0,"chatzot-04"],["lea",6,0,"chatzot-11"]]],[[7],[["can",7,0,"shabbat-eve-shabbat-candle-lighting-02"],["sis",7,1,"shabbat-eve-song-of-songs-03"],["lnr",7,2,"shabbat-eve-kabbalat-shabbat-01"],["mld",7,2,"shabbat-eve-kabbalat-shabbat-07"],["ld",7,2,"shabbat-eve-kabbalat-shabbat-08"],["msy",7,2,"shabbat-eve-kabbalat-shabbat-12"],["bam",7,2,"shabbat-eve-kabbalat-shabbat-14"]]],[[8],[["bar",8,0,"shabbat-arvit-barchu-04"],["she",8,1,"shabbat-arvit-the-shema-03"],["am",8,2,"shabbat-arvit-magen-avot-01"],["vay",8,2,"shabbat-arvit-magen-avot-17"],["mag",8,2,"shabbat-arvit-magen-avot-18"],["al",8,3,"shabbat-arvit-alenu-01"],["yig",8,3,"shabbat-arvit-alenu-03"]]],[[9],[["sha",9,0,"shabbat-night-shalom-02"],["esh",9,1,"shabbat-night-eshet-hayil-01"],["atk",9,2,"shabbat-night-atkenu-01"],["kid",9,3,"shabbat-night-kiddush-05"],["ban",9,4,"shabbat-night-children-02"],["mot",9,5,"shabbat-night-meal-02"],["zem",9,7,"shabbat-night-songs-01"]]],[[10],[["bsh",10,1,"shabbat-shacharit-pdz-01"],["ash",10,1,"shabbat-shacharit-pdz-05"],["nis",10,1,"shabbat-shacharit-pdz-15"],["yis",10,1,"shabbat-shacharit-pdz-20"],["yot",10,2,"shabbat-shacharit-shema-01"],["ela",10,2,"shabbat-shacharit-shema-03"],["she",10,2,"shabbat-shacharit-shema-10"],["am",10,3,"shabbat-shacharit-amidah-01"],["tor",10,4,"shabbat-shacharit-torah-01"],["haf",10,8,"shabbat-shacharit-haftarah-01"],["bch",10,9,"shabbat-shacharit-chodesh-02"]]],[[11],[["am",11,0,"shabbat-mussaf-amida-03"],["ked",11,0,"shabbat-mussaf-amida-06"],["ein",11,0,"shabbat-mussaf-amida-25"],["ket",11,1,"shabbat-mussaf-ketoret-01"],["al",11,2,"shabbat-mussaf-alenu-01"],["shr",11,2,"shabbat-mussaf-alenu-03"]]],[[12],[["mis",12,0,"shabbat-day-meal-02"],["atk",12,0,"shabbat-day-meal-04"],["kid",12,1,"shabbat-day-kiddush-03"],["mot",12,1,"shabbat-day-kiddush-08"]]],[[13],[["ket",13,0,"shabbat-mincha-off-04"],["ash",13,0,"shabbat-mincha-off-06"],["uvl",13,1,"shabbat-mincha-ul-01"],["tor",13,1,"shabbat-mincha-ul-05"],["am",13,2,"shabbat-mincha-amida-01"],["tzi",13,2,"shabbat-mincha-amida-20"],["al",13,3,"shabbat-mincha-alenu-01"],["ss",13,4,"shabbat-mincha-third-01"]]],[[15],[["eli",15,0,"havdalah-before-02"],["hav",15,1,"havdalah-havdala-01"],["ham",15,2,"havdalah-songs-01"],["vyl",15,3,"havdalah-veyiten-01"],["mel",15,4,"havdalah-fourth-01"]]],[[16],[["bm",16,0,"brachot-post-meal-01"],["mee",16,1,"brachot-al-hamihya-01"],["neh",16,2,"brachot-enjoyments-01"]]],[[17],[["hal",17,1,"rosh-chodesh-hallel-01"],["tor",17,1,"rosh-chodesh-hallel-16"],["uvl",17,2,"rosh-chodesh-uva-lesion-01"],["shr",17,3,"rosh-chodesh-song-of-the-day-01|rosh-chodesh-song-of-the-day-02|rosh-chodesh-song-of-the-day-03|rosh-chodesh-song-of-the-day-04|rosh-chodesh-song-of-the-day-05|rosh-chodesh-song-of-the-day-06"],["mus",17,4,"rosh-chodesh-mussaf-02"],["bnf",17,5,"rosh-chodesh-barchi-nafshi-01"],["ket",17,7,"rosh-chodesh-incense-offering-01"],["al",17,8,"rosh-chodesh-alenu-01"]]],[[20],[["bro",20,0,"omer-02"],["har",20,0,"omer-10"],["lam",20,0,"omer-11"],["ana",20,0,"omer-12"]]],[[21],[["han",21,0,"hanukkah-lighting-02"],["hnr",21,0,"hanukkah-lighting-05"],["mao",21,0,"hanukkah-lighting-09"],["tor",21,1,"hanukkah-shacharit-02"]]],[[22],[["zac",22,0,"purim-zachor-02"],["mik",22,0,"purim-zachor-03"],["mgb",22,1,"purim-megillah-02"],["mgl",22,1,"purim-megillah-05"],["tor",22,2,"purim-day-02"],["mle",22,2,"purim-day-04"],["mma",22,2,"purim-day-05"]]]],"ash":[[[0],[["bt",0,0,"לעסקבדבריתורה"],["tal",0,0,"ברכינפשי"],["tef",0,0,"מצותתפלין"],["bs",0,0,"נתןלשכוי"],["tam",0,0,"אומריםפרשתהתמיד"],["bsh",0,1,"ברוךשאמרוהיה"],["hod",0,1,"הודוליהוהקראו"],["ash",0,1,"אשרייושבי"],["yis",0,1,"ישתבחשמך"],["yot",0,2,"יוצראורובורא"],["she",0,2,"שמעישראל"],["am",0,3,""],["tac",0,4,""],["tor",0,5,""],["ubz",0,6,""],["al",0,6,"עלינולשבח"],["shr",0,6,"היוםיוםראשון|היוםיוםשני|היוםיוםשלישי|היוםיוםרביעי|היוםיוםחמישי|היוםיוםששי"],["kav",0,6,"קוהאל"]]],[[1],[["ash",1,0,""],["am",1,1,""],["tac",1,2,""],["al",1,3,""]]],[[2],[["vr",2,0,""],["bar",2,1,""],["she",2,2,"שמעישראל"],["am",2,3,""],["msh",2,5,""],["om",2,6,""],["al",2,7,""],["lev",2,10,""],["bed",2,11,""]]],[[3],[["yed",3,0,""],["lnr",3,1,""],["mld",3,6,""],["ana",3,7,""],["ld",3,8,""],["msy",3,9,""],["bam",3,12,""]]],[[4],[["bar",4,0,""],["she",4,1,"שמעישראל"],["am",4,4,""],["vay",4,5,""],["mag",4,6,""],["om",4,8,""],["al",4,9,""],["yig",4,12,""],["ado",4,13,""]]],[[5],[["tal",5,0,"ברכינפשי"],["bs",5,0,"נתןלשכוי"],["bsh",5,1,"ברוךשאמרוהיה"],["hod",5,1,"הודולהקראו"],["ash",5,1,"אשרייושבי"],["nis",5,1,"נשמתכלחי"],["yis",5,1,"ישתבחשמך"],["yot",5,2,"יוצראורובורא"],["ela",5,2,"אלאדון"],["she",5,2,"שמעישראל"],["am",5,3,""],["tor",5,4,""]]],[[6],[["am",6,0,""],["ein",6,2,""],["ket",6,3,""],["al",6,5,""],["msy",6,6,""],["ado",6,9,""]]],[[7],[["ash",7,0,""],["uvl",7,1,""],["tor",7,3,""],["am",7,4,""],["tzi",7,5,""],["al",7,7,""],["bnf",7,9,""]]]],"sf":[[[0,1],[["tal",0,1,""],["tef",0,2,""],["bt",1,1,""],["bs",1,1,"הנותןלשכוי"],["kor",1,3,""],["ket",1,3,"תנורבנןפטום"],["hod",1,5,"הודוליהוהקראו"],["bsh",1,5,"ברוךשאמרוהיה"],["ash",1,5,"אשרייושבי"],["yis",1,6,""],["yot",1,7,"יוצראורובורא"],["she",1,7,"שמעישראליהוה"],["am",1,8,""],["tac",1,9,""],["tor",1,12,""],["ubz",1,13,""],["shr",1,15,"היוםיוםראשון|היוםיוםשני|היוםיוםשלישי|היוםיוםרביעי|היוםיוםחמישי|היוםיוםששי"],["kav",1,18,""],["al",1,19,""]]],[[2],[["kor",2,0,""],["ash",2,0,"אשרייושבי"],["am",2,2,""],["tac",2,3,""]]],[[3],[["she",3,0,"שמעישראליהוה"],["am",3,1,""],["msh",3,2,""],["om",3,3,""]]],[[5],[["lnr",5,0,"לכונרננה"],["mld",5,0,"מזמורלדודהבו"],["ana",5,0,"אנאבכח"],["ld",5,0,"לכהדודי"],["msy",5,0,"מזמורשירליום"]]],[[6],[["bar",6,0,"ברכואת"],["she",6,1,"שמעישראל"],["am",6,2,""],["vay",6,3,""],["mag",6,3,"מגןאבות"],["al",6,3,"עלינולשבח"]]],[[7],[["hod",7,0,"הודוליהוהקראו"],["bsh",7,0,"ברוךשאמר"],["ash",7,0,"אשרייושבי"],["nis",7,0,"נשמתכלחי"],["yis",7,0,"ישתבחשמך"],["yot",7,1,"יוצראורובורא"],["ela",7,1,"אלאדון"],["she",7,1,"שמעישראל"],["am",7,2,""],["tor",7,3,""]]],[[8],[["am",8,0,""],["ked",8,0,"כתריתנו"],["ein",8,0,"איןכאלהינו"],["ket",8,0,"פטוםהקטרת"],["al",8,0,"עלינולשבח"],["ado",8,0,"אדוןעולם"]]],[[9],[["kor",9,0,""],["ash",9,0,"אשרייושבי"],["uvl",9,0,"ובאלציון"],["tor",9,0,"ואניתפלתי"],["am",9,1,""],["tzi",9,1,"צדקתךצדק"],["al",9,1,"עלינולשבח"],["pir",9,2,""]]]],"chabad":[[[0],[["bs",0,1,"הנותןלשכוי"],["bt",0,1,"עלדבריתורה"],["tal",0,2,""],["tef",0,3,""],["tam",0,4,"אתקרבנילחמי"],["ket",0,4,"תנורבנןפטום"],["hod",0,6,""],["bsh",0,7,"ברוךשאמרוהיה"],["ash",0,7,"אשרייושבי"],["yis",0,7,"ישתבחשמך"],["yot",0,8,""],["she",0,8,"שמעישראל"],["am",0,9,""],["tac",0,10,""],["tor",0,11,""],["ubz",0,12,""],["shr",0,13,"בראשוןבשבת|בשניבשבת|בשלישיבשבת|ברביעיבשבת|בחמישיבשבת|בשישיבשבת"],["kav",0,15,""],["al",0,16,""],["rt",0,17,""]]],[[1],[["kor",1,0,""],["ash",1,1,""],["am",1,2,""],["tac",1,3,""],["al",1,4,"עלינולשבח"]]],[[2],[["vr",2,0,""],["she",2,0,"שמעישראל"],["am",2,0,"אדנישפתי"],["al",2,0,"עלינולשבח"],["om",6,0,""]]],[[3],[["she",3,0,"שמעישראל"],["yos",3,0,"ישבבסתר"],["vid",3,0,"אשמנו"],["ana",3,0,"אנאבכח"],["map",3,0,"המפיל"]]]]},"H":{"em":[["sh",[["bs",0,1,"preparatory-mb-01"],["tal",1,1,"shacharit-talit-01"],["tef",1,2,"shacharit-tefillin-01"],["hod",1,6,"shacharit-hodu-01"],["bsh",1,7,"shacharit-pdz-01"],["yis",1,7,"shacharit-pdz-14"],["she",1,8,"shacharit-shema-05"],["am",1,9,"shacharit-amida-01"]]],["mi",[["tam",3,0,"mincha-off-03"],["ket",3,0,"mincha-off-04"],["ash",3,0,"mincha-off-06"],["am",3,1,"mincha-amida-01"],["tac",3,2,"mincha-vidui-01"],["al",3,3,"mincha-alenu-01"]]],["ar",[["bar",4,0,"arvit-barchu-06"],["she",4,1,"arvit-shema-03"],["am",4,2,"arvit-amidah-01"],["om",20,0,"omer-02"],["al",4,3,"arvit-alenu-01"],["bed",5,0,""]]],["sb",[["can",7,0,"shabbat-eve-shabbat-candle-lighting-02"],["ks",7,2,"shabbat-eve-kabbalat-shabbat-01"],["sar",8,0,""],["kls",9,3,"shabbat-night-kiddush-05"],["ssh",10,0,""],["smu",11,0,""],["smi",13,0,""],["hav",15,1,"havdalah-havdala-01"]]]],"ash":[["sh",[["bs",0,0,"נתןלשכוי"],["tal",0,0,"ברכינפשי"],["tef",0,0,"מצותתפלין"],["bsh",0,1,"ברוךשאמרוהיה"],["hod",0,1,"הודוליהוהקראו"],["yis",0,1,"ישתבחשמך"],["she",0,2,"שמעישראל"],["am",0,3,""]]],["mi",[["ash",1,0,""],["am",1,1,""],["tac",1,2,""],["al",1,3,""]]],["ar",[["bar",2,1,""],["she",2,2,"שמעישראל"],["am",2,3,""],["om",2,6,""],["al",2,7,""],["bed",2,11,""]]],["sb",[["ks",3,0,""],["sar",4,0,""],["ssh",5,0,""],["smu",6,0,""],["smi",7,0,""],["hav",8,0,""]]]],"sf":[["sh",[["bs",1,1,"הנותןלשכוי"],["tal",0,1,""],["tef",0,2,""],["hod",1,5,"הודוליהוהקראו"],["bsh",1,5,"ברוךשאמרוהיה"],["yis",1,6,""],["she",1,7,"שמעישראליהוה"],["am",1,8,""]]],["mi",[["kor",2,0,""],["ash",2,0,"אשרייושבי"],["am",2,2,""],["tac",2,3,""]]],["ar",[["she",3,0,"שמעישראליהוה"],["am",3,1,""],["msh",3,2,""],["om",3,3,""],["bed",4,0,""]]],["sb",[["ks",5,0,""],["sar",6,0,""],["ssh",7,0,""],["smu",8,0,""],["smi",9,0,""],["hav",10,0,""]]]],"chabad":[["sh",[["bs",0,1,"הנותןלשכוי"],["tal",0,2,""],["tef",0,3,""],["hod",0,6,""],["bsh",0,7,"ברוךשאמרוהיה"],["yis",0,7,"ישתבחשמך"],["she",0,8,"שמעישראל"],["am",0,9,""]]],["mi",[["kor",1,0,""],["ash",1,1,""],["am",1,2,""],["tac",1,3,""],["al",1,4,"עלינולשבח"]]],["ar",[["she",2,0,"שמעישראל"],["am",2,0,"אדנישפתי"],["al",2,0,"עלינולשבח"],["om",6,0,""],["bed",3,0,""]]]]}};
+const WU={he:{h:"מאיפה מתחילים",tabs:{sh:"שחרית",mi:"מנחה",ar:"ערבית",sb:"שבת"},all:"כל החלקים",nav:"קיצורי דרך"},
+ en:{h:"Where would you like to begin",tabs:{sh:"Shacharit",mi:"Mincha",ar:"Maariv",sb:"Shabbat"},all:"All parts",nav:"Quick places"},
+ es:{h:"Por dónde empezar",tabs:{sh:"Shajarit",mi:"Minjá",ar:"Arvit",sb:"Shabat"},all:"Todas las partes",nav:"Lugares rápidos"}};
+const WI={sun:'<circle cx="12" cy="13" r="4"/><path d="M12 3v3M4.6 6.2l2 2M19.4 6.2l-2 2M2.5 14h2.6M18.9 14h2.6M4 20h16"/>',
+ tal:'<path d="M8 4h8l4 12h-5l-1-6h-4l-1 6H4zM5 13h4.500M14.500 13H19M5 16v4M8 16v4M16 16v4M19 16v4M10 4l2 2.500L14 4"/>',
+ tef:'<path d="M7.500 4h9v8.500h-9zM5 12.500h14V16H5zM10 6.500V9.800h4V6.500M12 6.500v3.300M5 14c-3.500 1-2 5 1.500 7M19 14c3.500 1 2 5-1.500 7"/>',
+ book:'<path d="M12 6.500C9.500 4.800 6.500 4.500 3.500 5v13.500c3-.5 6-.2 8.500 1.500 2.500-1.700 5.500-2 8.500-1.500V5c-3-.5-6-.2-8.500 1.500zM12 6.500V20"/>',
+ harp:'<path d="M6 20h11M7 20C5 13 5.500 8 9 4c1 2.500 3.500 3.500 6 3 2-.4 3.500 1 3 3L11 20M10.500 7v12.500M13.500 8v8M16.200 8.200v4"/>',
+ crown:'<path d="M4 8l3.800 4L12 5.500 16.200 12 20 8l-1.700 9.500H5.700zM5.700 20.500h12.600"/>',
+ scroll:'<path d="M5 4v16M19 4v16M3.500 6h3M3.500 18h3M17.500 6h3M17.500 18h3M6.500 7h11v10h-11zM9.500 10.500h5M9.500 13.500h5"/>',
+ steps:'<path d="M3 20h5.500v-4.500H14V11h5.500V6.500H21"/>',
+ bow:'<path d="M4 20h16M6 20c0-5 3-6 6.500-6H16M16 14l2-3.500M12.500 14C9 13 9 8.500 12 7.500s5 1.500 4.500 4"/>',
+ flame:'<path d="M12 3c2.500 3 3.500 4.800 3.500 6.500a3.500 3.500 0 0 1-7 0C8.500 7.800 9.500 6 12 3zM9 14h6v7H9z"/>',
+ moon:'<path d="M19 14.500A7.500 7.500 0 1 1 10 5a6 6 0 0 0 9 9.500z"/>',
+ cup:'<path d="M7 4h10c0 5-1.500 8-5 8S7 9 7 4zM12 12v6M8 20.500c.5-1.700 2-2.500 4-2.500s3.500.8 4 2.500z"/>',
+ wheat:'<path d="M12 21V8M12 8c-2-1.500-2-3.500 0-5 2 1.500 2 3.500 0 5zM12 13c-3 0-4.500-1.500-4.500-4 3 0 4.500 1.500 4.500 4zM12 13c3 0 4.500-1.500 4.500-4-3 0-4.500 1.500-4.500 4zM12 18c-3 0-4.500-1.500-4.500-4 3 0 4.500 1.500 4.500 4zM12 18c3 0 4.500-1.500 4.500-4-3 0-4.500 1.500-4.500 4z"/>'};
+const WK={bs:"sun",ssh:"sun",tal:"tal",tef:"tef",hod:"harp",yis:"crown",smu:"crown",tor:"scroll",am:"steps",tac:"bow",can:"flame",hav:"flame",ks:"flame",ket:"wheat",om:"wheat",tam:"wheat",kor:"wheat",bed:"moon",bar:"moon",sar:"moon",msh:"moon",kls:"cup",she:"scroll",al:"crown",smi:"sun"};
+const wayName=id=>{const l=WAY.L[id];return l[lang==="he"?0:lang==="es"?2:1]};
+const wayPlace=x=>{const a=String(x||"").split("|");return a[new Date().getDay()]||a[0]};
+const wayWomen=()=>{try{return (JSON.parse(localStorage.getItem("home:p")||"{}").me||{}).g==="f"}catch(e){return false}};
+const wayFix=L=>wayWomen()?L.filter(e=>e[0]!=="tal"&&e[0]!=="tef"):L;
+/* the stops of a prayer; a prayer without its own list gets its parts */
+function wayOf(p){
+  const g=WAY.S[nus].find(x=>x[0].includes(p));if(g)return wayFix(g[1]).map(e=>({e,t:wayName(e[0])}));
+  if(nus==="em"){const S=DATA.prayers[p].sections;return S.length>1?S.map((s,i)=>({e:["",p,i,""],t:T(s.title)})):[]}
+  const S=NX[nus][p][2];return S.length>1?S.map((s,i)=>({e:["",p,i,""],t:lang==="he"?s[0]:lang==="es"?ES(s[1]):s[1]})):[];
+}
+const wayBtn=(e,t,ic)=>`<button type="button" class="kd-q" data-way="${esc(JSON.stringify(e))}">${ic?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${WI[ic]}</svg>`:""}<b>${esc(t)}</b></button>`;
+let WT=null;
+function wayTab(){const d=new Date(),h=d.getHours(),w=d.getDay();return w===6||(w===5&&h>=14)?"sb":h>=3&&h<12?"sh":h>=12&&h<17?"mi":"ar"}
+function wayHome(){
+  const u=WU[lang],H=WAY.H[nus],cur=WT||wayTab();
+  const tiles=H.map(([t,L])=>{let l=L;if(wayWomen()&&t==="sh"){const g=WAY.S[nus].find(x=>x[1].some(e=>e[0]==="bt"))[1],bt=g.find(e=>e[0]==="bt"),ash=g.find(e=>e[0]==="ash");l=L.map(e=>e[0]==="tal"?bt:e[0]==="tef"?null:e).filter(Boolean);const i=l.findIndex(e=>e[0]==="yis");l.splice(i,0,ash)}
+    return `<div class="kd-quick" id="way-${t}" role="tabpanel" ${t===cur?"":"hidden"}>${l.map(e=>wayBtn(e,wayName(e[0]),WK[e[0]]||"book")).join("")}</div>`}).join("");
+  return `<section class="way-home"><h2 class="group">${u.h}</h2><div class="way-tabs" role="tablist" aria-label="${u.h}">${H.map(([t])=>`<button type="button" role="tab" class="kd-q" data-wtab="${t}" aria-controls="way-${t}" aria-selected="${t===cur}"${t===cur?' aria-current="true"':""}><b>${u.tabs[t]}</b></button>`).join("")}</div>${tiles}</section>`;
+}
+function wayStrip(p,all){
+  const L=wayOf(p);if(!L.length)return "";
+  return `<nav class="sid-way" aria-label="${WU[lang].nav}">${all?`<button type="button" class="kd-q way-all" data-rd="toc"><b>${WU[lang].all}</b></button>`:""}${L.map(x=>wayBtn(x.e,x.t)).join("")}</nav>`;
+}
+/* marks inside the running text of the other rites */
+const wayCl=t=>t.replace(/<[^>]+>/g,"").replace(/[^\u05d0-\u05ea]/g,"");
+function wayMark(p,si,text){
+  const E=(WAY.S[nus].find(x=>x[0].includes(p))||[0,[]])[1].filter(e=>e[1]===p&&e[2]===si&&e[3]);if(!E.length)return text;
+  const S=text.split(/(<br\s*\/?>)/),C=S.map((s,i)=>i%2?"":wayCl(s));
+  for(const e of E){const n=wayPlace(e[3]);let i=C.findIndex(c=>c.startsWith(n));if(i<0)i=C.findIndex(c=>c.includes(n));
+    if(i>=0)S[i]=`<span class="way-m" id="W-${e[0]}">${esc(wayName(e[0]))}</span>`+S[i]}
+  return S.join("");
+}
+function wayEl(e){
+  let el;if(view.name==="nflow")el=e[1]!==view.k?null:e[3]?$("W-"+e[0]):$("F-"+e[2]);
+  else if(e[1]!==view.p)el=null;
+  else if(!e[3])el=view.name==="flow"?$("F-"+e[2]):document.querySelector(`.ps[data-si="${e[2]}"]`);
+  else{const id=wayPlace(e[3]);el=$("P-"+id)||$("D-"+id)||$("L-"+id)}
+  if(el&&el.classList.contains("way-m")&&!el.offsetParent){const q=el.closest(".prayer");el=q&&q.nextElementSibling||el}
+  return el;
+}
+let wayHold=0,wayY=0;
+function wayScroll(el){
+  wayHold=Date.now()+900;let n=0;
+  const fs=el.closest(".flow-sec");if(fs)for(const x of document.querySelectorAll(".flow-sec")){x.style.contentVisibility="visible";if(x===fs)break}
+  const top=()=>{const b=document.querySelector(".rd-bar"),s=document.querySelector(".sid-way");return (b?b.offsetHeight:0)+(s?s.offsetHeight:0)+10};
+  const step=()=>{if(!el.isConnected)return;const d=el.getBoundingClientRect().top-top();if(Math.abs(d)>2)window.scrollBy(0,d);if(++n<6)requestAnimationFrame(step);else wayTrack()};step();
+}
+function goWay(e){
+  const el=wayEl(e);
+  if(el){if(el.classList.contains("ps"))rdSet(el);wayScroll(el);if(el.classList.contains("ps"))requestAnimationFrame(()=>requestAnimationFrame(()=>{RD.pin=window.scrollY}));return}
+  const inside=["section","flow","nflow"].includes(view.name);
+  if(!inside){view.y=window.scrollY;stack.push(view);if(nus==="em")stack.push({name:"prayer",p:e[1],y:0})}
+  setLast(e[1]);
+  view=nus==="em"?{name:"section",p:e[1],s:e[2],open:e[3]?wayPlace(e[3]):null}:{name:"nflow",n:nus,k:e[1],way:e};
+  wayHold=Date.now()+1500;render();if(!view.open&&!view.way)window.scrollTo(0,0);
+}
+function wayLand(){if(view.name==="nflow"&&view.way&&view.data){const e=view.way,el=wayEl(e);if(el){view.way=null;wayScroll(el)}}}
+/* which stop are we at */
+function wayTrack(){
+  const rb=document.querySelector(".rd-bar");document.documentElement.style.setProperty("--barh",(rb?Math.round(rb.offsetHeight):0)+"px");
+  const nav=document.querySelector(".sid-way");if(!nav)return;
+  const B=[...nav.querySelectorAll("[data-way]")],lim=innerHeight*.3;let c=null;
+  const pos=e=>{const s=DATA.prayers[e[1]].sections[e[2]],i=e[3]&&s.passages?s.passages.findIndex(x=>x.id===wayPlace(e[3])):0;return e[1]*1e6+e[2]*1e3+Math.max(0,i)};
+  if(view.name==="section"){const p=rdPass(RD.cur);if(p){const si=+RD.cur.dataset.si,me=view.p*1e6+si*1e3+DATA.prayers[view.p].sections[si].passages.indexOf(p);for(const b of B){const e=JSON.parse(b.dataset.way);if(e[1]<=view.p&&pos(e)<=me)c=b}}}
+  else for(const b of B){const el=wayEl(JSON.parse(b.dataset.way));if(el&&el.getBoundingClientRect().top<=lim)c=b}
+  if(c&&c.getAttribute("aria-current"))return;
+  B.forEach(b=>b.removeAttribute("aria-current"));
+  if(c){c.setAttribute("aria-current","true");const n=nav.getBoundingClientRect(),r=c.getBoundingClientRect();nav.scrollBy({left:r.left+r.width/2-n.left-n.width/2,behavior:"auto"})}
+}
+let wayRaf=0;
+addEventListener("scroll",()=>{if(wayRaf)return;wayRaf=requestAnimationFrame(()=>{wayRaf=0;wayTrack();
+  const nav=document.querySelector(".sid-way"),y=window.scrollY;if(!nav)return;
+  if(Date.now()<wayHold||y<260||WIDE.matches){nav.classList.remove("off");wayY=y;return}
+  if(y-wayY>24){if(!nav.contains(document.activeElement)||!document.activeElement.matches(":focus-visible"))nav.classList.add("off");wayY=y}else if(wayY-y>24){nav.classList.remove("off");wayY=y}})},{passive:true});
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-wtab]");
+  if(t){WT=t.dataset.wtab;document.querySelectorAll("[data-wtab]").forEach(b=>{const on=b===t;b.setAttribute("aria-selected",on);if(on)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");$("way-"+b.dataset.wtab).hidden=!on});return}
+  const b=e.target.closest("[data-way]");if(b)goWay(JSON.parse(b.dataset.way));
+});
+
 function dafBox(cls,title,parts,shut){
   const p=parts.filter(x=>has(x[1]));if(!p.length)return cls==="x"?"":`<div class="df-${cls}"></div>`;
   return `<details class="df-c df-${cls}" ${!shut&&WIDE.matches?"open":""}><summary>${title}</summary>`+p.map(x=>`<h3>${x[0]}</h3>`+items(x[1],x[2])).join("")+`</details>`;
@@ -476,7 +575,7 @@ function dafRow(p){
     +dafBox("ra",he?"ביאור":"Commentary",[[u.pardes.peshat,P.peshat],[u.layers.why,L.why],[u.kavana,L.kavana]])
     +dafBox("to",he?"הלכה ומנהג":"Halacha and custom",[[u.layers.halacha,L.halacha],[u.layers.practice,L.practice,true],[u.layers.minhag,L.minhag]])+`</div>`;
 }
-function flowLight(ps){return ps.map(p=>`<div class="flow-p"><div class="seg-label">${esc(T(p[1]))}</div>${prayHTML(p[0],p[2],view.p)}${T(p[3])||(p[4]&&p[4].length)?`<div class="flow-x">${T(p[3])?`<p>${esc(T(p[3]))}</p>`:""}${(p[4]||[]).map(x=>T(x)?`<p class="px">${esc(T(x))}</p>`:"").join("")}</div>`:""}</div>`).join("")}
+function flowLight(ps){return ps.map(p=>`<div class="flow-p" id="L-${p[0]}"><div class="seg-label">${esc(T(p[1]))}</div>${prayHTML(p[0],p[2],view.p)}${T(p[3])||(p[4]&&p[4].length)?`<div class="flow-x">${T(p[3])?`<p>${esc(T(p[3]))}</p>`:""}${(p[4]||[]).map(x=>T(x)?`<p class="px">${esc(T(x))}</p>`:"").join("")}</div>`:""}</div>`).join("")}
 function flowHead(pi,si){return `<h2><span>${esc(T(DATA.prayers[pi].sections[si].title))}</span><button data-act="section" data-p="${pi}" data-s="${si}">${lang==="he"?"לביאור":"Explained"}</button></h2>`}
 let dafIO=null;
 function dafWatch(pi,v){
@@ -491,7 +590,7 @@ function renderFlow(pi){
   let h=backBtn()+arch(u.home,T(pr.title),"");
   if(!v.data){const pf=getFlow(pi);pf.then(x=>{v.data=x});later(pf,v);return h+waitHTML()}
   if(needTR(pi)){later(getTR(pi),v);return h+waitHTML()}h+=trBar();
-  h+=`<nav class="flow-nav" aria-label="${lang==="he"?"חלקי התפילה":"Sections"}">`+pr.sections.map((s,i)=>`<button data-act="jump" data-s="${i}">${esc(T(s.title))}</button>`).join("")+`</nav>`;
+  h+=wayStrip(pi,true)+`<dialog class="rd-dl" id="rdToc" aria-label="${RS[lang].toc}"></dialog>`;
   h+=v.data.map((ps,si)=>{const s=pr.sections[si];return s.passages?`<section class="flow-sec" id="F-${si}">${flowHead(pi,si)}${s.passages.map(dafRow).join("")}</section>`:`<section class="flow-sec" id="F-${si}" data-lazy="${si}">${flowHead(pi,si)}${flowLight(ps)}</section>`}).join("");
   setTimeout(()=>dafWatch(pi,v),0);
   return h;
@@ -533,12 +632,13 @@ function secPartHTML(pi,si,first){
   return (first?"":readTitle("",T(s.title),true))+(T(s.intro)?`<p class="rd-in">${esc(T(s.intro))}</p>`:"")+s.passages.map(p=>passageHTML(p,si)).join("")+`<button class="quiz-btn" data-quiz="${pi}-${si}">${window.KDQ_label?KDQ_label():"בחן את עצמך"}</button>`;
 }
 function tocHTML(pi,si){
+  if(view.name!=="section"){const nf=view.name==="nflow",t=nf?NX[view.n][view.k]:0,nm=x=>lang==="he"?x[0]:lang==="es"?ES(x[1]):x[1],P=nf?t[2].map(nm):DATA.prayers[pi].sections.map(x=>T(x.title));return `<div class="rd-dh"><b>${esc(nf?nm(t):T(DATA.prayers[pi].title))}</b><button type="button" data-rd="close" aria-label="${RS[lang].close}">×</button></div><div class="rd-tl">${P.map((x,i)=>`<button type="button" data-act="jump" data-s="${i}">${esc(x)}</button>`).join("")}</div>`}
   const r=RS[lang],pr=DATA.prayers[pi];
   return `<div class="rd-dh"><b>${esc(T(pr.title))}</b><button type="button" data-rd="close" aria-label="${r.close}">×</button></div><div class="rd-tl">${pr.sections.map((s,i)=>`<button type="button" data-act="section" data-p="${pi}" data-s="${i}"${i===si?' aria-current="true"':""}>${esc(T(s.title))}</button>`).join("")}<hr><button type="button" data-act="flow" data-p="${pi}">${r.daf}</button><button type="button" data-quiz="${pi}">${window.KDQ_label?KDQ_label():"בחן את עצמך"}</button></div>`;
 }
 function renderSection(pi,si){
   const r=RS[lang],pr=DATA.prayers[pi],s=pr.sections[si],v=view;RD.cur=null;
-  let h=`<div class="rd ${RD.mode}"><div class="rd-bar">${backBtn()}<button type="button" class="rd-name" data-rd="toc" aria-label="${r.toc}: ${esc(T(s.title))}"><span>${esc(T(s.title))}</span><i aria-hidden="true">▾</i></button><div class="rd-mode" role="group" aria-label="${r.mode}">${["pray","study"].map(m=>`<button type="button" data-rd="mode" data-m="${m}" aria-pressed="${RD.mode===m}">${r[m]}</button>`).join("")}</div></div>`;
+  let h=`<div class="rd ${RD.mode}"><div class="rd-bar">${backBtn()}<button type="button" class="rd-name" data-rd="toc" aria-label="${r.toc}: ${esc(T(s.title))}"><span>${esc(T(s.title))}</span><i aria-hidden="true">▾</i></button><div class="rd-mode" role="group" aria-label="${r.mode}">${["pray","study"].map(m=>`<button type="button" data-rd="mode" data-m="${m}" aria-pressed="${RD.mode===m}">${r[m]}</button>`).join("")}</div></div>${wayStrip(pi,false)}`;
   if(!s.passages||needTR(pi)){later(Promise.all([getSec(pi,si),needTR(pi)?getTR(pi):0]),view);return h+waitHTML()+`</div>`}
   getSec(pi,si+1).catch(()=>{});
   h+=`<div class="rd-cv">${arch(T(pr.title),T(s.title))}</div>${trBar()}<div class="rd-grid"><div class="rd-main"><div id="secs">`+secPartHTML(pi,si,true);
@@ -654,6 +754,7 @@ function render(keep){
   $("view").innerHTML = v.name==="home"?renderHome():v.name==="prayer"?renderPrayer(v.p):v.name==="section"?renderSection(v.p,v.s):v.name==="flow"?renderFlow(v.p):v.name==="nflow"?renderNFlow(v.n,v.k):renderReview();
   if(lang==="es"){esDom(document.body);if(esObs)esObs.observe(document.body,{childList:true,subtree:true,characterData:true})}else if(esObs)esObs.disconnect();
   RD.pin=null;if(v.name==="section"){const el=v.open&&document.getElementById("P-"+v.open);if(el)rdJump(el);else rdTrack()}
+  wayLand();wayTrack();
   secWatch(v);
 }
 function go(next){view.y=window.scrollY;stack.push(view);view=next;render();if(!next.open)window.scrollTo(0,0);}
@@ -679,7 +780,7 @@ document.addEventListener("click",e=>{
     if(act==="review")return go({name:"review"});
     if(act==="flow")return go({name:"flow",p:+a.dataset.p});
     if(act==="nflow"){setLast(+a.dataset.k);return go({name:"nflow",n:nus,k:+a.dataset.k})}
-    if(act==="jump"){const el=document.getElementById("F-"+a.dataset.s);if(el)el.scrollIntoView({block:"start"});return;}
+    if(act==="jump"){const el=document.getElementById("F-"+a.dataset.s);if(el)wayScroll(el);return;}
   }
 });
 function setSize(v){size=Math.min(2.5,Math.max(1.3,v));document.documentElement.style.setProperty("--prayer-size",size+"rem");store("ps",size)}
@@ -696,6 +797,36 @@ window.addEventListener("hashchange",()=>{if(fromHash()){render();window.scrollT
 render();
 
 </script>
+<style id="sid-way-css">
+/* waymarks (24.12.2026): layout only. Look and lettering of .kd-q come from the shared kd-line layer; :where() is a quiet fallback */
+.way-home{margin:18px 0 6px}
+.way-home h2.group{margin:0 0 10px;text-align:center}
+.kd-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kd-quick[hidden]{display:none}
+.kd-quick .kd-q{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:88px;margin:0;padding:10px 2px;text-align:center;cursor:pointer}
+.kd-quick .kd-q b{font-size:.9rem;line-height:1.2;text-wrap:balance;overflow-wrap:break-word;max-width:100%}
+.kd-quick .kd-q svg{width:28px;height:28px;flex:none}
+.way-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:0 0 10px}
+.way-tabs .kd-q{min-height:44px;margin:0;padding:4px;cursor:pointer;min-width:0}
+.way-tabs .kd-q b{font-size:.95rem}
+.sid-way{position:sticky;top:var(--barh,0px);z-index:5;display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:-6px;padding:6px;background:var(--kd-card,var(--paper));transition:transform .2s ease}
+.sid-way::-webkit-scrollbar{display:none}
+.sid-way.off{transform:translateY(-120%)}
+.sid-way .kd-q{flex:none;min-height:44px;margin:0;padding:4px 14px;white-space:nowrap;cursor:pointer}
+.sid-way .kd-q b{font-size:.95rem}
+.rd .ps{scroll-margin-top:calc(var(--barh,56px) + 66px)}
+.rd .rd-bar{z-index:7}
+.way-m{display:block;width:fit-content;margin:18px 0 6px;font-weight:700;font-size:.62em;line-height:1.4;color:var(--kd-goldt,var(--accent))}
+.prayer>.way-m:first-child{margin-top:0}
+.tr-tr .ptx .prayer .way-m{display:none}
+:where(.kd-q){border:1px solid var(--kd-line,var(--rule));border-radius:12px;background:var(--kd-card,var(--paper));color:var(--kd-ink,var(--ink));font:inherit}
+.kd-q[aria-current="true"]:is(.sid-way *,.way-tabs *){background:var(--techelet)}.kd-q[aria-current="true"]:is(.sid-way *,.way-tabs *) b{color:var(--techelet-ink)}
+@media (min-width:1000px){.kd-quick{grid-template-columns:repeat(8,minmax(0,1fr))}.way-tabs{max-width:560px;margin-inline:auto}.sid-way{flex-wrap:nowrap}}
+@media (max-width:620px){.app:has(.way-home) #view .ark{--ct:84px!important;min-height:0!important;padding-bottom:16px!important}.app:has(.way-home) .ark .lead,.app:has(.way-home) .ark h1::after{display:none!important}.way-home{margin-top:14px}}
+@media (max-width:374px){.kd-quick{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.sid-way{transition:none}}
+@media print{.way-home,.sid-way{display:none}}
+</style>
 <style>
 /* reader: clean prayer column + study rail (24.12.2026) */
 .app:has(.rd) header.top{position:static}

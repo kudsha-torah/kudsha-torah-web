@@ -28,6 +28,7 @@ index.html
 kd-entry.js
 kd-line.js
 kd-pardes.js
+kx/go.js
 kx/guide.js
 kx/guide.json
 kx/kx-hill.json
