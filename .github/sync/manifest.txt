@@ -1,3 +1,4 @@
+am.json
 bg/hills.jpg
 bg/kotel.jpg
 bg/study.jpg
@@ -94,6 +95,7 @@ pic/torah.jpg
 pic/tzfat.jpg
 s/ancient/b/0.wasm
 s/ancient/b/1.wasm
+s/ancient/b/2.wasm
 s/ancient/b/index.json
 s/ancient/bg/lamp.jpg
 s/ancient/books/kanah.wasm
@@ -504,4 +506,3 @@ s/yerushalmi/b/index.json
 s/yerushalmi/index.html
 s/yerushalmi/pic/hills.jpg
 z.js
-s/ancient/b/2.wasm
