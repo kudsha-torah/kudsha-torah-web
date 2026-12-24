@@ -481,7 +481,9 @@ const enV=v=>{const k=v[0]+':'+v[1],t=esT(PD.book,v[0],v[1]),e=PD.en&&PD.en.t[k]
 window.RBX={};let RBI=null;
 function rbLoad(i){if(RBX[i])return RBX[i];const B=new URL('../parasha/',document.baseURI).href;
  if(!RBI)RBI=fetch(B+'b/index.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{RBI=null;throw e});
- const p=RBI.then(ix=>{const k=`rb/${i}.json`,b=ix[k];return fetch(B+(typeof b==='number'?`b/${b}.wasm`:b)).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>__kdgz.native(a).catch(()=>__kdgz.js(a))).then(t=>JSON.parse(JSON.parse(t)[k]))});
+ const p=RBI.then(ix=>{const k=`rb/${i}.json`,b=ix[k];const f=typeof b==='number'?`b/${b}.wasm`:b,j=a=>__kdgz.native(a).catch(()=>__kdgz.js(a)).then(JSON.parse);
+  return fetch(new URL('../../am.json',document.baseURI).href).then(r=>{if(!r.ok)throw 0;return r.json()}).then(m=>{const p='s/parasha/'+f,a=m[p],app=a&&/(^|\.)claudeusercontent\.com$/.test(location.hostname);
+   return fetch(app?'/_blob/'+a:a?new URL('../../lib/'+p,document.baseURI).href:B+f).then(r=>{if(!r.ok)throw 0;return app?r.json():r.arrayBuffer().then(j)})}).then(d=>JSON.parse(d[k]))});
  RBX[i]=p;p.catch(()=>{delete RBX[i]});return p}
 const RBS='font-family:Heebo,Arial,sans-serif;font-size:.97rem;line-height:1.7;margin:.4em 0;';
 const rbRaw=v=>v[4].map(r=>`<p dir="rtl">${pb(r)}</p>`).join('');
