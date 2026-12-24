@@ -1400,7 +1400,7 @@ document.addEventListener('click',function(e){
  e.preventDefault();var h=(a.getAttribute('href')||'').split('#')[1];openShell(sec,h?'#'+h:'');
 },true);
 bk.addEventListener('click',function(){closeShell(false)});
-window.addEventListener('popstate',function(){if(ign){ign=false;return}if(fr)closeShell(true)});
+window.addEventListener('popstate',function(){if(ign){ign=false;return}if(fr&&window.kdBackIn&&kdBackIn(fr)){try{history.pushState({kdshell:1},'')}catch(e){}return}if(fr)closeShell(true)});
 window.addEventListener('message',function(e){if(!fr||e.source!==fr.contentWindow)return;var d=e.data;if(d==='kd-home'){closeShell(false);return}
  /* {kd:'open',id:<short id or uuid>,hash:'#x'}: switch the overlay to another installed section */
  if(d&&typeof d==='object'&&d.kd==='open'&&typeof d.id==='string'&&Object.prototype.hasOwnProperty.call(SHELL,d.id)){var sec=SHELL[d.id],h=typeof d.hash==='string'&&/^#[\w\-%.]*$/.test(d.hash)?d.hash:'';
@@ -5091,7 +5091,7 @@ wait(function(){return D.readyState==='complete'&&D.body&&D.body.innerText.lengt
 /* kd-prog: exact-place bookmarks, honest streak (Shabbat and Yom Tov keep it), daily goal, evening reminder, backup/transfer. Everything stays on the device. */
 if(window.kdProg)return;
 var K=window.__kd,X=window.kdX;if(!K)return;
-var PUSH='';/* address of the push sender; empty = not connected yet */
+var PUSH='https://kudsha-evening.kudsha.workers.dev';/* address of the push sender */
 var SITE='https://kudshatorah.com/',onSite=!!window.KD_SITE,/* set by the web build when sw.js and cal/ are there */
  SITECAL=true;/* true once the site offers calendar/push reminders: the app then points there */
 function jl(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v&&typeof v==='object'?v:d}catch(e){return d}}
