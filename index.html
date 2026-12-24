@@ -476,6 +476,29 @@ body[data-g="f"] .jg-lv{background:linear-gradient(135deg,#7A2248,#8E2F58 55%,#B
         <button type="button" class="lang" data-lang aria-label="Switch language">EN</button>
       </div>
     </div>
+    <div id="kdAgd"></div><style>
+#kdAgd{position:relative;margin:16px 0 6px;border-radius:22px;overflow:hidden;border:1.5px solid #E3BC6A;min-height:360px;display:flex;align-items:flex-end;justify-content:center;text-align:center;color:#F1EADB;background:linear-gradient(to top,rgba(8,17,31,.97) 12%,rgba(8,17,31,.78) 46%,rgba(8,17,31,.05) 88%),url(pic/n-agadta.jpg) center 25%/cover;box-shadow:0 14px 34px -14px rgba(0,0,0,.7),inset 0 0 0 4px rgba(12,22,38,.6),inset 0 0 0 5px rgba(227,188,106,.35)}
+#kdAgd .in{padding:130px 18px 24px;max-width:620px}
+#kdAgd h2{margin:0;font:900 clamp(2.3rem,9vw,3.5rem)/1.05 var(--f-display);color:#F6D98F}
+#kdAgd .by{margin:6px 0 0;font:700 1.08rem/1.4 var(--f-display);color:#F2D08A}
+#kdAgd .pt{margin:10px auto 16px;font:400 1.04rem/1.6 var(--f-ui);color:#F1EADB;max-width:40ch}
+#kdAgd button{min-height:48px;padding:6px 26px;border-radius:999px;border:0;font:700 1.05rem var(--f-display);cursor:pointer;color:#1A1206;background:linear-gradient(#F8E2A6,#D7AA4C)}
+#kdAgd button:focus-visible{outline:3px solid #F1EADB;outline-offset:3px}
+@media (min-width:1100px){#v-home .pad>#kdAgd{grid-column:1/-1;min-height:440px;margin-top:22px}}
+</style><script>
+/* Agadta: the film series that comes after Sippurei Maasiyot, one series after the other. Opens by itself on START; until then a closed row with the date */
+(function(){var el=document.getElementById('kdAgd'),app=document.getElementById('app');if(!el)return;
+var START=Date.UTC(2027,3,4,17);window.kdAgOn=function(){return Date.now()>=START};
+function k(){var l=(app&&app.lang)||'he';return l==='en'?1:l==='es'?2:0}
+var day=function(){return new Date(START).toLocaleDateString(['he-IL','en-US','es-ES'][k()],{day:'numeric',month:'long',timeZone:'Asia/Jerusalem'})};
+window.kdAgLine=function(){return kdAgOn()?['עשרה סיפורי הגמרא, בסרטים','Ten stories of the Gemara, on film','Diez relatos de la Guemará, en video'][k()]:['הסדרה הבאה, אחרי סיפורי מעשיות: ','The next series, after the Tales: ','La próxima serie, después de los Cuentos: '][k()]+day()};
+var X={t:['אגדתא','Agadta','Agadta'],by:['עשרה סיפורי הגמרא, בסרטים','Ten stories of the Gemara, on film','Diez relatos de la Guemará, en video'],
+pt:['צופים בסיפור, לומדים אותו במקור עם פשט, רמז, דרש וסוד, ונכנסים אל הסוגיה כולה.','Watch the story, study it at its source with peshat, remez, derash and sod, and enter the whole sugya.','Mire el relato, estúdielo en su fuente con peshat, rémez, derash y sod, y entre en toda la sugyá.'],
+b:['לסדרה','Open the series','Abrir la serie']};
+function draw(){var i=k();el.dir=i?'ltr':'rtl';el.innerHTML='<div class="in"><h2>'+X.t[i]+'</h2><p class="by">'+(kdAgOn()?X.by[i]:kdAgLine())+'</p><p class="pt">'+X.pt[i]+'</p><button type="button">'+X.b[i]+'</button></div>'}
+el.addEventListener('click',function(e){if(e.target.closest('button')&&window.kdShell)kdShell.open(kdShell.map['kd-agadta'],'')});
+draw();if(app&&window.MutationObserver)new MutationObserver(draw).observe(app,{attributes:true,attributeFilter:['lang']})})();
+</script>
     <div id="kdLand"></div><style>
 #kdLand{position:relative;margin:16px 0 6px;border-radius:22px;overflow:hidden;border:1.5px solid #E3BC6A;box-shadow:0 14px 34px -14px rgba(0,0,0,.7),inset 0 0 0 4px rgba(12,22,38,.6),inset 0 0 0 5px rgba(227,188,106,.35);background:#08111f;min-height:380px;display:grid;place-items:center;text-align:center;isolation:isolate}
 #kdLand img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;z-index:-2}
@@ -1377,7 +1400,7 @@ function closeShell(fromPop){
 G.forEach(function(id,i){SHELL[id]={p:'s/gem/c'+i+'.html',t:'גמרא',u:id}});
 var HIY={p:'s/hiyun/index.html',t:'הלכה בעיון',u:'EH3X96n3F93KLQU1zCuwVf',n:'hiyun'},ANC={p:'s/ancient/index.html',t:'ספרים עתיקים',u:'G9TrNYBqTDBxJiRYMCJnrB',n:'ancient'};
 SHELL['EH3X96n3F93KLQU1zCuwVf']=HIY;SHELL['6b844174-d211-4d90-8da2-f6634fb49506']=HIY;var GAM={p:'s/game/index.html',t:'מסע הלימוד',te:'The Learning Journey',ts:'El viaje de estudio',u:'G19ZBLcTYMmTgjQ4sBX9k4',n:'game'};SHELL['G19ZBLcTYMmTgjQ4sBX9k4']=GAM;SHELL['G9TrNYBqTDBxJiRYMCJnrB']=ANC;SHELL['7aa793e5-5836-48dd-8a92-1792dcfbe410']=ANC})();
-SHELL['kd-quick']={p:'s/quick/index.html',t:'הלכות מהירות',u:'kd-quick',n:'quick'};SHELL['kd-shmita']={p:'s/shmita/index.html',t:'שמיטה',u:'kd-shmita',n:'shmita'};SHELL['kd-aveilut']={p:'s/aveilut/index.html',t:'אבלות',u:'kd-aveilut',n:'aveilut'};SHELL['kd-moadim']={p:'s/moadim/index.html',t:'מועדים',u:'kd-moadim',n:'moadim'};
+SHELL['kd-agadta']={p:'s/agadta/index.html',t:'אגדתא',te:'Agadta',ts:'Agadta',u:'kd-agadta',n:'agadta'};SHELL['kd-quick']={p:'s/quick/index.html',t:'הלכות מהירות',u:'kd-quick',n:'quick'};SHELL['kd-shmita']={p:'s/shmita/index.html',t:'שמיטה',u:'kd-shmita',n:'shmita'};SHELL['kd-aveilut']={p:'s/aveilut/index.html',t:'אבלות',u:'kd-aveilut',n:'aveilut'};SHELL['kd-moadim']={p:'s/moadim/index.html',t:'מועדים',u:'kd-moadim',n:'moadim'};
 SHELL['kd-mitzvot']={p:'s/mitzvot/index.html',t:'סולם המצוות',u:'kd-mitzvot',n:'mitzvot'};
 SHELL['kd-banim']={p:'s/banim/index.html',t:'והגדת לבנך',te:'Tell Your Child',ts:'Le contarás a tu hijo',u:'kd-banim',n:'banim'};SHELL['kd-basis']={p:'s/basis/index.html',t:'הלכות בסיס',te:'Halacha Basics',ts:'Halajá básica',u:'kd-basis',n:'basis'};SHELL['kd-shiurim']={p:'s/shiurim/index.html',t:'שיעורים לשמיעה',te:'Lessons to Listen',ts:'Clases para escuchar',u:'kd-shiurim',n:'shiurim'};SHELL['kd-gedolim']={p:'s/gedolim/index.html',t:'גדולי הדורות',te:'Giants of the Generations',ts:'Los grandes de las generaciones',u:'kd-gedolim',n:'gedolim'};SHELL['kd-nashim']={p:'s/nashim/index.html',t:'לנשים',te:'For Women',ts:'Para mujeres',u:'kd-nashim',n:'nashim'};
 [['einayim','שמירת עיניים'],['hitbodedut','התבודדות'],['sargel','סרגל המידות'],['yud13','י״ג מידות ועיקרים'],['teshuva','תהליך התשובה']].forEach(function(r){SHELL['kd-'+r[0]]={p:'s/derech/index.html#'+r[0],t:r[1],u:'kd-'+r[0],n:r[0]}});SHELL['kd-derech']={p:'s/derech/index.html',t:'עבודת הנפש',u:'kd-derech',n:'derech'};
@@ -5485,7 +5508,8 @@ var F=[['dh',['הלכה יומית','Daily halacha','Halajá diaria'],function()
  ['hil',['ימי הילולה','Hillula days','Días de hilulá'],function(){return tx('#kd-hil .mn .n')},['#kd-hil'],0,'flame','t',function(){return tx('#kd-hil .mn .w').split(' · ')[0]}],
  ['chok',['חוק לישראל','Chok LeYisrael','Jok LeYisrael'],['הלימוד של היום','Today’s learning','El estudio de hoy'],['#v-home .pad>.arch'],1,'book','c'],
  ['basis',['הלכה למעשה','Practical halacha','Halajá práctica'],['הלכות בסיס, הלכות מהירות והלכות מבוארות','Halacha basics, quick halachot and explained halacha','Halajá básica, halajot rápidas y halajá explicada'],['#kdh-hal','#kd-basis'],0,'check','r'],
- ['tales',['סיפורי מעשיות','Tales of Rebbe Nachman','Cuentos de Rebe Najmán'],['שלוש עשרה מעשיות, בסרט ובטקסט','Thirteen tales, on film and in text','Trece cuentos, en video y en texto'],['#kdLand'],1,'play','c'],
+ ['tales',['סיפורי מעשיות','Tales of Rebbe Nachman','Cuentos de Rebe Najmán'],['שלוש עשרה מעשיות, בסרט ובטקסט','Thirteen tales, on film and in text','Trece cuentos, en video y en texto'],['#kdLand'],window.kdAgOn&&kdAgOn()?0:1,'play','c'],
+ ['agadta',['אגדתא','Agadta','Agadta'],function(){return window.kdAgLine?kdAgLine():''},['#kdAgd'],window.kdAgOn&&kdAgOn()?1:0,'play','c'],
  ['nw',['לבת ישראל','For women','Para mujeres'],['הנושאים הקרובים ללב, במקום אחד','The topics close to the heart, in one place','Los temas cercanos al corazón, en un solo lugar'],['#kd-nw'],1,'heart','c'],
  ['hme',['מה שלומך היום?','How are you today?','¿Cómo estás hoy?'],function(){return tx('#hme .pr>span')?tx('#hme .pr>span')+' '+tx('#hme .pt>b'):''},['#hme'],1,'sun','c'],
  ['jy',['מסע הצמיחה שלי','My growth journey','Mi camino de crecimiento'],['תשובה, התבודדות, עבודת המידות וקונטרס','Teshuva, hitbodedut, middot and your kuntres','Teshuvá, hitbodedut, midot y tu kuntrés'],['#kd-jy'],0,'path','r'],
@@ -5574,7 +5598,8 @@ all();new MutationObserver(all).observe(document.body,{childList:true,subtree:tr
 </script>
 <style id="kd-order-css">@media (min-width:1100px){#v-home .pad>#kdLand,#v-home .pad>.hme,#v-home .pad>.rem,#v-home .pad>#kd-jy,#v-home .pad>#kd-mg{grid-row:auto}}#gem #gem-b{display:block!important}#gem #gem-b h4{margin:16px 0 6px;font-size:1rem;color:#8A6A1E}#gem #gem-b a{display:block!important;width:auto!important;padding:10px 6px;border-bottom:1px solid rgba(138,106,30,.25);text-decoration:none;color:#14233A}#gem #gem-b a b{display:block;font-size:1.02rem}#gem #gem-b a span{display:block;font-size:.85rem;opacity:.75;margin-top:2px}#kx-home>h3{display:none}#kx-home{margin-top:6px}#kx-shiur .kxs-p{margin:8px 0 10px;font-size:.92rem;line-height:1.5}#kx-shiur .kxs-a{display:flex;flex-wrap:wrap;gap:8px}#kx-shiur .kxs-a a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:22px;border:1.5px solid #E3BC6A;color:#F8E2A6;text-decoration:none;font-weight:700;font-size:.9rem;background:rgba(14,33,66,.6)}@media (max-width:1099px){#nigfab{width:34px;height:54px;inset-inline:auto;left:0;right:auto;border-radius:0 27px 27px 0;border-left:0;place-items:center start;padding:0 0 0 5px;box-shadow:inset 0 2px 2px rgba(255,255,255,.7),0 0 0 2px rgba(0,0,0,.35),2px 3px 0 #7A5C18,0 8px 16px rgba(0,0,0,.45)}#nigfab svg{width:20px;height:20px}}</style>
 <script id="kd-order">(function(){
-var L=['.top','#kd-fav','.quick','#kdg-today','#kdf-dh','#kd-dh','#kdf-rem','#rem','#kdf-hil','#kd-hil','#kdf-chok','#kdxc-chok','.arch','#kdf-basis','#kdh-hal','#kd-basis','#kdf-nw','#kdxc-nw','#kd-nw','#kdf-tales','#kdxc-tales','#kdLand','#kdf-hme','#kdxc-hme','#hme','#kdg-way','#kdf-jy','#kd-jy','#kdf-mlad','#mlad','#kdf-goals','#kd-mg','#kd-mq','#kd-mw','#myprog','#pardes','#kd-ged','.tnote','#kdf-tools','#pardesT','#kx-home','#kx-shiur','#kdf-ct','#kd-ct'];
+var L=['.top','#kd-fav','.quick','#kdg-today','#kdf-dh','#kd-dh','#kdf-rem','#rem','#kdf-hil','#kd-hil','#kdf-chok','#kdxc-chok','.arch','#kdf-basis','#kdh-hal','#kd-basis','#kdf-nw','#kdxc-nw','#kd-nw','#kdf-tales','#kdxc-tales','#kdLand','#kdf-agadta','#kdxc-agadta','#kdAgd','#kdf-hme','#kdxc-hme','#hme','#kdg-way','#kdf-jy','#kd-jy','#kdf-mlad','#mlad','#kdf-goals','#kd-mg','#kd-mq','#kd-mw','#myprog','#pardes','#kd-ged','.tnote','#kdf-tools','#pardesT','#kx-home','#kx-shiur','#kdf-ct','#kd-ct'];
+if(window.kdAgOn&&kdAgOn()){var ag3=L.splice(L.indexOf('#kdf-agadta'),3);L.splice.apply(L,[L.indexOf('#kdf-tales'),0].concat(ag3))}
 var mq=window.matchMedia?matchMedia('(min-width:1100px)'):{matches:false};
 var pad=null,busy=false;
 function idx(el,desk){for(var i=0;i<L.length;i++){var s=L[i],p=s.split('@');if(p[1]&&(p[1]==='d')!==desk)continue;try{if(el.matches(p[0]))return i}catch(e){}}return -1}
