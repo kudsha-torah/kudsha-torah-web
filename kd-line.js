@@ -101,7 +101,7 @@ function apply(){var t=theme();if(R.dataset.theme!==t)R.dataset.theme=t;media(D,
 function set(c){ls('kd_mode',c);if(K&&K.stg){K.stg().th=c==='day'?'light':c==='night'?'dark':'';K.save()}apply()}
 window.kdLine={IMG:IMG,img:img,mode:mode,choice:choice,set:set,apply:apply,dress:dress,sync:function(th){var c=th==='light'?'day':th==='dark'?'night':'auto';ls('kd_mode',c);apply()}};
 /* pictures on the buttons */
-var FI={dh:'pic/k-halacha.jpg',rem:'pic/sinai.jpg',hil:'pic/k-hillula.jpg',chok:'pic/k-chok.jpg',basis:'s/basis/house.webp',tales:'s/tales/pic/1.jpg',nw:'pic/n-nashim.jpg',hme:'pd/t-einayim.jpg',jy:'pd/t-teshuva.jpg',mlad:'pic/k-mitzvot.jpg',goals:'pic/k-middot.jpg',tools:'pic/n-kuntres.jpg',ct:'pic/k-gemara.jpg'},
+var FI={dh:'pic/k-halacha.jpg',rem:'pic/sinai.jpg',hil:'pic/k-hillula.jpg',chok:'pic/k-chok.jpg',basis:'s/basis/house.webp',tales:'s/tales/pic/1.jpg',agadta:'pic/n-agadta.jpg',nw:'pic/n-nashim.jpg',hme:'pd/t-einayim.jpg',jy:'pd/t-teshuva.jpg',mlad:'pic/k-mitzvot.jpg',goals:'pic/k-middot.jpg',tools:'pic/n-kuntres.jpg',ct:'pic/k-gemara.jpg'},
  BL={dh:'#kd-dh',rem:'#rem',hil:'#kd-hil',jy:'#kd-jy',goals:'#kd-mg',mlad:'#mlad'},ROW=[['dh','rem','hil','kd3'],['jy','mlad','goals','kd3'],['tools','ct','kd2']];
 function sv(e,k,v){if(e&&e.style.getPropertyValue(k)!==v)e.style.setProperty(k,v)}
 function sid(e){return (e&&(e.dataset.id||e.dataset.go||e.dataset.s))||''}
