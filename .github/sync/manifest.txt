@@ -1,6 +1,10 @@
 am.json
+bg/hills-night.jpg
 bg/hills.jpg
+bg/kotel-day.jpg
 bg/kotel.jpg
+bg/study-day.jpg
+bg/study-night.jpg
 bg/study.jpg
 brand/icon.png
 brand/logo.webp
@@ -21,6 +25,7 @@ hy/2027-09.json
 hy/2027-10.json
 idx.wasm
 index.html
+kd-line.js
 kx/guide.js
 kx/guide.json
 kx/kx-hill.json
@@ -85,6 +90,15 @@ pic/k-stories.jpg
 pic/kotel.jpg
 pic/lamp.jpg
 pic/meron.jpg
+pic/n-aveilut.jpg
+pic/n-dorot.jpg
+pic/n-kashrut.jpg
+pic/n-kria.jpg
+pic/n-kuntres.jpg
+pic/n-moadim.jpg
+pic/n-nashim.jpg
+pic/n-shiurim.jpg
+pic/n-yerushalmi.jpg
 pic/shul.jpg
 pic/sinai.jpg
 pic/stairs.jpg
@@ -434,4 +448,7 @@ s/yerushalmi/b/1.wasm
 s/yerushalmi/b/index.json
 s/yerushalmi/index.html
 s/yerushalmi/pic/hills.jpg
+tx/klaf.webp
+tx/leather.webp
+tx/velvet.webp
 z.js
