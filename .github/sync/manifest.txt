@@ -115,6 +115,7 @@ s/ancient/b/0.wasm
 s/ancient/b/1.wasm
 s/ancient/b/2.wasm
 s/ancient/b/3.wasm
+s/ancient/b/4.wasm
 s/ancient/b/index.json
 s/ancient/bg/lamp.jpg
 s/ancient/books/kanah.wasm
@@ -457,4 +458,3 @@ tx/klaf.webp
 tx/leather.webp
 tx/velvet.webp
 z.js
-s/ancient/b/4.wasm
