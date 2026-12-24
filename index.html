@@ -2554,11 +2554,11 @@ function pane(){var id=STEPS[step],h='',k=K(),st=k?k.stg():{};
   +(fem()?'':'<span class="kdt-l">'+esc(t('גוון הזהב','Accent','Acento'))+'</span>'+chips('ac',AC.map(function(a){return [a[0],t(a[1],a[2],a[3])]}),function(o){return (lk.ac||'')===o}))}
  else{var tp=tips()[tip];h='<div class="kdt-orn" aria-hidden="true"><b></b></div>'+ill(tip)+'<h1 class="kdt-h" id="kdt-h" tabindex="-1">'+esc(tp[0])+'</h1><p class="kdt-s">'+esc(tp[1])+'</p><div class="kdt-tips" role="img" aria-label="'+esc(t('טיפ '+(tip+1)+' מתוך '+TIPS,'Tip '+(tip+1)+' of '+TIPS,'Consejo '+(tip+1)+' de '+TIPS))+'">'+[0,1,2,3,4].map(function(i){return '<i'+(i===tip?' class="on"':'')+'></i>'}).join('')+'</div>'}
  return h}
-function nextLabel(){if(STEPS[step]==='tour')return tip<TIPS-1?t('הלאה','Next','Siguiente'):t('בואו נתחיל','Let\'s begin','Comencemos');return t('המשך','Continue','Continuar')}
-function drawTut(anim){if(!T)return;var fk=document.activeElement&&T.contains(document.activeElement)?document.activeElement.getAttribute('data-fk'):null,body=T.querySelector('.kdt-body'),sc=body?body.scrollTop:0,n=STEPS.length;
+function nextLabel(){if(ST0&&STEPS[step]==='look')return t('שמירה','Save','Guardar');if(STEPS[step]==='tour')return tip<TIPS-1?t('הלאה','Next','Siguiente'):t('בואו נתחיל','Let\'s begin','Comencemos');return t('המשך','Continue','Continuar')}
+function drawTut(anim){if(!T)return;var fk=document.activeElement&&T.contains(document.activeElement)?document.activeElement.getAttribute('data-fk'):null,body=T.querySelector('.kdt-body'),sc=body?body.scrollTop:0,n=ST0?5:STEPS.length;
  T.dir=LN()==='he'?'rtl':'ltr';T.lang=LN();
- T.innerHTML='<div class="kdt-w"><header class="kdt-top"><button type="button" class="kdt-back" data-fk="back" data-tback aria-label="'+esc(t('חזרה','Back','Atrás'))+'"'+(step===0&&tip===0?' disabled':'')+'><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>'
-  +'<div class="kdt-dots" role="img" aria-label="'+esc(t('שלב '+(step+1)+' מתוך '+n,'Step '+(step+1)+' of '+n,'Paso '+(step+1)+' de '+n))+'">'+STEPS.map(function(s,i){return '<i class="'+(i<step?'on':i===step?'cur':'')+'"></i>'}).join('')+'</div><span class="kdt-cnt" aria-hidden="true">'+(step+1)+' / '+n+'</span></header>'
+ T.innerHTML='<div class="kdt-w"><header class="kdt-top"><button type="button" class="kdt-back" data-fk="back" data-tback aria-label="'+esc(t('חזרה','Back','Atrás'))+'"'+(step===ST0&&tip===0?' disabled':'')+'><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>'
+  +'<div class="kdt-dots" role="img" aria-label="'+esc(t('שלב '+(step+1-ST0)+' מתוך '+n,'Step '+(step+1-ST0)+' of '+n,'Paso '+(step+1-ST0)+' de '+n))+'">'+STEPS.slice(ST0,ST0+n).map(function(s,i){i+=ST0;return '<i class="'+(i<step?'on':i===step?'cur':'')+'"></i>'}).join('')+'</div><span class="kdt-cnt" aria-hidden="true">'+(step+1-ST0)+' / '+n+'</span></header>'
   +'<main class="kdt-body"><div class="kdt-pane"'+(anim?'':' style="animation:none"')+'>'+pane()+'</div></main>'
   +'<footer class="kdt-foot"><p class="kdt-err" role="alert">'+esc(err)+'</p><button type="button" class="kdt-next" data-fk="next" data-tnext>'+esc(nextLabel())+'</button></footer></div>';
  body=T.querySelector('.kdt-body');
@@ -2569,16 +2569,18 @@ function valid(){var id=STEPS[step];
  if(id==='rite'&&!D.eda)return t('נא לבחור עדה.','Please choose your community.','Elige tu comunidad, por favor.');
  return ''}
 function goNext(){err=valid();if(err){drawTut(false);return}
+ if(ST0&&STEPS[step]==='look'){maxStep=step;commit();js('kd_tut',{done:Date.now(),v:2});closeTut();return}
  if(STEPS[step]==='tour'){if(tip<TIPS-1){tip++;drawTut(true);return}finish();return}
  if(step>maxStep)maxStep=step;commit();step++;if(step>maxStep)maxStep=step;
  if(STEPS[step]==='fav'&&!D.favTouched)D.fav=suggest(D.goals);
  if(STEPS[step]==='mid'&&!LEARN)fetchLearn();
  drawTut(true)}
-function goBack(){err='';if(STEPS[step]==='tour'&&tip>0){tip--;drawTut(true);return}if(step>0){step--;drawTut(true)}}
+function goBack(){err='';if(STEPS[step]==='tour'&&tip>0){tip--;drawTut(true);return}if(step>ST0){step--;drawTut(true)}}
 function fetchLearn(){try{fetch('kx/learn.json').then(function(r){return r.json()}).then(function(j){LEARN=j;if(T&&STEPS[step]==='mid')drawTut(false)}).catch(function(){})}catch(e){}}
 function finish(){maxStep=STEPS.length;commit();js('kd_tut',{done:Date.now(),v:1});js('kd_ob',{done:1});closeTut();try{window.scrollTo(0,0)}catch(e){}}
 function closeTut(){if(!T)return;var el=T;T=null;trapOff(el);el.remove();var g=document.getElementById('gear');if(g)try{g.focus({preventScroll:true})}catch(e){}}
-function openTut(){if(T||!K())return;loadD();step=0;tip=0;err='';maxStep=0;lastMid=-1;
+var ST0=0;
+function openTut(more){if(T||!K())return;loadD();ST0=more===true?3:0;step=ST0;tip=0;err='';maxStep=ST0;lastMid=-1;
  T=document.createElement('div');T.id='kd-tut';T.setAttribute('role','dialog');T.setAttribute('aria-modal','true');T.setAttribute('aria-labelledby','kdt-h');document.body.appendChild(T);
  trapOn(T,null);drawTut(true);
  T.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b||!T)return;
@@ -2600,7 +2602,7 @@ function openTut(){if(T||!K())return;loadD();step=0;tip=0;err='';maxStep=0;lastM
 function deep(){return /[?&]a=/.test(location.search)||(location.hash&&location.hash!=='#home')}
 function atHome(){var st=document.getElementById('set'),sh=document.getElementById('shell'),v=document.body.getAttribute('data-v');
  return (!v||v==='home')&&!document.body.classList.contains('sh-open')&&(!sh||sh.hidden)&&(!st||st.hidden)&&!document.querySelector('dialog[open]')&&!stack.length}
-function maybe(){if(T||!K())return;var d=jl('kd_tut',null);if(d&&d.done)return;if(atHome())openTut()}
+function maybe(){if(T||!K())return;var d=jl('kd_tut',null);if(d&&d.done)return;if(!atHome()||window.kdEntry===undefined)return;if(window.kdEntry)kdEntry.first();else openTut()}
 
 /* ---------- favourites sheet ---------- */
 var FS=null,FD=null;
@@ -2660,6 +2662,7 @@ function setX(){var s=document.getElementById('set'),sw=s&&s.querySelector('.sw'
   +(fem()?'':'<div class="hd">'+esc(t('גוון הזהב','Accent','Acento'))+'</div><div class="opt">'+AC.map(function(a){return '<button type="button" data-kdl="ac:'+a[0]+'" aria-pressed="'+((l.ac||'')===a[0])+'"><i class="kdx-sw" style="background:'+a[4]+'"></i>'+esc(t(a[1],a[2],a[3]))+'</button>'}).join('')+'</div>')
   +'<div class="hd">'+esc(t('מה להציג בדף הבית','What to show on the home page','Qué mostrar en la página de inicio'))+'</div>'
   +HB.map(function(b){var on=!l.hide[b[0]];return '<div class="tg"><span>'+esc(t(b[1],b[2],b[3]))+'</span><button type="button" style="min-height:44px;min-width:64px" data-kdl="hide:'+b[0]+'" aria-pressed="'+on+'">'+esc(on?t('מוצג','Shown','Visible'):t('מוסתר','Hidden','Oculto'))+'</button></div>'}).join('')
+  +'<button type="button" class="kdx-b" data-kdl="more">'+esc(t('תאריך לידה, מטרות, מידות ומועדפים','Birth date, goals, middot and favourites','Fecha de nacimiento, metas, virtudes y favoritos'))+'</button>'
   +'<button type="button" class="kdx-b" data-kdl="tut">'+esc(t('הדרכה מחדש','Replay the welcome guide','Repetir la guía de bienvenida'))+'</button>'}
 function refocus(sel){var x=document.querySelector(sel);if(x)try{x.focus({preventScroll:true})}catch(e){}}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-kdr],[data-kdl],[data-kdfav],[data-kdfav-edit]');if(!b)return;var k=K();if(!k)return;
@@ -2669,12 +2672,13 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
  if(r){var a=r.split(':');if(a[0]==='eda')setEda(a[1]);else setNu(a[1]);syncRite(true);var inSet=setOpen();k.save();try{k.render()}catch(x){}if(inSet)try{k.openSet()}catch(x){}refocus((inSet?'#set ':'#pf ')+'[data-kdr="'+r+'"]');return}
  var o=b.getAttribute('data-kdl'),i=o.indexOf(':'),key=i<0?o:o.slice(0,i),v=i<0?'':o.slice(i+1),l=look();
  if(key==='fav'){openFS();return}
- if(key==='tut'){var x=document.getElementById('set-x');if(x)x.click();js('kd_tut',{});setTimeout(openTut,60);return}
+ if(key==='tut'){var x=document.getElementById('set-x');if(x)x.click();setTimeout(function(){if(window.kdEntry)kdEntry.first();else openTut()},60);return}
+ if(key==='more'){var y=document.getElementById('set-x');if(y)y.click();setTimeout(function(){openTut(true)},60);return}
  if(key==='ac')l.ac=v;else if(key==='hide'){if(l.hide[v])delete l.hide[v];else l.hide[v]=1}
  js('kd_look',l);applyLook();setX();refocus('#kd-setx [data-kdl="'+o+'"]')});
 
 /* ---------- boot ---------- */
-window.__kdTut={open:openTut,favs:openFS,sync:function(){syncRite(true)}};
+window.__kdTut={openSec:openSec,trapOn:trapOn,trapOff:trapOff,atHome:atHome,deep:deep,open:openTut,favs:openFS,sync:function(){syncRite(true)}};
 function tick(){if(!K())return;try{syncRite(false)}catch(e){}try{drawFav()}catch(e){}try{maybe()}catch(e){}}
 function boot(){if(!K()){setTimeout(boot,200);return}applyLook();try{syncRite(true)}catch(e){}try{drawFav()}catch(e){}
  setTimeout(maybe,deep()?2600:500);setInterval(tick,1500);
@@ -5689,6 +5693,7 @@ new MutationObserver(draw).observe(D.documentElement,{attributes:true,attributeF
 })();
 </script>
 <script src="kx/guide.js" id="kd-guide-js"></script>
+<script src="kd-entry.js" data-he="pic/guide-he.webp" data-en="pic/guide-en.webp" data-es="pic/guide-es.webp" onerror="window.kdEntry=0"></script>
 <script src="kd-line.js"></script>
 <script id="kd-web">/* kd-web: web-site layer (deep links + shareable section URLs). Added by the site build, not part of the app. */
 (function(){
