@@ -186,6 +186,62 @@ select{min-height:52px;border:1.5px solid var(--edge) !important;border-radius:1
 .kdw>.chips>.chip[data-t=sa]{display:none}
 .kdw>.panel{grid-column:2;grid-row:3;border-inline-start:1px solid var(--gold2,#D9B45C);padding-inline-start:24px;min-width:0}
 }
+/*kol*/
+/* kd-kollel: one flowing page per siman; halacha, sources, Tur and Beit Yosef, commentators, practice */
+.kbar{display:grid;gap:8px;margin:14px 0 6px}
+.kbar .segctl{margin:0;flex-wrap:nowrap}
+.kbar .seg-btn{min-height:44px;font-size:.95rem;font-weight:600;line-height:1.2;padding:4px 6px;min-width:0}
+.kbar .kl{font:600 .85rem var(--f-ui);color:var(--muted);margin:4px 2px -4px}
+.kstrip{position:sticky;top:0;z-index:4;display:flex;gap:6px;overflow-x:auto;padding:8px 2px;margin:8px 0 4px;background:linear-gradient(var(--pA),var(--pA)),var(--paper);border-bottom:1px solid var(--rule);scrollbar-width:none}
+.kstrip::-webkit-scrollbar{display:none}
+.kstrip a{flex:0 0 auto;min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--rule);text-decoration:none;color:var(--ink);font:700 1.05rem var(--f-display);background:var(--paper)}
+.kstrip a small{display:none}
+.kstrip a[aria-current=true]{background:var(--techelet);color:var(--techelet-ink);border-color:var(--gold)}
+.kseif{padding:26px 4px 30px;border-bottom:1px solid var(--rule);scroll-margin-top:66px}
+.kseif:last-child{border-bottom:0}
+.kseif>header{text-align:center;margin:0 0 18px}
+.kseif>header b{display:block;font:700 1rem var(--f-display);color:var(--kgold)}
+.kseif>header h2{font:700 1.38rem/1.35 var(--f-display);margin:4px auto 0;max-width:26ch;text-wrap:balance}
+:root{--kgold:#80590F}
+:root[data-theme="dark"]{--kgold:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--kgold:var(--gold)}}
+.kst{margin:0 0 24px}
+.kst>h3{display:flex;align-items:center;gap:12px;font:700 1.12rem var(--f-display);color:var(--kgold);margin:0 0 10px}
+.kst>h3::after{content:"";flex:1;height:1px;background:var(--rule)}
+.kt{font-family:var(--f-text);font-size:var(--text-size);line-height:1.9;margin:0 0 14px;text-align:start}
+.kt p{margin:0 0 10px}.kt p:last-child{margin-bottom:0}
+.kt b{font-weight:700}
+.kt .who{margin:0 0 2px;font-size:1.02em;color:var(--accent)}
+.kt.sa{font-size:calc(var(--text-size) * 1.06)}
+.kt small{font-size:.94em;background:none}
+.kqm .mbk{display:none}
+.kprac{background:var(--wash);border:1px solid var(--gold);border-radius:10px;padding:14px 16px;margin:0 0 10px;font-size:var(--text-size);font-family:var(--f-text);line-height:1.75}
+.kprac h4{font:700 1rem var(--f-display);color:var(--kgold);margin:0 0 4px}
+.kprac p{margin:0}
+.kprac .src{display:block;margin-top:6px;font:400 .88rem var(--f-ui)}
+.kmore{border-top:1px solid var(--rule);margin-top:14px}
+.kmore>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;font:600 1rem var(--f-ui);color:var(--accent);list-style:none}
+.kmore>summary::-webkit-details-marker{display:none}
+.kmore>summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-inline-start:auto;margin-inline-end:6px}
+.kmore[open]>summary::after{transform:rotate(-135deg)}
+.kwait{font-size:.95rem;line-height:1.6;color:var(--muted);text-align:center;margin:10px auto 0;max-width:52ch}
+.knext{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;text-align:center;border-radius:14px;padding:10px 18px;margin:20px 0 8px;text-decoration:none;background:var(--techelet);color:var(--techelet-ink);border:1.5px solid var(--gold);font:700 1.08rem var(--f-display)}
+.knext small{font:500 .88rem var(--f-ui);opacity:.9}
+.kfeat{display:flex;flex-direction:column;gap:10px;margin:0 0 18px}
+.kfeat h2{font:700 1.3rem var(--f-display);text-align:center;margin:4px 0 0}
+.kfeat>p{margin:0 auto;text-align:center;max-width:46ch;font-size:.98rem}
+[lang=en] .kseif .he,[lang=es] .kseif .he{direction:rtl;text-align:right}
+[lang=en] .kseif .ex,[lang=es] .kseif .ex{direction:ltr;text-align:left}
+.klay{display:block}
+@media (min-width:1000px){
+.klay{display:grid;grid-template-columns:250px minmax(0,1fr);gap:36px;align-items:start}
+.kstrip{flex-direction:column;top:14px;max-height:calc(100vh - 40px);overflow:auto;border:0;padding:4px;margin-top:22px}
+.kstrip a{display:flex;align-items:baseline;gap:10px;justify-content:flex-start;padding:9px 12px;text-align:start;border-color:transparent;background:none}
+.kstrip a small{display:block;font:500 .92rem/1.4 var(--f-ui)}
+.kseif{max-width:68ch;margin-inline:auto;scroll-margin-top:16px}
+.kbar{grid-template-columns:1fr 1fr;gap:16px}.kbar>div:only-child{grid-column:1/-1}
+}
+.row{box-sizing:border-box}
 </style>
 
 <div class="app">
@@ -294,9 +350,10 @@ function ark(eyebrow,title,lead){return `<section class="ark"><div class="eyebro
 function viewHome(){
   const cards=IDX.parts.map(p=>{const sim=p.hil.reduce((a,h)=>a+(h.seder?0:h.titles.length),0),se=p.hil.reduce((a,h)=>a+h.nseif.reduce((x,y)=>x+y,0),0);
     return `<a class="partcard paper" href="#${p.code}"><div class="frame in"><h2>${PN(p)}</h2><p>${L(sim.toLocaleString("he")+" סימנים · "+se.toLocaleString("he")+" סעיפים",sim.toLocaleString("en")+" simanim · "+se.toLocaleString("en")+" se\u2019ifim")}</p></div></a>`}).join("");
-  return ark(L("ארבעה טורים","Four parts"),L("שולחן ערוך","Shulchan Arukh"),L("כל השולחן ערוך מסימן א׳ ועד הסוף, עם הגהות הרמ״א, משנה ברורה באורח חיים, וליקוטי הלכות לכל הלכה.","The entire Shulchan Arukh from the first siman to the last, with the Rema\u2019s glosses, Mishnah Berurah on Orach Chayim, and Likutei Halakhot for every topic. The source texts are in Hebrew."))+
+  return ark(L("ארבעה טורים","Four parts"),L("שולחן ערוך","Shulchan Arukh"),L("כל השולחן ערוך והרמ״א, עם ביאור פשוט והלכה למעשה.","The entire Shulchan Arukh from the first siman to the last, with the Rema\u2019s glosses, Mishnah Berurah on Orach Chayim, and Likutei Halakhot for every topic. The source texts are in Hebrew."))+
+   (KIX.length?`<section class="kfeat"><h2>${T3("לימוד כולל בביאור משולב","Kollel study, woven explanation","Estudio de kolel, explicación entretejida")}</h2><p>${T3("מהגמרא והראשונים, דרך הטור, הבית יוסף ונושאי הכלים, ועד ההלכה למעשה, ברצף אחד.","From the Gemara and Rishonim, through the Tur, Beit Yosef and commentators, to the practical halacha, in one flow.","De la Guemará y los Rishonim, pasando por el Tur, el Beit Yosef y los comentaristas, hasta la halajá práctica, en un solo recorrido.")}</p>${KIX.map(y=>`<a class="knext" style="margin:0" href="#${y.p}-${y.n}"><small>${PN(IDX.parts.find(x=>x.code===y.p))} · ${L("סימן "+gem(y.n),"Siman "+y.n)}</small>${y.t[LI()]}</a>`).join("")}</section>`:"")+
    `<div class="parts">${cards}</div>
-   <div class="notice">${L(`ביאור בשפה פשוטה ושורה תחתונה לספרדים ולאשכנזים נכתבים בהדרגה. כרגע הם קיימים בכל אורח חיים, מתחילתו ועד סופו (סימנים א–תרצז). בכל ארבעת החלקים יש לכל סעיף לשונית ״מפרשים״ עם נושאי הכלים כלשונם: ביאור הלכה, מגן אברהם, ש״ך, ט״ז, סמ״ע, בית שמואל, חלקת מחוקק, קצות החושן, נתיבות המשפט, באר היטב, פתחי תשובה וביאור הגר״א. בחושן משפט התחיל גם ביאור בלשון פשוטה (סימנים א–תכז). ביורה דעה התחיל ביאור בלשון פשוטה (סימנים א–תג). באבן העזר התחיל ביאור בלשון פשוטה (סימנים א–קעח). בשאר הסעיפים מוצגים הטקסט וליקוטי הלכות.`,`A plain-language explanation and a bottom line for Sephardim and Ashkenazim are being written step by step. They now cover all of Orach Chayim, from beginning to end (simanim 1–697). In all four parts every se\u2019if has a \u201cCommentaries\u201d tab with the classic commentators in their own words: Biur Halakha, Magen Avraham, Shakh, Taz, Sma, Beit Shmuel, Chelkat Mechokek, Ketzot HaChoshen, Netivot HaMishpat, Ba\u2019er Heitev, Pitchei Teshuva and the Biur HaGra. Choshen Mishpat also has a start on a plain-language explanation (simanim 1–427). Yoreh De\u2019ah has one as well (simanim 1–403). Even HaEzer has one as well (simanim 1–178). The other se\u2019ifim show the text and Likutei Halakhot. Explanations are in Hebrew.`)}</div>`;
+   <p class="kwait">${T3("בכל סימן: ההלכה עם ביאור פשוט, ההלכה למעשה לפי המנהגים, והמפרשים בלשונם.","Every siman has the halacha with a plain explanation, the practice for each custom, and the commentators in their own words.","Cada simán trae la halajá con una explicación sencilla, la práctica según cada costumbre y los comentaristas en sus propias palabras.")}</p>`;
 }
 function viewPart(p){
   const rows=p.hil.map((h,k)=>`<a class="row" href="#${p.code}-h${k}"><span class="num">${h.seder?"":num(h.a)+(h.b>h.a?"–"+num(h.b):"")}</span><span class="name">${h.he}</span><span class="meta">${h.seder?h.nseif[0]+L(" פסקאות"," paragraphs"):h.titles.length+L(" סימנים"," simanim")}</span></a>`).join("");
@@ -312,34 +369,26 @@ function viewHil(p,k){
   return crumbs([[L("שולחן ערוך","Shulchan Arukh"),"#"],[PN(p),"#"+p.code],[h.he]])+ark(PN(p),h.he,`${L("סימנים","Simanim")} ${num(h.a)}–${num(h.b)}`)+shabbat+`<div class="paper"><div class="frame list">${rows}</div></div>`;
 }
 function lhTitle(p,i){return p.lh[i]}
-function seifCard(p,sim,i,txt){
-  const key=`${p.code}-${sim.n}-${i+1}`, ex=EXPLMAP[key];
-  const mbks=[...txt.matchAll(/data-sk="([^"]+)"/g)].map(m=>m[1]);
-  const tabs=[["sa",L("שולחן ערוך","Shulchan Arukh")]];
-  if(p.code==="oc")tabs.push(["mb",L("משנה ברורה","Mishnah Berurah")]);
-  if(p.cmt&&p.cmt.length&&!(window.CUR&&window.CUR.h&&window.CUR.h.seder))tabs.push(["cm",L("מפרשים","Commentaries")]);
-  tabs.push(["ex",L("ביאור","Explanation")]); const hasEx=!!ex||!!(window.CUR&&window.CUR.ex&&window.CUR.ex.seifim.some(y=>y.seif===i+1)); tabs.push(["lh",L("ליקוטי הלכות","Likutei Halakhot")]);
-  return `<article class="seif paper" id="s-${key}" data-key="${key}" data-mbks="${mbks.join(",")}"><div class="frame in">
-    <div class="seif-label"><b>${sim.s.length>1?L("סעיף ","Se\u2019if ")+num(i+1):(sim.s.length?"":"")}</b></div>
-    <div class="chips" role="tablist">${tabs.map(([k,t],j)=>`<button class="chip" role="tab" data-t="${k}" aria-selected="${j===0}">${t}${k==="ex"&&hasEx?'<span class="dot" aria-hidden="true"></span>':""}</button>`).join("")}</div>
-    <div class="panel" role="tabpanel"><div class="satext">${txt}</div></div></div></article>`;
-}
 async function viewSiman(p,n,focus){
   CUR={c:p.code,n:n};
-  const k=hilOf(p,n); if(k<0)return `<div class="empty">${L("סימן לא נמצא.","Siman not found.")}</div>`;
-  const h=p.hil[k], data=await getJSON(h.f), sim=data.sim.find(s=>s.n===n);
+  const hk=hilOf(p,n); if(hk<0)return `<div class="empty">${L("סימן לא נמצא.","Siman not found.")}</div>`;
+  const h=p.hil[hk], data=await getJSON(h.f), sim=data.sim.find(s=>s.n===n);
   const max=Math.max(...p.hil.filter(x=>!x.seder).map(x=>x.b));
-  const pager=`<div class="pager">${n>1?`<a class="pill" href="#${p.code}-${n-1}">${L("→ סימן "+gem(n-1),"← Siman "+(n-1))}</a>`:"<span></span>"}${n<max?`<a class="pill" href="#${p.code}-${n+1}">${L("סימן "+gem(n+1)+" ←","Siman "+(n+1)+" →")}</a>`:"<span></span>"}</div>`;
-  let ex=null; if((p.code==="oc"?(IDX.expl||[]):((IDX.explp||{})[p.code]||[])).includes(n)){try{ex=(await getJSON(p.code==="oc"?`e/oc-h${k}.json`:`e/${p.code}-g${Math.floor(k/10)}.json`))[n]||null}catch(e){}}
-  window.CUR={p,sim,h,ex};
-  const cards=sim.s.length?sim.s.map((t,i)=>seifCard(p,sim,i,t)).join(""):`<div class="empty">${L("אין טקסט לסימן זה במהדורה שבספריא.","Sefaria\u2019s edition has no text for this siman.")}</div>`;
-  return crumbs([[L("שולחן ערוך","Shulchan Arukh"),"#"],[PN(p),"#"+p.code],[h.he,`#${p.code}-h${k}`],[L("סימן "+gem(n),"Siman "+n)]])+
-   `<div class="sim-head"><div class="siman">${PN(p)} · ${L("סימן "+gem(n),"Siman "+n)}</div><h1 style="font-family:var(--f-display);font-weight:900;font-size:1.6rem;margin:6px 0 0;text-wrap:balance">${sim.t||"סימן "+gem(n)}</h1></div>`+
-   pager+(p.code==="oc"?`<div class="paper" style="margin:10px 0;padding:10px 14px;font-size:.88rem;line-height:1.6"><b>${L("להרחבה בהלכה למעשה (עדות המזרח)","Further reading, Sephardi practice")}</b><br>${L("ילקוט יוסף על שולחן ערוך אורח חיים, סימן "+gem(n)+" (הפניה בלבד).","Yalkut Yosef on Orach Chayim, siman "+n+" (reference only).")}${n>=242&&n<=344?L(" בהלכות שבת: גם שמירת שבת כהלכתה ואור לציון, לפי הנושא בהלכות שבת (הספרים אינם מסודרים לפי סימנים)."," For Shabbat laws also Shemirat Shabbat KeHilchato and Or LeTzion, by topic (not arranged by siman)."):""}<br><small style="color:var(--muted,#6b5e4a)">${L("טעון בדיקת הרב: ההפניה לפי מספר הסימן, והציטוט עצמו טרם הוכנס.","For rabbi review: the reference follows the siman number; no quotation added yet.")}</small></div>`:"")+`<div class="seifs">${cards}</div>`+pager;
+  let ex=null; if((p.code==="oc"?(IDX.expl||[]):((IDX.explp||{})[p.code]||[])).includes(n)){try{ex=(await getJSON(p.code==="oc"?`e/oc-h${hk}.json`:`e/${p.code}-g${Math.floor(hk/10)}.json`))[n]||null}catch(e){}}
+  const ki=KIX.find(y=>y.p===p.code&&y.n===n);let k=null;if(ki){try{k=await getJSON(`k/${p.code}-${n}.json`)}catch(e){}}
+  window.CUR={p,sim,h,ex,k};
+  const ttl=ki?ki.t[LI()]:(sim.t||"סימן "+gem(n)),nk=hilOf(p,n+1),nt=nk>=0&&p.hil[nk].titles[n+1-p.hil[nk].a]||"";
+  return crumbs([[L("שולחן ערוך","Shulchan Arukh"),"#"],[PN(p),"#"+p.code],[h.he,`#${p.code}-h${hk}`],[L("סימן "+gem(n),"Siman "+n)]])+
+   `<div class="sim-head"><div class="siman">${PN(p)} · ${L("סימן "+gem(n),"Siman "+n)}</div><h1 style="font-family:var(--f-display);font-weight:900;font-size:1.8rem;line-height:1.25;margin:8px 0 0;text-align:center;direction:${ki?"inherit":"rtl"};text-wrap:balance">${ttl}</h1></div>`+
+   (sim.s.length?`<div id="kbody">${kbody()}</div>`:`<div class="empty">${L("אין טקסט לסימן זה במהדורה שבספריא.","Sefaria\u2019s edition has no text for this siman.")}</div>`)+
+   (sim.lh!=null?`<details class="kmore" id="klh"><summary>${T3("ליקוטי הלכות על ענין הסימן","Likutei Halakhot on this topic","Likutei Halajot sobre este tema")}</summary><div class="kcm"></div></details>`:"")+
+   (p.code==="oc"?`<p class="kwait">${T3("להרחבה למנהג עדות המזרח: ילקוט יוסף, אורח חיים, סימן "+gem(n),"Further reading for Sephardi practice: Yalkut Yosef, Orach Chaim, siman "+n,"Para ampliar según la costumbre sefardí: Yalkut Yosef, Oraj Jaím, simán "+n)}${n>=242&&n<=344?T3(", וכן שמירת שבת כהלכתה ואור לציון, לפי הנושא",", and also Shemirat Shabbat KeHilchatah and Or LeTzion, by topic",", y también Shemirat Shabat Kehiljatá y Or LeTzion, por tema"):""}.</p>`:"")+
+   (n<max?`<a class="knext" href="#${p.code}-${n+1}"><small>${T3("לסימן הבא","Next siman","Simán siguiente")}</small>${LANG==="he"&&nt?gem(n+1)+". "+nt:L("סימן "+gem(n+1),"Siman "+(n+1))}</a>`:"")+
+   (n>1?`<p style="text-align:center;margin:14px 0"><a href="#${p.code}-${n-1}" style="display:inline-block;padding:12px">${L("לסימן הקודם, "+gem(n-1),T3("","Previous siman, "+(n-1),"Simán anterior, "+(n-1)))}</a></p>`:"");
 }
 async function viewSeder(p,k){
-  const h=p.hil[k],data=await getJSON(h.f),sim=data.sim[0]; let ex=null; if(((IDX.explseder||{})[p.code]||[]).includes(k)){try{ex=(await getJSON(`e/${p.code}-g${Math.floor(k/10)}.json`))["s"+k]||null}catch(e){}} window.CUR={p,sim,h,ex};
-  return crumbs([[L("שולחן ערוך","Shulchan Arukh"),"#"],[PN(p),"#"+p.code],[h.he]])+ark(PN(p),h.he,"")+`<div class="seifs">${sim.s.map((t,i)=>seifCard(p,sim,i,t)).join("")}</div>`;
+  const h=p.hil[k],data=await getJSON(h.f),sim=data.sim[0]; let ex=null; if(((IDX.explseder||{})[p.code]||[]).includes(k)){try{ex=(await getJSON(`e/${p.code}-g${Math.floor(k/10)}.json`))["s"+k]||null}catch(e){}} window.CUR={p,sim,h,ex,k:null};
+  return crumbs([[L("שולחן ערוך","Shulchan Arukh"),"#"],[PN(p),"#"+p.code],[h.he]])+ark(PN(p),h.he,"")+`<div id="kbody">${kbody()}</div>`;
 }
 /* tabs */
 function mbHTML(art){
@@ -393,23 +442,13 @@ function explHTML(art){
    ${ans!=null?`<div class="answer">${keys.map(k=>`<p style="margin:0 0 6px"><strong>${TN[k]}:</strong> ${T(ex.a[k])}</p>`).join("")}<span class="st ${ex.v}">${ST[ex.v]}</span>${ex.n?`<p class="note">${T(ex.n)}</p>`:""}</div>`:""}
   </div>`;
 }
-async function showTab(art,t){
-  art.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-selected",c.dataset.t===t));
-  const pnl=art.querySelector(".panel"); art.dataset.tab=t;
-  const {sim}=window.CUR, i=+art.dataset.key.split("-").pop()-1;
-  if(t==="sa")pnl.innerHTML=`<div class="satext">${sim.s[i]}</div>`;
-  if(t==="mb")pnl.innerHTML=mbHTML(art);
-  if(t==="ex")pnl.innerHTML=explHTML(art);
-  if(t==="cm"){pnl.innerHTML=`<div class="loading">${L("טוען מפרשים…","Loading commentaries…")}</div>`;try{pnl.innerHTML=await cmHTML(art)}catch(e){pnl.innerHTML=`<div class="empty">${L("לא הצלחתי לטעון את המפרשים. נסה שוב.","Could not load the commentaries. Try again.")}</div>`}}
-  if(t==="lh"){pnl.innerHTML=`<div class="loading">${L("טוען ליקוטי הלכות…","Loading Likutei Halakhot…")}</div>`;try{pnl.innerHTML=await lhHTML(art)}catch(e){pnl.innerHTML=`<div class="empty">${L("לא הצלחתי לטעון את ליקוטי הלכות. נסה שוב.","Could not load Likutei Halakhot. Try again.")}</div>`}}
-}
 document.addEventListener("click",e=>{
   const sb=e.target.closest(".shr-btn"); if(sb){shrOpen(sb);return}
   const art=e.target.closest(".seif"); if(!art)return;
-  const chip=e.target.closest(".chip"); if(chip){showTab(art,chip.dataset.t);return}
-  const sk=e.target.closest("sup.mbk"); if(sk){showTab(art,"mb");return}
-  const tr=e.target.closest(".seg-btn"); if(tr){trad=tr.dataset.tr;store("trad",trad);showTab(art,"ex");return}
-  const opt=e.target.closest(".opt"); if(opt){art._ans=+opt.dataset.i;showTab(art,"ex")}
+  const sk=e.target.closest("sup.mbk"); if(sk){const d=art.querySelector("details[data-cm]");if(d)d.open=true;return}
+  const xb=art.querySelector(".exbox");
+  const tr=e.target.closest(".exbox .seg-btn"); if(tr){trad=tr.dataset.tr;store("trad",trad);kredraw();return}
+  const opt=e.target.closest(".opt"); if(opt&&xb){art._ans=+opt.dataset.i;xb.innerHTML=explHTML(art)}
 });
 document.addEventListener("submit",e=>{
   if(e.target.id!=="jump")return; e.preventDefault();
@@ -417,6 +456,66 @@ document.addEventListener("submit",e=>{
   if(isNaN(n)){const map={א:1,ב:2,ג:3,ד:4,ה:5,ו:6,ז:7,ח:8,ט:9,י:10,כ:20,ך:20,ל:30,מ:40,ם:40,נ:50,ן:50,ס:60,ע:70,פ:80,ף:80,צ:90,ץ:90,ק:100,ר:200,ש:300,ת:400};n=[...v].reduce((a,c)=>a+(map[c]||0),0)}
   const code=location.hash.slice(1).split("-")[0]; if(n>0)location.hash=`${code}-${n}`;
 });
+/* kd-kollel */
+let KIX=[],kmode=load("kmode")||"kol";
+const KST=()=>({sa:L("ההלכה: שולחן ערוך ורמ״א",{en:"The halacha: Shulchan Aruch and Rema",es:"La halajá: Shulján Aruj y Ramá"}[LANG]),src:L("המקור: חז״ל וראשונים",{en:"The source: Sages and Rishonim",es:"La fuente: Sabios y Rishonim"}[LANG]),tb:L("טור ובית יוסף",{en:"Tur and Beit Yosef",es:"Tur y Beit Yosef"}[LANG]),nk:L("נושאי הכלים",{en:"The commentators",es:"Los comentaristas"}[LANG]),em:L("כף החיים ופוסקי הספרדים",{en:"Kaf HaChaim and the Sephardi poskim",es:"Kaf HaJaím y los poskim sefardíes"}[LANG]),pr:L("הלכה למעשה",{en:"In practice",es:"En la práctica"}[LANG]),gi:L("הביאור",{en:"Explanation",es:"Explicación"}[LANG])});
+const KG={sa:"sa",src:"src",rish:"src",tur:"tb",by:"tb",ma:"nk",taz:"nk",mb:"nk",bl:"nk",sh:"nk",kh:"em",yy:"em",sef:"em"};
+const T3=(h,e,s)=>LANG==="he"?h:LANG==="es"?s:e;
+const LI=()=>LANG==="en"?1:LANG==="es"?2:0;
+const kex=i=>{const ex=window.CUR.ex;return ex&&ex.seifim.find(y=>y.seif===i)||null};
+const kq=i=>{const x=kex(i),T=x&&(LANG==="en"?x.en:LANG==="es"?x.es:null);return x?(T&&T.q||x.q):""};
+const kstage=(k,html)=>html?`<section class="kst"><h3>${KST()[k]}</h3>${html}</section>`:"";
+function kprac(x,full){
+  if(!x)return "";
+  if(!x.em){const T=LANG==="en"?x.en:LANG==="es"?x.es:null;return x.rema?`<div class="kprac"><h4>${L("רמ״א והוספות",T3("","Rema and additions","Ramá y añadidos"))}</h4><p>${T&&T.rema||x.rema}</p></div>`:""}
+  const E=LANG==="en"?x.en:LANG==="es"?x.es:null,TN=TNx();
+  let h=trad==="sf"?SFNOTE():"";
+  h+=TRK().map(k=>`<div class="kprac"><h4>${TN[k]}</h4><p>${E&&E[k]||x[k].t}</p><span class="src" dir="rtl">${x[k].src||""}</span></div>`).join("");
+  if(full)h+=(x.more||[]).map(m=>{const M=LANG==="en"?m.en:LANG==="es"?m.es:null;return `<div class="kt"><div class="who">${M?M[0]:m.who||""}</div><p>${M?M[1]:m.t}</p></div>`}).join("");
+  return h}
+function kseif(p,sim,i,txt,k){
+  const n=i+1,key=`${p.code}-${sim.n}-${n}`,x=kex(n),T=x&&(LANG==="en"?x.en:LANG==="es"?x.es:null),li=LI(),src=kmode==="src",quick=kmode==="quick";
+  const mbks=[...txt.matchAll(/data-sk="([^"]+)"/g)].map(m=>m[1]);
+  const us=k?k.u.filter(u=>u.s===n):[], sa=us.find(u=>u.l==="sa"), raw=`<div class="kt sa he" lang="he">${txt}</div>`, gist=x?`<div class="kt"><p>${T&&T.gist||x.gist}</p></div>`:"";
+  const unit=u=>src?`<div class="kt he" lang="he"><div class="who">${u.r[0]}</div><p>${u.o}</p></div>`:`<div class="kt"><div class="who">${u.r[li]}</div>${u.h[li].map(t=>`<p>${t}</p>`).join("")}</div>`;
+  let h;
+  if(src)h=kstage("sa",raw);
+  else if(quick)h=LANG==="he"?kstage("sa",raw)+kstage("gi",gist):kstage("gi",gist)||kstage("sa",raw);
+  else if(sa)h=kstage("sa",`<div class="kt sa">${sa.h[li].map(t=>`<p>${t}</p>`).join("")}</div>`);
+  else h=LANG==="he"?kstage("sa",raw)+kstage("gi",gist):kstage("gi",gist)+kstage("sa",raw);
+  if(!quick)for(const g of ["src","tb","nk","em"])h+=kstage(g,us.filter(u=>KG[u.l]===g).map(unit).join(""));
+  if(!src)h+=EXPLMAP[key]&&(LANG==="he"||!T)?`<section class="kst kxb"><h3>${KST().pr}</h3></section>`:kstage("pr",kprac(x,!quick&&!us.length));
+  if(!quick&&!(window.CUR.h.seder))h+=`<details class="kmore" data-cm="${key}"><summary>${T3("המפרשים בלשונם, במלואם","The commentators in full, in Hebrew","Los comentaristas completos, en hebreo")}</summary><div class="kcm he"></div></details>`;
+  const q=kq(n);
+  return `<article class="kseif seif${src?"":" kqm"}" id="s-${key}" data-key="${key}" data-mbks="${mbks.join(",")}"><header>${sim.s.length>1?`<b>${L("סעיף "+gem(n),"Se’if "+n)}</b>`:""}${q?`<h2>${q}</h2>`:""}</header>${h}</article>`}
+function kbar(p,hasEm){
+  const seg=(a,cur,at)=>`<div class="segctl">${a.map(([k,t])=>`<button class="seg-btn" type="button" data-${at}="${k}" aria-pressed="${cur===k}">${t}</button>`).join("")}</div>`,TN=TNx();
+  return `<div class="kbar"><div>${seg([["quick",T3("בקצרה","In brief","En breve")],["kol",T3("לימוד כולל","Kollel study","Estudio de kolel")],["src",T3("לשון המקור","Original text","Texto original")]],kmode,"km")}</div>${hasEm&&kmode!=="src"?`<div>${seg([["both",T3("כל המנהגים","All customs","Todas")],["em",TN.em],["ash",TN.ash],["sf",TN.sf]],trad,"tr")}</div>`:""}</div>`}
+function kbody(){
+  const {p,sim,h,ex,k}=window.CUR;
+  const list=sim.s.map((t,i)=>kseif(p,sim,i,t,k)).join("");
+  const strip=sim.s.length>1?`<nav class="kstrip" aria-label="${T3("סעיפים","Se’ifim","Seifim")}">${sim.s.map((t,i)=>`<a href="#${p.code}-${sim.n}-${i+1}" data-s="${i+1}">${num(i+1)}<small>${kq(i+1)}</small></a>`).join("")}</nav>`:"";
+  const wait=kmode==="kol"&&!k&&!h.seder?`<p class="kwait">${T3("בסימן זה מוצגים כעת ההלכה, הביאור וההלכה למעשה. הביאור המשולב של הטור, הבית יוסף ונושאי הכלים נכתב סימן אחר סימן, ובינתיים דבריהם מובאים בלשונם בסוף כל סעיף.","This siman currently shows the halacha, its explanation and the practical ruling. The woven explanation of the Tur, Beit Yosef and commentators is being written siman by siman; until then their own words appear at the end of each se’if.","Este simán muestra por ahora la halajá, su explicación y la práctica. La explicación entretejida del Tur, el Beit Yosef y los comentaristas se escribe simán por simán; mientras tanto, sus palabras aparecen al final de cada seif.")}</p>`:"";
+  return kbar(p,!!(ex&&ex.seifim.some(y=>y.em)))+wait+`<div class="${strip?"klay":""}">${strip}<div class="kseifs">${list}</div></div>`}
+function kwire(){
+  const box=document.getElementById("kbody");if(!box)return;
+  box.querySelectorAll(".kxb").forEach(s=>{const a=s.closest(".seif"),d=document.createElement("div");d.className="exbox";d.innerHTML=explHTML(a);s.appendChild(d)});
+  box.querySelectorAll("details[data-cm]").forEach(d=>d.addEventListener("toggle",async()=>{const c=d.querySelector(".kcm");if(!d.open||c.innerHTML)return;const a=d.closest(".seif");c.innerHTML=`<div class="loading">${L("טוען מפרשים…","Loading commentaries…")}</div>`;try{const {p}=window.CUR;c.innerHTML=(p.code==="oc"&&a.dataset.mbks?`<div class="lhbox"><h4>${L("משנה ברורה","Mishnah Berurah")}</h4></div>`+mbHTML(a):"")+(p.cmt&&p.cmt.length?await cmHTML(a):"")}catch(e){c.innerHTML=`<div class="empty">${L("לא הצלחתי לטעון את המפרשים. נסה שוב.","Could not load the commentaries. Try again.")}</div>`}}));
+  const lh=document.getElementById("klh");if(lh&&!lh._w){lh._w=1;lh.addEventListener("toggle",async()=>{const c=lh.querySelector(".kcm");if(!lh.open||c.innerHTML)return;c.innerHTML=`<div class="loading">${L("טוען ליקוטי הלכות…","Loading Likutei Halakhot…")}</div>`;try{c.innerHTML=await lhHTML()}catch(e){c.innerHTML=`<div class="empty">${L("לא הצלחתי לטעון את ליקוטי הלכות. נסה שוב.","Could not load Likutei Halakhot. Try again.")}</div>`}})}
+  kspy()}
+function kspy(){
+  const as=[...document.querySelectorAll(".kstrip a")];if(!as.length)return;
+  const seifs=[...document.querySelectorAll(".kseif")];let cur=-1;
+  const f=()=>{if(!seifs[0].isConnected){removeEventListener("scroll",f);return}let i=0;seifs.forEach((s,j)=>{if(s.getBoundingClientRect().top<140)i=j});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4&&seifs[seifs.length-1].getBoundingClientRect().top<innerHeight/2)i=seifs.length-1;if(i===cur)return;cur=i;as.forEach((a,j)=>a.setAttribute("aria-current",j===i));const s=as[i].parentNode;if(s.scrollWidth>s.clientWidth)s.scrollTo({left:s.scrollLeft+as[i].getBoundingClientRect().left-s.getBoundingClientRect().left-s.clientWidth/2+22,behavior:"smooth"})};
+  addEventListener("scroll",f,{passive:true});f()}
+function kredraw(){
+  const b=document.getElementById("kbody");if(!b)return;
+  const a=[...b.querySelectorAll(".kseif")].find(s=>s.getBoundingClientRect().bottom>80),id=a&&a.getBoundingClientRect().top<60?a.id:null;
+  b.innerHTML=kbody();kwire();if(id)document.getElementById(id).scrollIntoView()}
+document.addEventListener("click",e=>{
+  const m=e.target.closest("[data-km]");if(m){kmode=m.dataset.km;store("kmode",kmode);kredraw();return}
+  const t=e.target.closest(".kbar [data-tr]");if(t){trad=t.dataset.tr;store("trad",trad);kredraw();return}
+  const s=e.target.closest(".kstrip a");if(s){e.preventDefault();const n=document.getElementById(`s-${window.CUR.p.code}-${window.CUR.sim.n}-${s.dataset.s}`);if(n)n.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}});
 async function route(){
   const h=location.hash.slice(1), v=$("#view");
   const m=h.match(/^(oc|yd|eh|cm)(?:-(h)?(\d+)(?:-(\d+))?)?$/);
@@ -424,8 +523,8 @@ async function route(){
     if(!m){v.innerHTML=viewHome();}
     else{const p=IDX.parts.find(x=>x.code===m[1]);
       if(!m[3])v.innerHTML=viewPart(p);
-      else if(m[2]){const k=+m[3];v.innerHTML=p.hil[k].seder?await viewSeder(p,k):viewHil(p,k)}
-      else{v.innerHTML=`<div class="loading">${L("טוען…","Loading…")}</div>`;v.innerHTML=await viewSiman(p,+m[3]);
+      else if(m[2]){const k=+m[3];v.innerHTML=p.hil[k].seder?await viewSeder(p,k):viewHil(p,k);kwire()}
+      else{v.innerHTML=`<div class="loading">${L("טוען…","Loading…")}</div>`;v.innerHTML=await viewSiman(p,+m[3]);kwire();
         if(m[4]){const el=document.getElementById(`s-${m[1]}-${m[3]}-${m[4]}`);if(el){el.scrollIntoView();return}}}
     }
   }catch(e){v.innerHTML=`<div class="empty">${L("לא הצלחתי לטעון את הדף. נסה שוב.","Could not load the page. Try again.")}</div>`}
@@ -441,7 +540,7 @@ function setLang(l){LANG=l==="en"||l==="es"?l:"he";const ap=document.documentEle
 $("#langbtn").onclick=()=>{setLang({he:"en",en:"es",es:"he"}[LANG]);if(IDX)route()};setLang(LANG);
 $("#fontUp").onclick=()=>setSize(size+.08);$("#fontDown").onclick=()=>setSize(size-.08);setSize(size);
 window.addEventListener("hashchange",route);
-(async()=>{try{[IDX,EXPL]=await Promise.all([getJSON("index.json"),getJSON("expl.json")]);route()}catch(e){$("#view").innerHTML=`<div class="empty">${L("לא הצלחתי לטעון את השולחן ערוך.","Could not load the Shulchan Arukh.")}</div>`}})();
+(async()=>{try{[IDX,EXPL]=await Promise.all([getJSON("index.json"),getJSON("expl.json")]);try{KIX=await getJSON("k/index.json")}catch(e){}route()}catch(e){$("#view").innerHTML=`<div class="empty">${L("לא הצלחתי לטעון את השולחן ערוך.","Could not load the Shulchan Arukh.")}</div>`}})();
 </script>
 
 <script>/* kd-desktop: Shulchan Arukh fixed beside the chosen commentary on wide screens */
