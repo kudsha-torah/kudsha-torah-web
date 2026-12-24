@@ -158,7 +158,7 @@ var POS={lamp:'50% 100%',hills:'50% 68%',kotel:'50% 42%'};
 /* one screen: lines appear word by word, then the answers. A touch shows everything at once. */
 async function beat(id,lines,opts,o){o=o||{};var B=$('.kdt-beat'),say=$('.kdt-say'),op=$('.kdt-opt');B.classList.add('kdt-ou');op.classList.remove('kdt-on');await wait(say.childNodes.length?340:60,id);
  say.replaceChildren();op.replaceChildren();op.className='kdt-opt'+(o.two?' kdt-t0':'');say.className='kdt-say'+(o.center?' kdt-c0':'');B.scrollTop=0;$('.kdt-sk').hidden=!!o.must;
- if(o.logo){var m=new Image;m.src='brand/logo.webp';m.alt='Kudsha';say.append(m)}
+ if(o.logo){var m=new Image;m.src='pic/s/logo.webp';m.alt='Kudsha';say.append(m)}
  if(o.shot!=null){var s=D.createElement('div');s.className='kdt-shot';s.style.backgroundImage='url(pic/guide-'+L()+'.webp)';s.style.backgroundSize='400% auto';s.style.backgroundPosition=((light()?0:1)+(fem()?2:0))*100/3+'% '+o.shot*50+'%';say.append(s)}
  var at=120;lines.reduce(function(a,x){if(!Array.isArray(x))x=[x,''];var q=String(x[0]).split('\n').filter(Boolean);return a.concat(q.map(function(t,i){return [t,x[1],x[2],i<q.length-1]}))},[]).forEach(function(x){var p=D.createElement('p');p.className=x[1]?{s:'kdt-s0',me:'kdt-m0',big:'kdt-b0'}[x[1]]:'';if(x[3])p.classList.add('kdt-j');if(x[2]){p.lang=x[2];p.dir=x[2]==='he'?'rtl':'ltr'}String(x[0]).split(/(\s+)/).forEach(function(w){if(!w.trim()){p.append(w);return}var i=D.createElement('i');i.textContent=nb(w);i.style.animationDelay=at+'ms';at+=60;p.append(i)});at+=240;say.append(p)});
  if(o.shot!=null){var d=D.createElement('div');d.className='kdt-d3';d.innerHTML=[0,1,2].map(function(k){return '<b'+(k===o.shot?' class="on"':'')+'></b>'}).join('');say.append(d)}
