@@ -504,3 +504,4 @@ s/yerushalmi/b/index.json
 s/yerushalmi/index.html
 s/yerushalmi/pic/hills.jpg
 z.js
+s/ancient/b/2.wasm
