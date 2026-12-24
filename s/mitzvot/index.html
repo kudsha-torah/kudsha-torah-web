@@ -186,7 +186,8 @@ if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('e
 var TODAY=new Date(),TK=dk(TODAY);
 function doneOn(key){return M.d[key]||[]}
 function pctOn(d){var l=list(d).filter(function(v){return !v.opt}),dn=doneOn(dk(d));if(!l.length)return 0;return Math.round(100*l.filter(function(v){return dn.indexOf(v.id)>=0}).length/l.length)}
-function streak(){var n=0,d=new Date();for(var i=0;i<400;i++){if((M.d[dk(d)]||[]).length)n++;else if(i>0)break;d.setDate(d.getDate()-1)}return n}
+function kdRest(d){try{return !!(parent.kdHoly&&parent.kdHoly(d))}catch(e){return false}}
+function streak(){var n=0,d=new Date();for(var i=0;i<400;i++){if((M.d[dk(d)]||[]).length)n++;else if(i>0&&!kdRest(d))break;d.setDate(d.getDate()-1)}return n}
 function total(){var n=0;for(var k in M.d)n+=M.d[k].length;return n}
 function save(){sv('mitzvot:p',M);
  try{var H=ld('home:p',{seen:{},days:[]});if(!H.log)H.log={};var lg=H.log.mitzvot||(H.log.mitzvot=[]);if(lg.indexOf(TK)<0){lg.push(TK);if(lg.length>40)lg.shift()}
