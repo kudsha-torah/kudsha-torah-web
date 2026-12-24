@@ -242,7 +242,8 @@ else if(c<240)s+=String.fromCharCode((c&15)<<12|(b[i++]&63)<<6|b[i++]&63);
 else{c=((c&7)<<18|(b[i++]&63)<<12|(b[i++]&63)<<6|b[i++]&63)-65536;s+=String.fromCharCode(55296+(c>>10),56320+(c&1023))}}return s}
 function gjs(ab){return new Promise(function(ok){ok(utf8(inflate(new Uint8Array(ab))))})}
 function gnat(ab){return new Response(new Blob([ab]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
-function gunz(ab){if(window.DecompressionStream&&window.Blob&&window.Response){try{return gnat(ab).catch(function(){return gjs(ab)})}catch(e){}}return gjs(ab)}
+function zst(ab){return (window.__zl||(window.__zl=new Promise(function(ok,no){var s=document.createElement('script');s.src='../../z.js';s.onload=ok;s.onerror=function(){window.__zl=null;no(new Error('z'))};document.head.appendChild(s)}))).then(function(){return new TextDecoder().decode(fzstd.decompress(new Uint8Array(ab)))})}
+function gunz(ab){var q=new Uint8Array(ab,0,2);if(q[0]===40&&q[1]===181)return zst(ab);if(window.DecompressionStream&&window.Blob&&window.Response){try{return gnat(ab).catch(function(){return gjs(ab)})}catch(e){}}return gjs(ab)}
 window.__kdgz={native:gnat,js:gjs};
 function rel(u){try{var x=new URL(u,document.baseURI);if(x.origin!==base.origin||x.pathname.indexOf(root)!==0)return null;
 return decodeURIComponent(x.pathname.slice(root.length))}catch(e){return null}}
