@@ -25,6 +25,7 @@ hy/2027-09.json
 hy/2027-10.json
 idx.wasm
 index.html
+kd-entry.js
 kd-line.js
 kx/guide.js
 kx/guide.json
@@ -66,6 +67,9 @@ pic/books.jpg
 pic/candles.jpg
 pic/family.jpg
 pic/forest.jpg
+pic/guide-en.webp
+pic/guide-es.webp
+pic/guide-he.webp
 pic/hills.jpg
 pic/k-ancient.jpg
 pic/k-bavli.jpg
@@ -297,7 +301,10 @@ s/kuntres/b/8.wasm
 s/kuntres/b/9.wasm
 s/kuntres/b/index.json
 s/kuntres/index.html
+s/kuntres/lf/1.json
 s/kuntres/ready.json
+s/kuntres/tpl/alon_first.jpg
+s/kuntres/tpl/alon_inner.jpg
 s/kuntres/tpl/burg_page.jpg
 s/kuntres/tpl/cream_inner.jpg
 s/kuntres/tpl/crown_nobox.jpg
@@ -405,11 +412,7 @@ s/sod/b/23.wasm
 s/sod/b/24.wasm
 s/sod/b/25.wasm
 s/sod/b/26.wasm
-s/sod/b/27.wasm
-s/sod/b/28.wasm
-s/sod/b/29.wasm
 s/sod/b/3.wasm
-s/sod/b/30.wasm
 s/sod/b/4.wasm
 s/sod/b/5.wasm
 s/sod/b/6.wasm
@@ -452,3 +455,4 @@ tx/klaf.webp
 tx/leather.webp
 tx/velvet.webp
 z.js
+s/ancient/b/3.wasm
