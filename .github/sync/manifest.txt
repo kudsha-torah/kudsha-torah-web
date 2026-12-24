@@ -375,6 +375,7 @@ s/parasha/b/r6.wasm
 s/parasha/b/r7.wasm
 s/parasha/b/r8.wasm
 s/parasha/b/r9.wasm
+s/parasha/b/zw.wasm
 s/parasha/bg/sinai.jpg
 s/parasha/index.html
 s/print/b/0.wasm
@@ -491,4 +492,3 @@ s/yerushalmi/b/1.wasm
 s/yerushalmi/b/index.json
 s/yerushalmi/index.html
 s/yerushalmi/pic/hills.jpg
-s/parasha/b/zw.wasm
