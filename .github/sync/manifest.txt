@@ -30,11 +30,11 @@ kd-line.js
 kd-pardes.js
 kx/guide.js
 kx/guide.json
-kx/pages.json
 kx/kx-hill.json
 kx/kx.css
 kx/kx.js
 kx/learn.json
+kx/pages.json
 nig/1.mp3
 nig/10.mp3
 nig/11.mp3
