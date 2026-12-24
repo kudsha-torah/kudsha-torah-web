@@ -100,6 +100,7 @@ pic/k-stories.jpg
 pic/kotel.jpg
 pic/lamp.jpg
 pic/meron.jpg
+pic/n-agadta.jpg
 pic/n-aveilut.jpg
 pic/n-dorot.jpg
 pic/n-kashrut.jpg
@@ -117,6 +118,10 @@ pic/table.jpg
 pic/tallit.jpg
 pic/torah.jpg
 pic/tzfat.jpg
+s/agadta/index.html
+s/agadta/t-en.jpg
+s/agadta/t-es.jpg
+s/agadta/t-he.jpg
 s/ancient/b/0.wasm
 s/ancient/b/1.wasm
 s/ancient/b/2.wasm
