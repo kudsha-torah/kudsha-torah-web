@@ -328,8 +328,12 @@ window.__kdgz={native:gnat,js:gjs};
 function rel(u){try{var x=new URL(u,document.baseURI);if(x.origin!==base.origin||x.pathname.indexOf(root)!==0)return null;
 return decodeURIComponent(x.pathname.slice(root.length))}catch(e){return null}}
 function idx(){if(!IDX){IDX=of.call(window,new URL('b/index.json',base).href).then(function(r){if(!r.ok)throw new Error('idx '+r.status);return r.json()}).catch(function(e){IDX=null;throw e})}return IDX}
+/* bundles kept outside the file list: /am.json maps a path to its app asset; the web site reads the same path under lib/ */
+var AM=null,INA=/(^|\.)claudeusercontent\.com$/.test(location.hostname);
+function amap(){if(!AM)AM=of.call(window,new URL('../../am.json',base).href).then(function(r){if(!r.ok)throw new Error('am '+r.status);return r.json()}).catch(function(e){AM=null;return{}});return AM}
 function bun(v){var u=typeof v==='number'?new URL('b/'+v+'.wasm',base).href:new URL(v,base).href;
-if(!BP[u]){BP[u]=of.call(window,u).then(function(r){if(!r.ok)throw new Error('bundle '+r.status);return r.arrayBuffer()}).then(gunz).then(function(t){return JSON.parse(t)}).catch(function(e){delete BP[u];throw e})}return BP[u]}
+if(!BP[u]){BP[u]=(typeof v==='number'&&v<32?Promise.resolve({}):amap()).then(function(m){var k=u.slice(u.indexOf('/s/')+1),a=m[k],j=a&&INA;
+return of.call(window,j?'/_blob/'+a:a?new URL('../../lib/'+k,base).href:u).then(function(r){if(!r.ok)throw new Error('bundle '+r.status);return j?r.json():r.arrayBuffer().then(gunz).then(function(t){return JSON.parse(t)})})}).catch(function(e){delete BP[u];throw e})}return BP[u]}
 function mt(p){return /\.json$/i.test(p)?'application/json':/\.html?$/i.test(p)?'text/html':'text/plain'}
 window.fetch=function(input,init){var a=arguments,self=this;
 try{var m=((init&&init.method)||(input&&input.method)||'GET').toUpperCase();
