@@ -707,7 +707,9 @@ function review(){const qs=[];srDue().slice(0,10).forEach(k=>{const pid=k.slice(
  if(!qs.length)return hub();runQuiz({title:tt("חזרה מרווחת","Spaced review"),qs,review:1,pack:qs[0].pack})}
 /* cards */
 const CARDS=()=>window.GE_CARDS||[];const CNEED=12;
-const cimg=c=>(window.GE_CARD_DIR||"cards/")+c.id+".jpg";
+/* card pictures: an asset in the app, a copy under lib/ on the site */
+const CIMG={"ari":"a50cc15589cc4ba3e2d9e1d86814232c","babasali":"b577878667f5cccf117878fc44a6599d","bavli":"d830ede0508d3f3d2ae36dc10777e876","benish":"9077addea726b3d87e19f5ec9b7864a9","besht":"acafb362a2a70fa400963866145808af","chida":"c6b5b2e00643cd32db1c2613f1b04fbe","gra":"2da3d9ae43199f8db6e61a8a41d981fe","maran":"800dcbcba5186807621429e78d76b1a3","mishnetorah":"4e21907dec6d4cdeedbdc9cd15b81252","orhachaim":"a8021b8a54c2597bc03187f5c6f066dc","ovadia":"a78f88ff9862c3e9033110d610ff28b9","rambam":"fc1abb3d4f38a505f9601fb17932552d","rashash":"cf04ec5f493bc008c182717216293e72","rashi":"d2239c16fddd109b277039531ce23dad","shulchan":"8580911b552a46f1dc252e19c59947a7","zohar":"bb2a6828a6c465d5513af4e823986a37"};
+const cimg=c=>CIMG[c.id]&&/(^|\.)claudeusercontent\.com$/.test(location.hostname)?"/_blob/"+CIMG[c.id]:(window.GE_CARD_DIR||"../../lib/s/game/cards/")+c.id+".jpg";
 function cardCheck(perfect){const cs=CARDS();if(!cs.length)return null;G.cards=G.cards||{};const lock=r=>cs.filter(c=>!G.cards[c.id]&&!!c.rare===r);let got=null;
  if(perfect&&lock(true).length)got=pick(lock(true));
  else if((G.cm||0)>=CNEED&&lock(false).length){got=pick(lock(false));G.cm-=CNEED}

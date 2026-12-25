@@ -100,7 +100,7 @@ function rel(k){return START+K.indexOf(k)*WEEK}
 function open(k){return PV||Date.now()>=rel(k)}
 function day(t){return new Date(t).toLocaleDateString(['he-IL','en-US','es-ES'][L],{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jerusalem'})}
 /* covers: in the app each one is an asset; on the site one sheet of ten per language */
-var SH=['t-he.jpg','t-en.jpg','t-es.jpg'];
+var SH=['t-he.jpg','t-en.jpg','t-es.jpg'].map(function(f){return '../../lib/s/agadta/'+f});
 function img(k,alt){var a=IMG[k+'_'+lc[L]],i=K.indexOf(k);return a&&/(^|\.)claudeusercontent\.com$/.test(location.hostname)?'<img loading="lazy" alt="'+esc(alt||'')+'" src="/_blob/'+a+'">':'<span class="sp"'+(alt?' role="img" aria-label="'+esc(alt)+'"':'')+' style="background:url('+SH[L]+') '+(i%2*100)+'% '+((i>>1)*25)+'%/200% 500%"></span>'}
 var DN={};try{DN=JSON.parse(localStorage.getItem('kd_agadta')||'{}')||{}}catch(e){}
 var U={t:['אגדתא','Agadta','Agadta'],
