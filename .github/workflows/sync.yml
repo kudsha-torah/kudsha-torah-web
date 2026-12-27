@@ -24,6 +24,8 @@ jobs:
           VER=$(python3 .github/sync/fetch.py /tmp/raw)
           SITE=$(cat .github/sync/site_url)
           python3 .github/sync/build.py /tmp/raw /tmp/out "$SITE"
+          # changes that the live app does not have yet (see README, "patches"); a patch that no longer fits stops the sync and the site stays as it is
+          for p in .github/sync/patches/*/apply.py; do [ -e "$p" ] || continue; python3 "$p" /tmp/out; done
           find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name lib -exec rm -rf {} +
           cp -a /tmp/out/. .
           echo "$VER" > .github/sync/version

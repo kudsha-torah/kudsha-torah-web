@@ -26,3 +26,10 @@ gzipped woven explanation of a finished tractate (same JSON as the app's uploade
 `lib/s/...` holds copies of app files that moved out of the app's file list into app assets
 (`/am.json` in the app maps the old path to its asset id). The site reads the same path under `lib/`.
 When such a file changes, update the asset id in `am.json` and the copy here together.
+
+## patches/ (changes the live app does not have yet, since 2026-12-27)
+Each folder in `.github/sync/patches/` holds an `apply.py DIR` that the sync runs on the built site, right after `build.py`.
+Without it, the next sync would bring the old text back. A patch does nothing when the live app already contains the change.
+If the app changed and a patch no longer fits, it writes nothing and the sync stops: the site stays as it was until the patch is updated.
+Delete the folder once the change is in the live app.
+- `shabbat-times`: end of Shabbat (sun 8.5 degrees below the horizon), candle minutes by local custom, more cities, and the Shabbat card on the home page.
