@@ -1,0 +1,31 @@
+<style id="kd-story-css">
+#kd-story{margin:18px 0;padding:18px;border-radius:18px;border:1.5px solid var(--kd-gold,#E3BC6A);background:var(--kd-pan,#13233B);color:var(--kd-ink,#F1EADB);text-align:start}
+#kd-story h2{margin:0;font:700 1.7rem/1.25 var(--f-display);color:var(--kd-goldt,#F2D08A);text-wrap:balance}
+#kd-story p{margin:6px 0 14px;font-size:1.08rem;line-height:1.5}
+#kd-story .kds-v{position:relative;display:block;width:100%;max-width:760px;margin:0 auto;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+#kd-story .kds-v>*{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0}
+#kd-story .kds-v button{cursor:pointer;background:none}
+#kd-story .kds-v img{width:100%;height:100%;object-fit:cover}
+#kd-story .kds-v i{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;background:rgba(12,22,38,.85);border:1.5px solid var(--kd-gold,#E3BC6A)}
+#kd-story .kds-v i::after{content:"";position:absolute;left:27px;top:14px;border-style:solid;border-width:9px 0 9px 16px;border-color:transparent transparent transparent #fff}
+#kd-story .kds-c{margin:12px 0 0;font-size:.98rem;color:var(--kd-mut,#C9D3E3)}
+#kd-story .kds-c a{color:var(--kd-goldt,#F2D08A);display:inline-block;padding:6px 0}
+</style>
+<script id="kd-story-js">(function(){
+/* kd-story: "Our story" card on the home page, site only. The video stays on YouTube; the player loads on a tap. */
+var D=document,ID='6qEp8rQ-hA0',card=null,lang='';
+var TXT={
+ he:['הסיפור שלנו','מי עומד מאחורי קודשא: הסיפור של הרב דניאל תמיר.','הפעלת הסרטון','מתוך הערוץ','לצפייה ביוטיוב'],
+ en:['Our story','Who is behind Kudsha: the story of Rabbi Daniel Tamir. The video is in Hebrew.','Play the video','From the channel','Watch on YouTube'],
+ es:['Nuestra historia','Quién está detrás de Kudsha: la historia del rabino Daniel Tamir. El video está en hebreo.','Reproducir el video','Del canal','Ver en YouTube']};
+function draw(){var pad=D.querySelector('#v-home .pad');if(!pad)return;
+ var L=(window.__kd&&window.__kd.L)||'he';if(!TXT[L])L='he';var x=TXT[L];
+ if(!card){card=D.createElement('section');card.id='kd-story'}
+ if(card.parentNode!==pad)pad.insertBefore(card,pad.querySelector(':scope>#kdf-ct,:scope>#kd-ct'));
+ if(L===lang)return;lang=L;card.dir=L==='he'?'rtl':'ltr';card.setAttribute('aria-label',x[0]);
+ card.innerHTML='<h2>'+x[0]+'</h2><p>'+x[1]+'</p><div class="kds-v"><button type="button" aria-label="'+x[2]+'"><img src="https://i.ytimg.com/vi/'+ID+'/hqdefault.jpg" alt="" loading="lazy"><i></i></button></div>'
+  +'<p class="kds-c">'+x[3]+' <bdi>Yesod Groups | In Ori’s Living Room</bdi> · <a href="https://www.youtube.com/watch?v='+ID+'" target="_blank" rel="noopener">'+x[4]+'</a></p>';
+ card.querySelector('button').addEventListener('click',function(){var f=D.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+ID+'?autoplay=1&rel=0';f.title=x[0];f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';this.parentNode.replaceChild(f,this);f.focus()})}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',draw);else draw();
+setInterval(draw,1500);
+})();</script>
