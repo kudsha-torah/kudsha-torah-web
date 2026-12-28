@@ -33,4 +33,4 @@ Without it, the next sync would bring the old text back. A patch does nothing wh
 If the app changed and a patch no longer fits, it writes nothing and the sync stops: the site stays as it was until the patch is updated.
 Delete the folder once the change is in the live app.
 - `shabbat-times`: end of Shabbat (sun 8.5 degrees below the horizon), candle minutes by local custom, more cities, and the Shabbat card on the home page.
-- `story`: the "Our story" card with the video of Rabbi Daniel Tamir, on the home page above "Contact us".
+- `story`: the "Our story" card with the video of Daniel Tamir, on the home page above "Contact us".

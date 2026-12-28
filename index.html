@@ -5854,9 +5854,9 @@ D.addEventListener('change',function(e){if(e.target&&/^(rem-city|st-city|kz-c|kz
 /* kd-story: "Our story" card on the home page, site only. The video stays on YouTube; the player loads on a tap. */
 var D=document,ID='6qEp8rQ-hA0',card=null,lang='';
 var TXT={
- he:['הסיפור שלנו','מי עומד מאחורי קודשא: הסיפור של הרב דניאל תמיר.','הפעלת הסרטון','מתוך הערוץ','לצפייה ביוטיוב'],
- en:['Our story','Who is behind Kudsha: the story of Rabbi Daniel Tamir. The video is in Hebrew.','Play the video','From the channel','Watch on YouTube'],
- es:['Nuestra historia','Quién está detrás de Kudsha: la historia del rabino Daniel Tamir. El video está en hebreo.','Reproducir el video','Del canal','Ver en YouTube']};
+ he:['הסיפור שלנו','מי עומד מאחורי קודשא: הסיפור של דניאל תמיר.','הפעלת הסרטון','מתוך הערוץ','לצפייה ביוטיוב'],
+ en:['Our story','Who is behind Kudsha: the story of Daniel Tamir. The video is in Hebrew.','Play the video','From the channel','Watch on YouTube'],
+ es:['Nuestra historia','Quién está detrás de Kudsha: la historia de Daniel Tamir. El video está en hebreo.','Reproducir el video','Del canal','Ver en YouTube']};
 function draw(){var pad=D.querySelector('#v-home .pad');if(!pad)return;
  var L=(window.__kd&&window.__kd.L)||'he';if(!TXT[L])L='he';var x=TXT[L];
  if(!card){card=D.createElement('section');card.id='kd-story'}
