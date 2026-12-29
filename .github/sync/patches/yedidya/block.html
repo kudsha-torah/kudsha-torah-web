@@ -6,13 +6,15 @@ html body #kd-yd .kdy-bub{position:relative;flex:1;min-height:72px;margin:0;padd
 #kd-yd .kdy-bub::before{content:"";position:absolute;inset-inline-start:-9px;top:50%;width:16px;height:16px;margin-top:-8px;background:#F9EDCD;transform:rotate(45deg)}
 #kd-yd .kdy-bub span{position:relative}
 #kd-yd h2{margin:18px 0 2px;font:700 2.3rem/1.15 var(--yf);background:linear-gradient(180deg,#FFF1C9 0%,#F2D08A 45%,#C8963E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.55))}
+:root[data-theme="light"] #kd-yd h2{background:none;-webkit-text-fill-color:#7A5710;color:#7A5710;filter:none}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) #kd-yd h2{background:none;-webkit-text-fill-color:#7A5710;color:#7A5710;filter:none}}
 #kd-yd .kdy-s{margin:0 0 14px;font:700 1.05rem/1.4 var(--yf);color:#F6EEDC}
 #kd-yd .kdy-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 12px;scrollbar-width:thin;scrollbar-color:#B8893A transparent}
 html body #kd-yd .kdy-row button{flex:none;width:128px;scroll-snap-align:start;padding:0;margin:0;border:1px solid #B8893A;border-radius:14px;background:#0A1426;color:#F6EEDC;overflow:hidden;cursor:pointer;font:700 .98rem/1.25 var(--yf)}
 #kd-yd .kdy-row img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-bottom:1px solid #B8893A}
 #kd-yd .kdy-row b{display:flex;align-items:center;justify-content:center;min-height:46px;padding:4px 6px}
 html body #kd-yd .kdy-go,html body #kd-ydo .kdy-go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin:6px 0 0;padding:6px 32px;border:1px solid #FFE7AE;border-radius:999px;background:linear-gradient(180deg,#FBE3A6,#D7A74E 60%,#B8893A);color:#14213A;font:700 1.25rem var(--yf,'KD Bona',serif);box-shadow:0 10px 22px -6px rgba(0,0,0,.5);cursor:pointer}
-#kd-ydo{--yf:'KD Bona',var(--f-display,serif);--bg:#F5EDD8;--card:#FFFBF0;--ink:#1D2540;--gold:#7A5710;--line:#C9A45C;--soft:#EFE2C0;position:fixed;inset:0;z-index:2147483000;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);color:var(--ink);direction:rtl;text-align:right;font-size:1.1rem;line-height:1.8}
+#kd-ydo{--yf:'KD Bona',var(--f-display,serif);--bg:#F5EDD8;--card:#FFFBF0;--ink:#1D2540;--gold:#7A5710;--line:#C9A45C;--soft:#EFE2C0;position:fixed;inset:0;z-index:2147483000;text-align:start;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);color:var(--ink);font-size:1.1rem;line-height:1.8}
 :root[data-theme="dark"] #kd-ydo{--bg:#0C1626;--card:#13223C;--ink:#EFE6D2;--gold:#F0CC80;--line:#8E7036;--soft:#1B2E50}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #kd-ydo{--bg:#0C1626;--card:#13223C;--ink:#EFE6D2;--gold:#F0CC80;--line:#8E7036;--soft:#1B2E50}}
 #kd-ydo .kdy-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:linear-gradient(180deg,#1B3156,#0E1B30);border-bottom:2px solid #E3BC6A;color:#F2D08A;font:700 1.25rem/1.3 var(--yf)}
@@ -22,6 +24,14 @@ html body #kd-ydo .kdy-back{flex:none;min-width:76px;min-height:42px;margin:0;bo
 #kd-ydo .kdy-hero img{flex:none;width:118px;height:118px;border-radius:18px;border:3px solid var(--line);object-fit:cover}
 #kd-ydo .kdy-say{position:relative;margin:0;padding:12px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);font:700 1.05rem/1.45 var(--yf)}
 #kd-ydo .kdy-say::before{content:"";position:absolute;inset-inline-start:-8px;top:50%;width:14px;height:14px;margin-top:-7px;background:var(--card);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:rotate(45deg)}
+#kd-ydo[dir=ltr] .kdy-say::before,#kd-yd[dir=ltr] .kdy-bub::before{transform:rotate(225deg)}
+#kd-ydo[dir=ltr] .kdy-tabs button{font-size:.82rem}
+#kd-ydo .kdy-src b{unicode-bidi:isolate}
+#kd-ydo[dir=ltr] .kdy-src b{display:block;text-align:right;margin-top:6px}
+#kd-ydo .kdy-src em{font-weight:700;font-style:normal}
+#kd-ydo .kdy-film{margin:4px auto 16px;max-width:340px;text-align:center}
+#kd-ydo .kdy-film video{display:block;width:100%;aspect-ratio:9/16;max-height:72vh;border:2px solid var(--line);border-radius:18px;object-fit:cover;background:#000;box-shadow:0 14px 28px -12px rgba(0,0,0,.55)}
+#kd-ydo .kdy-film figcaption{font:700 .95rem var(--yf);color:var(--gold)}
 #kd-ydo h1{margin:18px 0 0;font:700 2.2rem/1.2 var(--yf);color:var(--gold);text-align:center}
 #kd-ydo .kdy-sub{margin:2px 0 14px;text-align:center;opacity:.85}
 #kd-ydo .kdy-tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;position:sticky;top:calc(61px + env(safe-area-inset-top,0px));z-index:1;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
@@ -46,42 +56,51 @@ html.kdy-open,html.kdy-open body{overflow:hidden!important}
 </style>
 <script id="kd-yd-js">(function(){
 /* kd-yd: "Learn with Yedidya": a card on the home page and a full-screen library (Hebrew). */
-var D=document,DATA_URL='s/yedidya/topics.json',PIC='pic/yedidya/',data=null,loading=null,card=null,ov=null,cur=null,tab=0,pushed=false;
-var TABS=['פשט','רמז','דרש','סוד','הלכה','למעשה'];
+var D=document,DATA_URL='s/yedidya/topics.json',PIC='pic/yedidya/',data=null,raw=null,store={},loading={},card=null,ov=null,cur=null,tab=0,pushed=false,lang='he';
+var UI={
+he:{name:'ידידיה',title:'ללמוד עם ידידיה',sub:'פשט, רמז, דרש, סוד, והלכה למעשה',come:'בוא ללמוד איתי!',go:'בואו ללמוד',hi:'עשיתי את כל הטעויות, אז אתם לא צריכים. בוחרים נושא ולומדים איתי!',today:'מה לומדים היום?',each:'כל נושא: פשט, רמז, דרש, סוד, והלכה למעשה',tabs:['פשט','רמז','דרש','סוד','הלכה','למעשה'],back:'חזרה',topics:'לנושאים',own:'חיבור שלנו',note:'הדף ללימוד. לשאלה למעשה פונים לרב.',next:'להמשיך: ',more:'לנושא נוסף',practice:'למעשה',film:'הסרט של ידידיה'},
+en:{name:'Yedidya',title:'Learn with Yedidya',sub:'Peshat, Remez, Derash, Sod and practical halacha',come:'Come learn with me!',go:'Start learning',hi:'I already made all the mistakes, so you don’t have to. Pick a topic and learn with me!',today:'What shall we learn today?',each:'Every topic: Peshat, Remez, Derash, Sod and practical halacha',tabs:['Peshat','Remez','Derash','Sod','Halacha','Practice'],back:'Back',topics:'Topics',own:'Our own connection',note:'This page is for study. For a practical question, ask a rabbi.',next:'Continue: ',more:'Another topic',practice:'In practice',film:'Yedidya’s film'},
+es:{name:'Yedidya',title:'Aprender con Yedidya',sub:'Peshat, Remez, Derash, Sod y halajá práctica',come:'¡Ven a aprender conmigo!',go:'Empezar a aprender',hi:'Yo ya cometí todos los errores, para que ustedes no tengan que hacerlo. ¡Elijan un tema y aprendan conmigo!',today:'¿Qué aprendemos hoy?',each:'Cada tema: Peshat, Remez, Derash, Sod y halajá práctica',tabs:['Peshat','Remez','Derash','Sod','Halajá','Práctica'],back:'Volver',topics:'Temas',own:'Una conexión nuestra',note:'Esta página es para estudiar. Para una pregunta práctica, consulte a un rabino.',next:'Seguir: ',more:'Otro tema',practice:'En la práctica',film:'El video de Yedidya'}};
+function T(){return UI[lang]}
+function now(){var l=(window.__kd&&window.__kd.L)||'he';return UI[l]?l:'he'}
+function dir(){return lang==='he'?'rtl':'ltr'}
 function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function btn(c,x,f){var b=el('button',c,x);b.type='button';b.addEventListener('click',f);return b}
-function pic(id){return (data&&data.pics&&data.pics[id])||PIC+id+'.jpg'}
+function pic(id){return (raw&&raw.pics&&raw.pics[id])||PIC+id+'.jpg'}
+function film(id){if(raw&&raw.pics)return (raw.vids&&raw.vids[lang]&&raw.vids[lang][id])||'';var t=data.topics.filter(function(x){return x.id===id})[0];return (t&&t.video)||''}
 function img(id,a){var i=el('img');i.src=pic(id);i.alt=a||'';i.loading='lazy';return i}
-function load(){if(data)return Promise.resolve(data);if(!loading)loading=fetch(DATA_URL).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return data=j}).catch(function(e){loading=null;throw e});return loading}
-function hebrew(){return ((window.__kd&&window.__kd.L)||'he')==='he'}
-function build(){card=el('section');card.id='kd-yd';card.dir='rtl';card.lang='he';card.setAttribute('aria-label','ללמוד עם ידידיה');
- var top=el('div','kdy-top'),av=el('img','kdy-av');av.alt='ידידיה';av.src=pic('avatar');var bub=btn('kdy-bub','',function(){open(card.kdy||null)});bub.appendChild(el('span',null,'בוא ללמוד איתי!'));top.appendChild(av);top.appendChild(bub);
- var row=el('div','kdy-row');card.appendChild(top);card.appendChild(el('h2',null,'ללמוד עם ידידיה'));card.appendChild(el('p','kdy-s','פשט, רמז, דרש, סוד, והלכה למעשה'));card.appendChild(row);card.appendChild(btn('kdy-go','בואו ללמוד',function(){open(null)}));
- load().then(function(){av.src=pic('avatar');var t=data.topics,i=Math.floor(Date.now()/864e5)%t.length;
+function load(){var l=lang;if(store[l]){data=store[l];return Promise.resolve(data)}
+ if(!loading[l])loading[l]=fetch(l==='he'?DATA_URL:DATA_URL.replace('topics.json','topics-'+l+'.json')).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){raw=j;if(j.langs)for(var k in j.langs)store[k]=j.langs[k];else store[l]=j}).catch(function(e){delete loading[l];throw e});
+ return loading[l].then(function(){if(!store[l])throw 0;return data=store[l]})}
+function build(){var me=card=el('section');me.id='kd-yd';me.dir=dir();me.lang=lang;me.setAttribute('aria-label',T().title);var l=lang,u=T();
+ var top=el('div','kdy-top'),av=el('img','kdy-av');av.alt=u.name;av.src=pic('avatar');var bub=btn('kdy-bub','',function(){open(me.kdy||null)});bub.appendChild(el('span',null,u.come));top.appendChild(av);top.appendChild(bub);
+ var row=el('div','kdy-row');me.appendChild(top);me.appendChild(el('h2',null,u.title));me.appendChild(el('p','kdy-s',u.sub));me.appendChild(row);me.appendChild(btn('kdy-go',u.go,function(){open(null)}));
+ load().then(function(d){if(card!==me||lang!==l)return;av.src=pic('avatar');var t=d.topics,i=Math.floor(Date.now()/864e5)%t.length;
   t.forEach(function(x){var b=btn('','',function(){open(x.id)});b.appendChild(img(x.id));b.appendChild(el('b',null,x.title));row.appendChild(b)});
-  function say(){card.kdy=t[i].id;bub.firstChild.textContent=t[i].bubble}say();setInterval(function(){if(!ov&&!D.hidden){i=(i+1)%t.length;say()}},9000)
- }).catch(function(){card.remove();card=null})}
+  function say(){me.kdy=t[i].id;bub.firstChild.textContent=t[i].bubble}say();var iv=setInterval(function(){if(card!==me)return clearInterval(iv);if(!ov&&!D.hidden){i=(i+1)%t.length;say()}},9000)
+ }).catch(function(){if(card===me){me.kdoff=true;me.remove()}})}
 function draw(){var pad=D.querySelector('#v-home .pad');if(!pad)return;
- if(!hebrew()){if(card&&card.parentNode)card.remove();return}
- if(!card)build();if(card&&card.parentNode!==pad)pad.insertBefore(card,pad.querySelector(':scope>#kd-story,:scope>#kdf-ct,:scope>#kd-ct'))}
-function open(id){load().then(function(){if(!ov){ov=el('div');ov.id='kd-ydo';ov.lang='he';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');D.body.appendChild(ov);D.documentElement.classList.add('kdy-open')}
+ var l=now();if(l!==lang){lang=l;if(card){card.remove();card=null}if(ov)close()}
+ if(!card)build();if(card.parentNode!==pad&&!card.kdoff)pad.insertBefore(card,pad.querySelector(':scope>#kd-story,:scope>#kdf-ct,:scope>#kd-ct'))}
+function open(id){lang=now();load().then(function(){if(!ov){ov=el('div');ov.id='kd-ydo';ov.lang=lang;ov.dir=dir();ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');D.body.appendChild(ov);D.documentElement.classList.add('kdy-open')}
   var h='#yedidya'+(id?'/'+id:'');try{if(!pushed){history.pushState({kdyd:1},'',h);pushed=true}else history.replaceState({kdyd:1},'',h)}catch(e){}
   cur=data.topics.filter(function(x){return x.id===id})[0]||null;tab=0;render()})}
 function close(){if(!ov)return;ov.remove();ov=null;cur=null;pushed=false;D.documentElement.classList.remove('kdy-open')}
 function back(){if(cur){open(null)}else if(pushed){history.back()}else close()}
-function blocks(w,list){list.forEach(function(b){if(b.s){var d=el('div','kdy-src');d.appendChild(el('span','kdy-lbl',b.s));var p=el('p');b.p.forEach(function(x){p.appendChild(el(x[0]==='q'?'b':'span',null,x[1]));p.appendChild(D.createTextNode(' '))});d.appendChild(p);w.appendChild(d)}
- else if(b.o){var o=el('p','kdy-own');o.appendChild(el('i',null,'חיבור שלנו'));o.appendChild(D.createTextNode(b.o));w.appendChild(o)}else w.appendChild(el('p',null,b.t))})}
-function render(){ov.textContent='';var bar=el('div','kdy-bar');bar.appendChild(btn('kdy-back',cur?'לנושאים':'חזרה',back));bar.appendChild(el('span',null,'ללמוד עם ידידיה'));ov.appendChild(bar);
+function blocks(w,list){list.forEach(function(b){if(b.s){var d=el('div','kdy-src');d.appendChild(el('span','kdy-lbl',b.s));var p=el('p');b.p.forEach(function(x){var q=x[0]==='q',n=el(q?'b':'span',null,x[1]);if(q){n.lang='he';n.dir='rtl'}p.appendChild(n);p.appendChild(D.createTextNode(' '));if(q&&x[2]){p.appendChild(el('em',null,'“'+x[2].replace(/[\s:.]+$/,'')+'”'));p.appendChild(D.createTextNode(' '))}});d.appendChild(p);w.appendChild(d)}
+ else if(b.o){var o=el('p','kdy-own');o.appendChild(el('i',null,T().own));o.appendChild(D.createTextNode(b.o));w.appendChild(o)}else w.appendChild(el('p',null,b.t))})}
+function render(){ov.textContent='';var bar=el('div','kdy-bar');bar.appendChild(btn('kdy-back',cur?T().topics:T().back,back));bar.appendChild(el('span',null,T().title));ov.appendChild(bar);
  var w=el('div','kdy-w');ov.appendChild(w);ov.scrollTop=0;
- var hero=el('div','kdy-hero');hero.appendChild(img(cur?cur.id:'avatar','ידידיה'));hero.appendChild(el('p','kdy-say',cur?cur.bubble:'עשיתי את כל הטעויות, אז אתם לא צריכים. בוחרים נושא ולומדים איתי!'));w.appendChild(hero);
- if(!cur){w.appendChild(el('h1',null,'מה לומדים היום?'));w.appendChild(el('p','kdy-sub','כל נושא: פשט, רמז, דרש, סוד, והלכה למעשה'));var g=el('div','kdy-grid');data.topics.forEach(function(x){var b=btn('','',function(){open(x.id)});b.appendChild(img(x.id));b.appendChild(D.createTextNode(x.title));g.appendChild(b)});w.appendChild(g);return}
+ var hero=el('div','kdy-hero');hero.appendChild(img(cur?cur.id:'avatar',T().name));hero.appendChild(el('p','kdy-say',cur?cur.bubble:T().hi));w.appendChild(hero);
+ if(!cur){w.appendChild(el('h1',null,T().today));w.appendChild(el('p','kdy-sub',T().each));var g=el('div','kdy-grid');data.topics.forEach(function(x){var b=btn('','',function(){open(x.id)});b.appendChild(img(x.id));b.appendChild(D.createTextNode(x.title));g.appendChild(b)});w.appendChild(g);return}
  w.appendChild(el('h1',null,cur.title));w.appendChild(el('p','kdy-sub',cur.sub));
+ var src=film(cur.id);if(src){var f=el('figure','kdy-film'),v=el('video');v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.poster=pic(cur.id);v.src=src;v.setAttribute('aria-label',T().film);f.appendChild(v);f.appendChild(el('figcaption',null,T().film));w.appendChild(f)}
  var tabs=el('div','kdy-tabs'),body=el('div');tabs.setAttribute('role','tablist');w.appendChild(tabs);w.appendChild(body);
- TABS.forEach(function(n,i){var b=btn('',n,function(){show(i,true)});b.setAttribute('role','tab');tabs.appendChild(b)});
+ T().tabs.forEach(function(n,i){var b=btn('',n,function(){show(i,true)});b.setAttribute('role','tab');tabs.appendChild(b)});
  function show(i,scroll){tab=i;[].forEach.call(tabs.children,function(b,k){b.setAttribute('aria-selected',k===i)});body.textContent='';
   if(i<4)blocks(body,cur.layers[i]);else if(i===4)cur.halacha.forEach(function(h){body.appendChild(el('h3',null,h.h));blocks(body,h.b)});
-  else{body.appendChild(el('h3',null,'למעשה'));var ol=el('ol');cur.practice.forEach(function(s){ol.appendChild(el('li',null,s))});body.appendChild(ol);body.appendChild(el('p','kdy-note','הדף ללימוד. לשאלה למעשה פונים לרב.'))}
-  var end=el('div','kdy-end');if(i<5)end.appendChild(btn('kdy-go','להמשיך: '+TABS[i+1],function(){show(i+1,true)}));else end.appendChild(btn('kdy-go','לנושא נוסף',function(){open(null)}));body.appendChild(end);
+  else{body.appendChild(el('h3',null,T().practice));var ol=el('ol');cur.practice.forEach(function(s){ol.appendChild(el('li',null,s))});body.appendChild(ol);body.appendChild(el('p','kdy-note',T().note))}
+  var end=el('div','kdy-end');if(i<5)end.appendChild(btn('kdy-go',T().next+T().tabs[i+1],function(){show(i+1,true)}));else end.appendChild(btn('kdy-go',T().more,function(){open(null)}));body.appendChild(end);
   if(scroll){var y=hero.offsetHeight;var top=tabs.offsetTop-bar.offsetHeight;if(ov.scrollTop>top)ov.scrollTop=top}}
  show(tab,false)}
 addEventListener('popstate',function(){if(ov&&!(history.state&&history.state.kdyd))close()});
