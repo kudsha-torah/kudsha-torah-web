@@ -5892,4 +5892,72 @@ function first(){try{return !(JSON.parse(localStorage.getItem('kd_tut')||'{}')||
 new MutationObserver(function(){var b=D.querySelector('#kd-tut-e .kdt-sk');if(b&&b.hidden&&first())b.hidden=false}).observe(D.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
 D.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#kd-tut-e .kdt-sk')&&first())try{localStorage.setItem('kd_tut',JSON.stringify({done:Date.now(),v:2}))}catch(x){}},true);
 })();</script>
+<script id="kd-bday-js">/* kd-bday: a surprise on the Hebrew birthday. The birth date stays on the device; never opens on Shabbat or Yom Tov. */
+(function(){
+/* video addresses; empty = greeting without video. he_m: Hebrew to a man, he_f: Hebrew to a woman */
+var VID={he_m:'',he_f:'',en:'',es:''};
+var DAY=864e5,box=null,pill=null;
+function K(){return window.__kd&&window.kdX?window.__kd:null}
+function noon(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate(),12)}
+function add(d,n){var x=noon(d);x.setDate(x.getDate()+n);return x}
+function key(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function born(){var me=K().P.me||{},m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(me.bd||'');if(!m)return null;var d=new Date(+m[1],+m[2]-1,+m[3],12);return me.bs?add(d,1):d}
+/* the civil date on which the Hebrew birthday falls in Hebrew year y. Adar of an ordinary year moves to Adar II in a leap year; a missing 30th moves to the next day. */
+function dateIn(b,from){var h=kdX.hebP(b);if(!h)return null;var i,d,p,prev=null,months=[h.m];
+  if(h.m==='Adar')months=['Adar','Adar II'];else if(h.m==='Adar I')months=['Adar I','Adar'];else if(h.m==='Adar II')months=['Adar II','Adar'];
+  for(i=0;i<400;i++){d=add(from,i);p=kdX.hebP(d);if(!p)return null;
+    if(months.indexOf(p.m)>=0&&p.d===h.d)return {date:d,y:p.y};
+    if(h.d===30&&prev&&months.indexOf(prev.m)>=0&&prev.d===29&&p.d===1)return {date:d,y:prev.y};
+    prev=p}
+  return null}
+function yomTov(d,il){var p=kdX.hebP(d);if(!p)return false;var A={Tishri:[1,2,10,15,22],Nisan:[15,21],Sivan:[6]},B={Tishri:[16,23],Nisan:[16,22],Sivan:[7]};
+  return (A[p.m]||[]).indexOf(p.d)>=0||(!il&&(B[p.m]||[]).indexOf(p.d)>=0)}
+function holy(d,il){return d.getDay()===6||yomTov(d,il)}
+/* true from candle lighting until nightfall after Shabbat or Yom Tov */
+function resting(now){try{var c=kdX.loc(),il=!!c[6],d=noon(now),m=function(x){return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())+x*6e4};
+  if(holy(d,il)){var e=kdX.sunUTC(d,c[3],c[4],98.5),s=kdX.sunUTC(d,c[3],c[4]);if(holy(add(d,1),il)||!s||now.getTime()<=m(e?e[1]:s[1]+72))return true}
+  if(holy(add(d,1),il)){var t=kdX.sunUTC(d,c[3],c[4]);if(!t||now.getTime()>=m(t[1]-kdX.candleMin(c)))return true}
+  return false}catch(e){return d0(now)}}
+function d0(n){return n.getDay()===6||(n.getDay()===5&&n.getHours()>=15)}
+/* this year's surprise: from the birthday until three days after it (so that one falling on Shabbat or Yom Tov is not lost) */
+function current(){var b=born();if(!b)return null;var today=noon(new Date()),r=dateIn(b,add(today,-3));return r&&r.date<=today&&r.y>kdX.hebP(b).y?r:null}
+function seen(y){try{return localStorage.getItem('kd_bday_seen')===String(y)}catch(e){return false}}
+function mark(y){try{localStorage.setItem('kd_bday_seen',String(y))}catch(e){}}
+function words(){var k=K(),L=k.L,me=k.P.me||{},n=(me.n||'').trim(),f=me.g==='f';
+  if(L==='he')return {dir:'rtl',lang:'he',h:'יום הולדת שמח'+(n?', '+n:''),p:'מזל טוב! שלחנו לך היום הפתעה.',play:'לצפייה בהפתעה',close:'סגירה',pill:'ההפתעה שלך',v:f?VID.he_f:VID.he_m,pt:'יום הולדת שמח',pb:'שלחנו לך היום הפתעה. היא מחכה בקודשא.'};
+  if(L==='es')return {dir:'ltr',lang:'es',h:'¡Feliz cumpleaños'+(n?', '+n:'')+'!',p:'¡Mazal tov! Hoy te hemos enviado una sorpresa.',play:'Ver la sorpresa',close:'Cerrar',pill:'Tu sorpresa',v:VID.es||VID.en,pt:'¡Feliz cumpleaños!',pb:'Hoy te hemos enviado una sorpresa. Te espera en Kudsha.'};
+  return {dir:'ltr',lang:'en',h:'Happy birthday'+(n?', '+n:'')+'!',p:'Mazal tov! We have sent you a surprise today.',play:'See your surprise',close:'Close',pill:'Your surprise',v:VID.en,pt:'Happy birthday!',pb:'We have sent you a surprise today. It is waiting in Kudsha.'}}
+function el(tag,css,text){var x=document.createElement(tag);if(css)x.style.cssText=css;if(text)x.textContent=text;return x}
+var BTN='font:700 18px/1.2 system-ui,sans-serif;border:0;border-radius:999px;padding:14px 26px;cursor:pointer;';
+function close(){if(!box)return;var v=box.querySelector('video');if(v)v.pause();box.remove();box=null;tick()}
+function open(y){if(box)return;var w=words();if(pill){pill.remove();pill=null}
+  box=el('div','position:fixed;inset:0;z-index:2147483000;background:rgba(6,12,28,.94);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto');
+  box.id='kd-bday';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label',w.h);box.dir=w.dir;box.lang=w.lang;
+  var card=el('div','max-width:420px;width:100%;text-align:center;color:#F1EADB;background:#0C1626;border:2px solid #C9A45C;border-radius:24px;padding:22px 18px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)');
+  card.appendChild(el('div','font-size:44px;line-height:1','\uD83C\uDF81'));
+  card.appendChild(el('h2','margin:10px 0 6px;font:700 28px/1.25 system-ui,sans-serif;color:#E8C878',w.h));
+  card.appendChild(el('p','margin:0 0 14px;font:400 17px/1.5 system-ui,sans-serif',w.p));
+  if(w.v){var v=el('video','width:100%;max-height:56vh;border-radius:14px;background:#000');v.src=w.v;v.controls=true;v.playsInline=true;v.preload='metadata';
+    var go=el('button',BTN+'background:#C9A45C;color:#1A1206;margin:12px 4px 0',w.play);go.type='button';go.onclick=function(){go.style.display='none';v.play().catch(function(){go.style.display=''})};
+    v.onplay=function(){go.style.display='none'};v.onerror=function(){v.remove();go.remove()};card.appendChild(v);card.appendChild(go)}
+  var x=el('button',BTN+'background:transparent;color:#F1EADB;border:1px solid rgba(241,234,219,.4);margin:12px 4px 0',w.close);x.type='button';x.onclick=close;card.appendChild(x);
+  box.appendChild(card);document.body.appendChild(box);box.addEventListener('keydown',function(e){if(e.key==='Escape')close()});x.focus();mark(y)}
+/* only on the home page, never over the welcome steps, another window or an open section */
+function free(){var s=document.getElementById('shell'),st=document.getElementById('set'),v=document.body.getAttribute('data-v');
+  return (!v||v==='home')&&!document.getElementById('kd-tut')&&!(window.kdEntry&&kdEntry.busy&&kdEntry.busy())&&!document.body.classList.contains('sh-open')&&(!s||s.hidden)&&(!st||st.hidden)&&!document.querySelector('dialog[open]')&&!document.hidden}
+/* what the site's service worker needs for the notification: the days and the words. Stays on the device. */
+function prefs(){if(!window.KD_SITE||!window.caches)return;var b=born(),d=null;
+  if(b){var today=noon(new Date()),r=dateIn(b,add(today,-1));if(r&&r.y>kdX.hebP(b).y&&!seen(r.y)){var w=words();d={y:r.y,days:[key(add(r.date,-1)),key(r.date),key(add(r.date,1))],title:w.pt,body:w.pb,dir:w.dir,lang:w.lang}}}
+  caches.open('kd-prefs').then(function(c){return d?c.put('/__kd/bday',new Response(JSON.stringify(d),{headers:{'content-type':'application/json'}})):c.delete('/__kd/bday')}).catch(function(){})}
+function tick(){try{if(!K()||box)return;var r=current();
+  if(!r||resting(new Date())){if(pill){pill.remove();pill=null}return}
+  if(!free()){if(pill)pill.style.display='none';return}
+  if(!seen(r.y)){open(r.y);return}
+  if(!pill){pill=el('button',BTN+'position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:900;background:#C9A45C;color:#1A1206;box-shadow:0 8px 24px rgba(0,0,0,.35)','\uD83C\uDF81 '+words().pill);pill.type='button';pill.id='kd-bday-pill';pill.onclick=function(){var c=current();if(c&&!resting(new Date()))open(c.y)};document.body.appendChild(pill)}
+  pill.style.display=''}catch(e){}}
+function all(){tick();try{if(K())prefs()}catch(e){}}
+setTimeout(all,1200);setInterval(tick,2000);setInterval(all,6e4);document.addEventListener('visibilitychange',all);
+window.kdBday={dateIn:dateIn,resting:resting,current:current};
+})();
+</script>
 </body></html>
