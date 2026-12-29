@@ -5838,34 +5838,58 @@ D.addEventListener('change',function(e){if(e.target&&/^(rem-city|st-city|kz-c|kz
   if(s)kdShell.open(s,/^#[\w\-%.=]*$/.test(h)?h:'')})();
 })();</script>
 <style id="kd-story-css">
-#kd-story{margin:18px 0;padding:18px;border-radius:18px;border:1.5px solid var(--kd-gold,#E3BC6A);background:var(--kd-pan,#13233B);color:var(--kd-ink,#F1EADB);text-align:start}
-#kd-story h2{margin:0;font:700 1.7rem/1.25 var(--f-display);color:var(--kd-goldt,#F2D08A);text-wrap:balance}
-#kd-story p{margin:6px 0 14px;font-size:1.08rem;line-height:1.5}
-#kd-story .kds-v{position:relative;display:block;width:100%;max-width:760px;margin:0 auto;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
-#kd-story .kds-v>*{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0}
-#kd-story .kds-v button{cursor:pointer;background:none}
-#kd-story .kds-v img{width:100%;height:100%;object-fit:cover}
-#kd-story .kds-v i{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:12px;background:rgba(12,22,38,.85);border:1.5px solid var(--kd-gold,#E3BC6A)}
-#kd-story .kds-v i::after{content:"";position:absolute;left:27px;top:14px;border-style:solid;border-width:9px 0 9px 16px;border-color:transparent transparent transparent #fff}
-#kd-story .kds-c{margin:12px 0 0;font-size:.98rem;color:var(--kd-mut,#C9D3E3)}
-#kd-story .kds-c a{color:var(--kd-goldt,#F2D08A);display:inline-block;padding:6px 0}
+@font-face{font-family:'KD Bona';font-weight:700;font-display:swap;src:url(ft/BonaNova-700.ttf) format('truetype')}
+@font-face{font-family:'KD Cinzel';font-weight:600;font-display:swap;src:url(ft/Cinzel-600.ttf) format('truetype')}
+#kd-story{--kds-f:'KD Bona',var(--f-display);position:relative;margin:26px 0;padding:34px 22px 22px;border-radius:22px;border:2px solid #E3BC6A;background:radial-gradient(120% 70% at 50% 0%,#24457A 0%,#12233F 48%,#0A1426 100%);box-shadow:inset 0 0 0 5px #0A1426,inset 0 0 0 6px rgba(227,188,106,.55),0 18px 36px -14px rgba(0,0,0,.6);color:#F6EEDC;text-align:center;display:grid;justify-items:center;gap:14px}
+#kd-story .kds-m{position:relative;margin-bottom:14px}
+#kd-story .kds-l{position:absolute;inset-inline-end:-14px;bottom:-12px;width:84px;height:84px;border-radius:50%;border:2px solid #F2D08A;background:#0A1426;box-shadow:0 8px 18px rgba(0,0,0,.55)}
+#kd-story .kds-p{position:relative;width:220px;height:220px;border-radius:50%;overflow:hidden;border:3px solid #F2D08A;box-shadow:0 0 0 5px #0A1426,0 0 0 7px #B8893A,0 16px 30px rgba(0,0,0,.55);background:#1B3156}
+#kd-story .kds-p img{display:block;width:100%;height:100%;object-fit:cover}
+#kd-story h2{margin:8px 0 0;font:700 2.75rem/1.12 var(--kds-f);text-wrap:balance;background:linear-gradient(180deg,#FFF1C9 0%,#F2D08A 45%,#C8963E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.55))}
+#kd-story:not([lang=he]) h2{font:600 2.1rem/1.2 'KD Cinzel',var(--kds-f)}
+#kd-story .kds-s{margin:0;font:700 1.45rem/1.35 var(--kds-f);color:#F6EEDC;text-wrap:balance}
+#kd-story .kds-r{width:150px;height:1px;background:linear-gradient(90deg,transparent,#E3BC6A,transparent)}
+html body #kd-story .kds-go{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:8px 34px;border:1px solid #FFE7AE;border-radius:999px;background:linear-gradient(180deg,#FBE3A6,#D7A74E 60%,#B8893A);color:#14213A;font:700 1.4rem var(--kds-f);box-shadow:0 10px 22px -6px rgba(0,0,0,.6);cursor:pointer}
+#kd-story .kds-go i{width:0;height:0;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #14213A}
+#kd-story .kds-v{width:100%;max-width:760px;aspect-ratio:16/9;border:2px solid #E3BC6A;border-radius:12px;overflow:hidden;background:#000}
+#kd-story .kds-v iframe{display:block;width:100%;height:100%;border:0}
+#kd-story .kds-c{margin:4px 0 0;font-size:.9rem;color:#AEBBD2}
+#kd-story .kds-c a{color:#F2D08A;display:inline-block;padding:6px 0}
+@media (min-width:1100px){
+ #kd-story{grid-template-columns:320px minmax(0,1fr);column-gap:36px;padding:44px 52px;align-items:center}
+ #kd-story>*{grid-column:2}
+ #kd-story .kds-m{grid-column:1;grid-row:1/span 5;margin:0}
+ #kd-story .kds-l{width:108px;height:108px}
+  #kd-story h2{font-size:3.6rem}
+ #kd-story:not([lang=he]) h2{font-size:2.8rem}
+ #kd-story>.kds-v{grid-column:1/-1}
+}
 </style>
 <script id="kd-story-js">(function(){
-/* kd-story: "Our story" card on the home page, site only. The video stays on YouTube; the player loads on a tap. */
+/* kd-story: Daniel Tamir's story on the home page, site only. The video stays on YouTube; the player loads on a tap. */
 var D=document,ID='6qEp8rQ-hA0',card=null,lang='';
-var TXT={
- he:['הסיפור שלנו','מי עומד מאחורי קודשא: הסיפור של דניאל תמיר.','הפעלת הסרטון','מתוך הערוץ','לצפייה ביוטיוב'],
- en:['Our story','Who is behind Kudsha: the story of Daniel Tamir. The video is in Hebrew.','Play the video','From the channel','Watch on YouTube'],
- es:['Nuestra historia','Quién está detrás de Kudsha: la historia de Daniel Tamir. El video está en hebreo.','Reproducir el video','Del canal','Ver en YouTube']};
+var TX={
+ he:['הסיפור של דניאל תמיר','מכדורסלן מקצועי לחסיד','צפייה בסיפור','מתוך הערוץ','לצפייה ביוטיוב'],
+ en:['The story of Daniel Tamir','From professional basketball player to Chassid','Watch the story','From the channel','Watch on YouTube'],
+ es:['La historia de Daniel Tamir','De basquetbolista profesional a jasid','Ver la historia','Del canal','Ver en YouTube']};
 function draw(){var pad=D.querySelector('#v-home .pad');if(!pad)return;
- var L=(window.__kd&&window.__kd.L)||'he';if(!TXT[L])L='he';var x=TXT[L];
+ var L=(window.__kd&&window.__kd.L)||'he';if(!TX[L])L='he';var x=TX[L];
  if(!card){card=D.createElement('section');card.id='kd-story'}
  if(card.parentNode!==pad)pad.insertBefore(card,pad.querySelector(':scope>#kdf-ct,:scope>#kd-ct'));
- if(L===lang)return;lang=L;card.dir=L==='he'?'rtl':'ltr';card.setAttribute('aria-label',x[0]);
- card.innerHTML='<h2>'+x[0]+'</h2><p>'+x[1]+'</p><div class="kds-v"><button type="button" aria-label="'+x[2]+'"><img src="https://i.ytimg.com/vi/'+ID+'/hqdefault.jpg" alt="" loading="lazy"><i></i></button></div>'
-  +'<p class="kds-c">'+x[3]+' <bdi>Yesod Groups | In Ori’s Living Room</bdi> · <a href="https://www.youtube.com/watch?v='+ID+'" target="_blank" rel="noopener">'+x[4]+'</a></p>';
- card.querySelector('button').addEventListener('click',function(){var f=D.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+ID+'?autoplay=1&rel=0';f.title=x[0];f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';this.parentNode.replaceChild(f,this);f.focus()})}
+ if(L===lang)return;lang=L;card.lang=L;card.dir=L==='he'?'rtl':'ltr';card.setAttribute('aria-label',x[0]);
+ card.innerHTML='<div class="kds-m"><div class="kds-p"><img src="pic/daniel-tamir.jpg" width="440" height="440" alt="'+x[0]+'" loading="lazy"></div><img class="kds-l" src="pic/s/logo.webp" alt="Kudsha"></div>'
+  +'<h2>'+x[0]+'</h2><p class="kds-s">'+x[1]+'</p><div class="kds-r"></div>'
+  +'<button type="button" class="kds-go"><i></i>'+x[2]+'</button>'
+  +'<p class="kds-c">'+x[3]+' <bdi>Yesod Groups</bdi> · <a href="https://www.youtube.com/watch?v='+ID+'" target="_blank" rel="noopener">'+x[4]+'</a></p>';
+ card.querySelector('.kds-go').addEventListener('click',function(){var v=D.createElement('div'),f=D.createElement('iframe');v.className='kds-v';f.src='https://www.youtube-nocookie.com/embed/'+ID+'?autoplay=1&rel=0&playsinline=1';f.title=x[0];f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';v.appendChild(f);this.parentNode.replaceChild(v,this);f.focus()})}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',draw);else draw();
 setInterval(draw,1500);
+})();</script>
+<script id="kd-skip-js">(function(){
+/* The first-visit welcome has no way out and starts again on every visit until its last step. Show its own "skip" button, and remember that it was skipped. */
+var D=document;
+function first(){try{return !(JSON.parse(localStorage.getItem('kd_tut')||'{}')||{}).done}catch(e){return false}}
+new MutationObserver(function(){var b=D.querySelector('#kd-tut-e .kdt-sk');if(b&&b.hidden&&first())b.hidden=false}).observe(D.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+D.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#kd-tut-e .kdt-sk')&&first())try{localStorage.setItem('kd_tut',JSON.stringify({done:Date.now(),v:2}))}catch(x){}},true);
 })();</script>
 </body></html>
