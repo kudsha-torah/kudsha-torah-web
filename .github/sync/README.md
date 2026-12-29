@@ -35,4 +35,4 @@ Delete the folder once the change is in the live app.
 - `shabbat-times`: end of Shabbat (sun 8.5 degrees below the horizon), candle minutes by local custom, more cities, and the Shabbat card on the home page.
 - `story`: the "Our story" card with the video of Daniel Tamir, on the home page above "Contact us", and a skip button on the first-visit welcome.
 - `birthday`: a surprise card on the Hebrew birthday (the birth date from the welcome steps; not on Shabbat or Yom Tov); the notification words are in `web/sw.js`.
-- `yedidya`: "Learn with Yedidya" on the home page (he, en, es): 12 topics with the short films (Hebrew for now). For the app: upload the films as assets, `apply.py --bundle yd.json vids.json`, upload yd.json, then `apply.py DIR data=<asset url>`.
+- `yedidya`: "Learn with Yedidya" on the home page (he, en, es): 12 topics with the short films (Hebrew for now). For the app: upload the films as assets, `apply.py --bundle yd.json vids.json`, upload yd.json, then `apply.py DIR data=<asset url>`. It also adds four "break with Yedidya" stops to the journey path in `s/game` (app: upload `j/*.mp4` as assets, then `apply.py --journey <game page> urls.json`).
