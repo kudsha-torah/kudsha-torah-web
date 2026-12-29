@@ -5838,31 +5838,32 @@ D.addEventListener('change',function(e){if(e.target&&/^(rem-city|st-city|kz-c|kz
   if(s)kdShell.open(s,/^#[\w\-%.=]*$/.test(h)?h:'')})();
 })();</script>
 <style id="kd-story-css">
+/* this card is navy and gold by day and by night: ".kdt" in each selector keeps the day-colour engine (kd-line.js, SKIP) from repainting it */
 @font-face{font-family:'KD Bona';font-weight:700;font-display:swap;src:url(ft/BonaNova-700.ttf) format('truetype')}
 @font-face{font-family:'KD Cinzel';font-weight:600;font-display:swap;src:url(ft/Cinzel-600.ttf) format('truetype')}
-#kd-story{--kds-f:'KD Bona',var(--f-display);position:relative;margin:26px 0;padding:34px 22px 22px;border-radius:22px;border:2px solid #E3BC6A;background:radial-gradient(120% 70% at 50% 0%,#24457A 0%,#12233F 48%,#0A1426 100%);box-shadow:inset 0 0 0 5px #0A1426,inset 0 0 0 6px rgba(227,188,106,.55),0 18px 36px -14px rgba(0,0,0,.6);color:#F6EEDC;text-align:center;display:grid;justify-items:center;gap:14px}
-#kd-story .kds-m{position:relative;margin-bottom:14px}
-#kd-story .kds-l{position:absolute;inset-inline-end:-14px;bottom:-12px;width:84px;height:84px;border-radius:50%;border:2px solid #F2D08A;background:#0A1426;box-shadow:0 8px 18px rgba(0,0,0,.55)}
-#kd-story .kds-p{position:relative;width:220px;height:220px;border-radius:50%;overflow:hidden;border:3px solid #F2D08A;box-shadow:0 0 0 5px #0A1426,0 0 0 7px #B8893A,0 16px 30px rgba(0,0,0,.55);background:#1B3156}
-#kd-story .kds-p img{display:block;width:100%;height:100%;object-fit:cover}
-#kd-story h2{margin:8px 0 0;font:700 2.75rem/1.12 var(--kds-f);text-wrap:balance;background:linear-gradient(180deg,#FFF1C9 0%,#F2D08A 45%,#C8963E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.55))}
-#kd-story:not([lang=he]) h2{font:600 2.1rem/1.2 'KD Cinzel',var(--kds-f)}
-#kd-story .kds-s{margin:0;font:700 1.45rem/1.35 var(--kds-f);color:#F6EEDC;text-wrap:balance}
-#kd-story .kds-r{width:150px;height:1px;background:linear-gradient(90deg,transparent,#E3BC6A,transparent)}
-html body #kd-story .kds-go{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:8px 34px;border:1px solid #FFE7AE;border-radius:999px;background:linear-gradient(180deg,#FBE3A6,#D7A74E 60%,#B8893A);color:#14213A;font:700 1.4rem var(--kds-f);box-shadow:0 10px 22px -6px rgba(0,0,0,.6);cursor:pointer}
-#kd-story .kds-go i{width:0;height:0;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #14213A}
-#kd-story .kds-v{width:100%;max-width:760px;aspect-ratio:16/9;border:2px solid #E3BC6A;border-radius:12px;overflow:hidden;background:#000}
-#kd-story .kds-v iframe{display:block;width:100%;height:100%;border:0}
-#kd-story .kds-c{margin:4px 0 0;font-size:.9rem;color:#AEBBD2}
-#kd-story .kds-c a{color:#F2D08A;display:inline-block;padding:6px 0}
+#kd-story:not(.kdt){--kds-f:'KD Bona',var(--f-display);position:relative;margin:26px 0;padding:34px 22px 22px;border-radius:22px;border:2px solid #E3BC6A;background:radial-gradient(120% 70% at 50% 0%,#24457A 0%,#12233F 48%,#0A1426 100%);box-shadow:inset 0 0 0 5px #0A1426,inset 0 0 0 6px rgba(227,188,106,.55),0 18px 36px -14px rgba(0,0,0,.6);color:#F6EEDC;text-align:center;display:grid;justify-items:center;gap:14px}
+#kd-story:not(.kdt) .kds-m{position:relative;margin-bottom:14px}
+#kd-story:not(.kdt) .kds-l{position:absolute;inset-inline-end:-14px;bottom:-12px;width:84px;height:84px;border-radius:50%;border:2px solid #F2D08A;background:#0A1426;box-shadow:0 8px 18px rgba(0,0,0,.55)}
+#kd-story:not(.kdt) .kds-p{position:relative;width:220px;height:220px;border-radius:50%;overflow:hidden;border:3px solid #F2D08A;box-shadow:0 0 0 5px #0A1426,0 0 0 7px #B8893A,0 16px 30px rgba(0,0,0,.55);background:#1B3156}
+#kd-story:not(.kdt) .kds-p img{display:block;width:100%;height:100%;object-fit:cover}
+#kd-story:not(.kdt) h2{margin:8px 0 0;font:700 2.75rem/1.12 var(--kds-f);text-wrap:balance;background:linear-gradient(180deg,#FFF1C9 0%,#F2D08A 45%,#C8963E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.55))}
+#kd-story:not(.kdt):not([lang=he]) h2{font:600 2.1rem/1.2 'KD Cinzel',var(--kds-f)}
+#kd-story:not(.kdt) .kds-s{margin:0;font:700 1.45rem/1.35 var(--kds-f);color:#F6EEDC;text-wrap:balance}
+#kd-story:not(.kdt) .kds-r{width:150px;height:1px;background:linear-gradient(90deg,transparent,#E3BC6A,transparent)}
+html body #kd-story:not(.kdt) .kds-go{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:8px 34px;border:1px solid #FFE7AE;border-radius:999px;background:linear-gradient(180deg,#FBE3A6,#D7A74E 60%,#B8893A);color:#14213A;font:700 1.4rem var(--kds-f);box-shadow:0 10px 22px -6px rgba(0,0,0,.6);cursor:pointer}
+#kd-story:not(.kdt) .kds-go i{width:0;height:0;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #14213A}
+#kd-story:not(.kdt) .kds-v{width:100%;max-width:760px;aspect-ratio:16/9;border:2px solid #E3BC6A;border-radius:12px;overflow:hidden;background:#000}
+#kd-story:not(.kdt) .kds-v iframe{display:block;width:100%;height:100%;border:0}
+#kd-story:not(.kdt) .kds-c{margin:4px 0 0;font-size:.9rem;color:#AEBBD2}
+#kd-story:not(.kdt) .kds-c a{color:#F2D08A;display:inline-block;padding:6px 0}
 @media (min-width:1100px){
- #kd-story{grid-template-columns:320px minmax(0,1fr);column-gap:36px;padding:44px 52px;align-items:center}
- #kd-story>*{grid-column:2}
- #kd-story .kds-m{grid-column:1;grid-row:1/span 5;margin:0}
- #kd-story .kds-l{width:108px;height:108px}
-  #kd-story h2{font-size:3.6rem}
- #kd-story:not([lang=he]) h2{font-size:2.8rem}
- #kd-story>.kds-v{grid-column:1/-1}
+ #kd-story:not(.kdt){grid-template-columns:320px minmax(0,1fr);column-gap:36px;padding:44px 52px;align-items:center}
+ #kd-story:not(.kdt)>*{grid-column:2}
+ #kd-story:not(.kdt) .kds-m{grid-column:1;grid-row:1/span 5;margin:0}
+ #kd-story:not(.kdt) .kds-l{width:108px;height:108px}
+  #kd-story:not(.kdt) h2{font-size:3.6rem}
+ #kd-story:not(.kdt):not([lang=he]) h2{font-size:2.8rem}
+ #kd-story:not(.kdt)>.kds-v{grid-column:1/-1}
 }
 </style>
 <script id="kd-story-js">(function(){
