@@ -34,3 +34,4 @@ If the app changed and a patch no longer fits, it writes nothing and the sync st
 Delete the folder once the change is in the live app.
 - `shabbat-times`: end of Shabbat (sun 8.5 degrees below the horizon), candle minutes by local custom, more cities, and the Shabbat card on the home page.
 - `story`: the "Our story" card with the video of Daniel Tamir, on the home page above "Contact us", and a skip button on the first-visit welcome.
+- `birthday`: a surprise card on the Hebrew birthday (the birth date from the welcome steps; not on Shabbat or Yom Tov); the notification words are in `web/sw.js`.
