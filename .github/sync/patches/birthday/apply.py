@@ -14,3 +14,8 @@ i = h.rfind('</body>')
 h = h[:i] + block + h[i:] if i > 0 else h + '\n' + block
 open(p, 'w', encoding='utf-8', newline='').write(h)
 print('applied')
+# the videos that sit beside the patch go to the site (the app gets them as assets, passed as arguments above)
+import shutil
+for f in os.listdir(here):
+    if f.endswith('.mp4'):
+        os.makedirs(os.path.join(sys.argv[1], 'pic'), exist_ok=True); shutil.copyfile(os.path.join(here, f), os.path.join(sys.argv[1], 'pic', f))

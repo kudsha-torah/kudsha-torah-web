@@ -5895,7 +5895,7 @@ D.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#k
 <script id="kd-bday-js">/* kd-bday: a surprise on the Hebrew birthday. The birth date stays on the device; never opens on Shabbat or Yom Tov. */
 (function(){
 /* video addresses; empty = greeting without video. he_m: Hebrew to a man, he_f: Hebrew to a woman */
-var VID={he_m:'',he_f:'',en:'',es:''};
+var VID={he_m:'',he_f:'',en:'pic/bday-en.mp4',es:''};
 var DAY=864e5,box=null,pill=null;
 function K(){return window.__kd&&window.kdX?window.__kd:null}
 function noon(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate(),12)}
@@ -5924,9 +5924,9 @@ function current(){var b=born();if(!b)return null;var today=noon(new Date()),r=d
 function seen(y){try{return localStorage.getItem('kd_bday_seen')===String(y)}catch(e){return false}}
 function mark(y){try{localStorage.setItem('kd_bday_seen',String(y))}catch(e){}}
 function words(){var k=K(),L=k.L,me=k.P.me||{},n=(me.n||'').trim(),f=me.g==='f';
-  if(L==='he')return {dir:'rtl',lang:'he',h:'יום הולדת שמח'+(n?', '+n:''),p:'מזל טוב! שלחנו לך היום הפתעה.',play:'לצפייה בהפתעה',close:'סגירה',pill:'ההפתעה שלך',v:f?VID.he_f:VID.he_m,pt:'יום הולדת שמח',pb:'שלחנו לך היום הפתעה. היא מחכה בקודשא.'};
-  if(L==='es')return {dir:'ltr',lang:'es',h:'¡Feliz cumpleaños'+(n?', '+n:'')+'!',p:'¡Mazal tov! Hoy te hemos enviado una sorpresa.',play:'Ver la sorpresa',close:'Cerrar',pill:'Tu sorpresa',v:VID.es||VID.en,pt:'¡Feliz cumpleaños!',pb:'Hoy te hemos enviado una sorpresa. Te espera en Kudsha.'};
-  return {dir:'ltr',lang:'en',h:'Happy birthday'+(n?', '+n:'')+'!',p:'Mazal tov! We have sent you a surprise today.',play:'See your surprise',close:'Close',pill:'Your surprise',v:VID.en,pt:'Happy birthday!',pb:'We have sent you a surprise today. It is waiting in Kudsha.'}}
+  if(L==='he')return {dir:'rtl',lang:'he',h:'יום הולדת שמח'+(n?', '+n:''),p:'מזל טוב! שלחנו לך היום הפתעה.',play:'לצפייה בהפתעה',close:'סגירה',wish:'מזל טוב! שתהיה שנה טובה ומתוקה, מלאה בתורה ובשמחה.',pill:'ההפתעה שלך',v:f?VID.he_f:VID.he_m,pt:'יום הולדת שמח',pb:'שלחנו לך היום הפתעה. היא מחכה בקודשא.'};
+  if(L==='es')return {dir:'ltr',lang:'es',h:'¡Feliz cumpleaños'+(n?', '+n:'')+'!',p:'¡Mazal tov! Hoy te hemos enviado una sorpresa.',play:'Ver la sorpresa',close:'Cerrar',wish:'¡Mazal tov! Que sea un año bueno y dulce, lleno de Torá y alegría.',pill:'Tu sorpresa',v:VID.es||VID.en,pt:'¡Feliz cumpleaños!',pb:'Hoy te hemos enviado una sorpresa. Te espera en Kudsha.'};
+  return {dir:'ltr',lang:'en',h:'Happy birthday'+(n?', '+n:'')+'!',p:'Mazal tov! We have sent you a surprise today.',play:'See your surprise',close:'Close',wish:'Mazal tov! May it be a good and sweet year, full of Torah and joy.',pill:'Your surprise',v:VID.en,pt:'Happy birthday!',pb:'We have sent you a surprise today. It is waiting in Kudsha.'}}
 function el(tag,css,text){var x=document.createElement(tag);if(css)x.style.cssText=css;if(text)x.textContent=text;return x}
 var BTN='font:700 18px/1.2 system-ui,sans-serif;border:0;border-radius:999px;padding:14px 26px;cursor:pointer;';
 function close(){if(!box)return;var v=box.querySelector('video');if(v)v.pause();box.remove();box=null;tick()}
@@ -5936,7 +5936,7 @@ function open(y){if(box)return;var w=words();if(pill){pill.remove();pill=null}
   var card=el('div','max-width:420px;width:100%;text-align:center;color:#F1EADB;background:#0C1626;border:2px solid #C9A45C;border-radius:24px;padding:22px 18px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)');
   card.appendChild(el('div','font-size:44px;line-height:1','\uD83C\uDF81'));
   card.appendChild(el('h2','margin:10px 0 6px;font:700 28px/1.25 system-ui,sans-serif;color:#E8C878',w.h));
-  card.appendChild(el('p','margin:0 0 14px;font:400 17px/1.5 system-ui,sans-serif',w.p));
+  card.appendChild(el('p','margin:0 0 14px;font:400 17px/1.5 system-ui,sans-serif',w.v?w.p:w.wish));
   if(w.v){var v=el('video','width:100%;max-height:56vh;border-radius:14px;background:#000');v.src=w.v;v.controls=true;v.playsInline=true;v.preload='metadata';
     var go=el('button',BTN+'background:#C9A45C;color:#1A1206;margin:12px 4px 0',w.play);go.type='button';go.onclick=function(){go.style.display='none';v.play().catch(function(){go.style.display=''})};
     v.onplay=function(){go.style.display='none'};v.onerror=function(){v.remove();go.remove()};card.appendChild(v);card.appendChild(go)}
