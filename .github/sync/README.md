@@ -26,3 +26,13 @@ gzipped woven explanation of a finished tractate (same JSON as the app's uploade
 `lib/s/...` holds copies of app files that moved out of the app's file list into app assets
 (`/am.json` in the app maps the old path to its asset id). The site reads the same path under `lib/`.
 When such a file changes, update the asset id in `am.json` and the copy here together.
+
+## patches/ (changes the live app does not have yet, since 2026-12-27)
+Each folder in `.github/sync/patches/` holds an `apply.py DIR` that the sync runs on the built site, right after `build.py`.
+Without it, the next sync would bring the old text back. A patch does nothing when the live app already contains the change.
+If the app changed and a patch no longer fits, it writes nothing and the sync stops: the site stays as it was until the patch is updated.
+Delete the folder once the change is in the live app.
+- `shabbat-times`: end of Shabbat (sun 8.5 degrees below the horizon), candle minutes by local custom, more cities, and the Shabbat card on the home page.
+- `story`: the "Our story" card with the video of Daniel Tamir, on the home page above "Contact us", and a skip button on the first-visit welcome.
+- `birthday`: a surprise card on the Hebrew birthday (the birth date from the welcome steps; not on Shabbat or Yom Tov); the notification words are in `web/sw.js`.
+- `yedidya`: "Learn with Yedidya" on the home page (he, en, es): 12 topics with the short films (Hebrew for now). For the app: upload the films as assets, `apply.py --bundle yd.json vids.json`, upload yd.json, then `apply.py DIR data=<asset url>`. It also adds four "break with Yedidya" stops to the journey path in `s/game` (app: upload `j/*.mp4` as assets, then `apply.py --journey <game page> urls.json`).
