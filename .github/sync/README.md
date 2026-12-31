@@ -17,3 +17,21 @@ The artifact host stopped redirecting old version URLs (they now return 403), so
 can no longer discover the live version by itself. After publishing a new version of the home
 app (682c47d0), write its version id to `.github/sync/live` on main: the push triggers a sync.
 A manual run can also pass the version as the `version` input of the workflow.
+
+## lib/ (site-only heavy libraries, since 2026-12-24)
+`lib/` is NOT part of the app copy and the sync never touches it. `lib/bavli/<tractate>-<chunk>.bin` is the
+gzipped woven explanation of a finished tractate (same JSON as the app's uploaded assets listed in
+`s/bavli/lib.json`; chunk = amud // 32). Add the files here before publishing a new `s/bavli/lib.json`.
+
+`lib/s/...` holds copies of app files that moved out of the app's file list into app assets
+(`/am.json` in the app maps the old path to its asset id). The site reads the same path under `lib/`.
+When such a file changes, update the asset id in `am.json` and the copy here together.
+
+## patches/ (changes the live app does not have yet, since 2026-12-27)
+Each folder in `.github/sync/patches/` holds an `apply.py DIR` that the sync runs on the built site, right after `build.py`.
+Without it, the next sync would bring the old text back. A patch does nothing when the live app already contains the change.
+If the app changed and a patch no longer fits, it writes nothing and the sync stops: the site stays as it was until the patch is updated.
+Delete the folder once the change is in the live app.
+All four patches of December 2026 (shabbat-times, story, birthday, yedidya) are in the live app since 1798725667-4857, so their folders were removed.
+The `siddur` patch (PR 239) is in the live app since 1798726288-9876 (its 32 `bx` maps are one file there, `s/siddur/bx/all.json`), so it was removed too.
+Their films and pictures for the site are in `lib/bday`, `lib/yedidya` and `lib/s/agadta` (`films.json` there holds opening dates and YouTube ids and wins over the app's copy).

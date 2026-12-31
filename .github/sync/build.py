@@ -5,7 +5,8 @@ static web site. Usage: build.py RAW_DIR OUT_DIR SITE_URL
 - rewrites https://claude.ai/artifact/<key> -> SITE_URL/?a=<key> (same key, so the
   in-app shell still recognises every link and opens the section inside the site)
 - adds a web <head> (title, description, social cards, icons) and the web layer
-  script (deep links ?a=<section>, shareable URLs) to the home page
+  script (deep links ?a=<section>, shareable URLs, notification worker) to the home page
+- copies web/ (install manifest, icons, sw.js, cal/) to the site root
 - writes CNAME, robots.txt, sitemap.xml, 404.html, .nojekyll
 """
 import os, re, sys, shutil, json, html
@@ -20,7 +21,9 @@ HEAD = '''<meta charset=utf8>
 <meta name="description" content="קודשא: לימוד תורה בעברית, אנגלית וספרדית. סידור, פרשת השבוע, חוק לישראל, הלכה, משנה וגמרא בביאור משולב, חסידות, מוסר וסיפורי צדיקים. Kudsha: Torah learning in Hebrew, English and Spanish.">
 <meta name="theme-color" content="#0C1626">
 <link rel="icon" type="image/png" href="brand/icon.png">
-<link rel="apple-touch-icon" href="brand/icon.png">
+<link rel="apple-touch-icon" href="pwa/192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>/* the site can send reminders (sw.js, cal/) */window.KD_SITE=1</script>
 <link rel="canonical" href="{site}/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kudsha · קודשא">
@@ -33,6 +36,7 @@ HEAD = '''<meta charset=utf8>
 
 LAYER = r'''<script id="kd-web">/* kd-web: web-site layer (deep links + shareable section URLs). Added by the site build, not part of the app. */
 (function(){
+ if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
  var H=history,ps=H.pushState.bind(H),rs=H.replaceState.bind(H),base=location.pathname;
  function M(){return window.kdShell&&kdShell.map}
  function keyFor(src){var m=M(),k;if(!m||!src)return null;src=src.split('#')[0].replace(/^.*?\/(s\/)/,'$1');
@@ -71,6 +75,9 @@ for root, _, files in os.walk(RAW):
             if fn == 'index.html' and rel.startswith('s/'): pages.append(rel)
         else:
             shutil.copyfile(src, dst)
+
+# files that exist only on the site: install manifest, icons, notification worker, reminder calendars
+shutil.copytree(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'web'), OUT, dirs_exist_ok=True)
 
 host = SITE.split('://', 1)[1].split('/')[0]
 if not host.endswith('github.io'): open(os.path.join(OUT, 'CNAME'), 'w').write(host + '\n')

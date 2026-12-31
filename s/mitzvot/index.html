@@ -186,7 +186,8 @@ if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('e
 var TODAY=new Date(),TK=dk(TODAY);
 function doneOn(key){return M.d[key]||[]}
 function pctOn(d){var l=list(d).filter(function(v){return !v.opt}),dn=doneOn(dk(d));if(!l.length)return 0;return Math.round(100*l.filter(function(v){return dn.indexOf(v.id)>=0}).length/l.length)}
-function streak(){var n=0,d=new Date();for(var i=0;i<400;i++){if((M.d[dk(d)]||[]).length)n++;else if(i>0)break;d.setDate(d.getDate()-1)}return n}
+function kdRest(d){try{return !!(parent.kdHoly&&parent.kdHoly(d))}catch(e){return false}}
+function streak(){var n=0,d=new Date();for(var i=0;i<400;i++){if((M.d[dk(d)]||[]).length)n++;else if(i>0&&!kdRest(d))break;d.setDate(d.getDate()-1)}return n}
 function total(){var n=0;for(var k in M.d)n+=M.d[k].length;return n}
 function save(){sv('mitzvot:p',M);
  try{var H=ld('home:p',{seen:{},days:[]});if(!H.log)H.log={};var lg=H.log.mitzvot||(H.log.mitzvot=[]);if(lg.indexOf(TK)<0){lg.push(TK);if(lg.length>40)lg.shift()}
@@ -225,7 +226,7 @@ function render(prev){
   var r=it.filter(function(v){return !v.opt}),rd=r.filter(function(v){return dn.indexOf(v.id)>=0}).length,gp=r.length?Math.round(100*rd/r.length):(it.some(function(v){return dn.indexOf(v.id)>=0})?100:0);
   out+='<section class="grp"><h3>'+T(gr[1],gr[2])+'<span class="gb"><i style="width:'+gp+'%"></i></span></h3>';
   it.forEach(function(v){var d0=dn.indexOf(v.id)>=0,c=0;for(var q=0;q<7;q++){var dd=new Date(TODAY);dd.setDate(TODAY.getDate()-q);if((M.d[dk(dd)]||[]).indexOf(v.id)>=0)c++}
-   out+='<div class="it'+(d0?' done':'')+'" data-id="'+v.id+'"><button class="ck" type="button" aria-pressed="'+d0+'" aria-label="'+T('סמן','Mark')+'">'+CHECK+'</button><div class="nm" data-inf><b>'+T(v.he,v.en)+(v.opt?'<span class="opt">'+T('רשות','optional')+'</span>':'')+'</b><span>'+T(v.hh,v.he2)+'</span></div><div class="vb" title="'+T('ב־7 הימים האחרונים','Last 7 days')+'"><i style="height:'+Math.round(100*c/7)+'%"></i></div><div class="inf">'+(v.w?'<span class="w">'+v.w+'</span>':'')+'<span class="src">'+T('מקור: ','Source: ')+T(v.sh,v.se,SRC(v.se))+'</span></div></div>'});
+   out+='<div class="it'+(d0?' done':'')+'" data-id="'+v.id+'"><button class="ck" type="button" aria-pressed="'+d0+'" aria-label="'+T('סמן','Mark')+'">'+CHECK+'</button><div class="nm" data-inf><b>'+T(v.he,v.en)+(v.opt?'<span class="opt">'+T('רשות','optional')+'</span>':'')+'</b><span>'+T(v.hh,v.he2)+'</span></div><div class="vb" title="'+T('ב־7 הימים האחרונים','Last 7 days')+'"><i style="height:'+Math.round(100*c/7)+'%"></i></div><div class="inf">'+(v.w?'<span class="w">'+v.w+'</span>':'')+'<span class="src">'+T('מקור: ','Source: ')+T(v.sh,v.se,SRC(v.se)).replace(/ · (?:לבדיקת הרב|for rabbi review|para revisión del rabino)/,'')+'</span></div></div>'});
   out+='</section>'});
  document.getElementById('groups').innerHTML=out;
  /* profile */
