@@ -119,7 +119,7 @@ window.kdPV=function(){var k=PI+LG();if(k!==lp){lp=k;$1('#vids').innerHTML='';D=
  if(TAB==='vid'){if(!D)paint();else if(!F){var f=$1('#vids .kv-b');if(f)warm(D[f.dataset.g][f.dataset.k][0][0])}}if(TAB==='pardes')pard();intr()};
 
 /* ---------- opening: what this parasha is about (hero + first tab) ----------
-   pd/<book>.json["<parasha>"].i = {r:[range x3], o:[plain opening x3], h:[lines x3], s:[story x3], m:[{h:[3],x:[3]}], l:[3], n:[3]} */
+   pd/<book>.json["<parasha>"].i = {r:[range x3], o:[plain opening x3], a:[[aliyah title he,en,es, range he, range]x7], h:[lines x3], s:[story x3], m:[{h:[3],x:[3]}], l:[3], n:[3]} */
 var INC=document.createElement('style');INC.textContent=`
 @media(min-width:1000px){.tabs.tabs{max-width:1120px!important}}
 .pick.kin label+label{display:none}
@@ -143,6 +143,16 @@ var INC=document.createElement('style');INC.textContent=`
 .kinx li{padding:14px 0 2px;border-top:1px solid var(--kd-line,var(--rule))}.kinx li:first-child{border:0;padding-top:2px}
 .kinx .two{display:grid;gap:18px}.kinx .two section{margin:0}
 @media(min-width:900px){.kinx .two{grid-template-columns:1fr 1fr}}
+.kin-all{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;min-height:72px;margin:0 0 18px;padding:12px 20px;border-radius:20px;cursor:pointer;border:1.5px solid #8A6414;color:#2A1C05;background:linear-gradient(100deg,#E3BC6A,#FBE7AB 45%,#E3BC6A);-webkit-tap-highlight-color:transparent}
+.kin-all span{flex:1;min-width:0}.kin-all b{display:block;font:900 1.24rem/1.3 "Frank Ruhl Libre",serif}.kin-all small{display:block;font:500 1rem/1.4 "Frank Ruhl Libre",serif;margin-top:2px}
+.kin-all i,.kin-al summary i{flex:none;width:11px;height:11px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s}.kin-all[aria-expanded=true] i,.kin-al[open]>summary i{transform:translateY(3px) rotate(225deg)}
+.kin-all:focus-visible,.kin-al summary:focus-visible,.kin-al button:focus-visible{outline:3px solid #2F7BD0;outline-offset:2px}
+.kin-as{margin:0 0 18px}.kin-as[hidden]{display:none}
+.kin-al{border:1.5px solid var(--kd-gold,#A67A1E);border-radius:16px;background:var(--kd-pan,var(--paper));margin:0 0 10px;overflow:hidden}
+.kin-al summary{list-style:none;display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 18px;box-sizing:border-box;cursor:pointer;color:var(--kd-goldt,var(--accent))}.kin-al summary::-webkit-details-marker{display:none}
+.kin-al summary span{flex:1;min-width:0}.kin-al summary small{display:block;font:500 .95rem/1.4 "Frank Ruhl Libre",serif;color:var(--kd-mut,var(--muted))}.kin-al summary b{display:block;font:700 1.2rem/1.35 "Frank Ruhl Libre",serif;text-wrap:balance}
+.kin-al .bd{padding:4px 18px 16px}.kin-al .bd p{font-size:1.16rem;line-height:1.85}
+.kin-al .bd button{all:unset;cursor:pointer;font:700 1.05rem/1.3 "Frank Ruhl Libre",serif;color:var(--kd-goldt,var(--accent));border-bottom:1.5px solid var(--kd-gold,#A67A1E);padding:10px 0 4px}
 .kin-go{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 6px}
 .kinx .kin-go button{all:unset;box-sizing:border-box;flex:1 1 150px;min-height:54px;padding:6px 18px;border-radius:27px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;font:700 1.1rem/1.2 "Frank Ruhl Libre",serif;border:1.5px solid #8A6414;color:#2A1C05;background:linear-gradient(100deg,#D9A94A,#FBE7AB 30%,#E3BC6A 55%,#FBE7AB 78%,#C9993A)}
 .kinx .kin-go button:focus-visible{outline:3px solid #2F7BD0;outline-offset:2px}
@@ -155,13 +165,33 @@ function hero(d){var c=$1('.ark .crumbs'),h=$1('.ark h1'),l=$1('.ark .lead'),he=
  h.textContent=pname();c.style.visibility='';l.hidden=!!d;if(!c.dataset.he)c.dataset.he=c.textContent;
  if(!d){c.textContent=he?c.dataset.he:c.dataset.en;l.classList.remove('kin');l.textContent=he?l.dataset.he||(l.dataset.he=l.textContent):l.dataset.en;return}
  c.textContent=T(d.r)}
+/* the whole parasha in plain words, aliyah by aliyah. Titles: d.a = [[he,en,es,range he,range]x7]; explanations: x/<idx>.json, the same ones the verses tab shows */
+var ALLO=false,ORD=[['ראשון','שני','שלישי','רביעי','חמישי','שישי','שביעי'],['First aliyah','Second aliyah','Third aliyah','Fourth aliyah','Fifth aliyah','Sixth aliyah','Seventh aliyah'],['Primera aliyá','Segunda aliyá','Tercera aliyá','Cuarta aliyá','Quinta aliyá','Sexta aliyá','Séptima aliyá']];
+var NM={Moshe:'Moses',Aharon:'Aaron',Yaakov:'Jacob',Yosef:'Joseph',Avraham:'Abraham',Avram:'Abram',Yitzchak:'Isaac',Rivka:'Rebecca',Esav:'Esau',Lavan:'Laban',Yehuda:'Judah',Binyamin:'Benjamin',Reuven:'Reuben',Shimon:'Simeon',Menashe:'Manasseh',Efrayim:'Ephraim',Naftali:'Naphtali',Yissachar:'Issachar',Yehoshua:'Joshua',Calev:'Caleb',Noach:'Noah',Kayin:'Cain',Hevel:'Abel',Yishmael:'Ishmael',Avimelech:'Abimelech',Yitro:'Jethro',Bilam:'Balaam',Moav:'Moab',Midyan:'Midian',Sichon:'Sihon',Datan:'Dathan',Aviram:'Abiram',Betzalel:'Bezalel',Tzelofchad:'Zelophehad',Pesach:'Passover',Choreiv:'Horeb',Chevron:'Hebron',Charan:'Haran'};
+function plain(t){var l=LG();
+ t=l==='he'?t.replace(/אלהי/g,'אלוקי'):l==='es'?t.replace(/\bDios\b/g,'D-os'):t.replace(/\bGod\b/g,'G-d').replace(/\b[A-Z][a-z]+\b/g,function(w){return NM.hasOwnProperty(w)?NM[w]:w});
+ var out=[],b='';t.split(/\s+/).forEach(function(w){b+=(b?' ':'')+w;if(b.length<230||!/[.?!][״”"»)]*$/.test(w)||/\.\.\.[״”"»]*$/.test(w))return;
+  var q=l==='es'?(b.split('«').length-b.split('»').length):l==='en'?(b.split('"').length-1)%2:(b.replace(/[א-ת]״(?=[א-ת])/g,'').split('״').length-1)%2;
+  if(!q){out.push(b);b=''}});
+ if(b){if(b.length<90&&out.length)out[out.length-1]+=' '+b;else out.push(b)}
+ return out.map(function(x){return '<p>'+E(x)+'</p>'}).join('')}
+function aliy(d){if(!d.a)return '';var i=['he','en','es'].indexOf(LG());
+ return '<button type="button" class="kin-all" aria-expanded="'+ALLO+'"><span><b>'+T(['להבין את כל הפרשה','Understand the whole parasha','Entender toda la parashá'])+'</b><small>'+T(['עלייה אחר עלייה, בפשטות','Aliyah by aliyah, in plain words','Aliyá por aliyá, en palabras sencillas'])+'</small></span><i></i></button><div class="kin-as"'+(ALLO?'':' hidden')+'>'
+  +d.a.map(function(a,n){return '<details class="kin-al" data-a="'+n+'"><summary><span><small>'+ORD[i][n]+' · '+E(a[i?4:3])+'</small><b>'+E(a[i])+'</b></span><i></i></summary><div class="bd"></div></details>'}).join('')+'</div>'}
+function fillA(x){var p=PI,l=LG(),n=+x.dataset.a,bd=x.querySelector('.bd');if(!x.open||bd.dataset.k)return;bd.dataset.k=1;bd.innerHTML='<p>'+T(['טוען…','Loading…','Cargando…'])+'</p>';
+ get('x/'+p+'.json').then(function(j){if(PI!==p||LG()!==l)return;bd.innerHTML=plain((j[l]||j.he)[n])+'<button type="button" data-v="'+n+'">'+T(['לפסוקים של העלייה','To the verses of this aliyah','A los versículos de esta aliyá'])+'</button>'})
+ .catch(function(){bd.dataset.k='';bd.innerHTML='<p>'+T(['ההסבר לא נטען. בדקו את החיבור לאינטרנט ונסו שוב.','The explanation did not load. Check your connection and try again.','La explicación no se cargó. Revisa la conexión e inténtalo de nuevo.'])+'</p>'})}
+$1('#p-intro').addEventListener('toggle',function(e){if(e.target.classList.contains('kin-al'))fillA(e.target)},true);
+$1('#p-intro').addEventListener('click',function(e){var b=e.target.closest('.kin-all'),v=e.target.closest('[data-v]');
+ if(b){ALLO=!ALLO;b.setAttribute('aria-expanded',ALLO);b.nextElementSibling.hidden=!ALLO}
+ if(v){var s=$1('#al');s.value=v.dataset.v;s.dispatchEvent(new Event('change',{bubbles:true}));tab('smot');scrollTo(0,$1('.tabs').getBoundingClientRect().top+scrollY-6)}});
 function intr(){var el=$1('#p-intro'),p=PI,key=p+LG();$1('.pick').classList.toggle('kin',TAB==='intro');
  /* the name and the week row never wait for the texts to arrive */
  if(HK!==key){HK=key;$1('.ark h1').textContent=pname();$1('.ark .crumbs').style.visibility='hidden';$1('.ark .lead').hidden=true;wkBar()}
  get('../../pd/'+bk(p)+'.json').then(function(j){if(PI!==p||key!==PI+LG())return;var d=j[p]&&j[p].i;hero(d);if(el.dataset.k===key)return;
   if(!d){el.innerHTML='';el.dataset.k='';if(TAB==='intro'&&!intr.t){intr.t=1;document.querySelector('[data-tab=smot]').click();intr.t=0}return}
   el.dataset.k=key;var B=function(t,x){return '<section><h2>'+t+'</h2>'+x+'</section>'};
-  el.innerHTML='<div class="kinx" dir="'+(LG()==='he'?'rtl':'ltr')+'" lang="'+LG()+'">'+(d.o?'<section class="kin-o"><h2>'+T(['על מה הפרשה?','What is this parasha about?','¿De qué trata esta parashá?'])+'</h2>'+wv(T(d.o))+'</section>':'')
+  el.innerHTML='<div class="kinx" dir="'+(LG()==='he'?'rtl':'ltr')+'" lang="'+LG()+'">'+(d.o?'<section class="kin-o"><h2>'+T(['על מה הפרשה?','What is this parasha about?','¿De qué trata esta parashá?'])+'</h2>'+wv(T(d.o))+'</section>'+aliy(d):'')
    +B(T(['הסיפור בלשון התורה','The story in the words of the Torah','El relato en palabras de la Torá']),wv(T(d.s)))
    +B(T(['המסרים המרכזיים','The central messages','Los mensajes centrales']),'<ol>'+d.m.map(function(m){return '<li><h3>'+E(T(m.h))+'</h3>'+wv(T(m.x))+'</li>'}).join('')+'</ol>')
    +'<div class="two">'+B(T(['מה אפשר ללמוד','What we can learn','Qué podemos aprender']),wv(T(d.l)))+B(T(['ואצלנו היום','In our lives today','En nuestra vida hoy']),wv(T(d.n)))+'</div>'
