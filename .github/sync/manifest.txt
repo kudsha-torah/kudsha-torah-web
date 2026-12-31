@@ -132,6 +132,7 @@ pic/s/logo.webp
 pic/s/nav.webp
 pic/s/pshat.webp
 pic/s/remez.webp
+pic/s/rows.webp
 pic/s/sod.webp
 pic/s/t-tehillim.webp
 pic/s/table.webp
@@ -472,7 +473,9 @@ s/yerushalmi/b/1.wasm
 s/yerushalmi/b/index.json
 s/yerushalmi/index.html
 s/yerushalmi/pic/hills.jpg
+tx/grain.webp
 tx/klaf.webp
 tx/leather.webp
+tx/rimon.webp
 tx/velvet.webp
 z.js
