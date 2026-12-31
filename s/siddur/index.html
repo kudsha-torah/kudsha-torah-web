@@ -1106,7 +1106,7 @@ const SPL=/([\s\u05be\u2013\u2014|\u05c0-]+)/;
 /* one line as word columns; null when a word has no meaning yet, and then the line keeps its paragraph translation */
 function wbLine(s){
   if(!IL)return null;
-  const T0=document.createElement("template");T0.innerHTML=s.replace(/<\/?big>/g,"").replace(/(?<=[\u05b0-\u05ea])<b>([^<\s]{1,4})<\/b>(?=[\u05b0-\u05ea])/g,"$1");const root=T0.content;
+  const T0=document.createElement("template");T0.innerHTML=s.replace(/\((?=[^()<]*[\u05f3\u05f4])[^()<\u05b0-\u05bb]{3,30}\)/g,"<small>$&</small>").replace(/<\/?big>/g,"").replace(/<b>([^<\s]{1,10})<\/b>(?=[\u0591-\u05bd\u05bf-\u05ea])/g,"$1").replace(/(?<=[\u05b0-\u05bd\u05bf-\u05ea])<b>([^<\s]{1,10})<\/b>/g,"$1");const root=T0.content;
   let N=[],S=[],gap=0;const tw=document.createTreeWalker(root,4);for(let n;n=tw.nextNode();){const e=n.parentElement;if(!n.data.trim()||e&&e.closest(".way-m")){gap=1;continue}n._g=gap;gap=0;(e&&e.closest("small")?S:N).push(n)}
   if(!N.some(n=>/[א-ת]/.test(n.data)))N=S; /* a line that is all in small letters is prayed too */
   const W=[];let prev=null;
