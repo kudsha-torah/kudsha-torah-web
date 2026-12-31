@@ -202,6 +202,7 @@ select{min-height:52px;border:1.5px solid var(--edge) !important;border-radius:1
 .tabs,header.top{background:transparent !important;position:static !important}.pick{background:var(--paper) !important}
 </style>
 
+<script src="../../kd-yedidya.js"></script>
 <div class="app" id="app">
 <a class="homelink" href="https://kudshatorah.com/?a=Ds6ZdimvQZassDh65wyACY" target="_top" style="display:inline-block;margin:0 0 8px;font:500 .85rem Heebo,Arial,sans-serif;color:var(--accent,#1B4A7A);text-decoration:none" onclick="try{if(parent!==window){parent.postMessage('kd-home','*');return false}}catch(e){}">⌂ <span id="kdhm">דף הבית</span></a><script>(function(){var e=document.getElementById('kdhm');function u(){try{var l=localStorage.getItem('lang');e.textContent=l==='en'?'Home':l==='es'?'Inicio':'דף הבית'}catch(x){}}u();document.addEventListener('click',function(){setTimeout(u,120)})})()</script>
   <header class="top">
@@ -214,6 +215,7 @@ select{min-height:52px;border:1.5px solid var(--edge) !important;border-radius:1
   </header>
   <div class="section-h" id="sectionH"></div>
   <div class="yedi" id="yedi"></div>
+  <div id="yeds"></div>
   <div class="tabs" role="tablist" id="tabs">
   </div>
   <main id="main"></main>
@@ -1238,7 +1240,7 @@ function render(){
  document.documentElement.lang=lang; document.documentElement.dir=u.dir;
  $("brand").textContent=u.brand; $("foot").textContent=u.foot;
  $("langHe").setAttribute("aria-pressed",lang==="he"); $("langEn").setAttribute("aria-pressed",lang==="en");$("langEs").setAttribute("aria-pressed",lang==="es");
- $("sectionH").textContent=u.section;yedi();
+ $("sectionH").textContent=u.section;yedi();if(window.kdYed)kdYed.strip($("yeds"),guide);
  $("tabs").innerHTML=Object.keys(G).map(k=>`<button class="tab" role="tab" id="tab-${k}" data-g="${k}" aria-selected="${k===guide}">${DN[k]?"✓ ":""}${u.tabs[k]}</button>`).join("");
  const review=[...g.steps.map(s=>({k:s.t,st:s.st,n:s.n||s.s})),...g.compare.map(r=>({k:r.k,st:r.st,n:r.s})),...(g.extra||[])].filter(x=>x.st!=="ok");
  $("main").innerHTML=`

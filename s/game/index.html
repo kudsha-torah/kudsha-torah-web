@@ -1058,7 +1058,7 @@ function open(f,from){var D=document,o=D.createElement('div');o.id='kdyj-ov';o.d
  function key(e){if(e.key==='Escape')shut()}
  b.onclick=shut;o.onclick=function(e){if(e.target===o)shut()};D.addEventListener('keydown',key);
  o.appendChild(h);o.appendChild(v);o.appendChild(b);D.body.appendChild(o);b.focus();var p=v.play();if(p)p.catch(function(){})}
-function add(){var jp=document.getElementById('jp');if(!jp||jp.querySelector('.kdyj'))return;
+function add(){try{if(localStorage.getItem('kd_yd')==='off')return}catch(e){}var jp=document.getElementById('jp');if(!jp||jp.querySelector('.kdyj'))return;
  var he=jp.closest('[lang]');if(!he||he.lang!=='he')return;var done=0;
  F.forEach(function(f){var n=[].filter.call(jp.querySelectorAll('.jn:not(.kdyj)'),function(e){var t=e.querySelector('.tp');return t&&t.textContent===f[1]})[0];if(!n)return;
   var d=document.createElement('div');d.className='jn kdyj';

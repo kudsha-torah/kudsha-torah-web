@@ -159,6 +159,7 @@ var POS={lamp:'50% 100%',hills:'50% 68%',kotel:'50% 42%'};
 async function beat(id,lines,opts,o){o=o||{};var B=$('.kdt-beat'),say=$('.kdt-say'),op=$('.kdt-opt');B.classList.add('kdt-ou');op.classList.remove('kdt-on');await wait(say.childNodes.length?340:60,id);
  say.replaceChildren();op.replaceChildren();op.className='kdt-opt'+(o.two?' kdt-t0':'');say.className='kdt-say'+(o.center?' kdt-c0':'');B.scrollTop=0;$('.kdt-sk').hidden=!!o.must;
  if(o.logo){var m=new Image;m.src='pic/s/logo.webp';m.alt='Kudsha';say.append(m)}
+ if(o.yed&&window.kdYed){var yf=kdYed.face();if(yf)say.append(yf)}
  if(o.shot!=null){var s=D.createElement('div');s.className='kdt-shot';s.style.backgroundImage='url(pic/guide-'+L()+'.webp)';s.style.backgroundSize='400% auto';s.style.backgroundPosition=((light()?0:1)+(fem()?2:0))*100/3+'% '+o.shot*50+'%';say.append(s)}
  var at=120;lines.reduce(function(a,x){if(!Array.isArray(x))x=[x,''];var q=String(x[0]).split('\n').filter(Boolean);return a.concat(q.map(function(t,i){return [t,x[1],x[2],i<q.length-1]}))},[]).forEach(function(x){var p=D.createElement('p');p.className=x[1]?{s:'kdt-s0',me:'kdt-m0',big:'kdt-b0'}[x[1]]:'';if(x[3])p.classList.add('kdt-j');if(x[2]){p.lang=x[2];p.dir=x[2]==='he'?'rtl':'ltr'}String(x[0]).split(/(\s+)/).forEach(function(w){if(!w.trim()){p.append(w);return}var i=D.createElement('i');i.textContent=nb(w);i.style.animationDelay=at+'ms';at+=60;p.append(i)});at+=240;say.append(p)});
  if(o.shot!=null){var d=D.createElement('div');d.className='kdt-d3';d.innerHTML=[0,1,2].map(function(k){return '<b'+(k===o.shot?' class="on"':'')+'></b>'}).join('');say.append(d)}
@@ -176,7 +177,7 @@ function go(f,at){var id=++run;open(at);$('.kdt-sk').onclick=function(){close()}
 /* ---------- the four answers of the home page ("how are you today") ---------- */
 var MO=['chok','chassidut','stories','siddur'],PI=['hills','stairs','lamp','kotel'];
 function moods(){var q=TX[L()];return fem()&&q.fof||q.fo}
-async function feel(id,pre){var m=(await beat(id,pre.concat([T('f')]),moods(),{two:1,pics:PI})).i;K().P.mood={d:today(),k:m};save();if(E){var s=$('.kdt-sky.kdt-ym');s.style.backgroundImage='url(pic/'+PI[m]+'.jpg)';s.style.backgroundPosition=PI[m]==='lamp'?'42% 100%':'center';E.dataset.at='m'}return m}
+async function feel(id,pre,yed){var m=(await beat(id,pre.concat([T('f')]),moods(),{two:1,pics:PI,yed:yed})).i;K().P.mood={d:today(),k:m};save();if(E){var s=$('.kdt-sky.kdt-ym');s.style.backgroundImage='url(pic/'+PI[m]+'.jpg)';s.style.backgroundPosition=PI[m]==='lamp'?'42% 100%':'center';E.dataset.at='m'}return m}
 function enter(sec){close();if(sec)setTimeout(function(){var b=window.kdProg&&kdProg.get(sec),k=K(),x=k.byId(sec),m=window.kdShell&&kdShell.map[x&&x[1]],P=k.P,t=today(),l;if(b){kdProg.resume(sec);return}if(!m){H().openSec(sec);return}
  P.seen[sec]=(P.seen[sec]||0)+1;P.last=sec;P.log=P.log||{};l=P.log[sec]||(P.log[sec]=[]);if(l.indexOf(t)<0)l.push(t);k.save();kdShell.open(m,'')},60)}
 function ent(){return jl('kd_ent',{})}function put(k,v){var e=ent();e[k]=v;js('kd_ent',e)}
@@ -193,7 +194,7 @@ async function first(id){
  if(L()!==LS[a.i]||!localStorage.getItem('lang'))K().setLang(LS[a.i]);try{localStorage.setItem('kd_lc','1')}catch(e){}bar();
  a=await beat(id,[T('n1'),[T('n2'),'s'],T('n3')],TX[L()].ng,{field:T('nph'),two:1,must:1});
  me().n=a.v.slice(0,30);me().g=a.i?'f':'m';save();
- var m=await feel(id,[T('hi')]);
+ var m=await feel(id,[T('hi')].concat(window.kdYed&&kdYed.on()?[[kdYed.hello(),'s']]:[]),1);
  a=await beat(id,[[moods()[m],'me'],fill(pk(TX[L()].fr[m])),T('nus'),[T('nus2'),'s']],TX[L()].nu,{two:1,city:city0(),must:1});
  var n=['em','ash','sf','chabad','em'][a.i],c=(kdX.CITIES||[]).filter(function(x){return x[0]===a.v})[0];me().nu=n;me().eda=n==='em'?'s':'a';if(c){me().city=c[0];K().stg().il=c[6]?'il':'di'}save();if(H().sync)H().sync();
  $('.kdt-sk').onclick=function(){done();close()};
@@ -202,16 +203,18 @@ async function first(id){
 
 /* ---------- 2. coming back ---------- */
 function place(){var a=jl('kd_pos',{});return Object.keys(a).filter(function(k){return K().byId(k)&&window.kdProg&&kdProg.get(k)}).sort(function(x,y){return a[y].t-a[x].t})[0]}
+/* Yedidya (kd-yedidya.js): a face on the first visit, a short film on the return and closing screens */
+function yed(k){return window.kdYed?kdYed.row(k):null}
 var LE=null;function learn(){return LE||(LE=fetch('kx/learn.json').then(function(r){return r.json()}).catch(function(){LE=null;return {}}))}
 function days(){return K().P.days||[]}
 function gap(){var m=0;days().forEach(function(k){var a=k.split('-'),t=new Date(+a[0],a[1]-1,+a[2]).getTime();if(t>m)m=t});return m?Math.round((new Date().setHours(0,0,0,0)-m)/864e5):-1}
 async function back(id){var q=TX[L()],n=me().n,N=days().length,p=place(),sec=p||'chok',a,s=ent().step,pre=[];
  if(gap()>=7){put('step',null);var m=await feel(id,[n?T('w1'):T('w0'),[N>1&&p?T('w2',{d:N}):T('w3'),'s']]);
-  a=await beat(id,[[moods()[m],'me'],fill(pk(q.fr[m])),[q.fs[m],'s']],[T('start',{s:sname(MO[m])}),T('home')],{lead:1});return enter(a.i?null:MO[m])}
+  a=await beat(id,[[moods()[m],'me'],fill(pk(q.fr[m])),[q.fs[m],'s']],[T('start',{s:sname(MO[m])}),T('home')],{lead:1,node:m===3?null:yed(0)});return enter(a.i?null:MO[m])}
  var tx='';if(s){var J=await learn();tx=J[s.k]&&J[s.k].d&&J[s.k].d[li()]||''}
  var hi=n?T('back'):T('back0');
  if(tx){a=await beat(id,[hi,[T('step'),'s'],airy(tx),T('how')],q.yo);put('step',null);pre=[[q.yo[a.i],'me'],fill(pk(q.yr[a.i]))]}else pre=[hi];
- a=await beat(id,pre.concat([[(N>0?T('cnt',{d:N+1})+'\n':'')+(p?T('place'):''),'s']]),[T(p?'cont':'start',{s:sname(sec)}),T('home')],{lead:1});enter(a.i?null:sec)}
+ a=await beat(id,pre.concat([[(N>0?T('cnt',{d:N+1})+'\n':'')+(p?T('place'):''),'s']]),[T(p?'cont':'start',{s:sname(sec)}),T('home')],{lead:1,node:yed(0)});enter(a.i?null:sec)}
 
 /* ---------- 3. after learning: one screen, no questions ---------- */
 var ROT=['m6','m4','shalom','m5','tehillim','m0','siddur'];
@@ -228,6 +231,8 @@ function track(){var o=jl('kd_sec',{}),t=today(),c=clock(),f=D.getElementById('s
  if(k&&k!==o.k){o.k=k;ch=true}if(ch)js('kd_sec',o)}
 function fname(k){var M=window.kdShell&&kdShell.map||{},a=K().S||[],i,m;for(i=0;i<a.length;i++){m=M[a[i][1]];if(m&&folder(m.p)===k)return String(K().T(a[i][2],a[i][3]))}for(i in M)if(folder(M[i].p)===k){m=M[i];return [m.t,m.te||m.t,m.ts||m.te||m.t][li()]}return ''}
 function mins(n){return n===1?T('m1'):T('mm',{d:n})}
+/* no Yedidya right after prayer, Zohar, Sod, mourning or healing */
+var NOY=/^(siddur|bircat|tehillim|sod|ancient|aveilut|heal|derech.*)$/;
 var JK={gem:'gemara',bavli:'gemara',yerushalmi:'gemara',middot:'middah','derech#hitbodedut':'hitbodedut'};
 async function finish(id){track();var J=await learn(),o=jl('kd_sec',{}),t=today(),S=o.d===t?o.s:{},ks=Object.keys(S).filter(function(k){return S[k]>=60&&fname(k)}).sort(function(a,b){return S[b]-S[a]}),pos=jl('kd_pos',{}),un=o.d===t?units()-o.b:0;
  var node=D.createElement('div'),dl=D.createElement('dl');node.className='kdt-sum';dl.className='kdt-led';
@@ -238,6 +243,7 @@ async function finish(id){track();var J=await learn(),o=jl('kd_sec',{}),t=today(
  var c=ks.map(function(k){return JK[k]||k}).concat(stepKey(J),ROT).filter(function(k,i,a){return k!=='chok'&&J[k]&&J[k].d&&a.indexOf(k)===i})/* the chok step speaks to someone who has not started yet */,n=0,ch=D.createElement('div');ch.className='kdt-chl';
  function put1(){ch.replaceChildren();var h=D.createElement('b');h.textContent=T('e3');ch.append(h);airy(J[c[n]].d[li()]).split('\n').forEach(function(x){var e=D.createElement('span');e.textContent=nb(x);ch.append(e)})}
  var on=c.length>0;if(on){ch.setAttribute('aria-live','polite');put1();node.append(ch)}
+ var yr=NOY.test(o.k||'')?null:yed(1);if(yr)node.append(yr);
  await beat(id,[[T('e2'),'big'],[me().n?T('e1'):T('e0'),'s']],on?[T('ta'),T('ot')]:[T('ek')],{center:1,lead:1,node:node,on:function(i){if(!on||!i)return false;n=(n+1)%c.length;put1();return true}});
  if(on)put('step',{k:c[n],d:t});close()}
 
