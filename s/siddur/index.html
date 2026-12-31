@@ -1228,3 +1228,96 @@ render=function(keep){
 render(true);
 })();
 </script>
+<style id="kd-guide-css">
+.kg-b{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin:8px 0;padding:8px 14px;border:1.5px solid var(--gold);border-radius:14px;background:var(--wash);color:var(--accent);font:700 1rem var(--f-ui);cursor:pointer}
+.kg-home{display:flex;gap:10px;margin:0 0 14px}.kg-home .kg-b{margin:0;flex:1}
+dialog.kg{width:min(520px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:auto;padding:0;border:0;background:var(--paper);color:var(--ink);font-family:var(--f-ui)}
+dialog.kg::backdrop{background:rgba(10,16,28,.7)}
+.kg-in{display:flex;flex-direction:column;height:100%}
+.kg-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--rule)}
+.kg-h b{font-family:var(--f-display);font-size:1.15rem}.kg-h small{display:block;color:var(--muted);font-size:.8rem}
+.kg-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font-size:1.3rem;cursor:pointer;flex:none}
+.kg-bar{height:4px;background:var(--rule)}.kg-bar i{display:block;height:100%;background:var(--gold)}
+.kg-body{flex:1;overflow:auto;padding:0 14px 16px;text-align:center}
+.kg-body img{width:calc(100% + 28px);margin-inline:-14px;height:42dvh;object-fit:contain;background:#1b1410;display:block}
+.kg-t{font-family:var(--f-display);font-size:1.5rem;margin:14px 0 6px;line-height:1.3}
+.kg-d{font-size:1.12rem;line-height:1.6;margin:0}
+.kg-say{margin:14px 0 0;padding:12px;border-radius:12px;background:var(--wash);border:1px solid var(--gold);direction:rtl;font-family:var(--f-prayer);font-size:var(--prayer-size);line-height:1.8}
+.kg-say small{display:block;font:700 .8rem var(--f-ui);color:var(--muted)}
+.kg-n{font-size:.82rem;color:var(--muted);margin:12px 0 0}
+.kg-f{display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--rule)}
+.kg-f button{flex:1;min-height:52px;border-radius:14px;border:1.5px solid var(--gold);background:var(--paper);color:var(--ink);font:700 1.05rem var(--f-ui);cursor:pointer}
+.kg-f button.go{background:var(--techelet);color:var(--techelet-ink)}
+.kg-f button:disabled{opacity:.35}
+</style>
+<script id="kd-guide-js">/* kd-guide: tallit and tefillin, one action per screen, per rite */
+(function(){
+if(typeof prayHTML!=="function"||typeof render!=="function")return;
+const PCA={"tallit-check":"f911f3d91c903cf8b170f9274a4d2d7f","tallit-spread":"1b472806515e3b899ba2595429648a72","tallit-wrap":"3a26468f11244b8aecb97e51f34a9267","tallit-wrap2":"73ab68ecf629762f0ca21635c12cee4c","tallit-wrap3":"a258d1dc4c53822f6a6fdde504de04a7","tallit-pray":"99bb27e36ffc8062aa45670dac17b266","tefillin-arm":"e4ca07a8b5ade549fcb11ceeadb19f03","tefillin-hand":"1961ec2a1b80b58dcaf8a9d0bf5579da","tefillin-head":"2cee18c784a120f1362dc869fa4d6ea6","tefillin-knot":"c7ccb445574f8759c0ca3b0f5864f879","tefillin-wind":"7acf5eb0716b612d8f0f8c443145d17a","tefillin-wrist":"929a4975df963084fa2a6da3d025710d"};
+const pic=n=>/(^|\.)claudeusercontent\.com$/.test(location.hostname)&&PCA[n]?"/_blob/"+PCA[n]:`../../lib/s/maasiyot/pic/${n}.jpg`;
+const SAY={"barchi": "<b>בָּרְ֒כִי נַפְשִׁי</b> אֶת־יְהֹוָה, יְהֹוָה אֱלֹהַי גָּדַֽלְתָּ מְאֹד, הוֹד וְהָדָר לָבָֽשְׁתָּ: עֹֽטֶה־אוֹר כַּשַּׂלְמָה, נוֹטֶה שָׁמַֽיִם כַּיְרִיעָה:", "tallit": "<b>בָּרוּךְ</b> אַתָּה יְהֹוָה אֱלֹהֵֽינוּ מֶֽלֶךְ הָעוֹלָם אֲשֶׁר קִדְּ֒שָֽׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ לְהִתְעַטֵּף בַּצִּיצִית:", "mayakar": "מַה־יָּקָר חַסְדְּ֒ךָ אֱלֹהִים וּבְנֵי אָדָם בְּצֵל כְּנָפֶֽיךָ יֶחֱסָֽיוּן: יִרְוְיֻן מִדֶּֽשֶׁן בֵּיתֶֽךָ וְנַֽחַל עֲדָנֶֽיךָ תַשְׁקֵם: כִּי־עִמְּ֒ךָ מְקוֹר חַיִּים, בְּאוֹרְ֒ךָ נִרְאֶה־אוֹר: מְשֹׁךְ חַסְדְּ֒ךָ לְיֹדְ֒עֶֽיךָ וְצִדְקָתְ֒ךָ לְיִשְׁרֵי־לֵב:", "lehaniach": "<b>בָּרוּךְ</b> אַתָּה יְהֹוָה אֱלֹהֵֽינוּ מֶֽלֶךְ הָעוֹלָם אֲשֶׁר קִדְּ֒שָֽׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ לְהָנִיחַ תְּפִלִּין:", "al": "<b>בָּרוּךְ</b> אַתָּה יְהֹוָה אֱלֹהֵֽינוּ מֶֽלֶךְ הָעוֹלָם אֲשֶׁר קִדְּ֒שָֽׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ עַל מִצְוַת תְּפִלִּין:", "baruchshem": "בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד:", "erastich": "<b>וְאֵרַשְׂתִּיךְ</b> לִי לְעוֹלָם, וְאֵרַשְׂתִּיךְ לִי בְּצֶֽדֶק וּבְמִשְׁפָּט וּבְחֶֽסֶד וּבְרַחֲמִים: וְאֵרַשְׂתִּיךְ לִי בֶּאֱמוּנָה, וְיָדַֽעַתְּ אֶת־יְהֹוָה:"};
+const L=(he,en,es)=>lang==="he"?he:lang==="es"?es:en;
+function tallit(r){
+  const ch=r==="chabad",em=r==="em";
+  return [
+  ["tallit-check",L("בודקים את הציציות","Check the tzitzit","Revisa los tzitzit"),L("מסתכלים על ארבע הכנפות ומוודאים שכל החוטים שלמים. מפרידים אותם זה מזה.","Look at all four corners and make sure every string is whole. Separate the strings.","Mira las cuatro esquinas y comprueba que todos los hilos estén enteros. Sepáralos.")],
+  ["tallit-check",L("אומרים ״ברכי נפשי״","Say Barchi Nafshi","Di Barjí Nafshí"),L("בזמן הבדיקה נוהגים לומר:","While checking, it is customary to say:","Mientras revisas, se acostumbra decir:"),SAY.barchi],
+  ["tallit-spread",L("פורסים ומברכים בעמידה","Open it and bless, standing","Ábrelo y bendice de pie"),L("מחזיקים את הטלית פתוחה מאחור, ולפני שמתעטפים מברכים:","Hold the tallit open behind you and, before wrapping, say:","Sostén el talit abierto detrás de ti y, antes de envolverte, di:"),SAY.tallit],
+  ["tallit-wrap",L("מכסים את הראש","Cover your head","Cubre la cabeza"),em?L("מניחים את הטלית על הראש. הפה נשאר גלוי. שתי כנפות יורדות מימין ושתיים משמאל.","Put the tallit over your head, leaving the mouth uncovered. Two corners hang on the right and two on the left.","Pon el talit sobre la cabeza, con la boca descubierta. Dos esquinas cuelgan a la derecha y dos a la izquierda."):ch?L("מכסים את הראש. אין צורך לכסות עד הפה.","Cover your head. There is no need to cover down to the mouth.","Cubre la cabeza. No hace falta cubrir hasta la boca."):L("מכסים את הראש עד הפה. שתי כנפות יורדות מימין ושתיים משמאל.","Cover your head down to the mouth. Two corners hang on the right and two on the left.","Cubre la cabeza hasta la boca. Dos esquinas cuelgan a la derecha y dos a la izquierda.")],
+  ["tallit-wrap2",L("כנפות ימין אל כתף שמאל","Right corners over the left shoulder","Esquinas derechas sobre el hombro izquierdo"),ch?L("כורכים את שתי הכנפות של ימין סביב הצוואר ומחזירים אותן לאחור דרך צד שמאל.","Wind the two right corners around your neck and bring them back over the left side.","Rodea el cuello con las dos esquinas derechas y llévalas atrás por el lado izquierdo."):L("משליכים את שתי הכנפות של ימין לאחור, על הכתף השמאלית.","Throw the two right corners back over your left shoulder.","Echa las dos esquinas derechas hacia atrás, sobre el hombro izquierdo.")],
+  ["tallit-wrap3",L("כך עומדים רגע","Stand like this a moment","Quédate así un momento"),ch?L("כנפות שמאל נשארות מלפנים, וכך כל ארבע הציציות בצד שמאל. עומדים כך כשיעור הליכה של ארבע אמות (כמה שניות), ואומרים:","The left corners stay in front, so all four tzitzit are on the left. Stand like this for the time it takes to walk four amot (a few seconds), and say:","Las esquinas izquierdas quedan delante; los cuatro tzitzit están a la izquierda. Quédate así lo que tardas en caminar cuatro codos (unos segundos) y di:"):L("ממתינים כמה שניות (הליכת ארבע אמות). משליכים גם את כנפות שמאל לאחור על הכתף השמאלית, ממתינים שוב, ואומרים:","Wait a few seconds (the time to walk four amot). Throw the left corners over the left shoulder too, wait again, and say:","Espera unos segundos (lo que se tarda en caminar cuatro codos). Echa también las esquinas izquierdas sobre el hombro izquierdo, espera otra vez y di:"),SAY.mayakar],
+  ["tallit-pray",L("מורידים על הגוף","Let it down over your body","Déjalo caer sobre el cuerpo"),L("שתי כנפות מלפנים ושתיים מאחור. נוהגים להתפלל כשהטלית מכסה את הגוף.","Two corners in front and two behind. Pray with the tallit covering your body.","Dos esquinas delante y dos detrás. Se reza con el talit cubriendo el cuerpo.")+(ch?L(" צד ימין מונח על צד שמאל."," The right side lies over the left."," El lado derecho queda sobre el izquierdo."):"")]
+  ];
+}
+function tefillin(r){
+  const em=r==="em",ch=r==="chabad",two=r==="ash"||r==="sf";
+  const stand=em?L("של יד מניחים בישיבה, ושל ראש בעמידה.","Put the arm tefillin on sitting and the head tefillin standing.","La de brazo se pone sentado y la de cabeza de pie."):r==="ash"?L("מניחים את שתיהן בעמידה.","Put both on standing.","Ambas se ponen de pie."):ch?L("של יד מניחים בעמידה, ויש נוהגים בישיבה.","The arm tefillin is put on standing; some sit.","La de brazo se pone de pie; algunos se sientan."):L("יש נוהגים להניח של יד בישיבה ויש בעמידה. עשו כמנהג אבותיכם.","Some put the arm tefillin on sitting and some standing. Follow your family's custom.","Algunos ponen la de brazo sentados y otros de pie. Siga la costumbre familiar.");
+  const dir=em?L(" כורכים כלפי חוץ."," Wind outward, away from the body."," Enrolla hacia fuera."):r==="ash"?L(" כורכים כלפי פנים, אל הגוף."," Wind inward, toward the body."," Enrolla hacia dentro, hacia el cuerpo."):L(" את כיוון הכריכה עושים כמנהג אבותיכם."," Wind in the direction your family does."," Enrolla en la dirección de tu familia.");
+  const S=[
+  ["tallit-pray",L("קודם טלית","Tallit first","Primero el talit"),L("מתעטפים בטלית, ורק אחר כך מניחים תפילין. לא מניחים תפילין בשבת ובחג.","Wrap in the tallit first, then put on tefillin. Tefillin are not worn on Shabbat or festivals.","Primero el talit y después los tefilín. No se ponen en Shabat ni en las fiestas.")],
+  ["tefillin-arm",L("של יד על הזרוע","The arm tefillin","La de brazo"),L("על הזרוע השמאלית (איטר יד: ימנית), על השריר, נוטה מעט אל הלב. שום דבר לא חוצץ בין הבית לעור. ","On the left arm (left-handed: the right), on the biceps, tilted slightly toward the heart. Nothing between the box and the skin. ","En el brazo izquierdo (zurdos: el derecho), sobre el bíceps, inclinada hacia el corazón. Nada entre la caja y la piel. ")+stand],
+  ["tefillin-arm",L("מברכים לפני ההידוק","Bless before tightening","Bendice antes de apretar"),L("כשהבית במקומו, ולפני שמהדקים, אומרים:","With the box in place, before tightening, say:","Con la caja en su sitio, antes de apretar, di:"),SAY.lehaniach],
+  ["tefillin-wind",L("מהדקים וכורכים שבע","Tighten and wind seven times","Aprieta y enrolla siete veces"),L("מהדקים את הרצועה וכורכים שבע כריכות על הזרוע התחתונה.","Tighten the strap and wind it seven times around the forearm.","Aprieta la correa y da siete vueltas en el antebrazo.")+dir+L(" מכאן ועד של ראש לא מדברים."," Do not talk until the head tefillin is on."," No hables hasta ponerte la de cabeza.")],
+  ["tefillin-head",L("של ראש, בעמידה","The head tefillin, standing","La de cabeza, de pie"),L("הבית בתחילת השערות שמעל המצח, באמצע, בין העיניים. לא על המצח.","The box sits at the hairline above the forehead, centred between the eyes. Not on the forehead.","La caja va donde empieza el cabello, centrada entre los ojos. No sobre la frente.")+(two?L(" לפני שמהדקים מברכים:"," Before tightening, say:"," Antes de apretar, di:"):L(" אין ברכה נוספת (רק אם דיברתם באמצע)."," No second blessing (only if you spoke in between)."," Sin segunda bendición (solo si hablaste en medio).")),two?SAY.al:""]];
+  if(two)S.push(["tefillin-head",L("מהדקים ואומרים","Tighten and say","Aprieta y di"),L("מהדקים את הרצועה על הראש, ואומרים:","Tighten on the head and say:","Aprieta en la cabeza y di:"),SAY.baruchshem]);
+  S.push(["tefillin-knot",L("בודקים את הקשר","Check the knot","Revisa el nudo"),L("הקשר מאחור, באמצע, בתחתית הגולגולת. הצד השחור של הרצועות כלפי חוץ.","The knot is at the back, centred, at the base of the skull. The black side of the straps faces out.","El nudo va detrás, centrado, en la base del cráneo. El lado negro de las correas hacia fuera.")],
+  ["tefillin-hand",L("שלוש על האצבע","Three times on the finger","Tres vueltas en el dedo"),L("על האצבע האמצעית: כריכה אחת בפרק האמצעי ושתיים בתחתון. בזמן הכריכה אומרים:","On the middle finger: once on the middle segment, twice on the lower one. While winding, say:","En el dedo medio: una vuelta en la falange central y dos en la inferior. Mientras enrollas, di:"),SAY.erastich],
+  ["tefillin-wrist",L("שאר הרצועה על כף היד","The rest around the hand","El resto en la mano"),L("כורכים את שאר הרצועה סביב כף היד, כמנהגכם, ותוחבים את הקצה. אחר כך קוראים ״קדש״ ו״והיה כי יביאך״.","Wind the rest around the hand as is your custom and tuck in the end. Then read Kadesh and VeHaya Ki Yeviacha.","Enrolla el resto en la mano según tu costumbre y sujeta el extremo. Luego lee Kadesh y VeHayá Ki Yeviajá.")],
+  ["tefillin-wrist",L("אחרי התפילה: חולצים","After the prayer: taking off","Después del rezo: quitarlos"),L("פותחים את כריכות האצבע וחלק מהכריכות שעל היד, מסירים את של ראש בעמידה, ואחר כך את של יד.","Undo the finger and some of the arm windings, take off the head tefillin standing, then the arm one.","Desata el dedo y parte de las vueltas, quita la de cabeza de pie y después la de brazo.")]);
+  return S;
+}
+let d=null,G=null;
+function draw(){
+  const S=(G.kind==="tallit"?tallit:tefillin)(nus),n=S.length,[img,t,txt,say]=S[G.i];
+  const name=G.kind==="tallit"?L("עטיפת הטלית","Putting on the tallit","Ponerse el talit"):L("הנחת תפילין","Putting on tefillin","Ponerse los tefilín");
+  d.dir=UI[lang].dir;
+  d.innerHTML=`<div class="kg-in"><div class="kg-h"><div><b>${name}</b><small>${esc(UI[lang].nusach.find(x=>x[0]===nus)[1])} · ${L("שלב","Step","Paso")} ${G.i+1} ${L("מתוך","of","de")} ${n}</small></div><button type="button" class="kg-x" data-kg="x" aria-label="${L("סגירה","Close","Cerrar")}">×</button></div><div class="kg-bar"><i style="width:${100*(G.i+1)/n}%"></i></div><div class="kg-body"><img src="${pic(img)}" alt="${esc(t)}"><h2 class="kg-t">${esc(t)}</h2><p class="kg-d">${esc(txt)}</p>${say?`<div class="kg-say" lang="he">${say}</div>`:""}${G.i===0?`<p class="kg-n">${L("התמונות להמחשה. מנהגי הקשירה שונים בין קהילות; בכל ספק שואלים רב.","Pictures are for illustration. Customs differ between communities; ask a rabbi when in doubt.","Las imágenes son ilustrativas. Las costumbres varían; ante la duda consulta a un rabino.")}</p>`:""}</div><div class="kg-f"><button type="button" data-kg="p"${G.i?"":" disabled"}>${L("הקודם","Back","Anterior")}</button><button type="button" class="go" data-kg="${G.i<n-1?"n":"x"}">${G.i<n-1?L("הבא","Next","Siguiente"):L("סיימתי","Done","Listo")}</button></div></div>`;
+  [G.i+1,G.i+2].forEach(i=>{if(S[i])new Image().src=pic(S[i][0])});
+}
+function openGuide(kind){
+  if(!d){d=document.createElement("dialog");d.className="kg";document.body.appendChild(d)}
+  G={kind,i:0};draw();d.showModal();
+}
+document.addEventListener("click",e=>{
+  const o=e.target.closest("[data-kg-open]");if(o){openGuide(o.dataset.kgOpen);return}
+  const b=e.target.closest("[data-kg]");if(!b||!G)return;
+  if(b.dataset.kg==="x"){d.close();return}
+  G.i+=b.dataset.kg==="n"?1:-1;draw();d.querySelector(".go").focus({preventScroll:true});
+});
+const label=k=>k==="tallit"?L("מדריך טלית","Tallit guide","Guía del talit"):L("מדריך תפילין","Tefillin guide","Guía de tefilín");
+const btn=k=>`<button type="button" class="kg-b" data-kg-open="${k}">${label(k)} ▸</button>`;
+const cons=s=>s.replace(/<small>.*?<\/small>/g,"").replace(/<[^>]+>/g,"").replace(/[^\u05d0-\u05ea]/g,"");
+const prev=prayHTML;
+prayHTML=function(id,text,pi){
+  const html=prev(id,text,pi);if(wayWomen())return html;
+  const c=cons(text),add=[];if(/להתעטףבציצ/.test(c))add.push("tallit");if(/להניחתפי?לי?ן/.test(c))add.push("tefillin");
+  return add.map(btn).join("")+html;
+};
+const prevRender=render;
+render=function(keep){
+  prevRender(keep);
+  if(view.name==="home"&&!wayWomen()){const w=$("view").querySelector(".way-home")||$("view").querySelector(".toc");if(w)w.insertAdjacentHTML("beforebegin",`<div class="kg-home">${btn("tallit")}${btn("tefillin")}</div>`);if(lang==="es")esDom($("view"))}
+};
+render(true);
+})();
+</script>
