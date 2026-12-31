@@ -628,7 +628,7 @@ const TOPICS=["peshat","why","halacha","practice","minhag","kavana","ari","remez
 const topicArr=(p,k)=>{const L=p.layers||{};return (["peshat","remez","derash","sod"].includes(k)?(L.pardes||{})[k]:L[k])||[]};
 const topicKeys=p=>TOPICS.filter(k=>has(topicArr(p,k)));
 const topicName=k=>{const u=UI[lang];return u.pardes[k]||u.layers[k]||u[k]};
-const RD={mode:load("sid_mode")==="pray"?"pray":"study",cur:null,topic:null,pin:null};
+const RD={mode:load("sid_mode")==="study"?"study":"pray",cur:null,topic:null,pin:null};
 function studyItem(it,tag){
   const s=it.src?T(it.src):"",al=Array.isArray(it.also)?it.also:[],q=x=>x?`<div class="quote" lang="he" dir="rtl">״${esc(x)}״</div>`:"";
   const more=q(it.q)+(al.length?`<div class="also"><span class="also-h">${UI[lang].also}:</span>${al.map(a=>`<div class="also-i"><span class="src">${esc(T(a.src))}</span>${q(a.q)}</div>`).join("")}</div>`:"");
@@ -655,7 +655,7 @@ function tocHTML(pi,si){
 }
 function renderSection(pi,si){
   const r=RS[lang],pr=DATA.prayers[pi],s=pr.sections[si],v=view;RD.cur=null;
-  let h=`<div class="rd ${RD.mode}"><div class="rd-bar">${backBtn()}<button type="button" class="rd-name" data-rd="toc" aria-label="${r.toc}: ${esc(T(s.title))}"><span>${esc(T(s.title))}</span><i aria-hidden="true">▾</i></button><div class="rd-mode" role="group" aria-label="${r.mode}">${["pray","study"].map(m=>`<button type="button" data-rd="mode" data-m="${m}" aria-pressed="${RD.mode===m}">${r[m]}</button>`).join("")}</div></div>${wayStrip(pi,false)}`;
+  let h=`<div class="rd ${RD.mode}"><div class="rd-bar">${backBtn()}<button type="button" class="rd-name" data-rd="toc" aria-label="${r.toc}: ${esc(T(s.title))}"><span>${esc(T(s.title))}</span><i aria-hidden="true">▾</i></button>${window.kdModes?kdModes():""}</div>${wayStrip(pi,false)}`;
   if(!s.passages||needTR(pi)){later(Promise.all([getSec(pi,si),needTR(pi)?getTR(pi):0]),view);return h+waitHTML()+`</div>`}
   getSec(pi,si+1).catch(()=>{});
   h+=`<div class="rd-cv">${arch(T(pr.title),T(s.title))}</div>${trBar()}<div class="rd-grid"><div class="rd-main"><div id="secs">`+secPartHTML(pi,si,true);
@@ -711,7 +711,7 @@ document.addEventListener("click",e=>{
   if(k==="topic"){RD.topic=b.dataset.k;const bx=b.closest(".rd-dl,.rd-side");if(bx._to)bx._to(RD.topic);return}
   if(k==="toc"){const d=$("rdToc");d.innerHTML=tocHTML(view.p,RD.cur?+RD.cur.dataset.si:view.s);rdEs(d);d.showModal();const c=d.querySelector('[aria-current]');if(c)c.scrollIntoView({block:"center"});return}
   if(k==="trm"){const w=[...document.querySelectorAll(".ptx")].find(x=>x.getBoundingClientRect().bottom>90),y=w&&w.getBoundingClientRect().top;TRM=b.dataset.m;store("sid_tr",TRM);trCls();b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));if(w&&window.scrollY>40)window.scrollBy(0,w.getBoundingClientRect().top-y);return}
-  if(k==="mode"){
+  if(k==="mode"){if(window.kdSetMode&&kdSetMode(b.dataset.m))return;
     const rd=document.querySelector(".rd"),el=RD.cur,y=el?el.getBoundingClientRect().top:0;RD.mode=b.dataset.m;store("sid_mode",RD.mode);
     rd.classList.toggle("pray",RD.mode==="pray");rd.classList.toggle("study",RD.mode==="study");
     rd.querySelectorAll(".rd-mode button").forEach(x=>x.setAttribute("aria-pressed",x===b));
@@ -1067,6 +1067,13 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 .kx ul{margin:0 0 6px;padding-inline-start:18px;display:flex;flex-direction:column;gap:8px}
 .kx .knote{font-size:.8rem;color:var(--muted);margin:8px 0 0}
 body.kpray .kx-b,body.kpray .kx{display:none}
+/* word by word */
+.kl .prayer.kwl{line-height:1.35;text-align:right;padding:4px 0}
+.kw{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;margin:0 0 .5em;padding:0 .2em;max-width:100%}
+.kwh{white-space:nowrap}
+.kwg{font-family:var(--f-ui);font-size:max(.82rem,calc(var(--prayer-size) * .5));line-height:1.25;color:var(--muted);font-weight:500;text-align:center;white-space:nowrap}
+.kwhint{margin:0 0 6px;color:var(--muted);font-size:.95rem;text-align:center}
+body.kwbw .trm{display:none}
 body.knus .flow-sec{content-visibility:visible}
 /* calm page for praying: compact title, only text-size controls above the prayer */
 #nusach{display:none!important}
@@ -1080,8 +1087,44 @@ body.kread .sill{height:6px;margin-bottom:12px}
 <script id="kd-siddur-js">/* kd-siddur: translation under the Hebrew and explanations in every rite */
 (function(){
 if(typeof prayHTML!=="function"||typeof renderNFlow!=="function"||typeof render!=="function")return;
+/* word by word: a short English meaning under every Hebrew word (il.json, our own glosses) */
+let WB=load("sid_mode")==="words";
+const wbOn=()=>WB&&lang!=="es";
+let IL=null,ilp=null;
+const ilGet=()=>{if(IL||ilp)return;ilp=getJSON("il.json").then(x=>{const G=new Map();for(const v in x.g)for(const k of x.g[v].split(" "))G.set(k,v);IL={G,O:x.o};redraw()},()=>{setTimeout(()=>{ilp=null},5000)})};
+const wOrd=c=>c==="\u05c1"||c==="\u05c2"?0:c==="\u05bc"?1:2;
+function wKey(w){
+  w=w.replace(/[\u0591-\u05af\u05bd\u05bf\u05c0\u05c3-\u05c6\u034f\u200c-\u200f]/g,"").replace(/[^\u05b0-\u05bc\u05c1\u05c2\u05c7\u05d0-\u05ea\u05f3\u05f4'"]/g,"").replace(/^['"\u05f4]+|['"\u05f4]+$/g,"");
+  w=w.replace(/[\u05b0-\u05bc\u05c1\u05c2\u05c7]+/g,m=>[...m].sort((a,b)=>wOrd(a)-wOrd(b)||(a<b?-1:a>b?1:0)).join(""));
+  w=w.replace(/^([בגדכפת])\u05bc/,"$1").replace(/\u05ba/g,"\u05b9").replace(/\u05c7/g,"\u05b8");
+  if(!/^ו\u05b9/.test(w))w=w.replace(/ו\u05b9/g,"\u05b9");
+  w=w.replace(/\u05b9ו(?![\u05b0-\u05bc])/g,"\u05b9").replace(/(?<=.)ו\u05bc(?![\u05b0-\u05bb])/g,"\u05bb").replace(/\u05b4י(?![\u05b0-\u05bc])/g,"\u05b4").replace(/\u05bc/g,"");
+  w=w.replace(/ש\u05b9(?![\u05c1\u05c2])/g,"ש\u05c2");
+  if(/[\u05b0-\u05bb]/.test(w))w=w.replace(/(?<![יו\u05b0-\u05bb])(?<=[א-ת\u05c1\u05c2])ו(?![\u05b0-\u05bb])/g,"\u05b9");
+  return w}
+const SPL=/([\s\u05be\u2013\u2014|\u05c0-]+)/;
+/* one line as word columns; null when a word has no meaning yet, and then the line keeps its paragraph translation */
+function wbLine(s){
+  if(!IL)return null;
+  const T0=document.createElement("template");T0.innerHTML=s;const root=T0.content;
+  const N=[],tw=document.createTreeWalker(root,4);for(let n;n=tw.nextNode();)if(!(n.parentElement&&n.parentElement.closest("small"))&&n.data.trim())N.push(n);
+  const W=[];let prev=null;
+  for(const n of N){const P=n.data.split(SPL);
+    if(prev&&/[א-ת]\S*$/.test(prev)&&/^[\u05b0-\u05ea]/.test(n.data))return null; /* a word cut by markup */
+    prev=n.data;n._p=P;P.forEach((x,i)=>{if(i%2===0&&/[א-ת]/.test(x))W.push(x)})}
+  if(!W.length)return null;
+  const K=W.map(wKey),M=K.map((k,i)=>(i&&IL.O[K[i-1]+"|"+k+">"])||(i+1<K.length&&IL.O[k+"|"+K[i+1]+"<"])||IL.G.get(k));
+  if(M.some(x=>!x))return null;
+  let q=0;
+  for(const n of N){const f=document.createDocumentFragment();let last=null;
+    n._p.forEach((x,i)=>{if(!x)return;
+      if(i%2){const y=x.replace(/\s+/g,"");if(y&&last)last.append(y);return}
+      if(/[א-ת]/.test(x)){const w=document.createElement("span"),h=document.createElement("span"),g=document.createElement("span");w.className="kw";h.className="kwh";g.className="kwg";g.lang="en";g.dir="ltr";h.textContent=x;g.textContent=M[q++];if(g.textContent==="·")g.setAttribute("aria-hidden","true");w.append(h,g);f.append(w);last=h}
+      else if(last)last.append(x);else f.append(x)});
+    n.replaceWith(f)}
+  const d=document.createElement("div");d.append(root);return d.innerHTML}
 let heTL=load("sid_tl");if(!["en","es"].includes(heTL))heTL="";
-const tl=()=>lang==="he"?heTL:lang;
+const tl=()=>lang==="he"?(heTL||(wbOn()?"en":"")):lang;
 const L3=(he,en,es)=>lang==="he"?he:lang==="es"?es:en;
 let again=0;const redraw=()=>{if(again)return;again=setTimeout(()=>{again=0;const y=window.scrollY;render(true);window.scrollTo(0,y)},30)};
 const pend={};
@@ -1113,8 +1156,8 @@ prayHTML=function(id,text,pi){
   const a=(trFor(pi)||{})[id],rite=typeof pi==="string"&&/^(ash|sf|chabad)-/.test(pi),bx=rite?bxFor(pi):null;
   return `<div class="ptx">`+text.split(/<br\s*\/?>/).map((s,i)=>{
     if(!s.trim())return "";
-    const t=a&&a[i];
-    const body=t?pair(s,t).map(([h,e])=>`<div class="prayer" lang="he"><span class="tr-h">${h}</span></div><p class="ptr" lang="${tl()}" dir="ltr">${e}</p>`).join(""):`<div class="prayer" lang="he">${s}</div>`;
+    const t=a&&a[i],wb=wbOn()&&(IL?wbLine(s):(ilGet(),null));
+    const body=wb?`<div class="prayer kwl" lang="he">${wb}</div>`:t?pair(s,t).map(([h,e])=>`<div class="prayer" lang="he"><span class="tr-h">${h}</span></div><p class="ptr" lang="${tl()}" dir="ltr">${e}</p>`).join(""):`<div class="prayer" lang="he">${s}</div>`;
     const key=id+"-"+i,x=bx&&bx[key]?`<button type="button" class="kx-b" data-kx="${pi}|${key}" aria-expanded="false">${L3("ביאור","Explanation","Explicación")} ▾</button>`:"";
     return `<div class="kl">${body}${x}</div>`}).join("")+`</div>`;
 };
@@ -1132,7 +1175,7 @@ document.addEventListener("click",e=>{
   const s=e.target.closest("[data-ks]");
   if(s){const k=s.dataset.ks,v=s.dataset.v;
     if(k==="tl"){heTL=v;store("sid_tl",v);const y=window.scrollY;render(true);window.scrollTo(0,y)}
-    else if(k==="mode"){RD.mode=v;store("sid_mode",v);const y=window.scrollY;render(true);window.scrollTo(0,y)}
+    else if(k==="mode")kdSetMode(v);
     else if(k==="nus"){const n=$("nusach");n.value=v;n.dispatchEvent(new Event("change",{bubbles:true}))}
     return}
   const b=e.target.closest("[data-kx]");if(!b)return;
@@ -1145,6 +1188,18 @@ document.addEventListener("click",e=>{
     box.innerHTML=ps.filter(Boolean).map(p=>explain(p,rite)).join("")+`<p class="knote">${L3("ביאור המילים והכוונה. ההלכות והמנהגים של נוסח זה עדיין לא נוספו כאן.","Meaning and intention. The laws and customs of this rite are not here yet.","Significado e intención. Las leyes y costumbres de este rito aún no están aquí.")}</p>`;
     if(lang==="es")esDom(box)},()=>{box.textContent=L3("הטעינה נכשלה. נסו שוב.","Loading failed. Try again.","No se pudo cargar. Inténtelo de nuevo.");});
 });
+/* three ways to use the siddur: pray, word by word, learn */
+const mode=()=>wbOn()?"words":RD.mode;
+const MODES=s=>[["pray",L3("תפילה","Prayer","Rezo")],...(lang==="es"?[]:[["words",s?L3("מילים","Words",""):L3("מילה במילה","Word by word","")]]),["study",L3("לימוד",s?"Learn":"Learning","Estudio")]];
+window.kdModes=()=>`<div class="rd-mode" role="group" aria-label="${L3("תצוגה","View","Vista")}">${MODES(1).map(([v,t])=>`<button type="button" data-rd="mode" data-m="${v}" aria-pressed="${v===mode()}">${t}</button>`).join("")}</div>`;
+window.kdSetMode=v=>{
+  /* stay on the same passage: the line at the top of the screen keeps its place */
+  const L=[...document.querySelectorAll(".kl")],n=L.findIndex(x=>x.getBoundingClientRect().bottom>110),top=n>=0?L[n].getBoundingClientRect().top:0,y=window.scrollY,was=wbOn();
+  WB=v==="words";RD.mode=v==="study"?"study":"pray";store("sid_mode",v);
+  if(WB&&!IL)ilGet();
+  render(true);window.scrollTo(0,y);
+  if(n>=0&&y>40){const M=document.querySelectorAll(".kl")[n];if(M)window.scrollBy(0,M.getBoundingClientRect().top-top)}
+  return true};
 const seg=(k,cur,list)=>`<div class="kseg" role="group">${list.map(([v,t])=>`<button type="button" data-ks="${k}" data-v="${v}" aria-pressed="${v===cur}">${t}</button>`).join("")}</div>`;
 const row=(t,x)=>`<div class="kr"><span class="kt">${t}</span>${x}</div>`;
 const TLS=[["","ללא"],["en","English"],["es","Español"]];
@@ -1155,16 +1210,18 @@ render=function(keep){
   document.body.classList.toggle("knus",view.name==="nflow");
   document.body.classList.toggle("kread",read);document.body.classList.toggle("khome",home);
   document.body.classList.toggle("kpray",view.name==="nflow"&&RD.mode==="pray");
+  document.body.classList.toggle("kwbw",read&&wbOn());if(read&&wbOn())document.body.classList.remove("tr-tr","tr-he");
+  const hint=read&&wbOn()?`<p class="kwhint">${L3("קוראים כרגיל, ומתחת לכל מילה המשמעות באנגלית","Read from right to left, with the meaning under each word","")}</p>`:"";
   if(nus!=="em")$("foot").textContent=L3("נוסח התפילה: ספריית ספריא","Prayer text: Sefaria library","Texto del rezo: biblioteca Sefaria");
   if(home){
     if(nus!=="em"){const p=$("view").querySelector(".ark .lead");if(p)p.textContent=L3("התפילה המלאה, ומתחת לקטעים כפתור ״ביאור״.","The full prayers, with an explanation button under the passages.","Las oraciones completas, con un botón de explicación bajo los pasajes.")}
     const w=$("view").querySelector(".way-home")||$("view").querySelector(".toc");
-    const bar=`<div class="kbar">${row(L3("הנוסח שלי","My rite","Mi rito"),seg("nus",nus,[...UI[lang].nusach].map(([v,t])=>[v,t.replace(/^(נוסח |Nusach |Nusaj )/,"")])))}${lang==="he"?row("תרגום מתחת",seg("tl",heTL,TLS)):""}</div>`;
+    const bar=`<div class="kbar">${row(L3("הנוסח שלי","My rite","Mi rito"),seg("nus",nus,[...UI[lang].nusach].map(([v,t])=>[v,t.replace(/^(נוסח |Nusach |Nusaj )/,"")])))}${row(L3("תצוגה","View","Vista"),seg("mode",mode(),MODES()))}${lang==="he"&&!wbOn()?row("תרגום מתחת",seg("tl",heTL,TLS)):""}</div>`;
     const sill=$("view").querySelector(".sill");if(sill)sill.insertAdjacentHTML("afterend",bar);
   }else if(read&&view.data!==undefined||view.name==="section"){
-    let bar=lang==="he"?row("תרגום מתחת",seg("tl",heTL,TLS)):"";
-    if(view.name==="nflow")bar+=row(L3("תצוגה","View","Vista"),seg("mode",RD.mode,[["pray",L3("תפילה","Prayer","Rezo")],["study",L3("לימוד","Study","Estudio")]]));
-    const at=$("view").querySelector(".rd-cv");if(at&&bar)at.insertAdjacentHTML("afterend",`<div class="kbar">${bar}</div>`);
+    let bar=lang==="he"&&!wbOn()?row("תרגום מתחת",seg("tl",heTL,TLS)):"";
+    if(view.name==="nflow")bar+=row(L3("תצוגה","View","Vista"),seg("mode",mode(),MODES()));
+    const at=$("view").querySelector(".rd-cv");if(at&&(bar||hint))at.insertAdjacentHTML("afterend",(bar?`<div class="kbar">${bar}</div>`:"")+hint);
   }
   if(lang==="es")esDom(document.body);
 };
