@@ -8,6 +8,8 @@ bg/study-night.jpg
 bg/study.jpg
 brand/icon.png
 brand/logo.webp
+ft/BonaNova-700.ttf
+ft/Cinzel-600.ttf
 ft/frl-he.woff2
 ft/frl-la.woff2
 ft/frl-nu.woff2
@@ -77,6 +79,7 @@ pd/t-teshuva.jpg
 pic/beit.jpg
 pic/books.jpg
 pic/candles.jpg
+pic/daniel-tamir.jpg
 pic/family.jpg
 pic/forest.jpg
 pic/guide-en.webp
