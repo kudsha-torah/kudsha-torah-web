@@ -411,7 +411,7 @@ function fillBodyEn(el,c){
    +(c.ev?(ES?`<small class="evsrc">Traducción al español basada en la traducción inglesa: ${esc(c.ev[0])} (${esc(c.ev[1])}), vía Sefaria.</small>`:`<small class="evsrc">English translation: ${esc(c.ev[0])} (${esc(c.ev[1])}), via Sefaria.</small>`):'')
    +(c.p.length?dbtn(el.dataset.k):'<p class="muted">—</p>');
 }
-function fillBody(el,c,book,where){modebar();
+function fillBody(el,c,book,where){modebar();queueMicrotask(()=>window.kdStars&&kdStars(el,book,where));
   el.dataset.r=1;
   const L=LANG==='he';
   if(!L&&c.pe){fillBodyEn(el,c);el.querySelector('.body').insertAdjacentHTML('beforeend','<div class="chpg"></div>');return}
@@ -477,4 +477,104 @@ b.style.cssText='display:block;margin:12px auto 0;min-height:44px;padding:8px 18
 function draw(){var t=N.querySelector('[aria-selected=true]'),l=document.documentElement.lang,x=l==='en'?'About the author':l==='es'?'Sobre el autor':'על המחבר';s=t&&A[t.dataset.tab]||'';b.hidden=!s;if(b.textContent!==x)b.textContent=x}
 b.addEventListener('click',function(){try{if(parent!==window&&parent.kdBook&&parent.kdBook('gedolim','#'+s))return}catch(e){}location.href='../gedolim/index.html#'+s});
 N.parentNode.insertBefore(b,N.nextSibling);draw();var m=new MutationObserver(draw);m.observe(N,{attributes:true,subtree:true,attributeFilter:['aria-selected']});m.observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})();</script>
-</body></html></untrusted-document-7ea3a09eefd0>
+<svg id="kst-g" width="0" height="0" style="position:absolute" aria-hidden="true"><radialGradient id="ksgs"><stop offset="0" style="stop-color:var(--ks1)"/><stop offset="1" style="stop-color:var(--ks2)"/></radialGradient><radialGradient id="ksgh"><stop offset="0" style="stop-color:var(--ks1);stop-opacity:.55"/><stop offset=".45" style="stop-color:var(--ks1);stop-opacity:.2"/><stop offset="1" style="stop-color:var(--ks1);stop-opacity:0"/></radialGradient></svg><style id="kd-star-css">
+:root{--ks1:#FFE3A0;--ks2:#DDAE55;--ksc:#FFFDF4}
+html[data-theme=light]{--ks1:#C98A14;--ks2:#7E540A;--ksc:#FFF9E6}
+.kst{cursor:pointer;padding-block:7px;border-radius:6px}
+.kst:active{background:var(--kd-card2)}
+@media(hover:hover){.kst:hover{background:var(--kd-card2)}}
+.kst:focus-visible{outline:2px solid var(--kd-gold);outline-offset:3px}
+.par .kst,.par .kst span{font-weight:inherit;opacity:1;color:inherit}
+.kst .nw{white-space:nowrap}
+.ksm{display:inline-block;flex:none;position:relative;width:1em;height:1em;vertical-align:.26em;margin-inline:0 1px}
+.kst .ksm::before{content:"";position:absolute;inset:-12px}
+.ksm svg{display:block;width:100%;height:100%;overflow:visible}
+.ksm .ry{fill:url(#ksgs);transform-origin:50% 50%}.ksm .co{fill:var(--ksc)}
+.ksm .ha{fill:url(#ksgh);opacity:.55;transform-origin:50% 50%}.ksm .mo{fill:var(--ks1);opacity:0}
+.kst.tw .ry,dialog.ksd .kh .ry{animation:kstw 2.6s ease-in-out .7s 2}
+.kst.tw .ha,dialog.ksd .kh .ha{animation:ksha 2.6s ease-in-out .7s 2}
+.kst.tw .mo,dialog.ksd .kh .mo{animation:ksmo 2.6s ease-out .7s 2}
+@keyframes kstw{0%,100%{transform:none}38%{transform:scale(1.22) rotate(9deg)}60%{transform:scale(.9) rotate(4deg)}}
+@keyframes ksha{0%,100%{opacity:.55}38%{opacity:1;transform:scale(1.25)}}
+@keyframes ksmo{0%,30%{opacity:0}48%{opacity:.9}100%{opacity:0;transform:translateY(-9px)}}
+.kst.sn .ry{opacity:.62}.kst.sn .ha{opacity:0;animation:none}
+.ksh{font:400 1rem/1.5 var(--f-display);color:var(--kd-mut);text-align:center;margin:.2em 0 .9em}
+dialog.ksd{border:0;padding:0;background:var(--kd-card);color:var(--kd-ink);font:400 18px/1.6 'Frank Ruhl Libre',serif;font-variant-numeric:lining-nums;width:min(470px,100%);max-width:none;height:100dvh;max-height:none;margin:0;position:fixed;inset-block:0;inset-inline:auto 0;overflow:auto;overscroll-behavior:contain;border-inline-start:1px solid var(--kd-line);text-align:start}
+dialog.ksd::backdrop{background:rgba(3,7,14,.58)}
+dialog.ksd[open]{animation:ksin .26s ease-out}@keyframes ksin{from{opacity:0;transform:translateY(16px)}}
+dialog.ksd *{box-sizing:border-box;min-width:0}
+dialog.ksd :is(p,h2,h3,ol){margin:0;padding:0}
+dialog.ksd .ksb{padding:22px 24px 26px;display:grid;gap:17px}
+dialog.ksd .kh{display:flex;gap:13px;align-items:center}dialog.ksd .kh .g{flex:1}
+dialog.ksd h2{font:700 30px/1.2 'Frank Ruhl Libre',serif;color:var(--kd-ink);text-wrap:balance;text-align:start}
+dialog.ksd h2::after,dialog.ksd h2::before,dialog.ksd h3::after,dialog.ksd h3::before{content:none}
+dialog.ksd .kh p{font-size:20px;line-height:1.35;color:var(--kd-goldt)}
+dialog.ksd .kh .ksm{width:58px;height:58px;margin:0;align-self:flex-start}
+dialog.ksd .kx{width:46px;height:46px;min-height:0;padding:0;border:1px solid var(--kd-line);border-radius:9px;background:none;color:var(--kd-ink);font:400 24px/1 'Frank Ruhl Libre',serif;align-self:flex-start;flex:none;cursor:pointer}
+dialog.ksd .one{font-size:21px;line-height:1.5}
+dialog.ksd .ksf{display:grid;grid-template-columns:1fr 1fr;background:var(--kd-card2);border-radius:9px;padding:14px;gap:8px 12px;text-align:center}
+dialog.ksd .ksf div{display:grid;gap:3px;align-content:start;font-size:16.5px;line-height:1.35}
+dialog.ksd .ksf svg{width:26px;height:44px;margin:auto;fill:none;stroke:var(--kd-gold);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+dialog.ksd .ksf strong{color:var(--kd-goldt)}
+dialog.ksd .tb{display:grid;border:1px solid var(--kd-line);border-radius:10px;overflow:hidden;text-align:center}
+dialog.ksd .tb>*{padding:10px 8px;font-size:16.5px;line-height:1.32}
+dialog.ksd .tb .th{font-weight:700;font-size:19px;padding-block:12px 8px;display:grid;align-content:center}
+dialog.ksd .tb.n3 .th{font-size:17px}
+dialog.ksd .tb .rw{grid-column:1/-1;background:var(--kd-card2);font-size:15.5px;color:var(--kd-mut);padding-block:6px}
+dialog.ksd .tb .kgd{color:var(--kd-goldt);font-weight:600}dialog.ksd .tb .ln{border-inline-start:1px solid var(--kd-line)}
+dialog.ksd .tb .kmt{color:var(--kd-mut)}
+dialog.ksd .st{list-style:none;background:var(--kd-card2);border-radius:9px;padding:14px 16px;display:grid;gap:14px}
+dialog.ksd .st li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;font-size:17px;line-height:1.35;margin:0;padding:0}
+dialog.ksd .st li>i{display:grid;place-items:center;font-style:normal}dialog.ksd .st .ksm{margin:0;vertical-align:0}
+dialog.ksd .st strong{display:block;color:var(--kd-goldt);font-size:18px}
+dialog.ksd .ls{display:grid;gap:11px}dialog.ksd .ls b{color:var(--kd-goldt)}
+dialog.ksd .tk{border-block:1px solid var(--kd-gold);padding-block:14px}
+dialog.ksd h3{font:700 18px/1.3 'Frank Ruhl Libre',serif;color:var(--kd-goldt);margin-bottom:3px}
+dialog.ksd .sr .q{font:400 21px/1.6 'Noto Serif Hebrew','Frank Ruhl Libre',serif;text-align:start}
+dialog.ksd small{font-size:15.5px;color:var(--kd-mut);display:block}
+dialog.ksd .kb{width:100%;min-height:50px;border-radius:9px;padding:8px 14px;border:1px solid var(--kd-gold);background:var(--kd-gold);color:#1C1405;font:600 18px/1.3 'Frank Ruhl Libre',serif;cursor:pointer}
+html[data-theme=light] dialog.ksd .kb{background:#16264E;border-color:#16264E;color:#F7E7C0}
+@media(max-width:760px){dialog.ksd{inset:auto 0 0;width:100%;height:auto;max-height:86dvh;border:0;border-top:1px solid var(--kd-gold);border-radius:14px 14px 0 0}dialog.ksd .ksb{padding:18px 18px 22px}}
+@media(prefers-reduced-motion:reduce){.kst *,dialog.ksd,dialog.ksd *{animation:none!important}}
+</style><script id="kd-star">/* the star beside a central idea of the Tanya: opens a card that teaches it. Data: tanya/st.json {c:{he,en,es},a:{p1:{chapter:[[paragraph,idea,he,en,es]]}}} */
+(function(){
+var SVG='<span class="ksm" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="ha" cx="50" cy="50" r="46"/><path class="ry" d="M50.0 0.0Q51.1 42.6 53.3 43.2Q55.1 44.5 82.1 24.4Q56.5 46.3 57.3 48.3Q57.5 50.5 77.3 56.2Q57.0 52.8 55.9 54.7Q54.2 56.2 66.1 83.3Q52.2 57.2 50.0 57.5Q47.8 57.2 33.9 83.3Q45.8 56.2 44.1 54.7Q43.0 52.8 22.7 56.2Q42.5 50.5 42.7 48.3Q43.5 46.3 17.9 24.4Q44.9 44.5 46.7 43.2Q48.9 42.6 50.0 0.0Z"/><circle class="co" cx="50" cy="50" r="5"/><circle class="mo" cx="84" cy="20" r="4.5"/></svg></span>';
+var D=null,DP=null,DG=null,SEEN={};try{SEEN=JSON.parse(localStorage.getItem('ks-seen')||'{}')}catch(e){}
+function load(){return DP||(DP=fetch('tanya/st.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){return D=d}).catch(function(){DP=null;return null}))}
+function lang(){var h=document.documentElement.lang;return LANG==='he'?'he':h==='es'?'es':'en'}
+/* find the words in the source text alone (woven explanation between them is skipped), wrap their last unbroken piece */
+function mark(box,words,idea,name){
+ var w=box.querySelectorAll('b').length&&!box.matches('.src,.pe'),ns=[],s='',m=[],t=document.createTreeWalker(box,4),n;
+ while(n=t.nextNode()){if(w&&!n.parentNode.closest('b'))continue;ns.push(n);for(var i=0;i<n.data.length;i++)if(!/\s/.test(n.data[i])){s+=n.data[i];m.push([n,i])}}
+ var q=words.replace(/\s+/g,''),a=s.indexOf(q);if(a<0||!q)return;
+ var e=m[a+q.length-1],nd=e[0],to=e[1]+1,fr=0;
+ for(var k=a;k<a+q.length;k++)if(m[k][0]===nd){fr=m[k][1];break}
+ while(to<nd.data.length&&/[.,:;!?…״”"’»)\]⁰¹²³⁴-⁹]/.test(nd.data[to]))to++;
+ var x=nd.splitText(fr);x.splitText(to-fr);
+ var tx=x.data,c=tx.lastIndexOf(' '),sp=document.createElement('span');sp.className='kst'+(SEEN[idea]?' sn':'');sp.dataset.i=idea;
+ sp.setAttribute('role','button');sp.tabIndex=0;sp.setAttribute('aria-haspopup','dialog');sp.title=name;
+ if(c>=0)sp.append(tx.slice(0,c+1));var nw=document.createElement('span');nw.className='nw';nw.textContent=tx.slice(c+1);nw.insertAdjacentHTML('beforeend',SVG);sp.append(nw);x.replaceWith(sp);IO&&IO.observe(sp);return sp}
+var IO=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('tw');IO.unobserve(e.target)}})},{threshold:1}):null;
+window.kdStars=function(el,book,where){if(book!=='tanya')return;var pt=PARTS.find(function(p){return p.he===where});if(!pt)return;
+ load().then(function(d){if(!d||el.querySelector('.kst'))return;var L=lang(),x=(d.a[pt.f.replace(/^.*\/|\.json$/g,'')]||{})[el.dataset.c],ps=el.querySelectorAll('.par'),first;if(!x)return;
+  x.forEach(function(r){var p=ps[r[0]];if(!p)return;var nm=d.c[L][r[1]].t;
+   (L==='he'?['.src','.wv']:['.pe','.wve']).forEach(function(q){var b=p.querySelector(q);if(b&&b.textContent&&mark(b,L==='he'?r[2]:L==='es'&&b.lang==='es'?r[4]:r[3],r[1],nm))first=first||p});});
+  if(first&&!Object.keys(SEEN).length)first.insertAdjacentHTML('beforeend','<p class="ksh">'+d.c[L].hi+'</p>')})};
+function draw(k){var L=lang(),T=D.c[L],c=T[k],h='';
+ if(c.b){var n=c.b.h.length;h='<div class="tb n'+n+'" style="grid-template-columns:repeat('+n+',1fr)">'+c.b.h.map(function(x,i){return '<div class="th'+(i?' ln':'')+'">'+x+'</div>'}).join('')+c.b.r.map(function(r){return '<div class="rw">'+r[0]+'</div>'+r.slice(1).map(function(x,i){var g=x[0]==='+'?'kgd':x[0]==='-'?'kmt':'';return '<div class="'+g+(i?' ln':'')+'">'+(g?x.slice(1):x)+'</div>'}).join('')}).join('')+'</div>'}
+ else if(c.p)h='<ol class="st">'+c.p.map(function(x,i){var z=[44,31,20][k==='tm'?i:2-i];return '<li><i>'+SVG.replace('class="ksm"','class="ksm" style="width:'+z+'px;height:'+z+'px"')+'</i><span><strong>'+x[0]+'</strong>'+x[1]+'</span></li>'}).join('')+'</ol>';
+ else h='<div class="ksf">'+c.f.map(function(x,i){return '<div><strong>'+x[0]+'</strong><svg viewBox="0 0 26 44" aria-hidden="true"><path d="'+(i?'M13 3V40M4 30 13 40 22 30':'M13 41V4M4 14 13 4 22 14')+'"/></svg><span>'+x[1]+'</span></div>'}).join('')+'</div>';
+ DG.lang=L;DG.dir=L==='he'?'rtl':'ltr';
+ DG.innerHTML='<div class="ksb"><div class="kh">'+SVG+'<div class="g"><h2 id="kst-t">'+c.t+'</h2><p>'+c.m+'</p></div><button type="button" class="kx" aria-label="'+T.close+'">×</button></div><p class="one">'+c.o+'</p>'+h+'<p>'+c.n+'</p><div class="ls">'+c.l.map(function(x){return '<p><b>'+x[0]+'</b> '+x[1]+'</p>'}).join('')+'</div><div class="tk"><h3>'+T.tk+'</h3><p>'+c.k+'</p></div><div class="sr">'+(c.z?'<p class="q" lang="arc" dir="rtl">'+c.z[0]+'</p><p>'+c.z[1]+'</p>':'')+'<small>'+c.s+'</small></div><button type="button" class="kb">'+T.ok+'</button></div>'}
+var FROM=null;
+function open(sp){if(!D)return;if(!DG){DG=document.createElement('dialog');DG.className='ksd';DG.setAttribute('aria-labelledby','kst-t');document.body.append(DG);
+  DG.addEventListener('click',function(e){if(e.target===DG||e.target.closest('.kx,.kb'))DG.close()});
+  DG.addEventListener('close',function(){if(FROM)FROM.focus({preventScroll:true})})}
+ var k=sp.dataset.i;FROM=sp;draw(k);SEEN[k]=1;try{localStorage.setItem('ks-seen',JSON.stringify(SEEN))}catch(e){}
+ document.querySelectorAll('.kst').forEach(function(x){if(x.dataset.i===k)x.classList.add('sn')});document.querySelectorAll('.ksh').forEach(function(x){x.remove()});
+ DG.showModal();DG.scrollTop=0}
+document.addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('.kst');if(s){e.preventDefault();open(s)}});
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('kst')){e.preventDefault();open(e.target)}});
+})();
+</script>
+</body></html>
