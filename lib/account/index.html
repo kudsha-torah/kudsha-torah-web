@@ -9,92 +9,145 @@
 <style>
 @font-face{font-family:FRL;font-weight:400 700;font-display:swap;src:url(../../ft/frl-he.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+FB1D-FB4F}
 @font-face{font-family:FRL;font-weight:400 700;font-display:swap;src:url(../../ft/frl-la.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
-:root{--navy:#0C1626;--card:#12203A;--gold:#D8B260;--gold2:#F6D98F;--cream:#F5EDD8;--soft:#B9C0CF}
+:root{--navy:#09111F;--s1:#101C33;--s2:#162541;--gold:#D8B260;--gold2:#F6D98F;--cream:#F5EDD8;--soft:#B9C0CF;--line:rgba(216,178,96,.18);--e1:inset 0 1px 0 rgba(255,255,255,.07),0 2px 4px rgba(0,0,0,.35),0 18px 40px -16px rgba(0,0,0,.7);--e2:inset 0 1px 0 rgba(255,235,190,.16),0 4px 10px rgba(0,0,0,.4),0 34px 70px -22px rgba(0,0,0,.85)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--navy);color:var(--cream);font:17px/1.55 FRL,serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-.hero{background:linear-gradient(rgba(12,22,38,.55),var(--navy) 92%),url(../../bg/kotel.jpg) center/cover;padding:16px 16px 34px;text-align:center}
-.top{display:flex;justify-content:space-between;align-items:center;max-width:960px;margin:0 auto}
-.top a{color:var(--gold2);text-decoration:none;font-size:15px}
-.langs button{background:none;border:1px solid transparent;border-radius:20px;color:var(--soft);font:inherit;font-size:15px;padding:4px 11px;cursor:pointer}
-.langs button[aria-pressed=true]{border-color:var(--gold);color:var(--gold2)}
-.logo{width:104px;height:104px;border-radius:50%;border:2px solid var(--gold);margin:22px auto 10px;display:block}
-h1{margin:0;color:var(--gold2);font-size:clamp(28px,6vw,42px)}
-.lead{margin:8px auto 0;max-width:520px;color:var(--cream)}
-main{max-width:960px;margin:0 auto;padding:0 16px 50px}
-.frame{border:1px solid var(--gold);outline:1px solid rgba(216,178,96,.35);outline-offset:4px;border-radius:14px;background:var(--card)}
-.auth{max-width:440px;margin:-6px auto 44px;padding:22px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:18px}
-.tabs button{font:700 17px FRL,serif;padding:9px;border-radius:9px;border:1px solid rgba(216,178,96,.4);background:none;color:var(--soft);cursor:pointer}
-.tabs button[aria-selected=true]{background:linear-gradient(#F6D98F,#C79A45);color:#1B1206;border-color:var(--gold)}
-label{display:block;font-size:15px;margin:10px 0 4px;color:var(--soft)}
-input[type=email],input[type=text]{width:100%;font:inherit;padding:11px 12px;border-radius:9px;border:1px solid rgba(216,178,96,.45);background:#0A1322;color:var(--cream)}
-.check{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--soft);margin:13px 0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 0}
+.top a{color:var(--gold2);text-decoration:none;font-size:14px}
+.langs{display:flex;background:var(--s1);border-radius:24px;padding:4px;box-shadow:var(--e1)}
+.langs button{border:0;background:none;border-radius:20px;color:var(--soft);font:inherit;font-size:14px;padding:4px 12px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--s2);color:var(--gold2);box-shadow:var(--e1)}
+.door{display:grid;border-radius:24px;overflow:hidden;background:var(--s1);box-shadow:var(--e2);margin:4px 0 64px}
+.scene{position:relative;min-height:290px;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;background:linear-gradient(transparent 35%,rgba(9,17,31,.86)),url(../../bg/study-night.jpg) center/cover}
+.logo{width:72px;height:72px;border-radius:50%;box-shadow:0 0 0 2px var(--gold),0 10px 24px rgba(0,0,0,.6);margin-bottom:14px}
+h1{text-shadow:0 2px 10px rgba(0,0,0,.8);margin:0;color:var(--gold2);font-size:34px;line-height:1.15;text-wrap:balance}
+.scene p{text-shadow:0 1px 8px rgba(0,0,0,.9);margin:8px 0 0;max-width:420px}
+.auth{padding:24px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0A1323;border-radius:16px;padding:6px;box-shadow:inset 0 3px 8px rgba(0,0,0,.55)}
+.tabs button{display:flex;gap:8px;justify-content:center;align-items:center;font:700 17px FRL,serif;padding:11px;border-radius:11px;border:0;background:none;color:var(--soft);cursor:pointer}
+.tabs button[aria-selected=true]{background:linear-gradient(#223660,#182A4C);color:var(--gold2);box-shadow:var(--e1),0 0 0 1px rgba(216,178,96,.55)}
+.tabs svg{width:18px;height:18px}
+.why{color:var(--soft);font-size:14px;text-align:center;margin:14px 0 4px;min-height:1.55em}
+label{display:block;font-size:14px;margin:12px 0 4px;color:var(--soft)}
+input[type=email],input[type=text]{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid rgba(216,178,96,.3);background:#0A1323;color:var(--cream);box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
+input:focus{border-color:var(--gold2)}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--soft);margin:14px 0 0}
 .check input{margin-top:5px;accent-color:var(--gold)}
-.check a{color:var(--gold2)}
-.btn{display:block;width:100%;font:700 18px FRL,serif;padding:12px;border-radius:10px;border:1px solid var(--gold);cursor:pointer;background:linear-gradient(#F6D98F,#C79A45);color:#1B1206;margin-top:12px}
-.btn.line{background:none;color:var(--cream);font-weight:400}
-.hint{font-size:13.5px;color:var(--soft);text-align:center;margin:10px 0 0}
-.or{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:14px;margin:16px 0 0}
-.or:before,.or:after{content:"";flex:1;height:1px;background:rgba(216,178,96,.3)}
-#msg{margin-top:12px;text-align:center;color:var(--gold2);font-size:15px;min-height:1.4em}
-h2{text-align:center;color:var(--gold2);margin:0 0 4px;font-size:28px}
-.sub{text-align:center;color:var(--soft);margin:0 0 22px;font-size:15px}
-.plans{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.plan{padding:20px;display:flex;flex-direction:column}
-.plan.hi{background:linear-gradient(#1B2D52,#12203A);outline-width:2px}
-.plan h3{margin:0;align-self:flex-start;letter-spacing:.5px;color:var(--gold2);font-size:23px}
-.badge{align-self:flex-start;font-size:13px;border:1px solid var(--gold);color:var(--gold2);border-radius:20px;padding:1px 10px;margin:6px 0 4px}
-.plan ul{list-style:none;padding:0;margin:8px 0 0}
-.plan li{padding:7px 0;border-top:1px solid rgba(216,178,96,.18);display:flex;gap:9px}
-.plan li:before{content:"✦";color:var(--gold)}
-footer{text-align:center;color:var(--soft);font-size:14px;margin-top:30px}
+.check label{display:inline;margin:0}
+.btn{display:block;width:100%;font:700 17px FRL,serif;padding:13px;border-radius:12px;border:0;cursor:pointer;margin-top:16px;text-align:center;text-decoration:none;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.gold{background:linear-gradient(#F6D98F,#C9992F);color:#1B1206;box-shadow:inset 0 1px 0 #FFF2C8,0 3px 0 #8A6620,0 12px 22px -8px rgba(0,0,0,.8)}
+.ghost{background:var(--s2);color:var(--cream);box-shadow:var(--e1)}
+.hint{font-size:14px;color:var(--soft);text-align:center;margin:12px 0 0}
+#msg{margin:10px 0 0;text-align:center;color:var(--gold2);font-size:14px;min-height:1.4em}
+h2{text-align:center;color:var(--gold2);margin:0 0 4px;font-size:30px}
+.sub{text-align:center;color:var(--soft);margin:0 0 56px}
+.plans{display:grid;gap:52px 20px}
+.plan{position:relative;display:flex;flex-direction:column;background:linear-gradient(var(--s2),var(--s1) 60%);border-radius:22px;box-shadow:var(--e1)}
+.plan.hi{box-shadow:0 0 0 1.5px var(--gold),var(--e2);background:linear-gradient(#213764,#132140 62%)}
+.art{height:150px;border-radius:22px 22px 0 0;background:center/cover;position:relative}
+.art:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(rgba(9,17,31,.05),rgba(16,28,51,.85))}
+.medal{width:64px;height:64px;border-radius:50%;margin:-34px auto 0;position:relative;z-index:1;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#26406F,#0B1528 75%);box-shadow:0 0 0 2px var(--gold),0 0 0 6px var(--s2),0 12px 22px rgba(0,0,0,.6);color:var(--gold2)}
+.medal svg{width:32px;height:32px}
+.badge{position:absolute;z-index:2;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:700;border-radius:20px;padding:3px 16px;background:linear-gradient(#F6D98F,#C9992F);color:#1B1206;box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.body{padding:14px 20px 22px;display:flex;flex-direction:column;flex:1;text-align:center}
+.plan h3{margin:0;color:var(--gold2);font-size:30px;letter-spacing:.5px}
+.tag{margin:2px 0 0;color:var(--soft);min-height:3.1em}
+.plan .btn{margin-top:8px}
+.inc{margin:22px 0 6px;font-weight:700;text-align:start}
+.plan ul{list-style:none;padding:0;margin:0;text-align:start}
+.plan li{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.plan li svg,td svg{flex:none;width:20px;height:20px;padding:4px;border-radius:50%;background:rgba(216,178,96,.16);color:var(--gold2)}
+.plan li svg{margin-top:3px}
+.plan li em{font-style:normal;font-size:14px;color:var(--gold2)}
+.tbl{margin-top:64px;border-radius:22px;background:var(--s1);box-shadow:var(--e1);padding:8px 12px 12px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{padding:12px 4px;border-top:1px solid var(--line);text-align:center}
+thead th{border:0;color:var(--gold2);font-size:14px}
+th:first-child{width:43%;text-align:start}
+tbody th{font-weight:400}
+td:nth-child(3),thead th:nth-child(3){background:rgba(216,178,96,.07)}
+td svg{vertical-align:middle}
+.no{color:#66708A}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 0 50px}
 :focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+@media(min-width:860px){.door{grid-template-columns:1.1fr 1fr}.auth{padding:36px 40px}.scene{padding:36px}h1{font-size:44px}.plans{grid-template-columns:repeat(3,1fr);align-items:stretch}.plan.hi{margin-top:-18px;margin-bottom:-18px}.plan.hi .art{height:168px}th:first-child{width:40%}.tbl{padding:12px 24px 20px}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="top">
-    <a href="../../" data-t="back"></a>
-    <div class="langs"><button data-l="he">עברית</button><button data-l="en">English</button><button data-l="es">Español</button></div>
-  </div>
-  <img class="logo" src="../../brand/logo.webp" alt="Kudsha">
-  <h1 data-t="title"></h1>
-  <p class="lead" data-t="lead"></p>
+<div class="wrap">
+<header class="top">
+  <a href="../../" data-t="back"></a>
+  <div class="langs"><button data-l="he">עברית</button><button data-l="en">English</button><button data-l="es">Español</button></div>
 </header>
 <main>
-  <section class="frame auth">
-    <div class="tabs" role="tablist"><button role="tab" id="tu" data-t="up"></button><button role="tab" id="ti" data-t="in"></button></div>
-    <form id="f" novalidate>
-      <div id="nm"><label for="name" data-t="name"></label><input id="name" type="text" autocomplete="name"></div>
-      <label for="email" data-t="email"></label><input id="email" type="email" autocomplete="email" dir="ltr">
-      <div id="ag" class="check"><input type="checkbox" id="adult"><span><label for="adult" style="display:inline;margin:0" data-t="adult"></label></span></div>
-      <button class="btn" id="go"></button>
-      <p class="hint" data-t="nopass"></p>
-      <div class="or" data-t="or"></div>
-      <button class="btn line" type="button" id="google" data-t="google"></button>
-      <p id="msg" role="status"></p>
-    </form>
+  <section class="door" id="join">
+    <div class="scene">
+      <img class="logo" src="../../brand/logo.webp" alt="Kudsha">
+      <h1 data-t="title"></h1>
+      <p data-t="lead"></p>
+    </div>
+    <div class="auth">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6 7-6s7 2 7 6M19 7v6M16 10h6"/></svg><span data-t="up"></span></button>
+        <button role="tab" id="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></svg><span data-t="in"></span></button>
+      </div>
+      <p class="why" id="why"></p>
+      <form id="f" novalidate>
+        <div id="nm"><label for="name" data-t="name"></label><input id="name" type="text" autocomplete="name"></div>
+        <label for="email" data-t="email"></label><input id="email" type="email" autocomplete="email" dir="ltr">
+        <div id="ag" class="check"><input type="checkbox" id="adult"><span><label for="adult" data-t="adult"></label></span></div>
+        <button class="btn gold" id="go"></button>
+        <button class="btn ghost" type="button" id="google" data-t="google"></button>
+        <p class="hint" data-t="nopass"></p>
+        <p id="msg" role="status"></p>
+      </form>
+    </div>
   </section>
   <h2 data-t="cmp"></h2>
   <p class="sub" data-t="cmpsub"></p>
   <div class="plans" id="plans"></div>
+  <div class="tbl"><table id="tbl"></table></div>
   <footer data-t="foot"></footer>
 </main>
+</div>
 <script>
 const T={
 he:{back:"→ חזרה לקודשא",title:"ההיכל שלך בקודשא",lead:"תורה, תפילה וסיפורים, בעברית, באנגלית ובספרדית.",up:"הרשמה",in:"התחברות",name:"שם (לא חובה)",email:"כתובת דוא״ל",adult:"אני בן או בת 18 ומעלה, ומאשר/ת את תנאי השימוש ומדיניות הפרטיות (טיוטה)",goUp:"הרשמה בחינם",goIn:"שלחו לי קישור כניסה",nopass:"בלי סיסמה. שולחים קישור לדוא״ל, ולוחצים עליו.",or:"או",google:"המשך עם Google",soon:"זו תצוגת עיצוב. ההרשמה עוד לא מחוברת.",need:"כתבו כתובת דוא״ל תקינה.",needA:"צריך לסמן את האישור כדי להירשם.",cmp:"חינם ומנוי",cmpsub:"ההרשמה חינם. בתקופת ההשקה אין שום תשלום.",foot:"אפשר ללמוד בקודשא גם בלי להירשם.",
-plans:[["STARTER","חינם לכולם",["סידור, ברכת המזון, תהילים וזמני היום","לימוד יומי ושאלות בהלכה","עלון מוכן לכל שבת","חלק מהניגונים","הסרטים והשיעורים ביוטיוב","טעימה ממדור הילדים (הצעה)"]],["KUDSHA PRO","מנוי קודשא פרו · ייפתח בהמשך",["כל מה שב־STARTER","כל הלימוד המלא, בלי מדור הילדים","כל הניגונים","עלון משלך: שם הקהילה, הקדשה ולוגו","שמירת ההתקדמות בכל מכשיר"]],["KUDSHA PLUS","קודשא פלוס · ייפתח בהמשך",["כל מה שב־PRO","מדור הילדים עם יוספי","משחקים וסרטים לילדים בתוך המדור","חשבון אחד להורים ולילדים"]]]},
+},
 en:{back:"← Back to Kudsha",title:"Your place in Kudsha",lead:"Torah, prayer and stories in Hebrew, English and Spanish.",up:"Sign up",in:"Sign in",name:"Name (optional)",email:"Email address",adult:"I am 18 or older and accept the Terms of Use and Privacy Policy (draft)",goUp:"Sign up free",goIn:"Email me a sign-in link",nopass:"No password. We email you a link and you tap it.",or:"or",google:"Continue with Google",soon:"This is a design preview. Sign-up is not connected yet.",need:"Enter a valid email address.",needA:"Please tick the box to sign up.",cmp:"Free and subscription",cmpsub:"Signing up is free. Nothing is charged during the launch.",foot:"You can also learn on Kudsha without signing up.",
-plans:[["STARTER","Free for everyone",["Siddur, Grace after Meals, Psalms and daily times","Daily learning and halacha questions","A ready Shabbat sheet every week","Some of the niggunim","Films and classes on YouTube","A taste of the children's section (proposed)"]],["KUDSHA PRO","Subscription · opening later",["Everything in STARTER","All the full learning, without the children's section","All the niggunim","Your own Shabbat sheet: community name, dedication and logo","Your progress saved on every device"]],["KUDSHA PLUS","With the children · opening later",["Everything in PRO","The children's section with Yosefi","Children's games and films inside the section","One account for parents and children"]]]},
+},
 es:{back:"← Volver a Kudsha",title:"Tu lugar en Kudsha",lead:"Torá, plegaria y relatos en hebreo, inglés y español.",up:"Registrarse",in:"Iniciar sesión",name:"Nombre (opcional)",email:"Correo electrónico",adult:"Tengo 18 años o más y acepto las Condiciones de uso y la Política de privacidad (borrador)",goUp:"Registrarse gratis",goIn:"Enviarme un enlace de acceso",nopass:"Sin contraseña. Te enviamos un enlace y lo abres.",or:"o",google:"Continuar con Google",soon:"Es una vista previa del diseño. El registro aún no está conectado.",need:"Escribe un correo válido.",needA:"Marca la casilla para registrarte.",cmp:"Gratis y suscripción",cmpsub:"El registro es gratis. Durante el lanzamiento no se cobra nada.",foot:"También puedes estudiar en Kudsha sin registrarte.",
-plans:[["STARTER","Gratis para todos",["Sidur, bendición después de comer, Salmos y horarios","Estudio diario y preguntas de halajá","Una hoja de Shabat lista cada semana","Parte de los nigunim","Películas y clases en YouTube","Una muestra de la sección infantil (propuesta)"]],["KUDSHA PRO","Suscripción · se abrirá más adelante",["Todo lo de STARTER","Todo el estudio completo, sin la sección infantil","Todos los nigunim","Tu propia hoja: comunidad, dedicatoria y logotipo","Tu avance guardado en todos tus dispositivos"]],["KUDSHA PLUS","Con los niños · se abrirá más adelante",["Todo lo de PRO","La sección infantil con Yosefi","Juegos y películas infantiles en la sección","Una cuenta para padres e hijos"]]]}};
+}};
+
+const X={
+he:{whyUp:"חשבון אחד, בחינם, לכל מה שתלמדו.",whyIn:"ברוכים השבים. שולחים לכם קישור כניסה.",popular:"הכי משתלם ללומדים",tags:["להתחיל ללמוד, בלי לשלם","כל התורה שבקודשא, במקום אחד","לכל הבית, הורים וילדים"],cta:["הרשמה בחינם","עדכנו אותי כשייפתח","עדכנו אותי כשייפתח"],inc:["מה מקבלים:","כל מה שב־STARTER, ועוד:","כל מה שב־PRO, ועוד:"],prop:"הצעה",compare:"מה יש בכל מסלול",note:"סומן. מלאו כאן כתובת דוא״ל, ונעדכן כשהמסלול ייפתח.",
+rows:["סידור, ברכת המזון, תהילים וזמנים","לימוד יומי ושאלות בהלכה","עלון מוכן לכל שבת","ניגונים","כל הלימוד המלא","עלון משלך","שמירת התקדמות","סרט פרשה לילדים ומשחק אחד","כל מדור הילדים"],some:"חלק",all:"הכול",yes:"כלול",no:"לא כלול",
+p:[["סידור, ברכת המזון, תהילים וזמני היום","לימוד יומי ושאלות בהלכה","עלון מוכן לכל שבת","חלק מהניגונים","הסרטים והשיעורים ביוטיוב","סרט פרשת השבוע לילדים ומשחק אחד*"],["כל הלימוד המלא, בלי מדור הילדים","כל הניגונים","עלון משלך: שם הקהילה, הקדשה ולוגו","שמירת ההתקדמות בכל מכשיר"],["מדור הילדים המלא עם יוספי","משחקים וסרטים לילדים בתוך המדור","חשבון אחד להורים ולילדים"]]},
+en:{whyUp:"One free account for everything you learn.",whyIn:"Welcome back. We will email you a sign-in link.",popular:"Best for learners",tags:["Start learning at no cost","All the Torah in Kudsha, in one place","For the whole home, parents and children"],cta:["Sign up free","Tell me when it opens","Tell me when it opens"],inc:["What you get:","Everything in STARTER, plus:","Everything in PRO, plus:"],prop:"proposed",compare:"What each plan includes",note:"Noted. Enter your email here and we will tell you when it opens.",
+rows:["Siddur, Grace after Meals, Psalms, times","Daily learning and halacha questions","A ready Shabbat sheet every week","Niggunim","All the full learning","Your own Shabbat sheet","Saved progress","Children's parasha film and one game","The whole children's section"],some:"Some",all:"All",yes:"Included",no:"Not included",
+p:[["Siddur, Grace after Meals, Psalms and daily times","Daily learning and halacha questions","A ready Shabbat sheet every week","Some of the niggunim","Films and classes on YouTube","Weekly parasha film for children and one game*"],["All the full learning, without the children's section","All the niggunim","Your own Shabbat sheet: community name, dedication and logo","Your progress saved on every device"],["The whole children's section with Yosefi","Children's games and films inside the section","One account for parents and children"]]},
+es:{whyUp:"Una sola cuenta gratuita para todo lo que estudies.",whyIn:"Bienvenido de nuevo. Te enviaremos un enlace de acceso.",popular:"Ideal para estudiar",tags:["Empieza a estudiar sin pagar","Toda la Torá de Kudsha, en un solo lugar","Para toda la casa, padres e hijos"],cta:["Registrarse gratis","Avísame cuando abra","Avísame cuando abra"],inc:["Lo que recibes:","Todo lo de STARTER, y además:","Todo lo de PRO, y además:"],prop:"propuesta",compare:"Qué incluye cada plan",note:"Anotado. Escribe tu correo aquí y te avisaremos cuando abra.",
+rows:["Sidur, bendición, Salmos y horarios","Estudio diario y preguntas de halajá","Hoja de Shabat lista cada semana","Nigunim","Todo el estudio completo","Tu propia hoja de Shabat","Avance guardado","Película de la parashá para niños y un juego","Toda la sección infantil"],some:"Parte",all:"Todo",yes:"Incluido",no:"No incluido",
+p:[["Sidur, bendición después de comer, Salmos y horarios","Estudio diario y preguntas de halajá","Una hoja de Shabat lista cada semana","Parte de los nigunim","Películas y clases en YouTube","Película semanal de la parashá para niños y un juego*"],["Todo el estudio completo, sin la sección infantil","Todos los nigunim","Tu propia hoja: comunidad, dedicatoria y logotipo","Tu avance guardado en todos tus dispositivos"],["Toda la sección infantil con Yosefi","Juegos y películas infantiles en la sección","Una cuenta para padres e hijos"]]}};
+const NAMES=["STARTER","KUDSHA PRO","KUDSHA PLUS"],ART=["pic/k-shabbat.jpg","pic/books.jpg","pic/family.jpg"];
+const ico=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const MEDAL=[ico('<path d="M12 6c-2-1.7-5-2-8-1v13c3-1 6-.7 8 1 2-1.7 5-2 8-1V5c-3-1-6-.7-8 1zM12 6v13"/>'),ico('<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>'),ico('<path d="M3 11l9-7 9 7M5.5 10v10h13V10M12 17.5s-3-1.8-3-3.8c0-1.700 2.2-2 3-.5.800-1.500 3-1.200 3 .5 0 2-3 3.800-3 3.800z"/>')];
+const TICK=l=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" role="img" aria-label="${l}"><path d="M4 12.5l5 5L20 6.5"/></svg>`;
+const ROWS=[[1,1,1],[1,1,1],[1,1,1],['some','all','all'],[0,1,1],[0,1,1],[0,1,1],[1,0,1],[0,0,1]];
+function plans(){const x=X[lang];
+$('#plans').innerHTML=NAMES.map((n,i)=>`<article class="plan${i===1?' hi':''}">${i===1?`<span class="badge">${x.popular}</span>`:''}<div class="art" style="background-image:url(../../${ART[i]})"></div><div class="medal">${MEDAL[i]}</div><div class="body"><h3 dir="ltr">${n}</h3><p class="tag">${x.tags[i]}</p><a class="btn ${i===0?'gold':'ghost'}" href="#join" data-p="${i}">${x.cta[i]}</a><p class="inc">${x.inc[i]}</p><ul>${x.p[i].map(t=>`<li>${TICK('')}<span>${t.replace('*',` <em>(${x.prop})</em>`)}</span></li>`).join('')}</ul></div></article>`).join('');
+$('#tbl').innerHTML=`<caption class="inc">${x.compare}</caption><thead><tr><th></th><th>STARTER</th><th>PRO</th><th>PLUS</th></tr></thead><tbody>${ROWS.map((r,i)=>`<tr><th scope="row">${x.rows[i]}</th>${r.map(v=>`<td>${v===1?TICK(x.yes):v===0?`<span class="no" aria-label="${x.no}">–</span>`:x[v]}</td>`).join('')}</tr>`).join('')}</tbody>`;
+document.querySelectorAll('[data-p]').forEach(a=>a.onclick=()=>{mode='up';draw();if(+a.dataset.p)$('#msg').textContent=x.note})}
 const $=s=>document.querySelector(s);let lang='he',mode='up';
 function draw(){const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='he'?'rtl':'ltr';
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
 document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
 $('#tu').setAttribute('aria-selected',mode==='up');$('#ti').setAttribute('aria-selected',mode==='in');
 $('#nm').hidden=mode!=='up';$('#ag').style.display=mode==='up'?'flex':'none';$('#go').textContent=mode==='up'?t.goUp:t.goIn;$('#msg').textContent='';
-$('#plans').innerHTML=t.plans.map((p,i)=>`<article class="frame plan${i===1?' hi':''}"><h3 dir="ltr">${p[0]}</h3><span class="badge">${p[1]}</span><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('')}
+$('#why').textContent=mode==='up'?X[lang].whyUp:X[lang].whyIn;plans()}
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch(e){}draw()});
 $('#tu').onclick=()=>{mode='up';draw()};$('#ti').onclick=()=>{mode='in';draw()};
 $('#f').onsubmit=e=>{e.preventDefault();const t=T[lang];$('#msg').textContent=!/^\S+@\S+\.\S+$/.test($('#email').value)?t.need:(mode==='up'&&!$('#adult').checked)?t.needA:t.soon};
