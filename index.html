@@ -5525,15 +5525,17 @@ function zman(){var c=D.getElementById('rem-city');if(!c)return'';var n;try{n=ne
  var r='';[].some.call(D.querySelectorAll('#rem .zm dl>div'),function(x){var a=x.querySelector('dt'),b=x.querySelector('dd'),m=b&&b.textContent.match(/\d{1,2}:\d{2}/);if(!a||!m)return false;var v=('0'+m[0]).slice(-5);if(v<=n)return false;r=a.textContent.trim()+' '+m[0];return true});
  var o=c.options[c.selectedIndex];return r?[r,o?o.text:'']:['',o?o.text:'']}
 function gf(){return D.body.getAttribute('data-g')==='f'}
+/* on a phone the long daily cards start folded, so the whole home page can be taken in; whoever opens one keeps it open */
+var PH=innerWidth<700?0:1;
 var F=[['dh',['הלכה יומית','Daily halacha','Halajá diaria'],function(){return tx('#kd-dh>h2')},['#kd-dh'],0,'book','t'],
  ['rem',['זמני היום','Today’s times','Horarios de hoy'],function(){var z=zman();return z&&z[0]||tx('#rem .rd').replace(tx('#rem .rdg'),'').trim()},['#rem'],0,'sun','t',function(){var z=zman();return z&&z[0]?z[1]:''}],
  ['hil',['ימי הילולה','Hillula days','Días de hilulá'],function(){return tx('#kd-hil .mn .n')},['#kd-hil'],0,'flame','t',function(){return tx('#kd-hil .mn .w').split(' · ')[0]}],
- ['chok',['חוק לישראל','Chok LeYisrael','Jok LeYisrael'],['הלימוד של היום','Today’s learning','El estudio de hoy'],['#v-home .pad>.arch'],1,'book','c'],
+ ['chok',['חוק לישראל','Chok LeYisrael','Jok LeYisrael'],['הלימוד של היום','Today’s learning','El estudio de hoy'],['#v-home .pad>.arch'],PH,'book','c'],
  ['basis',['הלכה למעשה','Practical halacha','Halajá práctica'],['הלכות בסיס, הלכות מהירות והלכות מבוארות','Halacha basics, quick halachot and explained halacha','Halajá básica, halajot rápidas y halajá explicada'],['#kdh-hal','#kd-basis'],0,'check','r'],
  ['tales',['סיפורי מעשיות','Tales of Rebbe Nachman','Cuentos de Rebe Najmán'],['שלוש עשרה מעשיות, בסרט ובטקסט','Thirteen tales, on film and in text','Trece cuentos, en video y en texto'],['#kdLand'],window.kdAgOn&&kdAgOn()?0:1,'play','c'],
  ['agadta',['אגדתא','Agadta','Agadta'],function(){return window.kdAgLine?kdAgLine():''},['#kdAgd'],window.kdAgOn&&kdAgOn()?1:0,'play','c'],
  ['nw',['לבת ישראל','For women','Para mujeres'],['הנושאים הקרובים ללב, במקום אחד','The topics close to the heart, in one place','Los temas cercanos al corazón, en un solo lugar'],['#kd-nw'],1,'heart','c'],
- ['hme',['מה שלומך היום?','How are you today?','¿Cómo estás hoy?'],function(){return tx('#hme .pr>span')?tx('#hme .pr>span')+' '+tx('#hme .pt>b'):''},['#hme'],1,'sun','c'],
+ ['hme',['מה שלומך היום?','How are you today?','¿Cómo estás hoy?'],function(){var n=tx('#hme .pr>span');return n==='0'?T(['דקה אחת של לימוד מתחילה רצף','One minute of learning starts a streak','Un minuto de estudio inicia una racha']):n?n+' '+tx('#hme .pt>b'):''},['#hme'],PH,'sun','c'],
  ['jy',['מסע הצמיחה שלי','My growth journey','Mi camino de crecimiento'],['תשובה, התבודדות, עבודת המידות וקונטרס','Teshuva, hitbodedut, middot and your kuntres','Teshuvá, hitbodedut, midot y tu kuntrés'],['#kd-jy'],0,'path','r'],
  ['mlad',['סולם המצוות','The mitzvot ladder','La escalera de mitzvot'],['המצוות של היום, שלב אחר שלב','Today’s mitzvot, step by step','Las mitzvot de hoy, paso a paso'],['#mlad'],0,'ladder','r'],
  ['goals',['המטרות והמידות שלי','My goals and middot','Mis metas y midot'],['בחירת מטרות לימוד ועבודת המידות','Choose study goals and middot to work on','Elige metas de estudio y midot'],['#kd-mg','#kd-mw'],0,'star','r'],
@@ -6137,6 +6139,35 @@ function paint(){var i=L();if(box.dataset.l==i)return;box.dataset.l=i;box.dir=i?
 box.querySelector('button').onclick=function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+V+'?autoplay=1&playsinline=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=T[L()];f.style.cssText='width:220px;aspect-ratio:9/16;border:0;border-radius:12px';this.replaceWith(f)}}
 function place(){var h=document.getElementById('kd-story');if(!h)return;paint();if(box.parentNode!==h)h.appendChild(box)}
 var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(place,150)}).observe(document.body,{childList:true,subtree:true});place()})();</script>
+<style id="kd-short-css">
+@media(max-width:699px){
+#kd-story:not(.kdt){margin:18px 0;padding:22px 18px 16px;gap:9px}
+#kd-story:not(.kdt) .kds-p{width:132px;height:132px}#kd-story:not(.kdt) .kds-l{width:52px;height:52px;inset-inline-end:-10px;bottom:-8px}
+#kd-story:not(.kdt) h2,#kd-story:not(.kdt):not([lang=he]) h2{font-size:1.8rem;margin:2px 0 0}#kd-story:not(.kdt) .kds-s{font-size:1.15rem}
+html body #kd-story:not(.kdt) .kds-go{min-height:50px;font-size:1.2rem;padding:6px 26px}#kd-story:not(.kdt) .kds-m{margin-bottom:6px}
+#kdsh-gift:not(:has(iframe)){display:grid;grid-template-columns:52px auto;align-items:center;justify-content:center;column-gap:14px;margin:4px auto 0!important;padding:12px 0 0!important;border-top:1px solid rgba(227,188,106,.35);text-align:start!important}
+#kdsh-gift:not(:has(iframe)) button{grid-row:1/3;grid-column:1;width:52px!important;height:52px!important;aspect-ratio:1!important;border:0!important;border-radius:50%!important;background:none!important}
+#kdsh-gift:not(:has(iframe)) p{grid-column:2;margin:0!important}
+}</style>
+<script id="kd-lang1">(function(){
+/* one language button for every section: the section's own buttons (one, two or three, each in another style) stay in the page, hidden, and are pressed from here */
+var D=document,N={he:/^(עב|עברית|HE)$/i,en:/^(EN|English)$/i,es:/^(ES|Español)$/i},C={he:'עב',en:'EN',es:'ES'},F={he:'עברית',en:'English',es:'Español'};
+function code(b){var x=(b.textContent||'').trim(),k;for(k in N)if(N[k].test(x))return k;return ''}
+function group(d){var a=[].filter.call(d.querySelectorAll('button'),function(b){return code(b)&&!b.closest('[role=dialog],dialog,#kd-tut-e')});if(!a.length)return [];
+ return [].filter.call(a,function(b){return b.parentNode===a[0].parentNode})}
+function now(d,g){var p=g.filter(function(b){return b.getAttribute('aria-pressed')==='true'})[0];if(p&&g.length>1)return code(p);if(g.length===2){var o=['he','en','es'].filter(function(k){return !g.some(function(b){return code(b)===k})});if(o.length===1)return o[0]}var l='';try{l=localStorage.getItem('lang')}catch(e){}return C[l]?l:'he'}
+function to(d,l){var n=0;(function step(){var g=group(d);if(!g.length||n++>3)return;var hit=g.filter(function(b){return code(b)===l})[0];(hit||g[0]).click();if(!hit)setTimeout(step,90)})()}
+function put(d){var g=group(d);if(!g.length)return;var w=d.getElementById('kx-lg'),f=g[0];
+ g.forEach(function(b){if(!b.classList.contains('kx-lo'))b.classList.add('kx-lo');if(b.style.display!=='none')b.style.setProperty('display','none','important')});
+ if(!w){w=d.createElement('span');w.id='kx-lg';w.innerHTML='<b></b><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg><select aria-label="Language · שפה · Idioma">'+['he','en','es'].map(function(k){return '<option value="'+k+'">'+F[k]+'</option>'}).join('')+'</select>';
+  w.lastChild.addEventListener('change',function(){to(d,this.value)})}
+ if(w.parentNode!==f.parentNode){w.className=d.defaultView.getComputedStyle(f).position==='absolute'?'ab':'';f.parentNode.insertBefore(w,f);if(/flex/.test(d.defaultView.getComputedStyle(f.parentNode).display))w.classList.add('fx')}
+ var l=now(d,g),s=w.lastChild;if(w.firstChild.textContent!==C[l]){w.firstChild.textContent=C[l];s.value=l}}
+var CSS='html.emb .top,html.emb .n-top,html.emb .bar{padding-top:0!important}.controls>button.pill{flex-grow:0!important}.kx-lo{display:none!important}#kx-lg{position:relative;display:inline-flex;flex:none;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;min-width:66px;height:46px;padding:0 13px;border:1px solid #B8913A;border-radius:23px;background:#FFFDF6;color:#13294B;direction:ltr;vertical-align:middle;white-space:nowrap}#kx-lg.ab{position:absolute;top:12px;inset-inline-end:12px;z-index:3}#kx-lg.fx{order:99;margin-inline-start:auto}#kx-lg b{font:700 1rem/1 "Frank Ruhl Libre",serif;color:inherit}#kx-lg select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;border:0}#kx-lg:focus-within{outline:2px solid #E3BC6A;outline-offset:2px}html[data-theme=dark] #kx-lg,html[data-kd=n] #kx-lg{background:#14233D;color:#F2D08A}@media print{#kx-lg{display:none}}';
+function hook(f){var d;try{d=f.contentDocument}catch(e){return}if(!d||!d.body||d.__kxl||/\/s\/kuntres\//.test(d.location.pathname))return;d.__kxl=1;var s=d.createElement('style');s.id='kx-lg-css';s.textContent=CSS;d.head.appendChild(s);
+ var q=0;function go(){q=0;try{put(d)}catch(e){}}go();new d.defaultView.MutationObserver(function(){if(!q)q=setTimeout(go,40)}).observe(d.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-pressed']})}
+new MutationObserver(function(){var f=D.getElementById('shell-f');if(f&&!f.__kxl){f.__kxl=1;f.addEventListener('load',function(){hook(f)});hook(f)}}).observe(D.body,{childList:true,subtree:true});
+})();</script>
 <script id="kd-web">/* kd-web: web-site layer (deep links + shareable section URLs). Added by the site build, not part of the app. */
 (function(){
  if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
