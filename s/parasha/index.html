@@ -468,4 +468,28 @@ document.getElementById('vids').addEventListener('click',function(e){var p=e.tar
 <script>try{(function(){var kf=null,kp=null,r0=render;render=function(){var r=r0.apply(this,arguments);if(K){var p=PI+':'+AI;if(kp===null){kf=p;kp=p}else if(p!==kp){kp=p;try{history.pushState({kbp:p},'')}catch(e){}}}return r};addEventListener('popstate',function(e){var p=(e.state&&e.state.kbp)||kf;if(!p||p===kp)return;kp=p;var m=p.split(':'),i=+m[0],a=+m[1];if(i===PI){AI=a;$('#al').value=a;render()}else load(i,a)});window.kBackDepth=function(){return history.state&&history.state.kbp?1:0}})()}catch(e){}</script>
 <script id="kback">(function(){var HUB='https://kudshatorah.com/?a=Ds6ZdimvQZassDh65wyACY',s=document.createElement('style');s.textContent='html{padding-top:34px}.kbk{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));inset-inline-start:8px;z-index:99999;font:500 15px "Frank Ruhl Libre",serif;color:var(--gold,var(--g,#c9a24b));background:var(--bg,var(--n,#0b1a33));border:1px solid var(--gold,var(--g,#c9a24b));border-radius:6px;padding:3px 12px;cursor:pointer}';document.head.appendChild(s);var b=document.createElement('button');b.className='kbk';b.type='button';var kl=(function(){try{return localStorage.getItem('lang')||'he'}catch(e){return 'he'}})();b.textContent=kl==='en'?'← Back':kl==='es'?'← Volver':'חזור →';b.setAttribute('aria-label',kl==='en'?'Back':kl==='es'?'Volver':'חזור');var gone=0,pop=0;addEventListener('pagehide',function(){gone=1});addEventListener('popstate',function(){pop=1});b.onclick=function(){if(window.kBackDepth&&window.kBackDepth()>0){history.back();return}pop=0;if(history.length>1)history.back();setTimeout(function(){if(gone||pop||document.hidden)return;try{top.location.href=HUB}catch(e){window.open(HUB,'_blank')}},450)};document.body.appendChild(b)})();</script>
 
+<style id="kd-cmt-css">
+.kx-d{margin:0 0 12px;border:1px solid var(--kd-line,#D3BC86);border-radius:12px;background:var(--kd-card,#FFFCF4)}
+.kx-d>summary{min-height:48px;display:flex;align-items:center;gap:10px;padding:8px 14px;box-sizing:border-box;font-weight:700;color:var(--kd-ink,#1F1B16);cursor:pointer;list-style:none}
+.kx-d>summary::-webkit-details-marker{display:none}
+.kx-d>summary::after{content:"";width:9px;height:9px;margin-inline-start:auto;margin-inline-end:4px;border:solid var(--kd-goldt,#7A5712);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.kx-d[open]>summary::after{transform:rotate(225deg)}
+.kx-d>summary:focus-visible{outline:3px solid var(--kd-gold,#A67A1E);outline-offset:2px}
+.kx-d>summary small{white-space:nowrap;font-weight:500;color:var(--kd-mut,#5A4E3A)}
+.kx-d>.kx-b{padding:4px 12px 12px}
+.kx-d .lesson{border:0!important;box-shadow:none!important;background:none!important;margin:0!important;padding:4px 2px!important}
+</style>
+<script id="kd-cmt-js">(function(){
+/* commentaries: the verse comes first. What is chosen and what is explained about the page waits in two closed rows. */
+var D=document,sec=D.getElementById('p-cmt'),cm=D.getElementById('cmt'),cp=D.getElementById('cpick');if(!sec||!cm||!cp)return;
+function t(h,e,s){if(typeof T3==='function')return T3(h,e,s);var l='he';try{l=localStorage.getItem('lang')||'he'}catch(x){}return l==='en'?e:l==='es'?s:h}
+function box(id){var d=D.createElement('details'),s=D.createElement('summary'),b=D.createElement('div');d.id=id;d.className='kx-d';b.className='kx-b';d.append(s,b);return d}
+var o=box('kx-pick'),open2=false;sec.insertBefore(o,sec.firstChild);[].slice.call(sec.children).forEach(function(e){if(e!==o&&e!==cm)o.lastChild.appendChild(e)});
+function sum(d,a,b){var s=d.firstChild,h=a+(b?'|'+b:'');if(s.__h===h)return;s.__h=h;s.textContent=a;if(b){var m=D.createElement('small');m.textContent=b;s.append(m)}}
+function run(){var n=cp.querySelectorAll('.chip').length,k=cp.querySelectorAll('.chip[aria-pressed=true]').length;
+ sum(o,t('בחירת מפרשים וכתב','Choose commentators and script','Elegir comentaristas y tipo de letra'),n?t(k+' מתוך '+n,k+' of '+n,k+' de '+n):'');
+ var L=[].filter.call(cm.children,function(e){return e.classList.contains('lesson')});if(!L.length)return;
+ var d=box('kx-brief');d.open=open2;sum(d,t('מפרשי העלייה בקצרה','This aliyah in brief','Esta aliyá en breve'));d.addEventListener('toggle',function(){open2=d.open});cm.insertBefore(d,L[0]);L.reverse().forEach(function(e){d.lastChild.appendChild(e)})}
+new MutationObserver(run).observe(cm,{childList:true});new MutationObserver(run).observe(cp,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});run();
+})();</script>
 </body></html>

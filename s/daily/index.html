@@ -485,6 +485,6 @@ document.addEventListener("click",e=>{
   if(id==="langEs"){lang="es";store("dh-lang",lang);render()}
 });
 $("region").addEventListener("change",e=>{region=e.target.value;store("dh-region",region);render()});
-lang=load("dh-lang")||"he";mode=load("dh-mode")||"simple";font=load("dh-font")||"reg";try{DONE=JSON.parse(load("dh-done")||"{}")||{}}catch(e){DONE={}}region=load("dh-region")||"il";
+lang=load("dh-lang")||"he";mode=load("dh-mode")||"simple";font=load("dh-font")||"reg";try{DONE=JSON.parse(load("dh-done")||"{}")||{}}catch(e){DONE={}}region=load("dh-region")||(function(){try{return (JSON.parse(localStorage.getItem("home:p")||"{}").set||{}).il==="di"?"dias":"il"}catch(e){return "il"}})();
 go(IDX[TODAY]?TODAY:CAL[0].g);
 </script>
