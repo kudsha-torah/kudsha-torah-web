@@ -34,6 +34,7 @@ index.html
 kd-entry.js
 kd-line.js
 kd-pardes.js
+kd-yedidya.js
 kx/go.js
 kx/guide.js
 kx/guide.json
