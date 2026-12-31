@@ -17,7 +17,7 @@ RT = re.compile(rb'<!-- frame-runtime -->.*?<!-- /frame-runtime -->', re.S)
 ART = re.compile(rb'https://claude\.ai/(?:public/)?artifacts?/')
 
 HEAD = '''<meta charset=utf8>
-<title>קודשא · Kudsha Torah</title>
+<title>קודשא · Kudsha: סידור, פרשה, גמרא והלכה בביאור פשוט</title>
 <meta name="description" content="קודשא: לימוד תורה בעברית, אנגלית וספרדית. סידור, פרשת השבוע, חוק לישראל, הלכה, משנה וגמרא בביאור משולב, חסידות, מוסר וסיפורי צדיקים. Kudsha: Torah learning in Hebrew, English and Spanish.">
 <meta name="theme-color" content="#0C1626">
 <link rel="icon" type="image/png" href="brand/icon.png">
@@ -27,16 +27,22 @@ HEAD = '''<meta charset=utf8>
 <link rel="canonical" href="{site}/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kudsha · קודשא">
-<meta property="og:title" content="קודשא · Kudsha Torah">
-<meta property="og:description" content="לימוד תורה מלכותי בעברית, אנגלית וספרדית · Torah learning in Hebrew, English and Spanish">
-<meta property="og:image" content="{site}/brand/icon.png">
+<meta property="og:title" content="קודשא · Kudsha">
+<meta property="og:description" content="סידור, פרשה, גמרא והלכה, והביאור הפשוט שזור בתוך הדברים · Siddur, parasha, Gemara and halacha, with a plain explanation woven in">
+<meta property="og:image" content="{site}/pwa/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kudsha · קודשא">
 <meta property="og:url" content="{site}/">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 '''
 
 LAYER = r'''<script id="kd-web">/* kd-web: web-site layer (deep links + shareable section URLs). Added by the site build, not part of the app. */
 (function(){
- if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+ if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});
+  /* reading without a connection: keep what was opened; for a returning or installed user also the siddur, bentching and Tehillim */
+  setTimeout(function(){navigator.serviceWorker.ready.then(function(r){var d=0,n=navigator.connection||{};try{d=(JSON.parse(localStorage.getItem('home:p')||'{}').days||[]).length}catch(e){}
+   r.active.postMessage({kd:'keep',urls:performance.getEntriesByType('resource').map(function(x){return x.name}),core:!n.saveData&&(d>1||matchMedia('(display-mode:standalone)').matches)})})},9000)});
  var H=history,ps=H.pushState.bind(H),rs=H.replaceState.bind(H),base=location.pathname;
  function M(){return window.kdShell&&kdShell.map}
  function keyFor(src){var m=M(),k;if(!m||!src)return null;src=src.split('#')[0].replace(/^.*?\/(s\/)/,'$1');
