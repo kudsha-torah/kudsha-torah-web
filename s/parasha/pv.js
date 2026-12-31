@@ -169,10 +169,11 @@ function hero(d){var c=$1('.ark .crumbs'),h=$1('.ark h1'),l=$1('.ark .lead'),he=
 var ALLO=false,ORD=[['ראשון','שני','שלישי','רביעי','חמישי','שישי','שביעי'],['First aliyah','Second aliyah','Third aliyah','Fourth aliyah','Fifth aliyah','Sixth aliyah','Seventh aliyah'],['Primera aliyá','Segunda aliyá','Tercera aliyá','Cuarta aliyá','Quinta aliyá','Sexta aliyá','Séptima aliyá']];
 var NM={Moshe:'Moses',Aharon:'Aaron',Yaakov:'Jacob',Yosef:'Joseph',Avraham:'Abraham',Avram:'Abram',Yitzchak:'Isaac',Rivka:'Rebecca',Esav:'Esau',Lavan:'Laban',Yehuda:'Judah',Binyamin:'Benjamin',Reuven:'Reuben',Shimon:'Simeon',Menashe:'Manasseh',Efrayim:'Ephraim',Naftali:'Naphtali',Yissachar:'Issachar',Yehoshua:'Joshua',Calev:'Caleb',Noach:'Noah',Kayin:'Cain',Hevel:'Abel',Yishmael:'Ishmael',Avimelech:'Abimelech',Yitro:'Jethro',Bilam:'Balaam',Moav:'Moab',Midyan:'Midian',Sichon:'Sihon',Datan:'Dathan',Aviram:'Abiram',Betzalel:'Bezalel',Tzelofchad:'Zelophehad',Pesach:'Passover',Choreiv:'Horeb',Chevron:'Hebron',Charan:'Haran'};
 function plain(t){var l=LG();
- t=l==='he'?t.replace(/אלהי/g,'אלוקי'):l==='es'?t.replace(/\bDios\b/g,'D-os'):t.replace(/\bGod\b/g,'G-d').replace(/\b[A-Z][a-z]+\b/g,function(w){return NM.hasOwnProperty(w)?NM[w]:w});
+ /* Hebrew stays as written: the few אלהים left there are idols or judges */
+ t=l==='he'?t:l==='es'?t.replace(/\bDios\b/g,'D-os'):t.replace(/\bGod\b/g,'G-d').replace(/\b[A-Z][a-z]+\b/g,function(w){return NM.hasOwnProperty(w)?NM[w]:w});
  var out=[],b='';t.split(/\s+/).forEach(function(w){b+=(b?' ':'')+w;if(b.length<230||!/[.?!][״”"»)]*$/.test(w)||/\.\.\.[״”"»]*$/.test(w))return;
-  var q=l==='es'?(b.split('«').length-b.split('»').length):l==='en'?(b.split('"').length-1)%2:(b.replace(/[א-ת]״(?=[א-ת])/g,'').split('״').length-1)%2;
-  if(!q){out.push(b);b=''}});
+  var q=l==='es'?(b.split('«').length-b.split('»').length):l==='en'?(b.split('"').length-1)%2:(b.replace(/[א-ת]״(?=[א-ת](?![א-ת]))/g,'').split('״').length-1)%2;
+  if(!q||b.length>520){out.push(b);b=''}});
  if(b){if(b.length<90&&out.length)out[out.length-1]+=' '+b;else out.push(b)}
  return out.map(function(x){return '<p>'+E(x)+'</p>'}).join('')}
 function aliy(d){if(!d.a)return '';var i=['he','en','es'].indexOf(LG());
