@@ -66,7 +66,7 @@ for attempt in range(6):
         if e or not p.endswith(('.html', '.js', '.css')): continue
         for m in REF.finditer(open(os.path.join(RAW, p), 'rb').read()):
             q = os.path.normpath(os.path.join(os.path.dirname(p), m.group(1).decode())).replace(os.sep, '/')
-            if not q.startswith('..') and '//' not in q and q not in have: extra.add(q)
+            if not q.startswith(('..', 'lib/')) and '//' not in q and q not in have: extra.add(q)
     with cf.ThreadPoolExecutor(12) as ex:
         found = [p for p, e in ex.map(get, sorted(extra)) if not e]
     if not refused: break
