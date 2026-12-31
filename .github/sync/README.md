@@ -32,7 +32,5 @@ Each folder in `.github/sync/patches/` holds an `apply.py DIR` that the sync run
 Without it, the next sync would bring the old text back. A patch does nothing when the live app already contains the change.
 If the app changed and a patch no longer fits, it writes nothing and the sync stops: the site stays as it was until the patch is updated.
 Delete the folder once the change is in the live app.
-- `shabbat-times`: end of Shabbat (sun 8.5 degrees below the horizon), candle minutes by local custom, more cities, and the Shabbat card on the home page.
-- `story`: the "Our story" card with the video of Daniel Tamir, on the home page above "Contact us", and a skip button on the first-visit welcome.
-- `birthday`: a surprise card on the Hebrew birthday (the birth date from the welcome steps; not on Shabbat or Yom Tov); the notification words are in `web/sw.js`.
-- `yedidya`: "Learn with Yedidya" on the home page (he, en, es): 12 topics with the short films (Hebrew for now). For the app: upload the films as assets, `apply.py --bundle yd.json vids.json`, upload yd.json, then `apply.py DIR data=<asset url>`. It also adds four "break with Yedidya" stops to the journey path in `s/game` (app: upload `j/*.mp4` as assets, then `apply.py --journey <game page> urls.json`).
+All four patches of December 2026 (shabbat-times, story, birthday, yedidya) are in the live app since 1798725667-4857, so their folders were removed.
+Their films and pictures for the site are in `lib/bday`, `lib/yedidya` and `lib/s/agadta` (`films.json` there holds opening dates and YouTube ids and wins over the app's copy).
