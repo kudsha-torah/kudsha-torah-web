@@ -57,6 +57,14 @@ LAYER = r'''<script id="kd-web">/* kd-web: web-site layer (deep links + shareabl
 })();</script>
 '''
 
+# a link that was shared or found in a search opens a section before the welcome: use the reader's own language, not always Hebrew
+LANG = b"<script>try{if(self===top&&%s!localStorage.getItem('lang')){var l=(navigator.language||'').slice(0,2);l=l==='es'?'es':l==='he'||l==='iw'?'he':'en';['lang','m39-lang','kash-lang','dh-lang'].forEach(function(k){localStorage.setItem(k,l)})}}catch(e){}</script>"
+VIEW = b'<meta name="viewport" content="width=device-width,initial-scale=1">'
+CHARSET = re.compile(rb'<meta charset=[^>]*>', re.I)
+def section(b):
+    add = LANG % b'' + (b'' if re.search(rb'name="?viewport', b[:200000], re.I) else VIEW)
+    return CHARSET.sub(lambda m: m.group(0) + add, b, count=1) if CHARSET.search(b[:4000]) else b
+
 def rewrite(b):
     b = RT.sub(b'', b, count=1)
     return ART.sub((SITE + '/?a=').encode(), b)
@@ -72,11 +80,13 @@ for root, _, files in os.walk(RAW):
             if rel == 'index.html':
                 t = b.decode('utf-8')
                 t = t.replace('<html>', '<html lang="he">', 1)
-                t = t.replace('<meta charset=utf8>', HEAD.format(site=SITE), 1)
+                t = t.replace('<meta charset=utf8>', HEAD.format(site=SITE) + (LANG % b"/[?&]a=/.test(location.search)&&").decode(), 1)
                 t = t.replace('\n<title>קודשא</title>', '', 1)
                 i = t.rfind('</body>')
                 t = t[:i] + LAYER + t[i:] if i > 0 else t + '\n' + LAYER
                 b = t.encode('utf-8')
+            elif fn == 'index.html' and rel.startswith('s/'):
+                b = section(b)
             open(dst, 'wb').write(b)
             if fn == 'index.html' and rel.startswith('s/'): pages.append(rel)
         else:
