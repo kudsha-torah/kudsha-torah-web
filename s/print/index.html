@@ -362,5 +362,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 document.addEventListener('change',e=>{if(e.target.closest('#pane')){readForm();if(e.target.id==='loc'||e.target.id==='sty'){pane()}}});
 chrome();pane();if(TAB==='alon')sheet();
 </script>
-</body>
+<style id="kd-print-top">/* the line under the title stands below the plaque, where it can be read; cover names are dark on gold */
+.hero>div>p{display:none}.kd-lead{max-width:34rem;margin:10px auto 0;text-align:center;font:500 1.05rem/1.5 var(--f-d);color:var(--ink)}
+.hero h1{font-size:clamp(17px,7.6cqw,56px);white-space:nowrap}[lang=es] .hero h1{font-size:clamp(16px,6cqw,48px)}
+[lang=he] #bks .cv.c1 b{font-size:10.5cqw}
+#bks .cv.c2 b{color:#13294B!important;-webkit-text-fill-color:#13294B;background:none;filter:none;text-shadow:0 1px 0 #FBE9B4}</style><script>(function(){var p=document.getElementById('lead'),n=document.createElement('p');n.className='kd-lead';p.closest('.hero').after(n);function s(){n.textContent=p.textContent}s();new MutationObserver(s).observe(p,{childList:true,characterData:true,subtree:true})})()</script></body>
 </html>
