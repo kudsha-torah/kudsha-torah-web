@@ -33,5 +33,6 @@ Without it, the next sync would bring the old text back. A patch does nothing wh
 If the app changed and a patch no longer fits, it writes nothing and the sync stops: the site stays as it was until the patch is updated.
 Delete the folder once the change is in the live app.
 All four patches of December 2026 (shabbat-times, story, birthday, yedidya) are in the live app since 1798725667-4857, so their folders were removed.
+The `siddur` patch (PR 239) is in the live app since 1798726288-9876 (its 32 `bx` maps are one file there, `s/siddur/bx/all.json`), so it was removed too.
 Their films and pictures for the site are in `lib/bday`, `lib/yedidya` and `lib/s/agadta` (`films.json` there holds opening dates and YouTube ids and wins over the app's copy).
-- `siddur`: translation under the Hebrew (also in the Hebrew view), a calmer prayer page, and a word explanation button in Ashkenaz, Sefard and Chabad. `bx/` maps each line of those rites to the passages explained in the Edot HaMizrach siddur with the same Hebrew words; laws and customs are deliberately left out. Rebuild `bx/` if the siddur texts change. `guide.html` is the step by step tallit and tefillin guide (pictures from `lib/s/maasiyot/pic`, blessing texts in `say.json`, taken from the siddur).
+- `siddur-guide`: step by step tallit and tefillin guide in the siddur (pictures from `lib/s/maasiyot/pic`, blessing texts in `say.json`, taken from the siddur).
