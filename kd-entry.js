@@ -14,7 +14,7 @@ he:{mon:'ניגון',moff:'שקט',day:'מצב יום',night:'מצב לילה',s
  hi:'נעים להכיר {n}',f:['איך אתה מרגיש היום?','איך את מרגישה היום?'],fo:['טוב, ברוך ה׳','צריך חיזוק','עייף היום','רוצה להתפלל'],fof:['טוב, ברוך ה׳','צריכה חיזוק','עייפה היום','רוצה להתפלל'],
  fr:[['ברוך ה׳\nטוב לשמוע\nבוא נמשיך עם הכוח הזה','ברוך ה׳\nטוב לשמוע\nבואי נמשיך עם הכוח הזה'],'יש ימים כאלה\nטוב שבאת דווקא היום','אז היום ניקח את זה בנחת\nנלמד קצת יותר בקצרה','יפה\nנתחיל בתפילה'],
  fs:['החוק של היום מחכה לך','כמה שורות מחזקות\nמספרי החסידות','סיפור קצר אחד על צדיק\nוזה לגמרי מספיק','הסידור פתוח לפניך'],
- nus:['באיזה נוסח אתה מתפלל?','באיזה נוסח את מתפללת?'],nus2:'הסידור, הברכות וההלכות\nייפתחו לפי הנוסח שלך',city:'העיר שלי לזמני היום',nu:['עדות המזרח','אשכנז','ספרד (חסידי)','חב״ד'],
+ nus:['באיזה נוסח אתה מתפלל?','באיזה נוסח את מתפללת?'],nus2:'הסידור, הברכות וההלכות\nייפתחו לפי הנוסח שלך',city:'העיר שלי לזמני היום',nu:['עדות המזרח','אשכנז','ספרד (חסידי)','חב״ד','אבחר אחר כך'],
  g:[['התפילה והברכות\nממש למעלה','לחיצה אחת ונכנסים\nומתחת מחכה הלימוד של היום'],['כל המדורים\nבארבעה שערים','פשט רמז דרש וסוד\nבוחרים שער ומתחילים ללמוד'],['הלכת לאיבוד?\nלא נורא',['לחץ על ״תפריט״\nוהוא יחזיר אותך למקום הנכון','לחצי על ״תפריט״\nוהוא יחזיר אותך למקום הנכון']]],
  start:'מתחילים: {s}',back:'{g} {n}\nטוב לראות אותך שוב',back0:'{g}\nטוב לראות אותך שוב',step:'בפעם הקודמת לקחת על עצמך',how:'איך היה?',yo:['הצלחתי','היה קשה','שכחתי'],
  yr:['יפה מאוד\nככה זה נבנה, יום אחרי יום','זה באמת לא פשוט\nעצם זה שניסית\nכבר שווה הרבה','קורה לכולנו\nאפשר לנסות שוב היום'],
@@ -28,7 +28,7 @@ en:{mon:'Nigun',moff:'Silence',day:'Day mode',night:'Night mode',skip:'Skip',hom
  hi:'Good to meet you {n}',f:'How do you feel today?',fo:['Good, thank G-d','I need strength','Tired today','I want to pray'],
  fr:['Thank G-d\nGood to hear\nLet’s build on that','Some days are like that\nIt’s good you came today','Then let’s take it gently\nWe’ll learn a little less today','Good\nWe begin with prayer'],
  fs:['Today’s portion is waiting for you','A few lines of strength\nfrom the Chassidic books','One short story of a tzaddik\nand that is plenty','The siddur is open before you'],
- nus:'Which rite do you pray?',nus2:'The siddur, blessings and halacha\nwill open in your rite',city:'My city for the daily times',nu:['Edot HaMizrach','Ashkenaz','Sefard (Chassidic)','Chabad'],
+ nus:'Which rite do you pray?',nus2:'The siddur, blessings and halacha\nwill open in your rite',city:'My city for the daily times',nu:['Edot HaMizrach','Ashkenaz','Sefard (Chassidic)','Chabad','Choose later'],
  g:[['Prayer and blessings\nright at the top','One tap and you are in\nToday’s learning waits just below'],['Every section\nin four gates','Pshat Remez Drash and Sod\nChoose a gate and start learning'],['Lost your way?\nNo worries','Tap “Menu”\nand it will bring you back']],
  start:'Begin: {s}',back:'{g} {n}\nGood to see you again',back0:'{g}\nGood to see you again',step:'Last time you took on',how:'How did it go?',yo:['I managed','It was hard','I forgot'],
  yr:['Well done\nThis is how it is built, day after day','It really isn’t easy\nThe fact that you tried\nalready counts for a lot','It happens to all of us\nYou can try again today'],
@@ -42,7 +42,7 @@ es:{mon:'Nigún',moff:'Silencio',day:'Modo día',night:'Modo noche',skip:'Saltar
  hi:'Mucho gusto {n}',f:'¿Cómo te sientes hoy?',fo:['Bien, gracias a D-os','Necesito fuerza','Cansado hoy','Quiero rezar'],fof:['Bien, gracias a D-os','Necesito fuerza','Cansada hoy','Quiero rezar'],
  fr:['Gracias a D-os\nQué bueno oírlo\nSigamos con esa fuerza','Hay días así\nQué bueno que viniste justo hoy','Entonces vamos con calma\nHoy algo más corto','Bien\nEmpezamos con la oración'],
  fs:['La porción de hoy te espera','Unas líneas de aliento\nde los libros jasídicos','Una historia corta de un tzadik\ny con eso basta','El sidur está abierto ante ti'],
- nus:'¿En qué rito rezas?',nus2:'El sidur, las bendiciones y la halajá\nse abrirán en tu rito',city:'Mi ciudad para los horarios del día',nu:['Edot Hamizraj','Ashkenaz','Sefarad (jasídico)','Jabad'],
+ nus:'¿En qué rito rezas?',nus2:'El sidur, las bendiciones y la halajá\nse abrirán en tu rito',city:'Mi ciudad para los horarios del día',nu:['Edot Hamizraj','Ashkenaz','Sefarad (jasídico)','Jabad','Lo elijo después'],
  g:[['Oración y bendiciones\njusto arriba','Un toque y entras\nDebajo te espera el estudio de hoy'],['Todas las secciones\nen cuatro puertas','Pshat Remez Drash y Sod\nElige una puerta y empieza a estudiar'],['¿Te perdiste?\nNo pasa nada','Toca «Menú»\ny volverás a tu lugar']],
  start:'Empezar: {s}',back:'{g} {n}\nQué bueno verte de nuevo',back0:'{g}\nQué bueno verte de nuevo',step:'La última vez te propusiste',how:'¿Cómo te fue?',yo:['Lo logré','Fue difícil','Se me olvidó'],
  yr:['Muy bien\nAsí se construye, día tras día','De verdad no es fácil\nHaberlo intentado\nya vale mucho','Nos pasa a todos\nPuedes intentarlo otra vez hoy'],
@@ -187,13 +187,15 @@ function airy(t){return String(t||'').replace(/[.]\s*$/,'').replace(/[,:.]\s+/g,
 function city0(){var m=me(),z='',a=kdX.CITIES||[],i;if(m.city)return m.city;try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}for(i=0;i<a.length;i++)if(a[i][5]===z)return a[i][0];try{return K().city()[0]}catch(e){return 'jer'}}
 function done(){js('kd_tut',{done:Date.now(),v:2});js('kd_ob',{done:1});put('v',today());try{scrollTo(0,0)}catch(e){}}
 async function first(id){
+ /* skipping before a choice: the language of the device, not Hebrew for everyone */
+ var had=0;try{had=localStorage.getItem('lang')}catch(e){}var sk=$('.kdt-sk');if(!had&&sk)sk.addEventListener('click',function(){var z=0;try{z=localStorage.getItem('kd_lc')}catch(e){}if(z)return;var n=String(navigator.language||'he').slice(0,2);K().setLang(n==='he'||n==='iw'?'he':n==='es'?'es':'en')},true);
  var a=await beat(id,[['באיזו שפה נלמד?','','he'],['Choose your language','s','en'],['Elige tu idioma','s','es']],['עברית','English','Español'],{logo:1,center:1,flags:1,must:1});
- if(L()!==LS[a.i]||!localStorage.getItem('lang'))K().setLang(LS[a.i]);bar();
+ if(L()!==LS[a.i]||!localStorage.getItem('lang'))K().setLang(LS[a.i]);try{localStorage.setItem('kd_lc','1')}catch(e){}bar();
  a=await beat(id,[T('n1'),[T('n2'),'s'],T('n3')],TX[L()].ng,{field:T('nph'),two:1,must:1});
  me().n=a.v.slice(0,30);me().g=a.i?'f':'m';save();
  var m=await feel(id,[T('hi')]);
  a=await beat(id,[[moods()[m],'me'],fill(pk(TX[L()].fr[m])),T('nus'),[T('nus2'),'s']],TX[L()].nu,{two:1,city:city0(),must:1});
- var n=['em','ash','sf','chabad'][a.i],c=(kdX.CITIES||[]).filter(function(x){return x[0]===a.v})[0];me().nu=n;me().eda=n==='em'?'s':'a';if(c){me().city=c[0];K().stg().il=c[6]?'il':'di'}save();if(H().sync)H().sync();
+ var n=['em','ash','sf','chabad','em'][a.i],c=(kdX.CITIES||[]).filter(function(x){return x[0]===a.v})[0];me().nu=n;me().eda=n==='em'?'s':'a';if(c){me().city=c[0];K().stg().il=c[6]?'il':'di'}save();if(H().sync)H().sync();
  $('.kdt-sk').onclick=function(){done();close()};
  for(var k=0;k<3;k++){var g=TX[L()].g[k];a=await beat(id,[g[0],[fill(pk(g[1])),'s']],k<2?[T('next')]:[T('start',{s:sname(MO[m])}),T('home')],{shot:k,lead:1})}
  done();enter(a.i?null:MO[m])}
