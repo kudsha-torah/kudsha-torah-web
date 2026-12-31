@@ -119,11 +119,19 @@ window.kdPV=function(){var k=PI+LG();if(k!==lp){lp=k;$1('#vids').innerHTML='';D=
  if(TAB==='vid'){if(!D)paint();else if(!F){var f=$1('#vids .kv-b');if(f)warm(D[f.dataset.g][f.dataset.k][0][0])}}if(TAB==='pardes')pard();intr()};
 
 /* ---------- opening: what this parasha is about (hero + first tab) ----------
-   pd/<book>.json["<parasha>"].i = {r:[range x3], h:[lines x3], s:[story x3], m:[{h:[3],x:[3]}], l:[3], n:[3]} */
+   pd/<book>.json["<parasha>"].i = {r:[range x3], o:[plain opening x3], h:[lines x3], s:[story x3], m:[{h:[3],x:[3]}], l:[3], n:[3]} */
 var INC=document.createElement('style');INC.textContent=`
-.ark .lead.kin{max-width:none;opacity:1}.ark .lead.kin span{display:block;font:500 1.22rem/1.5 "Frank Ruhl Libre",serif;text-wrap:balance}
-@media(min-width:1000px){.tabs.tabs{max-width:1120px!important}.ark .lead.kin span{font-size:1.45rem}}
+@media(min-width:1000px){.tabs.tabs{max-width:1120px!important}}
 .pick.kin label+label{display:none}
+/* a short cover, so the opening is on the first screen */
+.ark.ark{--ct:112px!important}
+@media(min-width:1000px){.kin-r{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch;max-width:1120px;margin:14px auto}.kin-r>.wk.wk,.kin-r>.pick.pick{margin:0!important;max-width:none!important;width:auto!important}.kin-r>.wk[hidden]+.pick{grid-column:1/-1}}
+.pick.pick label{font-size:0!important}.pick.pick select{font-size:1.05rem;margin:0!important}.pick.pick{padding:8px 10px!important}
+@media(max-width:640px){.ark.ark{--ct:88px!important}.ark.ark h1{font-size:2.1rem}.ark.ark h1::before{height:28px;margin-bottom:2px}.ark.ark h1::after{margin-top:4px}
+.wk.wk{padding:4px 12px!important;gap:2px 10px!important;margin:8px 0!important}.pick.pick{margin:8px 0!important}.tabs.tabs{gap:7px!important;margin:10px 0!important}}
+.ark .lead[hidden]{display:none!important}
+.kinx section.kin-o p{font-size:1.28rem;line-height:1.8}.kinx section.kin-o p:last-child{margin-bottom:8px}
+@media(max-width:640px){.kinx{margin-top:12px}.kinx section{padding-top:18px}.kinx section.kin-o p{font-size:1.22rem;line-height:1.75}}
 .kinx{max-width:860px;margin:18px auto 0;color:var(--kd-ink,var(--ink))}
 .kinx section{border:1.5px solid var(--kd-gold,#A67A1E);border-radius:20px;background:var(--kd-pan,var(--paper));box-shadow:0 14px 28px -14px rgba(0,0,0,.45);padding:22px clamp(18px,4vw,36px) 14px;margin:0 0 18px}
 .kinx h2{font:900 clamp(1.45rem,5vw,1.8rem)/1.25 "Frank Ruhl Libre",serif;color:var(--kd-goldt,var(--accent));margin:0 0 12px;text-wrap:balance}
@@ -141,18 +149,20 @@ var INC=document.createElement('style');INC.textContent=`
 .kin-f{text-align:center;font:400 .88rem/1.6 Heebo,Arial,sans-serif!important;color:var(--kd-mut,var(--muted))}`;
 document.head.appendChild(INC);
 var HK='';
+(function(){var w=document.createElement('div'),k=$1('#wk');w.className='kin-r';k.parentNode.insertBefore(w,k);w.appendChild(k);w.appendChild($1('.pick'))})();
 function wv(x){return E(x).split('\n').map(function(p){return '<p>'+p.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')+'</p>'}).join('')}
 function hero(d){var c=$1('.ark .crumbs'),h=$1('.ark h1'),l=$1('.ark .lead'),he=LG()==='he';
- h.textContent=pname();c.style.visibility=l.style.visibility='';if(!c.dataset.he)c.dataset.he=c.textContent;
+ h.textContent=pname();c.style.visibility='';l.hidden=!!d;if(!c.dataset.he)c.dataset.he=c.textContent;
  if(!d){c.textContent=he?c.dataset.he:c.dataset.en;l.classList.remove('kin');l.textContent=he?l.dataset.he||(l.dataset.he=l.textContent):l.dataset.en;return}
- c.textContent=T(d.r);l.classList.add('kin');l.innerHTML=T(d.h).split('\n').map(function(x){return '<span>'+E(x)+'</span>'}).join('')}
+ c.textContent=T(d.r)}
 function intr(){var el=$1('#p-intro'),p=PI,key=p+LG();$1('.pick').classList.toggle('kin',TAB==='intro');
  /* the name and the week row never wait for the texts to arrive */
- if(HK!==key){HK=key;$1('.ark h1').textContent=pname();$1('.ark .crumbs').style.visibility=$1('.ark .lead').style.visibility='hidden';wkBar()}
+ if(HK!==key){HK=key;$1('.ark h1').textContent=pname();$1('.ark .crumbs').style.visibility='hidden';$1('.ark .lead').hidden=true;wkBar()}
  get('../../pd/'+bk(p)+'.json').then(function(j){if(PI!==p||key!==PI+LG())return;var d=j[p]&&j[p].i;hero(d);if(el.dataset.k===key)return;
   if(!d){el.innerHTML='';el.dataset.k='';if(TAB==='intro'&&!intr.t){intr.t=1;document.querySelector('[data-tab=smot]').click();intr.t=0}return}
   el.dataset.k=key;var B=function(t,x){return '<section><h2>'+t+'</h2>'+x+'</section>'};
-  el.innerHTML='<div class="kinx" dir="'+(LG()==='he'?'rtl':'ltr')+'" lang="'+LG()+'">'+B(T(['הסיפור','The story','El relato']),wv(T(d.s)))
+  el.innerHTML='<div class="kinx" dir="'+(LG()==='he'?'rtl':'ltr')+'" lang="'+LG()+'">'+(d.o?'<section class="kin-o"><h2>'+T(['על מה הפרשה?','What is this parasha about?','¿De qué trata esta parashá?'])+'</h2>'+wv(T(d.o))+'</section>':'')
+   +B(T(['הסיפור בלשון התורה','The story in the words of the Torah','El relato en palabras de la Torá']),wv(T(d.s)))
    +B(T(['המסרים המרכזיים','The central messages','Los mensajes centrales']),'<ol>'+d.m.map(function(m){return '<li><h3>'+E(T(m.h))+'</h3>'+wv(T(m.x))+'</li>'}).join('')+'</ol>')
    +'<div class="two">'+B(T(['מה אפשר ללמוד','What we can learn','Qué podemos aprender']),wv(T(d.l)))+B(T(['ואצלנו היום','In our lives today','En nuestra vida hoy']),wv(T(d.n)))+'</div>'
    +'<div class="kin-go"><button type="button" data-go="smot">'+T(['לשניים מקרא','To Shnayim Mikra','A Shnayim Mikrá'])+'</button><button type="button" data-go="pardes">'+T(['ללימוד הפרד״ס','To the Pardes study','Al estudio de Pardés'])+'</button></div>'
