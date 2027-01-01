@@ -860,7 +860,7 @@ function verseHtml(s,k,a,i){const v=k.al[a][i];if(!v)return"";const ref=k.book+"
   let h='<div class="verse '+(hasR?"h-rs":"n-rs")+" "+(hasT?"h-tg":"n-tg")+'"><div class="vref">'+esc(ref)+'</div><div class="vt">'+esc(v[2])+"</div>";
   if(hasT)h+='<div class="tg"><span class="lb">אונקלוס</span>'+esc(v[3])+"</div>";
   if(hasR)h+='<div class="rs"><span class="lb">רש״י</span>'+v[4].map(p=>"<p>"+sb(p)+"</p>").join("")+"</div>";
-  h+='<div class="src">מקור: '+esc(k.book)+" "+gem(v[0])+", "+gem(v[1])+" (מקרא בטעמים)"+(hasT?", תרגום אונקלוס":"")+(hasR?", רש״י על התורה":"")+"</div></div>";return h}
+  h+='<div class="src">מקור: '+esc(k.book)+" "+gem(v[0])+", "+gem(v[1])+" (מקרא בטעמים)"+(hasT?", תרגום אונקלוס (Sefaria, CC BY-SA)":"")+(hasR?", רש״י על התורה":"")+"</div></div>";return h}
 function blockHtml(s,id,opt){
   const k=s.pi!=null?KC[s.pi]:null;
   if(id==="verses"){if(!k)return"";const ks=s.picks.map(p=>p.split(".").map(Number)).filter(p=>k.al[p[0]]&&k.al[p[0]][p[1]]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
