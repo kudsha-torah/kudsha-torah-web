@@ -118,6 +118,7 @@ var UF={soon:['בקרוב','Coming soon','Próximamente'],all:['לכל הסרט�
  g2:['הדף במדור תלמוד בבלי, עם ביאור.','The page in the Talmud Bavli section, with an explanation.','La página en la sección de Talmud Bavli, con explicación.'],
  go:['ללמוד את הסיפור','Study the story','Estudiar el relato'],
  ld:['הלימוד נטען','Loading the study','Cargando el estudio'],er:['הלימוד לא נטען. בדקו את החיבור לאינטרנט ונסו שוב.','The study did not load. Check your connection and try again.','El estudio no se cargó. Revise la conexión e inténtelo de nuevo.'],ag:['לנסות שוב','Try again','Intentar de nuevo'],
+ zp:['ללמוד את הפרשה','Study the parasha','Estudiar la parashá'],zq:['הזוהר מספר את הסיפור על הפרשה הזאת. במדור פרשת השבוע היא פתוחה עם הסיפור, המסרים ופרד״ס.','The Zohar tells this story on this parasha. In the Weekly Parasha section it is open with its story, messages and Pardes.','El Zóhar cuenta este relato sobre esta parashá. En la sección de la parashá está abierta con su relato, sus mensajes y Pardés.'],
  z1:['הסיפור בזוהר','The story in the Zohar','El relato en el Zóhar'],zl:['לשון הזוהר מודגשת, והביאור שזור בין המילים.','The words of the Zohar are in bold, with the explanation woven between them.','Las palabras del Zóhar están en negrita, con la explicación entrelazada.'],zo:['לשון הזוהר בלבד','The Aramaic original only','Solo el original arameo'],
  cz:['לשון הזוהר מן הדפוסים הישנים, עם ביאור פשוט לפי דברי המפרשים. הסרטים הם הדמיה של הסיפור.','The Zohar from the old printed editions, with a plain explanation following the commentators. The films are an artistic rendering of the story.','El Zóhar según las ediciones antiguas, con una explicación sencilla según los comentaristas. Los videos son una recreación artística del relato.'],
  cm:['לשון הגמרא עם ביאור פשוט לפי דברי המפרשים. הסרטים הם הדמיה של הסיפור.','The Gemara with a plain explanation following the commentators. The films are an artistic rendering of the story.','La Guemará con una explicación sencilla según los comentaristas. Los videos son una recreación artística del relato.'],
@@ -142,6 +143,8 @@ function fstory(k){cur=k;var d=FL[k],K1=FK[k[0]],i=K1.indexOf(k),y=fyt(k),h='<bu
  +(on?'<div id="sty">'+(x?study(k,x,d.n,src):'<p class="lead" style="margin:26px auto;text-align:center" role="status">'+T(UF.ld)+'</p>')+'</div>':'')
  +'<div class="nx">'+(i?'<button type="button" class="kd-btn2" data-k="'+K1[i-1]+'">'+T(UF.pv)+'</button>':'<span></span>')+(K1[i+1]?'<button type="button" class="kd-btn2" data-k="'+K1[i+1]+'">'+T(UF.nx)+'</button>':'')+'</div><p class="cr">'+(x||!on?fcr(k):'')+'</p>';set(h);
  if(x)pds(x,d.n);else if(on){var l0=L;stl(k).then(function(){if(cur!==k||L!==l0)return;var y=std(k),e=document.getElementById('sty');if(!y||!e)throw 0;e.innerHTML=study(k,y,d.n,src);pds(y,d.n);document.querySelector('#v>.cr:last-child').innerHTML=fcr(k);if(JUMP){JUMP=0;jump()}}).catch(function(){var e=document.getElementById('sty');if(cur===k&&e)e.innerHTML='<div class="wait1 kd-panel" style="margin-top:18px"><p>'+T(UF.er)+'</p><div class="row"><button type="button" class="kd-btn2" data-k="'+k+'">'+T(UF.ag)+'</button></div></div>'+src})}}
+/* the parasha on which the Zohar tells the story: [place in the parasha section, name] */
+var ZB=['פרשת בלק','Parashat Balak','Parashat Balak'],ZP={Z02:[39,ZB],Z04:[39,ZB],Z03:[23,['פרשת ויקרא','Parashat Vayikra','Parashat Vayikrá']],Z05:[11,['פרשת ויחי','Parashat Vayechi','Parashat Vayejí']],Z06:[3,['פרשת וירא','Parashat Vayera','Parashat Vayerá']],Z07:[4,['פרשת חיי שרה','Parashat Chayei Sarah','Parashat Jayei Sará']],Z08:[36,['פרשת שלח','Parashat Shelach','Parashat Shelaj']],Z10:[52,['פרשת האזינו','Parashat Haazinu','Parashat Haazinu']]};
 /* the study itself, the same for every film. x: {les,l,s}, src: a ready box with the link to the page when the passage has no exact place in the Gemara section */
 var JUMP=0;
 function jump(){var g=document.getElementById('s1');if(g)g.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});else JUMP=1}
@@ -150,11 +153,11 @@ function fcr(k){var x=std(k),z=x&&x.s[0].z;return T(k[0]==='Z'?UF.cz:z?UF.cm:U.c
 function pds(x,t){if(window.kdPardes)kdPardes(document.getElementById('pd'),{t:t,l:x.l},{lang:lc[L]})}
 function study(k,x,t,src){var s=x.s,z=k[0]==='Z',g=s.filter(function(y){return !y.z});
  return '<ul class="les">'+x.les.map(function(y){return '<li class="kd-panel">'+esc(T(y))+'</li>'}).join('')+'</ul>'
- +'<nav class="steps"><a href="#s1">'+T(z?UF.z1:U.s1)+'</a><a href="#s2">'+T(U.s2)+'</a>'+(z?'':'<a href="#s3">'+T(U.s3)+'</a>')+'</nav>'
+ +'<nav class="steps"><a href="#s1">'+T(z?UF.z1:U.s1)+'</a><a href="#s2">'+T(U.s2)+'</a>'+(z&&!ZP[k]?'':'<a href="#s3">'+T(z?ZP[k][1]:U.s3)+'</a>')+'</nav>'
  +'<section id="s1"><h2>'+esc(T(t))+'</h2><p class="lead">'+T(z?UF.zl:U.l1)+'</p><button type="button" class="tg" data-only aria-pressed="'+ONLY+'">'+T(ONLY?U.wo:z?UF.zo:U.or)+'</button>'
  +s.map(function(y,j){return '<article class="daf kd-panel"><header><h3>'+esc(T(y.r))+'</h3>'+(y.z?'':'<a class="kd-btn2" href="'+link(y,k)+'">'+T(U.gd)+'</a>')+'</header><div class="g'+(ONLY?' only':'')+'" data-s="'+j+'"'+(ONLY?' lang="he" dir="rtl"':'')+'>'+segs(y)+'</div></article>'}).join('')+'</section>'
  +'<section id="s2"><h2>'+T(U.h2)+'</h2><p class="lead">'+T(U.l2)+'</p><div id="pd"></div></section>'
- +(z?'':'<section id="s3">'+(g.length?'<div class="ctb kd-panel"><h2>'+T(U.c1)+'</h2><p>'+T(g[0].T===35?U.c2t:U.c2)+'</p><div class="row">'+g.map(function(y){return '<a class="kd-btn" href="'+link(y,k)+'">'+esc(T(y.r))+'</a>'}).join('')+'</div></div>':src)+'</section>')
+ +(z?ZP[k]?'<section id="s3"><div class="ctb kd-panel"><h2>'+T(UF.zp)+'</h2><p>'+T(UF.zq)+'</p><div class="row"><a class="kd-btn" href="../parasha/index.html?p='+ZP[k][0]+'#p'+ZP[k][0]+'">'+T(ZP[k][1])+'</a></div></div></section>':'':'<section id="s3">'+(g.length?'<div class="ctb kd-panel"><h2>'+T(U.c1)+'</h2><p>'+T(g[0].T===35?U.c2t:U.c2)+'</p><div class="row">'+g.map(function(y){return '<a class="kd-btn" href="'+link(y,k)+'">'+esc(T(y.r))+'</a>'}).join('')+'</div></div>':src)+'</section>')
  +'<div class="row" style="margin-top:26px"><button type="button" class="tg" data-dn aria-pressed="'+!!DN[k]+'">'+T(DN[k]?U.dd:U.dn)+'</button></div>'}
 if(!INAPP)fetch('../../lib/s/agadta/films.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;FD=j.dates||FD;FY=j.yt||FY;if(!document.querySelector('#fr iframe'))route()}).catch(function(){});
 var U={t:['אגדתא','Agadta','Agadta'],
@@ -191,7 +194,7 @@ function only(h){var a=h.match(/<b>[\s\S]*?<\/b>/g)||[];return a.map(function(x)
 function segs(s){return s.x.map(function(x){var t=ONLY?only(x[0]):T(x);return t?'<p>'+t+'</p>':''}).join('')}
 function link(s,k){return '../bavli/index.html#g%3D'+encodeURIComponent(s.g)+'.s'+s.n+'%7E'+k}
 /* inside the app the shell opens the Gemara section itself, so its title and Back button stay right */
-function shell(a){try{if(parent===window||!parent.kdShell)return false;parent.postMessage({kd:'open',id:'46AP8JTWUKNpq4EgzRJ1gT',hash:'#'+a.getAttribute('href').split('#')[1]},location.origin);return true}catch(e){return false}}
+function shell(a){try{if(parent===window||!parent.kdShell)return false;parent.postMessage({kd:'open',id:/parasha/.test(a.getAttribute('href'))?'C5KqhocDRPDwrELtd27kTc':'46AP8JTWUKNpq4EgzRJ1gT',hash:'#'+a.getAttribute('href').split('#')[1]},location.origin);return true}catch(e){return false}}
 function film(k){var y=(YT[k]||{})[lc[L]];return '<div class="film kd-panel"><div class="fr" id="fr">'+(y?'<button type="button" class="yp" data-y="'+esc(y)+'" aria-label="'+esc(T(U.play))+'">':'')+''+img(k,T(D[k].n))+''+(y?'<i aria-hidden="true"></i></button>':'')+'</div></div>'}
 function story(k){cur=k;var d=D[k],i=K.indexOf(k),h='<button type="button" class="back" data-back>'+T(U.back)+'</button><div class="top"><h1>'+esc(T(d.n))+'</h1><p class="sr">'+esc(T(d.src))+'</p></div>';
  if(!open(k)){set(h+'<div class="film kd-panel"><div class="fr">'+img(k)+'</div></div><div class="kd-panel wait1" style="margin-top:16px"><b>'+T(U.on)+esc(day(rel(k)))+'</b></div>');return}
@@ -203,7 +206,7 @@ function route(){lang();var h=location.hash;try{if(/preview/.test(h))localStorag
  var m=/[ARBZ]\d\d/.exec(h);if(m&&D[m[0]])story(m[0]);else if(m&&FL[m[0]])fstory(m[0]);else list()}
 function go(k){try{history.replaceState(history.state,'',location.pathname+location.search+(k?'#'+k:''))}catch(e){}if(FL[k])fstory(k);else if(k)story(k);else list();top();document.getElementById('v').focus({preventScroll:true})}
 document.addEventListener('click',function(e){var b=e.target.closest('button,a');if(!b)return;var d=b.dataset;
- if(/^\.\.\/bavli/.test(b.getAttribute('href')||'')){if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&shell(b))e.preventDefault();return}
+ if(/^\.\.\/(bavli|parasha)/.test(b.getAttribute('href')||'')){if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&shell(b))e.preventDefault();return}
  if(b.matches('.steps a,.fsn a')){e.preventDefault();var g=document.querySelector(b.getAttribute('href'));if(g)g.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
  if(d.y){var f=document.getElementById('fr');f.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(d.y)+'?rel=0&modestbranding=1&autoplay=1&playsinline=1&hl='+lc[L]+'" title="'+esc(T((D[cur]||FL[cur]).n))+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';return}
  if('pv' in d){PV=false;try{localStorage.removeItem('agadta-pv')}catch(x){}go('');return}
