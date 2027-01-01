@@ -3,7 +3,7 @@
    (or does not answer for 9 seconds). Saved: the pages and files this person opened, and, for returning users, the siddur, Birkat HaMazon and Tehillim.
    The push itself is empty. The words are chosen on the device (saved by kd-prog), so no server ever sees them. */
 const PAGES = 'kd-pages-1', MAX = 500, BASE = self.registration.scope;
-const CORE = ['s/siddur/index.html', 's/siddur/tr.json', 's/siddur/b/index.json', 's/siddur/b/0.wasm', 's/siddur/b/1.wasm', 's/siddur/b/2.wasm', 's/siddur/b/3.wasm', 's/siddur/bx/all.json', 's/bircat/index.html', 's/tehillim/index.html'];
+const CORE = ['s/siddur/index.html', 's/siddur/tr.json', 's/siddur/b/index.json', 's/siddur/b/0.wasm', 's/siddur/b/1.wasm', 's/siddur/b/2.wasm', 's/siddur/b/3.wasm', 's/siddur/bx/all.json', 's/siddur/il.json', 's/bircat/index.html', 's/tehillim/index.html'];
 const key = r => r.mode === 'navigate' ? r.url.split(/[?#]/)[0].replace(/\/index\.html$/, '/') : r.url.split('#')[0];
 const plain = u => u.split(/[?#]/)[0].replace(/\/index\.html$/, '/');
 const media = u => /\.(mp4|m4a|mp3|webm|mov|ics)(\?|$)/.test(u);
