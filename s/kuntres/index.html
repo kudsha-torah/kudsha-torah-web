@@ -1003,7 +1003,7 @@ function zmShab(d,c){var fr=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12
   var a=zmSun(fr,c[3],c[4]),b=zmSun(sa,c[3],c[4]);if(!a||!b)return null;var e=zmSun(sa,c[3],c[4],98.5),cm=zmCM(c),hi=c[8]?zmSun(sa,c[3],c[4],90.833+.0321*Math.sqrt(c[8])):b,rt;hi=hi||b;rt=Math.ceil(hi[1]+Math.max(72,(hi[1]-hi[0])/10));
   return {fr:fr,sa:sa,cm:cm,cin:Math.floor(a[1]-cm),set:Math.floor(a[1]),out:e?Math.ceil(e[1]):rt,rt:e?Math.max(rt,Math.ceil(e[1])):rt}}
 function zmCM(c){let v=0;try{v=+localStorage.getItem("kd_cm")}catch(e){}return v>=10&&v<=60?v:c[7]||(c[6]?20:18)}
-function meCity(){let id=ME.city;if(!id)try{id=(JSON.parse(localStorage.getItem("home:p")||"{}").me||{}).city}catch(e){}return ZC.find(c=>c[0]===id)||null}
+function meCity(){let id=ME.city;if(!id)try{const X=parent!==window&&parent.kdX;if(X&&X.pub&&X.loc()[0]==="custom"){const p=X.pub();return p&&ZC.find(c=>c[0]===p[0])||null}}catch(e){}if(!id)try{id=(JSON.parse(localStorage.getItem("home:p")||"{}").me||{}).city}catch(e){}return ZC.find(c=>c[0]===id)||null}
 function meLoc(){const c=meCity();return c&&!c[6]?"di":"il"}
 function cityN(c){return LI===2?c[9]||c[2]:c[LI?2:1]}
 /* the coming Shabbat on which this parasha is read; no parasha = this Shabbat */

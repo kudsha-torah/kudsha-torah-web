@@ -73,10 +73,11 @@ function index(){if(IX)return IX;IX=[];function a(ns,k,i){ns.forEach(function(n)
  X.maas.forEach(function(m){a(m.slice(1),'how',m[0])});a(['ציצית','טלית','tallit','talit'],'how','tzitzit');a(['תפילין','tefillin','tefilin'],'how','tefillin');a(['מזוזה','mezuzah','mezuza'],'how','mezuzah');
  X.sa.forEach(function(p){p[1].forEach(function(h){if(h[3])a([h[0],h[0].replace(/^הלכות /,''),'hilchot '+h[1],'laws of '+h[1],h[1],'leyes de '+h[2],h[2]],'hil',[p[0],h[3],h[4]])})});
  X.tales.forEach(function(t,i){a(t.concat(t.map(function(n){return n.split(': ')[1]})),'tales',i+1)});
- a(['גמרא','תלמוד','בבלי','תלמוד בבלי','דף יומי','gemara','talmud','bavli','guemara','daf yomi'],'bk','bavli');a(['משנה','משניות','mishnah','mishna'],'bk','mishnah');a(['ירושלמי','yerushalmi'],'bk','yerushalmi');a(['פרשה','פרשת השבוע','parasha','parsha','torah portion'],'bk','par');a(['הלכות','הלכה','halacha','halakha','halaja'],'bk','how');a(['סיפורי מעשיות','מעשיות','tales','cuentos'],'bk','tales');
+ a(['גמרא','תלמוד','בבלי','תלמוד בבלי','gemara','talmud','bavli','guemara'],'bk','bavli');a(['דף יומי','הדף היומי','daf yomi','daf hayomi','daf iomi','today s daf'],'daf',0);a(['משנה','משניות','mishnah','mishna'],'bk','mishnah');a(['ירושלמי','yerushalmi'],'bk','yerushalmi');a(['פרשה','פרשת השבוע','parasha','parsha','torah portion'],'bk','par');a(['הלכות','הלכה','halacha','halakha','halaja'],'bk','how');a(['סיפורי מעשיות','מעשיות','tales','cuentos'],'bk','tales');
  X.mishnah.forEach(function(t,i){if(t[1]==='אבות')a(['פרקי אבות','avot','pirke avot'],'mishnah',i)});
  IX.sort(function(a,b){return b[0].length-a[0].length});return IX}
 function find(q){var n=norm(q),R=[],S={};if(n.length<2)return R;var ws=n.split(' ');
+ function dy(){if(!W.kdDaf)return;kdDaf.of(kdDaf.no()).forEach(function(p){add(dpl(p),T('הדף היומי: ','Daf Yomi: ','Daf Yomi: ')+kdDaf.pname(p,['he','en','es'][li()]))})}
  function add(a,l,s){var key=a.join('|');if(S[key])return;S[key]=1;R.push([a,l||name(a[0],a[1],a[2],a[3]),s])}
  index().forEach(function(e){if(n!==e[0]&&n.indexOf(e[0]+' ')!==0)return;
   var r=n.slice(e[0].length).trim().split(' ').filter(function(w){return w&&!FILL.test(w)}),m=/^(\d+)([ab])$/.exec(r[0]||''),v=m?+m[1]:rd(r[0]||''),s=m?m[2]==='b':/^(ב|b|2|עב)$/.test(r[1]||''),k=e[1],t;
@@ -86,12 +87,15 @@ function find(q){var n=norm(q),R=[],S={};if(n.length<2)return R;var ws=n.split('
   else if(k==='mishnah'||k==='yerushalmi'){t=X[k][e[2]];if(v){if(v<=t[3])add([k,e[2],v-1,''])}else add(['@',k,e[2],'t'],nm(k)+' '+tn(t))}
   else if(k==='sa'){var g=X.sa.filter(function(p){return p[0]===e[2]})[0][1],mx=Math.max.apply(null,g.map(function(h){return h[4]}));if(v&&v<=mx)add([k,e[2],v,'']);else if(!v)add(['@','sa',0,''],e[2]==='oc'?nm('sa'):PN[e[2]][li()])}
   else if(k==='hil'&&!v)add(['@','sa',e[2].join('-'),'h'],T('שולחן ערוך: ','Shulchan Aruch: ','Shulján Aruj: ')+X.sa.filter(function(p){return p[0]===e[2][0]})[0][1].filter(function(h){return h[3]===e[2][1]})[0][li()]);
+  else if(k==='daf')dy();
   else if(k==='bk'&&!v)add(['@',e[2],0,''],nm(e[2]));
   else if(k==='par'&&!v)add([k,e[2],0,'intro']);
   else if((k==='how'||k==='tales')&&!v)add([k,e[2],0,''])});
  /* the beginning of a name, while still typing */
- if(R.length<4&&ws.length<4)index().forEach(function(e){if(R.length>=6||e[0].indexOf(n)!==0||e[0]===n)return;var k=e[1];if(k==='bavli'||k==='mishnah')add(['@',k,e[2],'t'],nm(k)+' '+tn(X[k][e[2]]));else if(k==='par')add([k,e[2],0,'intro']);else if(k==='tales'||k==='how')add([k,e[2],0,'']);else if(k==='tehillim')add(['@','tehillim',0,''],nm(k))});
+ if(R.length<4&&ws.length<4)index().forEach(function(e){if(R.length>=6||e[0].indexOf(n)!==0||e[0]===n)return;var k=e[1];if(k==='bavli'||k==='mishnah')add(['@',k,e[2],'t'],nm(k)+' '+tn(X[k][e[2]]));else if(k==='par')add([k,e[2],0,'intro']);else if(k==='tales'||k==='how')add([k,e[2],0,'']);else if(k==='tehillim')add(['@','tehillim',0,''],nm(k));else if(k==='daf')dy()});
  return R}
+/* a part of the Daf Yomi (kx/daf.js) as a place */
+function dpl(p){return p[0]==='bavli'?['bavli',p[1],p[1]===35&&p[2]===25?49:(p[2]-1)*2,'']:[p[0],p[1],p[2]-1,'']}
 /* ---- the sheet ---- */
 var box=null,bk=null,last=null,cur=['',null,null],amud=0;
 var AR='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',XX='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
@@ -124,7 +128,7 @@ function draw(keep){if(!box)return;var k=cur[0],i=cur[1],h='',tb='',ti=T('ישר
  else if(i==null){ti=nm(k);
   if(k==='tehillim'){var d=hday(),w=new Date().getDay();if(d&&d[0]>=1&&d[0]<=30){var a=MO[d[0]-1],b=d[1]?150:Math.max(a,MO[d[0]]-1);if(d[0]===25)b=119;h+=head('t',T('תהילים של היום','Today’s Tehillim','Los Tehilim de hoy'))+'<div class="g2">'+btn([k,a,0,''],T('לפי החודש','By the month','Según el mes'),num(a)+(b>a?'–'+num(b):''))+btn([k,WK[w],0,''],T('לפי השבוע','By the week','Según la semana'),num(WK[w])+'–'+num(WK[w+1]-1))+'</div>'}
    var bo=[[1,41],[42,72],[73,89],[90,106],[107,150]],bn=bo.map(function(x,j){return T('ספר ','Book ','Libro ')+gn(j+1)});tb=chips(bn);bo.forEach(function(x,j){h+=head(j,bn[j])+'<div class="gn">'+range(x[0],x[1]).map(function(n){return btn([k,n,0,''],num(n))}).join('')+'</div>'})}
-  else if(k==='bavli'||k==='mishnah'||k==='yerushalmi')h=tr(k);
+  else if(k==='bavli'||k==='mishnah'||k==='yerushalmi'){h=tr(k);if(k==='bavli'&&W.kdDaf)h=head('y',T('הדף היומי','Daf Yomi','Daf Yomi'))+'<div class="g1">'+kdDaf.of(kdDaf.no()).map(function(p){return btn(dpl(p),kdDaf.pname(p,['he','en','es'][li()]),kdDaf.day(kdDaf.no(),['he','en','es'][li()]))}).join('')+'</div>'+h}
   else if(k==='sa'){tb=chips(X.sa.map(function(p){return PN[p[0]][li()]}));X.sa.forEach(function(p,j){h+=head(j,PN[p[0]][li()])+'<div class="g1 gw">'+p[1].map(function(g){return g[3]?btn(g[3]===g[4]?['sa',p[0],g[3],'']:['@','sa',p[0]+'-'+g[3]+'-'+g[4],'h'],g[li()],num(g[3])+(g[4]>g[3]?'–'+num(g[4]):'')):''}).join('')+'</div>'})}
   else if(k==='par'){tb=chips(CH.map(function(x){return x[li()]}));CH.forEach(function(x,j){h+=head(j,x[li()])+'<div class="g3">'+range(x[3],x[4]-1).map(function(n){return btn(['@','par',n,'t'],X.par[n][li()])}).join('')+'</div>'})}
   else if(k==='how'){tb=chips([T('שלב אחר שלב','Step by step','Paso a paso'),T('שאלות ותשובות','Questions and answers','Preguntas y respuestas')]);h+=head(0,T('שלב אחר שלב','Step by step','Paso a paso'))+'<div class="g2">'+X.maas.map(function(m){return btn(['how',m[0],0,''],m[li()+1])}).join('')+'</div>'+head(1,T('שאלות ותשובות','Questions and answers','Preguntas y respuestas'))+'<div class="g2">'+X.quick.map(function(q,j){return btn(['how','q',j,''],q[li()])}).join('')+'</div>'}
