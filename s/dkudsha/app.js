@@ -11,7 +11,7 @@ by:['מאת דניאל תמיר','By Daniel Tamir','Por Daniel Tamir'],sg:['דנ
 g1:['מועדים, פרשיות ותפילה','Festivals, parashiyot and prayer','Fiestas, parashiot y tefilá'],g2:['שמענו מרבנים','Heard from our rabbis','Lo que escuchamos de rabanim'],g3:['המסעות','The journeys','Los caminos'],
 bk:['לכל התורות','All the teachings','Todas las enseñanzas'],bki:['לכל המסעות','All the journeys','Todos los caminos'],
 k:['לקחת להיום','To take with you today','Para llevar hoy'],src:['מקורות','Sources','Fuentes'],
-Q:['השאלה','The question','La pregunta'],W:['איפה זה תופס אותי','Where it catches me','Dónde me atrapa'],P:['מה התברר בתהליך','What became clear along the way','Lo que se fue aclarando'],S:['מהמקורות','From the sources','De las fuentes'],l:['כלים','Tools','Herramientas'],
+Q:['השאלה','The question','La pregunta'],W:['איפה זה פוגש אותנו','Where it meets us','Dónde nos encuentra'],P:['מה התברר בתהליך','What became clear along the way','Lo que se fue aclarando'],S:['מהמקורות','From the sources','De las fuentes'],l:['כלים','Tools','Herramientas'],
 pa:['ללמוד את הפרשה','Study the parasha','Estudiar la parashá'],si:['לפתוח את הסידור','Open the siddur','Abrir el sidur'],ot:IN?['תורה דקודשא','Torah of Kudsha','Torá de Kudsha']:['עבודה פנימית','The Work Within','El trabajo de adentro'],
 nx:['הבא','Next','Siguiente'],pv:['הקודם','Previous','Anterior'],
 err:['התורות לא נטענו. בדקו את החיבור ונסו שוב.','The teachings did not load. Check your connection and try again.','Las enseñanzas no se cargaron. Revisa tu conexión e intenta de nuevo.'],rt:['לנסות שוב','Try again','Intentar de nuevo']};
