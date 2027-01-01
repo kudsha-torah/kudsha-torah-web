@@ -8,6 +8,8 @@ bg/study-night.jpg
 bg/study.jpg
 brand/icon.png
 brand/logo.webp
+ft/BonaNova-700.ttf
+ft/Cinzel-600.ttf
 ft/frl-he.woff2
 ft/frl-la.woff2
 ft/frl-nu.woff2
@@ -32,6 +34,7 @@ index.html
 kd-entry.js
 kd-line.js
 kd-pardes.js
+kd-yedidya.js
 kx/go.js
 kx/guide.js
 kx/guide.json
@@ -77,6 +80,7 @@ pd/t-teshuva.jpg
 pic/beit.jpg
 pic/books.jpg
 pic/candles.jpg
+pic/daniel-tamir.jpg
 pic/family.jpg
 pic/forest.jpg
 pic/guide-en.webp
@@ -116,6 +120,7 @@ pic/n-moadim.jpg
 pic/n-nashim.jpg
 pic/n-shiurim.jpg
 pic/n-yerushalmi.jpg
+pic/notes.jpg
 pic/s/drash.webp
 pic/s/k-bavli.webp
 pic/s/k-halacha.webp
@@ -128,6 +133,7 @@ pic/s/logo.webp
 pic/s/nav.webp
 pic/s/pshat.webp
 pic/s/remez.webp
+pic/s/rows.webp
 pic/s/sod.webp
 pic/s/t-tehillim.webp
 pic/s/table.webp
@@ -205,6 +211,10 @@ s/daily/index.html
 s/daily/pic/hills.jpg
 s/derech/index.html
 s/derech/tr.json
+s/dkudsha/app.js
+s/dkudsha/d.json
+s/dkudsha/index.html
+s/dkudsha/w.js
 s/dorot/index.html
 s/dorot/pic/sinai.jpg
 s/dorot/tr.json
@@ -379,6 +389,8 @@ s/parasha/b/zw.wasm
 s/parasha/bg/sinai.jpg
 s/parasha/index.html
 s/parasha/pv.js
+s/parasha/st.json
+s/pnimi/index.html
 s/print/b/0.wasm
 s/print/b/index.json
 s/print/index.html
@@ -398,6 +410,8 @@ s/siddur/b/1.wasm
 s/siddur/b/2.wasm
 s/siddur/b/3.wasm
 s/siddur/b/index.json
+s/siddur/bx/all.json
+s/siddur/il.json
 s/siddur/index.html
 s/siddur/pic/kotel.jpg
 s/siddur/tr.json
@@ -465,7 +479,9 @@ s/yerushalmi/b/1.wasm
 s/yerushalmi/b/index.json
 s/yerushalmi/index.html
 s/yerushalmi/pic/hills.jpg
+tx/grain.webp
 tx/klaf.webp
 tx/leather.webp
+tx/rimon.webp
 tx/velvet.webp
 z.js

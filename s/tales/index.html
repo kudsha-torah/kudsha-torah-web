@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><script>try{if(self===top&&!localStorage.getItem('lang')){var l=(navigator.language||'').slice(0,2);l=l==='es'?'es':l==='he'||l==='iw'?'he':'en';['lang','m39-lang','kash-lang','dh-lang'].forEach(function(k){localStorage.setItem(k,l)})}}catch(e){}</script>
 <script>/*kd-pack shim v2*/(function(){try{
 var of=window.fetch;if(!of)return;
 var base=new URL('./',document.baseURI),root=base.pathname,IDX=null,BP={};
@@ -152,7 +152,7 @@ var ix={he:0,en:1,es:2};function T(a){return a[ix[L]]}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var DN={};try{DN=JSON.parse(localStorage.getItem('tales-done')||'{}')}catch(e){}
 function save(){try{localStorage.setItem('tales-done',JSON.stringify(DN))}catch(e){}}
-var cur=0;try{cur=+sessionStorage.getItem('tales-cur')||0}catch(e){}if(!(cur>=1&&cur<=13))cur=0;
+var cur=0;try{cur=+sessionStorage.getItem('tales-cur')||0}catch(e){}/* #S01 to #S13: straight to one tale, for the links under the films */var hs=/^#S(\d\d)$/.exec(location.hash);if(hs)cur=+hs[1];if(!(cur>=1&&cur<=13))cur=0;
 function name(i){return L==='he'?TT[i]:L==='es'?TS[i]:TE[i]}
 /* pictures kept as app assets (name to asset id); the web site reads them from lib/ */
 var PCA={"10":"b23013cd6270d3a0e8c607eb6d66f84d","11":"a30a93b4435add392f9c1641d3d67006","12":"7aeabc762048471c54c278cdeb63b87b","13":"1529316fb73d749ba872b0f9248f07cc","2":"6c4ace8fc61013e6d504a4842a39f503","3":"24f52c2bcc9b95ccfc9fed19b8155fe8","4":"2ec43120c00f92e83c4b144a68b710ba","5":"8d414803149c863c77d535052c012686","6":"c2daea4a0f8e5b9f6fe64123c647e26f","7":"b8e6418005c2eab9bf6a8912b8bd237c","8":"e01231b0062a97966505be151b245e89","9":"a78d5bddae009bda7bbc2b93748c7d18","t1-king":"8b9464cc6044690800ccba06874c3d7b","t9-carriage":"98091a5f6876048c76ad4b42679e5c7f","t9-cottage":"6745eea4003762c2de7d3a0ea8b08a9c","t9-dawn":"5d6ca03d336363802cb342c1ac1c7312","t9-inn":"eb73be2d9d9cffa79d098583361cbf90","t9-lane":"3de52aeeebe8681a7518b434bfb21876","t9-ruin":"bfca179b5df961a13b0a674113546e7c","t9-swamp":"e97a0a0c13a2f0a50dc7e26de3d6708c"};
@@ -222,4 +222,11 @@ document.getElementById('m').addEventListener('click',function(e){var yp=e.targe
  if(e.target.closest('.back')){cur=0;try{sessionStorage.removeItem('tales-cur')}catch(x){}list();window.scrollTo(0,0)}});
 render();
 })();
-</script></body></html>
+</script><script id="kd-short-prayer">(function(){var V='XYFXErVWBE4',T=["דניאל תמיר: כוחה של תפילה אישית", "Daniel Tamir: the power of personal prayer", "Daniel Tamir: la fuerza de la plegaria personal"];
+function L(){var l;try{l=localStorage.getItem('lang')}catch(e){}l=l||document.documentElement.lang||'he';return l.indexOf('en')===0?1:l.indexOf('es')===0?2:0}
+var box=document.createElement('section');box.id='kdsh-prayer';box.style.cssText='max-width:420px;margin:18px auto;padding:0 14px;text-align:center';
+function paint(){var i=L();if(box.dataset.l==i)return;box.dataset.l=i;box.dir=i?'ltr':'rtl';box.innerHTML='<p style="font-weight:700;margin:0 0 8px">'+T[i]+'</p><button type="button" style="border:1px solid #c9a44c;border-radius:12px;background:radial-gradient(circle at 50% 38%,#24477d,#0f2347 62%,#0a1424);box-shadow:inset 0 0 0 4px #0a1424,inset 0 0 0 5px rgba(201,164,76,.55);width:150px;aspect-ratio:9/16;cursor:pointer;padding:0" aria-label="play"><span style="display:inline-flex;width:52px;height:52px;border-radius:50%;background:linear-gradient(#f6e3a8,#c9a44c);align-items:center;justify-content:center"><svg width="20" height="22" viewBox="0 0 20 22" style="margin-inline-start:4px;direction:ltr"><path d="M1 1l18 10L1 21z" fill="#0a1424"/></svg></span></button><p style="font-size:.8rem;opacity:.75;margin:6px 0 0">Yesod Groups</p>';
+box.querySelector('button').onclick=function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+V+'?autoplay=1&playsinline=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=T[L()];f.style.cssText='width:220px;aspect-ratio:9/16;border:0;border-radius:12px';this.replaceWith(f)}}
+function place(){var m=document.getElementById('m');if(!m)return;paint();if(box.previousSibling!==m)m.after(box);box.style.display=m.querySelector('.back')?'none':''}
+var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(place,150)}).observe(document.body,{childList:true,subtree:true});place()})();</script>
+</body></html>

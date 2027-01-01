@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><script>try{if(self===top&&!localStorage.getItem('lang')){var l=(navigator.language||'').slice(0,2);l=l==='es'?'es':l==='he'||l==='iw'?'he':'en';['lang','m39-lang','kash-lang','dh-lang'].forEach(function(k){localStorage.setItem(k,l)})}}catch(e){}</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>הלכות מעשיות</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Noto+Rashi+Hebrew:wght@400;600&family=Heebo:wght@400;500;700&display=swap">
 <style>
@@ -93,6 +93,12 @@ h2::before,h2::after{content:"";height:1px;background:var(--rule);flex:1}
 .cues .cue-n{flex:none;min-width:1.4em;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
 .cues button[aria-current]{background:var(--wash);font-weight:700}
 .cues button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.frt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 4px}
+.frt button{min-height:44px;padding:6px 4px;font:inherit;font-size:.95rem;line-height:1.25;color:inherit;background:none;border:1px solid var(--rule);border-radius:10px;cursor:pointer}
+.frt button[aria-pressed="true"]{background:var(--wash);border-color:var(--accent);font-weight:700}
+.frt button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:480px){.frt{grid-template-columns:1fr 1fr}}
+.frn{margin:12px 0 0;line-height:1.6}.frn .src{display:block;margin-top:4px}.frn[hidden]{display:none}
 .srcline{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;margin-top:8px}
 .src{font-family:var(--f-rashi);color:var(--muted);font-size:.86rem}
 .note{font-size:.88rem;color:var(--muted);background:var(--wash);border-inline-start:3px solid var(--ask);border-radius:2px;padding:6px 10px;margin-top:8px}
@@ -202,6 +208,7 @@ select{min-height:52px;border:1.5px solid var(--edge) !important;border-radius:1
 .tabs,header.top{background:transparent !important;position:static !important}.pick{background:var(--paper) !important}
 </style>
 
+<script src="../../kd-yedidya.js"></script>
 <div class="app" id="app">
 <a class="homelink" href="https://kudshatorah.com/?a=Ds6ZdimvQZassDh65wyACY" target="_top" style="display:inline-block;margin:0 0 8px;font:500 .85rem Heebo,Arial,sans-serif;color:var(--accent,#1B4A7A);text-decoration:none" onclick="try{if(parent!==window){parent.postMessage('kd-home','*');return false}}catch(e){}">⌂ <span id="kdhm">דף הבית</span></a><script>(function(){var e=document.getElementById('kdhm');function u(){try{var l=localStorage.getItem('lang');e.textContent=l==='en'?'Home':l==='es'?'Inicio':'דף הבית'}catch(x){}}u();document.addEventListener('click',function(){setTimeout(u,120)})})()</script>
   <header class="top">
@@ -214,6 +221,7 @@ select{min-height:52px;border:1.5px solid var(--edge) !important;border-radius:1
   </header>
   <div class="section-h" id="sectionH"></div>
   <div class="yedi" id="yedi"></div>
+  <div id="yeds"></div>
   <div class="tabs" role="tablist" id="tabs">
   </div>
   <main id="main"></main>
@@ -1209,15 +1217,56 @@ const CUES={tzitzit:[
  [31,"כריכה אחת על הפרק האמצעי של האצבע האמצעית","One turn on the middle segment of the middle finger","Una vuelta en la falange media del dedo medio"],
  [36.2,"ושתיים על הפרק התחתון","And two on the lower segment","Y dos en la falange inferior"],
  [40.6,"חוזרים אל כף היד, וכורכים סביב פרק היד עד סוף הרצועה","Back over the hand, and around the wrist until the strap ends","Se vuelve sobre la mano y se enrolla en la muñeca hasta terminar la correa"]]};
-const filmBox=()=>{const v=VID[guide],q=CUES[guide]||[],n={he:1,en:2,es:3}[lang];if(!v)return "";
- return `<figure class="fig vid"><video id="film" controls playsinline preload="metadata" poster="${pc(v[1])}" src="${v[0]}"${v[2]?` style="aspect-ratio:${v[2]};max-width:480px;margin-inline:auto"`:""}></video>${q.length?`<ol class="cues" id="cues">${q.map((c,i)=>`<li><button type="button" data-t="${c[0]}"><span class="cue-n">${i+1}</span><span>${c[n]}</span></button></li>`).join("")}</ol>`:""}</figure>`};
-function initFilm(){const v=$("film"),box=$("cues");if(!v||!box)return;const q=CUES[guide],n={he:1,en:2,es:3}[lang],bs=[...box.querySelectorAll("button")];
+/* the films were shot in the Edot HaMizrach custom; per rite: [chapter texts that differ], what to know, sources, parts to skip */
+let filmR=load("sid_nus");if(!["em","ash","sf","chabad"].includes(filmR))filmR="em";
+const FR={em:["עדות המזרח","Edot HaMizrach","Edot HaMizraj"],ash:["אשכנז","Ashkenaz","Ashkenaz"],sf:["ספרד (חסידים)","Sefard (Chassidic)","Sefarad (jasídico)"],chabad:["חב״ד","Chabad","Jabad"]};
+const FACE=["מכסים את הראש והפנים עד הפה. בסרטון הפנים גלויות","Cover the head and face down to the mouth. In the film the face is uncovered","Se cubren la cabeza y la cara hasta la boca. En el video la cara queda descubierta"];
+const LEFT4=["ואחריו הצד השמאלי על כתף שמאל, וכל ארבע הציציות בצד שמאל. עומדים כך כהילוך ארבע אמות","Then the left side over the left shoulder, so all four tzitziot are on the left. Stand so for the time it takes to walk four amot","Luego el lado izquierdo sobre el hombro izquierdo; los cuatro tzitziot quedan a la izquierda. Se permanece así lo que se tarda en caminar cuatro codos"];
+const HEAD2=["של ראש: הבית בתחילת שורש השיער. מברכים ״על מצות תפילין״, מהדקים ואומרים ״ברוך שם״","Head tefillin: box at the hairline. Bless \"al mitzvat tefillin\", tighten, and say \"Baruch shem\"","La de la cabeza: la caja donde empieza el cabello. Se bendice «al mitzvat tefilín», se ajusta y se dice «Baruj shem»"];
+const HAND=["כורכים את שאר הרצועה סביב כף היד כמנהגכם, ויש שעושים אותה בצורת ש׳","Wind the rest of the strap around the hand as is your custom; some form a shin","Se enrolla el resto de la correa en la mano según su costumbre; algunos forman una shin"];
+const FV={tzitzit:{
+ ash:{c:{0:FACE,12.2:LEFT4},n:["הסדר זהה לסרטון. ההבדל הוא בכיסוי הפנים בשעת העטיפה.","The order is the same as in the film. The difference is covering the face while wrapping.","El orden es el mismo que en el video. La diferencia es cubrir la cara al envolverse."],s:["משנה ברורה ח, ס״ק ד; קיצור שולחן ערוך ט, ח","Mishnah Berurah 8:4; Kitzur Shulchan Aruch 9:8","Mishná Berurá 8:4; Kitzur Shulján Aruj 9:8"]},
+ sf:{c:{0:FACE,12.2:LEFT4},n:["הסדר זהה לסרטון. ההבדל הוא בכיסוי הפנים בשעת העטיפה. בחצרות החסידים יש מנהגים נוספים.","The order is the same as in the film. The difference is covering the face while wrapping. Chassidic groups have further customs.","El orden es el mismo que en el video. La diferencia es cubrir la cara al envolverse. Los grupos jasídicos tienen otras costumbres."],s:["משנה ברורה ח, ס״ק ד; קיצור שולחן ערוך ט, ח","Mishnah Berurah 8:4; Kitzur Shulchan Aruch 9:8","Mishná Berurá 8:4; Kitzur Shulján Aruj 9:8"]},
+ chabad:{skip:[12.2,15.8],c:{0:["מנשקים את שפת הטלית, מניפים אותה לאחור ומניחים על הראש. די שהיא מגיעה לכסות את העיניים, ואין צורך עד הפה","Kiss the upper edge, swing the tallit round behind and lay it on the head. It need only reach over the eyes, not down to the mouth","Se besa el borde superior, se pasa el talit por detrás y se coloca sobre la cabeza. Basta con que cubra los ojos, no hasta la boca"],9.8:["שתי הכנפות של ימין לפני הצוואר ואל כתף שמאל. כנפות שמאל נשארות מלפנים","The two right corners in front of the neck and over the left shoulder. The left corners stay in front","Las dos esquinas derechas por delante del cuello y sobre el hombro izquierdo. Las izquierdas quedan delante"]},n:["כאן משליכים לאחור רק את הצד הימני, ולכן הסרטון מדלג על השלכת הצד השמאלי.","Only the right side is thrown back, so the film skips the throwing of the left side.","Solo se echa hacia atrás el lado derecho; por eso el video omite el del lado izquierdo."],s:["ספר המנהגים חב״ד, ציצית; היום יום","Sefer HaMinhagim Chabad, Tzitzis; HaYom Yom","Séfer HaMinhaguim Jabad, Tzitzit; HaYom Yom"]}},
+ tefillin:{
+ ash:{src:"tefillin-ash",q:[
+  [0,"בעמידה: מברכים ״להניח תפילין״ ומהדקים את הרצועה","Standing: bless \"lehaniach tefillin\" and tighten the strap","De pie: se bendice «lehaniaj tefilín» y se ajusta la correa"],
+  [1.9,"הכיוון: הרצועה עולה בצד החיצון ועוברת מלמעלה אל הגוף","The direction: the strap climbs the outer side and goes over the top, toward the body","La dirección: la correa sube por el lado exterior y pasa por encima hacia el cuerpo"],
+  [3.5,"שבע כריכות על האמה, אחת אחרי אחת","Seven turns around the forearm, one by one","Siete vueltas en el antebrazo, una por una"],
+  [20.5,...HEAD2],
+  [27.8,"כריכה אחת על הפרק האמצעי של האצבע האמצעית","One turn on the middle segment of the middle finger","Una vuelta en la falange media del dedo medio"],
+  [33,"ושתיים על הפרק התחתון","And two on the lower segment","Y dos en la falange inferior"],
+  [37.4,...HAND]],n:["במנהג אשכנז כורכים כלפי פנים, אל הגוף, ויש מיוצאי אשכנז שכורכים כלפי חוץ. שתי התפילין מונחות בעמידה. בשלבים שאחרי הכריכה רואים זרוע שכרוכה כלפי חוץ; שם מסתכלים על הראש, האצבע וכף היד.","The Ashkenazi custom winds inward, toward the body, though some of Ashkenazi descent wind outward. Both tefillin are put on standing. The steps after the winding show an arm wound outward; there, follow the head, finger and hand.","La costumbre ashkenazí enrolla hacia dentro, hacia el cuerpo, aunque algunos de origen ashkenazí enrollan hacia fuera. Ambas se ponen de pie. Los pasos posteriores muestran un brazo enrollado hacia fuera; allí, observe la cabeza, el dedo y la mano."],s:["רמ״א כה, ה; כה, יא; ערוך השולחן כז, י; קיצור שולחן ערוך י, ד; פניני הלכה, תפילין","Rema 25:5, 25:11; Aruch HaShulchan 27:10; Kitzur Shulchan Aruch 10:4; Peninei Halakha, Tefillin","Remá 25:5, 25:11; Aruj HaShulján 27:10; Kitzur Shulján Aruj 10:4; Peniné Halajá, Tefilín"]},
+ sf:{c:{23.5:HEAD2,40.6:["כורכים את שאר הרצועה סביב כף היד כמנהגכם, ויש שעושים אותה בצורת ש׳","Wind the rest of the strap around the hand as is your custom; some form a shin","Se enrolla el resto de la correa en la mano según su costumbre; algunos forman una shin"]},n:["כורכים כלפי חוץ, כמו בסרטון. ישיבה או עמידה בשל יד, והכריכה על כף היד, כמנהג אבותיכם.","Wind outward, as in the film. Sitting or standing for the arm, and the winding on the hand, follow your family's custom.","Se enrolla hacia fuera, como en el video. Sentado o de pie para la del brazo, y la forma en la mano, según la costumbre familiar."],s:["רמ״א כה, ה; ערוך השולחן כז, י; קיצור שולחן ערוך י, ד","Rema 25:5; Aruch HaShulchan 27:10; Kitzur Shulchan Aruch 10:4","Remá 25:5; Aruj HaShulján 27:10; Kitzur Shulján Aruj 10:4"]},
+ chabad:{c:{0:["מהדקים את הרצועה. יש שמוסיפים שתי כריכות על הבסיס, בצורת ש׳","Tighten the strap. Some add two more turns over the base, forming a shin","Se ajusta la correa. Algunos añaden dos vueltas sobre la base, en forma de shin"],3.2:["באלכסון אל האמה","Diagonally down to the forearm","En diagonal hacia el antebrazo"],6.8:["שבע כריכות, וחצאי הכריכה נמנים: חצי, שתיים צמודות, רווח, ארבע, וחצי באלכסון על גב היד","Seven turns, counting the half-turns: a half, two close together, a space, four, and a half diagonally over the back of the hand","Siete vueltas, contando las medias: media, dos juntas, un espacio, cuatro, y media en diagonal sobre el dorso de la mano"],31:["על האצבע האמצעית: אחת על הפרק התחתון, ואחת על האמצעי","On the middle finger: one on the lower segment, one on the middle segment","En el dedo medio: una en la falange inferior y una en la media"],36.2:["ועוד אחת על התחתון, מעל הראשונה","And one more on the lower segment, over the first","Y otra en la inferior, sobre la primera"],40.6:["כורכים את שאר הרצועה סביב כף היד","Wind the rest of the strap around the palm","Se enrolla el resto de la correa en la palma"]},n:["כורכים כלפי חוץ, כמו בסרטון. שני דברים שונים ממנו: הרווח שבין הכריכות על האמה, וסדר הכריכות על האצבע. נוהגים בעמידה, ומברכים ברכה אחת.","Wind outward, as in the film. Two things differ from it: the space between the turns on the forearm, and the order on the finger. The custom is to stand and to say one blessing.","Se enrolla hacia fuera, como en el video. Dos cosas difieren: el espacio entre las vueltas del antebrazo y el orden en el dedo. Se acostumbra de pie y con una sola bendición."],s:["ספר המנהגים חב״ד, תפילין","Sefer HaMinhagim Chabad, Tefillin","Séfer HaMinhaguim Jabad, Tefilín"]}}};
+const li3=()=>({he:0,en:1,es:2})[lang];
+const fv=()=>(FV[guide]||{})[filmR]||{};
+const cuesNow=()=>{const f=fv(),k=f.skip;if(f.q)return f.q;return (CUES[guide]||[]).filter(c=>!k||c[0]<k[0]||c[0]>=k[1]).map(c=>f.c&&f.c[c[0]]?[c[0],...f.c[c[0]]]:c)};
+const filmBox=()=>{const v=VID[guide],q=CUES[guide]||[];if(!v)return "";
+ return `<figure class="fig vid"><video id="film" controls playsinline preload="metadata" poster="${pc(v[1])}" ${fv().src?"":`src="${v[0]}"`}${v[2]?` style="aspect-ratio:${v[2]};max-width:480px;margin-inline:auto"`:""}></video>${FV[guide]?`<div class="frt" id="frt" role="group" aria-label="${["מנהג","Custom","Costumbre"][li3()]}"></div>`:""}${q.length?`<ol class="cues" id="cues"></ol>`:""}<p class="frn" id="frn"></p></figure>`};
+/* a film kept as an app asset has no range requests: load it whole, then play. The site has its own copy */
+const VA={"tefillin-ash":"baa6fa8d71654902429e30ec1ebfc399"},VB={};
+function setFilm(v,k){if(v.dataset.k===k)return;v.dataset.k=k;delete v.dataset.at;
+ const go=u=>{if(v.dataset.k!==k)return;v.pause();v.setAttribute("src",u);v.load();const at=v.dataset.at;if(at){delete v.dataset.at;v.addEventListener("loadedmetadata",()=>{v.currentTime=+at;const p=v.play();if(p&&p.catch)p.catch(()=>{})},{once:true})}};
+ if(!VA[k])return go(k);
+ if(!/(^|\.)claudeusercontent\.com$/.test(location.hostname))return go("../../lib/s/maasiyot/vid/"+k+".mp4");
+ const u="/_blob/"+VA[k];v.pause();v.removeAttribute("src");v.load();
+ (VB[k]=VB[k]||fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b.type==="video/mp4"?b:new Blob([b],{type:"video/mp4"})))).then(go,()=>{delete VB[k];go(u)})}
+function initFilm(){const v=$("film"),box=$("cues"),rt=$("frt"),nt=$("frn");if(!v||!box)return;let q=[],bs=[],tr=null;
  const mark=()=>{let k=0;q.forEach((c,i)=>{if(v.currentTime>=c[0]-.05)k=i});const on=v.currentTime>0;bs.forEach((b,i)=>{if(on&&i===k)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")})};
- v.addEventListener("timeupdate",mark);v.addEventListener("seeked",mark);
- box.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;v.currentTime=+b.dataset.t;const p=v.play();if(p&&p.catch)p.catch(()=>{})});
+ const paint=()=>{const n=li3(),f=fv();q=cuesNow();setFilm(v,f.src||VID[guide][0]);
+  box.innerHTML=q.map((c,i)=>`<li><button type="button" data-t="${c[0]}"><span class="cue-n">${i+1}</span><span>${c[n+1]}</span></button></li>`).join("");bs=[...box.querySelectorAll("button")];
+  if(rt)rt.innerHTML=Object.keys(FR).map(r=>`<button type="button" data-r="${r}" aria-pressed="${r===filmR}">${FR[r][n]}</button>`).join("");
+  nt.innerHTML=f.n?`${f.n[n]}<span class="src">${f.s[n]}</span>`:"";nt.hidden=!f.n;
+  if(tr){[...(tr.cues||[])].forEach(c=>tr.removeCue(c));const C=window.VTTCue;q.forEach((c,i)=>tr.addCue(new C(c[0],q[i+1]?q[i+1][0]:600,c[n+1])))}
+  mark()};
+ v.addEventListener("timeupdate",()=>{const k=fv().skip;if(k&&!v.seeking&&v.currentTime>=k[0]&&v.currentTime<k[1]-.1)v.currentTime=k[1];mark()});v.addEventListener("seeked",mark);
+ box.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const at=+b.dataset.t;if(!v.getAttribute("src")){v.dataset.at=at;return}v.currentTime=at;const p=v.play();if(p&&p.catch)p.catch(()=>{})});
+ if(rt)rt.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filmR=b.dataset.r;paint();rt.querySelector('[aria-pressed="true"]').focus({preventScroll:true})});
  /* captions over the picture only in full screen, where the list is not visible */
- try{const tr=v.addTextTrack("captions","",lang);tr.mode="hidden";const C=window.VTTCue;q.forEach((c,i)=>tr.addCue(new C(c[0],q[i+1]?q[i+1][0]:600,c[n])));
-  const f=on=>{tr.mode=on?"showing":"hidden"};v.addEventListener("webkitbeginfullscreen",()=>f(true));v.addEventListener("webkitendfullscreen",()=>f(false));v.addEventListener("fullscreenchange",()=>f(!!document.fullscreenElement))}catch(e){}}
+ try{tr=v.addTextTrack("captions","",lang);tr.mode="hidden";
+  const f=on=>{tr.mode=on?"showing":"hidden"};v.addEventListener("webkitbeginfullscreen",()=>f(true));v.addEventListener("webkitendfullscreen",()=>f(false));v.addEventListener("fullscreenchange",()=>f(!!document.fullscreenElement))}catch(e){}
+ paint()}
 const PIC={spread:"tallit-spread",wrap:"tallit-wrap",wrap2:"tallit-wrap2",wrap3:"tallit-wrap3",wrapF:"tallit-pray",arm:"tefillin-arm",wind:"tefillin-wind",head:"tefillin-head",hand:"tefillin-hand",wrist:"tefillin-wrist",door:"m-mezuzah-door",knife:"m-shechita",blow:"m-shofar",lulav:"m-minim",bake:"m-matzah",money:"m-kaparot",chanukiya:"m-chanukah",candle:"m-chametz",netila:"m-netilat",tavshil:"m-eruv",sbuild:"m-sukkah",swalls:"m-sukkah-in",sschach:"m-sukkah-roof"};
 const SCH=()=>lang==="he"?"סכמה עם סימונים":"Labelled diagram";
 const fig=id=>{const fx=FIG(id,lang);return PIC[id]?`<figure class="fig"><img class="pic" loading="lazy" src="${pc(PIC[id])}" alt=""><figcaption>${lang==="he"?"תמונה להמחשה":lang==="es"?"Imagen ilustrativa":"Illustrative image"}</figcaption></figure>`:""};
@@ -1238,7 +1287,7 @@ function render(){
  document.documentElement.lang=lang; document.documentElement.dir=u.dir;
  $("brand").textContent=u.brand; $("foot").textContent=u.foot;
  $("langHe").setAttribute("aria-pressed",lang==="he"); $("langEn").setAttribute("aria-pressed",lang==="en");$("langEs").setAttribute("aria-pressed",lang==="es");
- $("sectionH").textContent=u.section;yedi();
+ $("sectionH").textContent=u.section;yedi();if(window.kdYed)kdYed.strip($("yeds"),guide);
  $("tabs").innerHTML=Object.keys(G).map(k=>`<button class="tab" role="tab" id="tab-${k}" data-g="${k}" aria-selected="${k===guide}">${DN[k]?"✓ ":""}${u.tabs[k]}</button>`).join("");
  const review=[...g.steps.map(s=>({k:s.t,st:s.st,n:s.n||s.s})),...g.compare.map(r=>({k:r.k,st:r.st,n:r.s})),...(g.extra||[])].filter(x=>x.st!=="ok");
  $("main").innerHTML=`

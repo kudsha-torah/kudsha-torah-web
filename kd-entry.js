@@ -14,7 +14,7 @@ he:{mon:'ניגון',moff:'שקט',day:'מצב יום',night:'מצב לילה',s
  hi:'נעים להכיר {n}',f:['איך אתה מרגיש היום?','איך את מרגישה היום?'],fo:['טוב, ברוך ה׳','צריך חיזוק','עייף היום','רוצה להתפלל'],fof:['טוב, ברוך ה׳','צריכה חיזוק','עייפה היום','רוצה להתפלל'],
  fr:[['ברוך ה׳\nטוב לשמוע\nבוא נמשיך עם הכוח הזה','ברוך ה׳\nטוב לשמוע\nבואי נמשיך עם הכוח הזה'],'יש ימים כאלה\nטוב שבאת דווקא היום','אז היום ניקח את זה בנחת\nנלמד קצת יותר בקצרה','יפה\nנתחיל בתפילה'],
  fs:['החוק של היום מחכה לך','כמה שורות מחזקות\nמספרי החסידות','סיפור קצר אחד על צדיק\nוזה לגמרי מספיק','הסידור פתוח לפניך'],
- nus:['באיזה נוסח אתה מתפלל?','באיזה נוסח את מתפללת?'],nus2:'הסידור, הברכות וההלכות\nייפתחו לפי הנוסח שלך',city:'העיר שלי לזמני היום',nu:['עדות המזרח','אשכנז','ספרד (חסידי)','חב״ד'],
+ nus:['באיזה נוסח אתה מתפלל?','באיזה נוסח את מתפללת?'],nus2:'הסידור, הברכות וההלכות\nייפתחו לפי הנוסח שלך',city:'העיר שלי לזמני היום',nu:['עדות המזרח','אשכנז','ספרד (חסידי)','חב״ד','אבחר אחר כך'],
  g:[['התפילה והברכות\nממש למעלה','לחיצה אחת ונכנסים\nומתחת מחכה הלימוד של היום'],['כל המדורים\nבארבעה שערים','פשט רמז דרש וסוד\nבוחרים שער ומתחילים ללמוד'],['הלכת לאיבוד?\nלא נורא',['לחץ על ״תפריט״\nוהוא יחזיר אותך למקום הנכון','לחצי על ״תפריט״\nוהוא יחזיר אותך למקום הנכון']]],
  start:'מתחילים: {s}',back:'{g} {n}\nטוב לראות אותך שוב',back0:'{g}\nטוב לראות אותך שוב',step:'בפעם הקודמת לקחת על עצמך',how:'איך היה?',yo:['הצלחתי','היה קשה','שכחתי'],
  yr:['יפה מאוד\nככה זה נבנה, יום אחרי יום','זה באמת לא פשוט\nעצם זה שניסית\nכבר שווה הרבה','קורה לכולנו\nאפשר לנסות שוב היום'],
@@ -28,7 +28,7 @@ en:{mon:'Nigun',moff:'Silence',day:'Day mode',night:'Night mode',skip:'Skip',hom
  hi:'Good to meet you {n}',f:'How do you feel today?',fo:['Good, thank G-d','I need strength','Tired today','I want to pray'],
  fr:['Thank G-d\nGood to hear\nLet’s build on that','Some days are like that\nIt’s good you came today','Then let’s take it gently\nWe’ll learn a little less today','Good\nWe begin with prayer'],
  fs:['Today’s portion is waiting for you','A few lines of strength\nfrom the Chassidic books','One short story of a tzaddik\nand that is plenty','The siddur is open before you'],
- nus:'Which rite do you pray?',nus2:'The siddur, blessings and halacha\nwill open in your rite',city:'My city for the daily times',nu:['Edot HaMizrach','Ashkenaz','Sefard (Chassidic)','Chabad'],
+ nus:'Which rite do you pray?',nus2:'The siddur, blessings and halacha\nwill open in your rite',city:'My city for the daily times',nu:['Edot HaMizrach','Ashkenaz','Sefard (Chassidic)','Chabad','Choose later'],
  g:[['Prayer and blessings\nright at the top','One tap and you are in\nToday’s learning waits just below'],['Every section\nin four gates','Pshat Remez Drash and Sod\nChoose a gate and start learning'],['Lost your way?\nNo worries','Tap “Menu”\nand it will bring you back']],
  start:'Begin: {s}',back:'{g} {n}\nGood to see you again',back0:'{g}\nGood to see you again',step:'Last time you took on',how:'How did it go?',yo:['I managed','It was hard','I forgot'],
  yr:['Well done\nThis is how it is built, day after day','It really isn’t easy\nThe fact that you tried\nalready counts for a lot','It happens to all of us\nYou can try again today'],
@@ -42,7 +42,7 @@ es:{mon:'Nigún',moff:'Silencio',day:'Modo día',night:'Modo noche',skip:'Saltar
  hi:'Mucho gusto {n}',f:'¿Cómo te sientes hoy?',fo:['Bien, gracias a D-os','Necesito fuerza','Cansado hoy','Quiero rezar'],fof:['Bien, gracias a D-os','Necesito fuerza','Cansada hoy','Quiero rezar'],
  fr:['Gracias a D-os\nQué bueno oírlo\nSigamos con esa fuerza','Hay días así\nQué bueno que viniste justo hoy','Entonces vamos con calma\nHoy algo más corto','Bien\nEmpezamos con la oración'],
  fs:['La porción de hoy te espera','Unas líneas de aliento\nde los libros jasídicos','Una historia corta de un tzadik\ny con eso basta','El sidur está abierto ante ti'],
- nus:'¿En qué rito rezas?',nus2:'El sidur, las bendiciones y la halajá\nse abrirán en tu rito',city:'Mi ciudad para los horarios del día',nu:['Edot Hamizraj','Ashkenaz','Sefarad (jasídico)','Jabad'],
+ nus:'¿En qué rito rezas?',nus2:'El sidur, las bendiciones y la halajá\nse abrirán en tu rito',city:'Mi ciudad para los horarios del día',nu:['Edot Hamizraj','Ashkenaz','Sefarad (jasídico)','Jabad','Lo elijo después'],
  g:[['Oración y bendiciones\njusto arriba','Un toque y entras\nDebajo te espera el estudio de hoy'],['Todas las secciones\nen cuatro puertas','Pshat Remez Drash y Sod\nElige una puerta y empieza a estudiar'],['¿Te perdiste?\nNo pasa nada','Toca «Menú»\ny volverás a tu lugar']],
  start:'Empezar: {s}',back:'{g} {n}\nQué bueno verte de nuevo',back0:'{g}\nQué bueno verte de nuevo',step:'La última vez te propusiste',how:'¿Cómo te fue?',yo:['Lo logré','Fue difícil','Se me olvidó'],
  yr:['Muy bien\nAsí se construye, día tras día','De verdad no es fácil\nHaberlo intentado\nya vale mucho','Nos pasa a todos\nPuedes intentarlo otra vez hoy'],
@@ -159,6 +159,7 @@ var POS={lamp:'50% 100%',hills:'50% 68%',kotel:'50% 42%'};
 async function beat(id,lines,opts,o){o=o||{};var B=$('.kdt-beat'),say=$('.kdt-say'),op=$('.kdt-opt');B.classList.add('kdt-ou');op.classList.remove('kdt-on');await wait(say.childNodes.length?340:60,id);
  say.replaceChildren();op.replaceChildren();op.className='kdt-opt'+(o.two?' kdt-t0':'');say.className='kdt-say'+(o.center?' kdt-c0':'');B.scrollTop=0;$('.kdt-sk').hidden=!!o.must;
  if(o.logo){var m=new Image;m.src='pic/s/logo.webp';m.alt='Kudsha';say.append(m)}
+ if(o.yed&&window.kdYed){var yf=kdYed.face();if(yf)say.append(yf)}
  if(o.shot!=null){var s=D.createElement('div');s.className='kdt-shot';s.style.backgroundImage='url(pic/guide-'+L()+'.webp)';s.style.backgroundSize='400% auto';s.style.backgroundPosition=((light()?0:1)+(fem()?2:0))*100/3+'% '+o.shot*50+'%';say.append(s)}
  var at=120;lines.reduce(function(a,x){if(!Array.isArray(x))x=[x,''];var q=String(x[0]).split('\n').filter(Boolean);return a.concat(q.map(function(t,i){return [t,x[1],x[2],i<q.length-1]}))},[]).forEach(function(x){var p=D.createElement('p');p.className=x[1]?{s:'kdt-s0',me:'kdt-m0',big:'kdt-b0'}[x[1]]:'';if(x[3])p.classList.add('kdt-j');if(x[2]){p.lang=x[2];p.dir=x[2]==='he'?'rtl':'ltr'}String(x[0]).split(/(\s+)/).forEach(function(w){if(!w.trim()){p.append(w);return}var i=D.createElement('i');i.textContent=nb(w);i.style.animationDelay=at+'ms';at+=60;p.append(i)});at+=240;say.append(p)});
  if(o.shot!=null){var d=D.createElement('div');d.className='kdt-d3';d.innerHTML=[0,1,2].map(function(k){return '<b'+(k===o.shot?' class="on"':'')+'></b>'}).join('');say.append(d)}
@@ -176,7 +177,7 @@ function go(f,at){var id=++run;open(at);$('.kdt-sk').onclick=function(){close()}
 /* ---------- the four answers of the home page ("how are you today") ---------- */
 var MO=['chok','chassidut','stories','siddur'],PI=['hills','stairs','lamp','kotel'];
 function moods(){var q=TX[L()];return fem()&&q.fof||q.fo}
-async function feel(id,pre){var m=(await beat(id,pre.concat([T('f')]),moods(),{two:1,pics:PI})).i;K().P.mood={d:today(),k:m};save();if(E){var s=$('.kdt-sky.kdt-ym');s.style.backgroundImage='url(pic/'+PI[m]+'.jpg)';s.style.backgroundPosition=PI[m]==='lamp'?'42% 100%':'center';E.dataset.at='m'}return m}
+async function feel(id,pre,yed){var m=(await beat(id,pre.concat([T('f')]),moods(),{two:1,pics:PI,yed:yed})).i;K().P.mood={d:today(),k:m};save();if(E){var s=$('.kdt-sky.kdt-ym');s.style.backgroundImage='url(pic/'+PI[m]+'.jpg)';s.style.backgroundPosition=PI[m]==='lamp'?'42% 100%':'center';E.dataset.at='m'}return m}
 function enter(sec){close();if(sec)setTimeout(function(){var b=window.kdProg&&kdProg.get(sec),k=K(),x=k.byId(sec),m=window.kdShell&&kdShell.map[x&&x[1]],P=k.P,t=today(),l;if(b){kdProg.resume(sec);return}if(!m){H().openSec(sec);return}
  P.seen[sec]=(P.seen[sec]||0)+1;P.last=sec;P.log=P.log||{};l=P.log[sec]||(P.log[sec]=[]);if(l.indexOf(t)<0)l.push(t);k.save();kdShell.open(m,'')},60)}
 function ent(){return jl('kd_ent',{})}function put(k,v){var e=ent();e[k]=v;js('kd_ent',e)}
@@ -187,29 +188,33 @@ function airy(t){return String(t||'').replace(/[.]\s*$/,'').replace(/[,:.]\s+/g,
 function city0(){var m=me(),z='',a=kdX.CITIES||[],i;if(m.city)return m.city;try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}for(i=0;i<a.length;i++)if(a[i][5]===z)return a[i][0];try{return K().city()[0]}catch(e){return 'jer'}}
 function done(){js('kd_tut',{done:Date.now(),v:2});js('kd_ob',{done:1});put('v',today());try{scrollTo(0,0)}catch(e){}}
 async function first(id){
+ /* skipping before a choice: the language of the device, not Hebrew for everyone */
+ var had=0;try{had=localStorage.getItem('lang')}catch(e){}var sk=$('.kdt-sk');if(!had&&sk)sk.addEventListener('click',function(){var z=0;try{z=localStorage.getItem('kd_lc')}catch(e){}if(z)return;var n=String(navigator.language||'he').slice(0,2);K().setLang(n==='he'||n==='iw'?'he':n==='es'?'es':'en')},true);
  var a=await beat(id,[['באיזו שפה נלמד?','','he'],['Choose your language','s','en'],['Elige tu idioma','s','es']],['עברית','English','Español'],{logo:1,center:1,flags:1,must:1});
- if(L()!==LS[a.i]||!localStorage.getItem('lang'))K().setLang(LS[a.i]);bar();
+ if(L()!==LS[a.i]||!localStorage.getItem('lang'))K().setLang(LS[a.i]);try{localStorage.setItem('kd_lc','1')}catch(e){}bar();
  a=await beat(id,[T('n1'),[T('n2'),'s'],T('n3')],TX[L()].ng,{field:T('nph'),two:1,must:1});
  me().n=a.v.slice(0,30);me().g=a.i?'f':'m';save();
- var m=await feel(id,[T('hi')]);
+ var m=await feel(id,[T('hi')].concat(window.kdYed&&kdYed.on()?[[kdYed.hello(),'s']]:[]),1);
  a=await beat(id,[[moods()[m],'me'],fill(pk(TX[L()].fr[m])),T('nus'),[T('nus2'),'s']],TX[L()].nu,{two:1,city:city0(),must:1});
- var n=['em','ash','sf','chabad'][a.i],c=(kdX.CITIES||[]).filter(function(x){return x[0]===a.v})[0];me().nu=n;me().eda=n==='em'?'s':'a';if(c){me().city=c[0];K().stg().il=c[6]?'il':'di'}save();if(H().sync)H().sync();
+ var n=['em','ash','sf','chabad','em'][a.i],c=(kdX.CITIES||[]).filter(function(x){return x[0]===a.v})[0];me().nu=n;me().eda=n==='em'?'s':'a';if(c){me().city=c[0];K().stg().il=c[6]?'il':'di'}save();if(H().sync)H().sync();
  $('.kdt-sk').onclick=function(){done();close()};
  for(var k=0;k<3;k++){var g=TX[L()].g[k];a=await beat(id,[g[0],[fill(pk(g[1])),'s']],k<2?[T('next')]:[T('start',{s:sname(MO[m])}),T('home')],{shot:k,lead:1})}
  done();enter(a.i?null:MO[m])}
 
 /* ---------- 2. coming back ---------- */
 function place(){var a=jl('kd_pos',{});return Object.keys(a).filter(function(k){return K().byId(k)&&window.kdProg&&kdProg.get(k)}).sort(function(x,y){return a[y].t-a[x].t})[0]}
+/* Yedidya (kd-yedidya.js): a face on the first visit, a short film on the return and closing screens */
+function yed(k){return window.kdYed?kdYed.row(k):null}
 var LE=null;function learn(){return LE||(LE=fetch('kx/learn.json').then(function(r){return r.json()}).catch(function(){LE=null;return {}}))}
 function days(){return K().P.days||[]}
 function gap(){var m=0;days().forEach(function(k){var a=k.split('-'),t=new Date(+a[0],a[1]-1,+a[2]).getTime();if(t>m)m=t});return m?Math.round((new Date().setHours(0,0,0,0)-m)/864e5):-1}
 async function back(id){var q=TX[L()],n=me().n,N=days().length,p=place(),sec=p||'chok',a,s=ent().step,pre=[];
  if(gap()>=7){put('step',null);var m=await feel(id,[n?T('w1'):T('w0'),[N>1&&p?T('w2',{d:N}):T('w3'),'s']]);
-  a=await beat(id,[[moods()[m],'me'],fill(pk(q.fr[m])),[q.fs[m],'s']],[T('start',{s:sname(MO[m])}),T('home')],{lead:1});return enter(a.i?null:MO[m])}
+  a=await beat(id,[[moods()[m],'me'],fill(pk(q.fr[m])),[q.fs[m],'s']],[T('start',{s:sname(MO[m])}),T('home')],{lead:1,node:m===3?null:yed(0)});return enter(a.i?null:MO[m])}
  var tx='';if(s){var J=await learn();tx=J[s.k]&&J[s.k].d&&J[s.k].d[li()]||''}
  var hi=n?T('back'):T('back0');
  if(tx){a=await beat(id,[hi,[T('step'),'s'],airy(tx),T('how')],q.yo);put('step',null);pre=[[q.yo[a.i],'me'],fill(pk(q.yr[a.i]))]}else pre=[hi];
- a=await beat(id,pre.concat([[(N>0?T('cnt',{d:N+1})+'\n':'')+(p?T('place'):''),'s']]),[T(p?'cont':'start',{s:sname(sec)}),T('home')],{lead:1});enter(a.i?null:sec)}
+ a=await beat(id,pre.concat([[(N>0?T('cnt',{d:N+1})+'\n':'')+(p?T('place'):''),'s']]),[T(p?'cont':'start',{s:sname(sec)}),T('home')],{lead:1,node:yed(0)});enter(a.i?null:sec)}
 
 /* ---------- 3. after learning: one screen, no questions ---------- */
 var ROT=['m6','m4','shalom','m5','tehillim','m0','siddur'];
@@ -226,6 +231,8 @@ function track(){var o=jl('kd_sec',{}),t=today(),c=clock(),f=D.getElementById('s
  if(k&&k!==o.k){o.k=k;ch=true}if(ch)js('kd_sec',o)}
 function fname(k){var M=window.kdShell&&kdShell.map||{},a=K().S||[],i,m;for(i=0;i<a.length;i++){m=M[a[i][1]];if(m&&folder(m.p)===k)return String(K().T(a[i][2],a[i][3]))}for(i in M)if(folder(M[i].p)===k){m=M[i];return [m.t,m.te||m.t,m.ts||m.te||m.t][li()]}return ''}
 function mins(n){return n===1?T('m1'):T('mm',{d:n})}
+/* no Yedidya right after prayer, Zohar, Sod, mourning or healing */
+var NOY=/^(siddur|bircat|tehillim|sod|ancient|aveilut|heal|derech.*)$/;
 var JK={gem:'gemara',bavli:'gemara',yerushalmi:'gemara',middot:'middah','derech#hitbodedut':'hitbodedut'};
 async function finish(id){track();var J=await learn(),o=jl('kd_sec',{}),t=today(),S=o.d===t?o.s:{},ks=Object.keys(S).filter(function(k){return S[k]>=60&&fname(k)}).sort(function(a,b){return S[b]-S[a]}),pos=jl('kd_pos',{}),un=o.d===t?units()-o.b:0;
  var node=D.createElement('div'),dl=D.createElement('dl');node.className='kdt-sum';dl.className='kdt-led';
@@ -236,6 +243,7 @@ async function finish(id){track();var J=await learn(),o=jl('kd_sec',{}),t=today(
  var c=ks.map(function(k){return JK[k]||k}).concat(stepKey(J),ROT).filter(function(k,i,a){return k!=='chok'&&J[k]&&J[k].d&&a.indexOf(k)===i})/* the chok step speaks to someone who has not started yet */,n=0,ch=D.createElement('div');ch.className='kdt-chl';
  function put1(){ch.replaceChildren();var h=D.createElement('b');h.textContent=T('e3');ch.append(h);airy(J[c[n]].d[li()]).split('\n').forEach(function(x){var e=D.createElement('span');e.textContent=nb(x);ch.append(e)})}
  var on=c.length>0;if(on){ch.setAttribute('aria-live','polite');put1();node.append(ch)}
+ var yr=NOY.test(o.k||'')?null:yed(1);if(yr)node.append(yr);
  await beat(id,[[T('e2'),'big'],[me().n?T('e1'):T('e0'),'s']],on?[T('ta'),T('ot')]:[T('ek')],{center:1,lead:1,node:node,on:function(i){if(!on||!i)return false;n=(n+1)%c.length;put1();return true}});
  if(on)put('step',{k:c[n],d:t});close()}
 

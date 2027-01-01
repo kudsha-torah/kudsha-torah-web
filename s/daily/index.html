@@ -1,4 +1,4 @@
-<meta charset="utf-8"><title>הלכה יומית</title>
+<meta charset="utf-8"><script>try{if(self===top&&!localStorage.getItem('lang')){var l=(navigator.language||'').slice(0,2);l=l==='es'?'es':l==='he'||l==='iw'?'he':'en';['lang','m39-lang','kash-lang','dh-lang'].forEach(function(k){localStorage.setItem(k,l)})}}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>הלכה יומית</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Noto+Rashi+Hebrew:wght@400;600&family=Heebo:wght@400;500;700&display=swap">
 <style>
 /* Layout: the siddur's sister page. A luach month grid sits above the techelet ark; the chosen day's halacha opens on framed paper like a page of a sefer, Edot HaMizrach bottom line first, sources in Rashi script, Ashkenazi differences set apart. Tokens copied from the shared siddur design. */
@@ -485,6 +485,6 @@ document.addEventListener("click",e=>{
   if(id==="langEs"){lang="es";store("dh-lang",lang);render()}
 });
 $("region").addEventListener("change",e=>{region=e.target.value;store("dh-region",region);render()});
-lang=load("dh-lang")||"he";mode=load("dh-mode")||"simple";font=load("dh-font")||"reg";try{DONE=JSON.parse(load("dh-done")||"{}")||{}}catch(e){DONE={}}region=load("dh-region")||"il";
+lang=load("dh-lang")||"he";mode=load("dh-mode")||"simple";font=load("dh-font")||"reg";try{DONE=JSON.parse(load("dh-done")||"{}")||{}}catch(e){DONE={}}region=load("dh-region")||(function(){try{return (JSON.parse(localStorage.getItem("home:p")||"{}").set||{}).il==="di"?"dias":"il"}catch(e){return "il"}})();
 go(IDX[TODAY]?TODAY:CAL[0].g);
 </script>

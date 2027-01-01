@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><script>try{if(self===top&&!localStorage.getItem('lang')){var l=(navigator.language||'').slice(0,2);l=l==='es'?'es':l==='he'||l==='iw'?'he':'en';['lang','m39-lang','kash-lang','dh-lang'].forEach(function(k){localStorage.setItem(k,l)})}}catch(e){}</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>תורת הסוד</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@400;500;700&display=swap">
 <style>
@@ -258,6 +258,7 @@ select{min-height:52px;border:1.5px solid var(--edge) !important;border-radius:1
   </section>
 
   <section id="p-zohar" hidden>
+    <div id="kd-kfz"></div>
     <div class="lesson" style="font-size:.9rem" data-en="The Zohar with an English translation and the original Aramaic. A paragraph that has no English yet is shown with its vocalized Hebrew translation. A short explanation of each section, in Hebrew, is at the end. It is not Matok MiDvash: that translation is not freely licensed, so it cannot be included here.">ספר הזוהר בארמית, ולצד כל פסקה תרגום עברי מנוקד (מתוך תורת אמת, דרך ספריא). מתחת לכל פסקה, ״ביאור פשוט״ מציג ביאור קצר לפי דברי המפרשים. זה לא ״מתוק מדבש״: התרגום ההוא אינו ברישיון חופשי, ולכן אי אפשר לכלול אותו כאן.</div>
     <div class="kpick">
       <label><span data-en="Parasha">פרשה</span> <select id="z-par"></select></label>
@@ -696,6 +697,8 @@ body[data-s2] #ktext p.s2-hd{text-align:center;font-size:calc(1.2rem*var(--s2fs,
 body[data-s2] #ktext .s2-hide{display:none}
 .nosample #ktext .zmodes .xpl{display:inline-block}
 </style>
+<script src="../../kd-pardes.js"></script>
+<style>body:not([data-s2="home"]) #kd-kfh{display:none}</style>
 <script id="kd-sod2">
 (function(){
 try{Object.assign(window.__ESD,{"A simple introduction to the writings of the Arizal, as written down by his disciple Rabbi Chaim Vital: the ten sefirot, the worlds and the partzufim, the Eight Gates, and all the writings themselves in the original.":"Una introducción sencilla a los escritos del Arizal, tal como los puso por escrito su discípulo Rabí Jaim Vital: las diez sefirot, los mundos y los partzufim, las Ocho Puertas, y todos los escritos mismos en el original.","The writings of the Arizal, written down by his disciple Rabbi Chaim Vital: the Eight Gates and Etz Chaim, in the original Hebrew. Choose a book and a chapter.":"Los escritos del Arizal, puestos por escrito por su discípulo Rabí Jaim Vital: las Ocho Puertas y Etz Jaim, en el hebreo original. Elige un libro y un capítulo."})}catch(e){}
@@ -714,7 +717,9 @@ var STEPS=[
 var seen={};try{seen=JSON.parse(ks('sod_seen')||'{}')}catch(e){}
 var bar=document.createElement('div');bar.id='s2-bar';bar.innerHTML='<button type="button" id="s2-back"></button><div id="s2-ttl"></div><div id="s2-fs"><button type="button" data-f="-1" aria-label="A-">א</button><button type="button" data-f="1" aria-label="A+">א</button></div>';
 var home=document.createElement('div');home.id='s2-home';
-var tabs=APPL.querySelector('.tabs');tabs.parentNode.insertBefore(bar,tabs);tabs.parentNode.insertBefore(home,tabs);
+/* Ta Chazi films: on the first screen of the section and again above the Zohar */
+var kfh=document.createElement('div');kfh.id='kd-kfh';function kfz(){if(!window.kdFilms||kfz.d)return;kfz.d=1;kdFilms.auto(kfh,{set:'Z'});kdFilms.auto(document.getElementById('kd-kfz'),{set:'Z'})}
+var tabs=APPL.querySelector('.tabs');tabs.parentNode.insertBefore(bar,tabs);tabs.parentNode.insertBefore(kfh,tabs);tabs.parentNode.insertBefore(home,tabs);
 var slot=document.createElement('div');slot.id='s2-slot';ark.appendChild(slot);
 var hint=document.createElement('p');hint.id='s2-hint';var more=document.createElement('button');more.type='button';more.id='s2-more';
 var cta=document.createElement('button');cta.type='button';cta.id='s2-cta';ark.appendChild(cta);
@@ -736,7 +741,7 @@ function render(){var l=li(),ar=l?'›':'‹';
  cta.innerHTML=first?(Object.keys(seen).length?T(['השלב הבא: ','Next step: ','Siguiente paso: ']):T(['להתחיל כאן: ','Start here: ','Empieza aquí: ']))+esc(T(VT[first[0]])):T(['לפתוח את עץ חיים','Open Etz Chaim','Abrir Etz Jaim']);
  cta.dataset.v=first?first[0]:'ec';
  document.getElementById('s2-back').textContent=(l?'← ':'→ ')+T(['תורת הסוד','Kabbalah','Cabalá']);
- home.innerHTML='<div id="s2-cont">'+contCards()+'</div>'+
+ kfz();home.innerHTML='<div id="s2-cont">'+contCards()+'</div>'+
  '<div><div class="s2-h">'+T(['סדר הלימוד','The study path','El camino de estudio'])+'</div><p class="s2-sub">'+T(['חמישה צעדים קצרים, מן היסודות אל הכתבים עצמם.','Five short steps, from the foundations to the writings themselves.','Cinco pasos breves, de las bases a los escritos mismos.'])+'</p><ol class="s2-path">'+
  STEPS.map(function(s,i){return '<li><button type="button" class="s2-step'+(seen[s[0]]?' seen':'')+'" data-v="'+s[0]+'"><span class="n">'+(seen[s[0]]?'✓':(l?i+1:'אבגדה'[i]))+'</span><span class="b"><b>'+T(VT[s[0]])+'</b><span class="d">'+T(s[1])+'</span></span></button></li>'}).join('')+'</ol></div>'+
  '<div><div class="s2-h">'+T(['הספרים','The books','Los libros'])+'</div><p class="s2-sub">'+T(['הכתבים עצמם, כלשונם, עם ביאור.','The writings themselves, in the original, with explanation.','Los escritos mismos, en el original, con explicación.'])+'</p>'+

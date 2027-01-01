@@ -63,12 +63,12 @@ function at(a){return ' data-k="'+a[0]+'" data-i="'+esc(a[1])+'" data-c="'+(a[2]
 function btn(a,label,small,on){return '<button type="button" class="kd-q"'+at(a)+(on==null?'':' aria-pressed="'+on+'"')+'><span>'+esc(label)+'</span>'+(small?'<small>'+esc(small)+'</small>':'')+'</button>'}
 function lasts(n){return gs('kd_go',[]).slice(0,n).map(now).filter(function(r){return B[r[0]]&&name(r[0],r[1],r[2],r[3])}).map(function(r){return btn(r,name(r[0],r[1],r[2],r[3]))}).join('')}
 /* ---- typed places: "ברכות יז", "תהילים כג", "או״ח רמב", "Berakhot 17b" ---- */
-function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05C7״׳"'’`]/g,'').replace(/[.,:;\-–?¿]/g,' ').replace(/\s+/g,' ').trim()}
-var IX=null,FILL=/^(דף|פרק|פרקים|סימן|עמוד|מזמור|עמ|מסכת|daf|page|chapter|ch|perek|siman|folio|pagina|capitulo|cap|psalm)$/;
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05C7״׳"'’`]/g,'').replace(/[.,:;\-–?¿]/g,' ').replace(/[ck]h/g,'h').replace(/\s+/g,' ').trim()}
+var IX=null,FILL=/^(דף|פרק|פרקים|סימן|עמוד|מזמור|עמ|מסכת|daf|page|hapter|h|perek|siman|folio|pagina|capitulo|cap|psalm)$/;
 function index(){if(IX)return IX;IX=[];function a(ns,k,i){ns.forEach(function(n){n=norm(n);if(n)IX.push([n,k,i])})}
  a(['תהילים','תהלים','מזמור','tehillim','tehilim','psalms','psalm','salmos','salmo'],'tehillim',0);
  [['bavli',X.bavli],['mishnah',X.mishnah],['yerushalmi',X.yerushalmi]].forEach(function(q){q[1].forEach(function(t,i){var v=[t[1],t[2],ESN[t[2]]||t[2]],p={bavli:['','גמרא ','בבלי ','gemara ','talmud ','guemara '],mishnah:['','משנה ','mishnah ','mishna '],yerushalmi:['ירושלמי ','yerushalmi ','jerusalem talmud ']}[q[0]];p.forEach(function(z){a(v.map(function(n){return z+n}),q[0],i)})})});
- a(['שולחן ערוך','שוע','או״ח','אורח חיים','שולחן ערוך אורח חיים','סימן','orach chaim','oraj jaim','shulchan aruch','shuljan aruj','siman'],'sa','oc');a(['יו״ד','יורה דעה','yoreh deah','yore dea'],'sa','yd');a(['אה״ע','אבן העזר','even haezer'],'sa','eh');a(['חו״מ','חושן משפט','choshen mishpat','joshen mishpat'],'sa','cm');
+ a(['שולחן ערוך','שוע','או״ח','oc','o c','orach chayim','orach hayim','אורח חיים','שולחן ערוך אורח חיים','סימן','orach chaim','oraj jaim','shulchan aruch','shuljan aruj','siman'],'sa','oc');a(['יו״ד','יורה דעה','yd','yoreh deah','yore dea'],'sa','yd');a(['אה״ע','אבן העזר','even haezer'],'sa','eh');a(['חו״מ','חושן משפט','choshen mishpat','joshen mishpat'],'sa','cm');
  X.par.forEach(function(p,i){p=p.concat([p[0].replace(/^חקת$/,'חוקת').replace(/^פנחס$/,'פינחס').replace(/^קרח$/,'קורח')]);a(p,'par',i);a(p.map(function(n){return 'פרשת '+n}).concat(p.map(function(n){return 'parashat '+n})),'par',i)});
  X.maas.forEach(function(m){a(m.slice(1),'how',m[0])});a(['ציצית','טלית','tallit','talit'],'how','tzitzit');a(['תפילין','tefillin','tefilin'],'how','tefillin');a(['מזוזה','mezuzah','mezuza'],'how','mezuzah');
  X.sa.forEach(function(p){p[1].forEach(function(h){if(h[3])a([h[0],h[0].replace(/^הלכות /,''),'hilchot '+h[1],'laws of '+h[1],h[1],'leyes de '+h[2],h[2]],'hil',[p[0],h[3],h[4]])})});

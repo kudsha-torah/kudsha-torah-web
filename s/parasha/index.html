@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.v{position:relative}.v .ref{padding-inline-end:46px}
+<!doctype html><html><head><meta charset=utf8><script>try{if(self===top&&!localStorage.getItem('lang')){var l=(navigator.language||'').slice(0,2);l=l==='es'?'es':l==='he'||l==='iw'?'he':'en';['lang','m39-lang','kash-lang','dh-lang'].forEach(function(k){localStorage.setItem(k,l)})}}catch(e){}</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.v{position:relative}.v .ref{padding-inline-end:46px}
 .vck{position:absolute;inset-inline-end:10px;top:8px;width:36px;height:36px;border-radius:50%;border:1.5px solid #2E7D4F;background:transparent;color:#2E7D4F;font:700 18px/1 var(--f-ui);cursor:pointer}
 .v.ok{background:#E8F5EC;border-color:#2E7D4F;cursor:pointer}.v.ok .vck{background:#2E7D4F;color:#fff}
 .v.ok:not(.open) .he,.v.ok:not(.open) .onk,.v.ok:not(.open) .en{display:none}
@@ -451,7 +451,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.rtb');if(!b)ret
 const APP=$('#app'),LB=$('#langbtn'),TXT=[...APP.querySelectorAll('[data-en]')],DT=document.title;TXT.forEach(e=>e.dataset.he=e.innerHTML);
 function setLang(l){L=l==='en'?'en':'he';const en=L==='en';TXT.forEach(e=>e.innerHTML=en?e.dataset.en:e.dataset.he);APP.dir=en?'ltr':'rtl';APP.lang=L;document.documentElement.lang=L;LB.textContent=en?'עב':'EN';document.title=en?'Weekly Parasha':DT;try{localStorage.setItem('lang',L)}catch(e){}selP();render()}
 LB.onclick=()=>setLang(L==='en'?'he':'en');if(L==='en')setLang('en');
-{const m=(st("ps_pos")||"").split(":"),q=new URLSearchParams(location.search).get('p'),W=weekPI(),sp=m.length===2?[Math.min(53,+m[0]||0),Math.min(6,+m[1]||0)]:null;
+{const m=(st("ps_pos")||"").split(":"),q=(/^#p(\d+)$/.exec(location.hash)||[])[1]||new URLSearchParams(location.search).get('p'),W=weekPI(),sp=m.length===2?[Math.min(53,+m[0]||0),Math.min(6,+m[1]||0)]:null;
   if(q!==null&&!isNaN(+q))load(Math.min(53,+q),0);
   else if(W){const inW=sp&&(sp[0]===W.p||(W.dbl&&sp[0]===W.p+1));if(inW)load(sp[0],sp[1]);else{if(sp)RES=sp;load(W.p,firstA(W.p))}}
   else if(sp)load(sp[0],sp[1]);else load(0,0)}
@@ -459,6 +459,7 @@ LB.onclick=()=>setLang(L==='en'?'he':'en');if(L==='en')setLang('en');
 <style>.vg{display:flex;flex-direction:column;gap:4px}.vp{text-align:start;font:500 .85rem var(--f-ui);min-height:44px;padding:6px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--wash);color:var(--accent);cursor:pointer}.vmo{position:fixed;inset:0;z-index:100000;background:rgba(8,12,20,.78);display:flex;align-items:center;justify-content:center;padding:16px}.vmo[hidden]{display:none!important}.vmb{position:relative;width:min(560px,100%);background:var(--paper);color:var(--ink);border:1.5px solid var(--edge,var(--gold));border-radius:16px;padding:22px 18px 18px;box-shadow:0 14px 40px rgba(0,0,0,.5);direction:rtl;text-align:center;font-family:var(--f-ui)}.vmb h3{margin:0 0 4px;font:700 1.3rem var(--f-display)}.vmb p{margin:4px 0 12px;font-size:.9rem;color:var(--muted)}.vmx{position:absolute;top:8px;inset-inline-start:8px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--edge,var(--gold));background:var(--paper);color:var(--ink);font:700 20px/1 var(--f-ui);cursor:pointer}.vmf{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000;margin-bottom:10px}.vmb a.go,.vmb .vmc{display:flex;align-items:center;justify-content:center;min-height:50px;margin:8px 0 0;border-radius:14px;font:700 1rem var(--f-ui);text-decoration:none;cursor:pointer}.vmb .vmc{width:100%;border:1.5px solid var(--edge,var(--gold));background:transparent;color:var(--ink)}</style>
 <script src="../../kd-pardes.js"></script>
 <script src="pv.js"></script>
+<script src="../dkudsha/w.js"></script>
 <div class="vmo" id="vmo" hidden role="dialog" aria-modal="true"><div class="vmb"><button type="button" class="vmx" id="vmx" aria-label="סגור">✕</button><h3 id="vmt"></h3><p id="vmp">הסרטון מתנגן כאן. אם הוא לא נטען, אפשר לפתוח אותו ב־YouTube.</p><div id="vme"></div><a class="go" id="vml" href="#" rel="noopener">▶ פתח ב־YouTube</a><button type="button" class="vmc" id="vmc">העתק קישור</button></div></div>
 <script>(function(){var m=document.getElementById('vmo');function close(){m.hidden=true;document.getElementById('vme').innerHTML=''}
 window.openVid=function(title,url,id){document.getElementById('vmt').textContent=title;var l=document.getElementById('vml');l.href=url;var e=document.getElementById('vme');e.innerHTML='';if(id){var f=document.createElement('iframe');f.className='vmf';f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';e.appendChild(f)}document.getElementById('vmc').onclick=function(){var b=this;try{navigator.clipboard.writeText(url).then(function(){b.textContent='הועתק ✓'},function(){b.textContent=url})}catch(x){b.textContent=url}};document.getElementById('vmc').textContent='העתק קישור';m.hidden=false;document.getElementById('vmx').focus()};
@@ -468,4 +469,134 @@ document.getElementById('vids').addEventListener('click',function(e){var p=e.tar
 <script>try{(function(){var kf=null,kp=null,r0=render;render=function(){var r=r0.apply(this,arguments);if(K){var p=PI+':'+AI;if(kp===null){kf=p;kp=p}else if(p!==kp){kp=p;try{history.pushState({kbp:p},'')}catch(e){}}}return r};addEventListener('popstate',function(e){var p=(e.state&&e.state.kbp)||kf;if(!p||p===kp)return;kp=p;var m=p.split(':'),i=+m[0],a=+m[1];if(i===PI){AI=a;$('#al').value=a;render()}else load(i,a)});window.kBackDepth=function(){return history.state&&history.state.kbp?1:0}})()}catch(e){}</script>
 <script id="kback">(function(){var HUB='https://kudshatorah.com/?a=Ds6ZdimvQZassDh65wyACY',s=document.createElement('style');s.textContent='html{padding-top:34px}.kbk{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));inset-inline-start:8px;z-index:99999;font:500 15px "Frank Ruhl Libre",serif;color:var(--gold,var(--g,#c9a24b));background:var(--bg,var(--n,#0b1a33));border:1px solid var(--gold,var(--g,#c9a24b));border-radius:6px;padding:3px 12px;cursor:pointer}';document.head.appendChild(s);var b=document.createElement('button');b.className='kbk';b.type='button';var kl=(function(){try{return localStorage.getItem('lang')||'he'}catch(e){return 'he'}})();b.textContent=kl==='en'?'← Back':kl==='es'?'← Volver':'חזור →';b.setAttribute('aria-label',kl==='en'?'Back':kl==='es'?'Volver':'חזור');var gone=0,pop=0;addEventListener('pagehide',function(){gone=1});addEventListener('popstate',function(){pop=1});b.onclick=function(){if(window.kBackDepth&&window.kBackDepth()>0){history.back();return}pop=0;if(history.length>1)history.back();setTimeout(function(){if(gone||pop||document.hidden)return;try{top.location.href=HUB}catch(e){window.open(HUB,'_blank')}},450)};document.body.appendChild(b)})();</script>
 
+<style id="kd-cmt-css">
+.kx-d{margin:0 0 12px;border:1px solid var(--kd-line,#D3BC86);border-radius:12px;background:var(--kd-card,#FFFCF4)}
+.kx-d>summary{min-height:48px;display:flex;align-items:center;gap:10px;padding:8px 14px;box-sizing:border-box;font-weight:700;color:var(--kd-ink,#1F1B16);cursor:pointer;list-style:none}
+.kx-d>summary::-webkit-details-marker{display:none}
+.kx-d>summary::after{content:"";width:9px;height:9px;margin-inline-start:auto;margin-inline-end:4px;border:solid var(--kd-goldt,#7A5712);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.kx-d[open]>summary::after{transform:rotate(225deg)}
+.kx-d>summary:focus-visible{outline:3px solid var(--kd-gold,#A67A1E);outline-offset:2px}
+.kx-d>summary small{white-space:nowrap;font-weight:500;color:var(--kd-mut,#5A4E3A)}
+.kx-d>.kx-b{padding:4px 12px 12px}
+.kx-d .lesson{border:0!important;box-shadow:none!important;background:none!important;margin:0!important;padding:4px 2px!important}
+</style>
+<script id="kd-cmt-js">(function(){
+/* commentaries: the verse comes first. What is chosen and what is explained about the page waits in two closed rows. */
+var D=document,sec=D.getElementById('p-cmt'),cm=D.getElementById('cmt'),cp=D.getElementById('cpick');if(!sec||!cm||!cp)return;
+function t(h,e,s){if(typeof T3==='function')return T3(h,e,s);var l='he';try{l=localStorage.getItem('lang')||'he'}catch(x){}return l==='en'?e:l==='es'?s:h}
+function box(id){var d=D.createElement('details'),s=D.createElement('summary'),b=D.createElement('div');d.id=id;d.className='kx-d';b.className='kx-b';d.append(s,b);return d}
+var o=box('kx-pick'),open2=false;sec.insertBefore(o,sec.firstChild);[].slice.call(sec.children).forEach(function(e){if(e!==o&&e!==cm)o.lastChild.appendChild(e)});
+function sum(d,a,b){var s=d.firstChild,h=a+(b?'|'+b:'');if(s.__h===h)return;s.__h=h;s.textContent=a;if(b){var m=D.createElement('small');m.textContent=b;s.append(m)}}
+function run(){var n=cp.querySelectorAll('.chip').length,k=cp.querySelectorAll('.chip[aria-pressed=true]').length;
+ sum(o,t('בחירת מפרשים וכתב','Choose commentators and script','Elegir comentaristas y tipo de letra'),n?t(k+' מתוך '+n,k+' of '+n,k+' de '+n):'');
+ var L=[].filter.call(cm.children,function(e){return e.classList.contains('lesson')});if(!L.length)return;
+ var d=box('kx-brief');d.open=open2;sum(d,t('מפרשי העלייה בקצרה','This aliyah in brief','Esta aliyá en breve'));d.addEventListener('toggle',function(){open2=d.open});cm.insertBefore(d,L[0]);L.reverse().forEach(function(e){d.lastChild.appendChild(e)})}
+new MutationObserver(run).observe(cm,{childList:true});new MutationObserver(run).observe(cp,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});run();
+})();</script>
+<svg id="kst-g" width="0" height="0" style="position:absolute" aria-hidden="true"><radialGradient id="ksgs"><stop offset="0" style="stop-color:var(--ks1)"/><stop offset="1" style="stop-color:var(--ks2)"/></radialGradient><radialGradient id="ksgh"><stop offset="0" style="stop-color:var(--ks1);stop-opacity:.55"/><stop offset=".45" style="stop-color:var(--ks1);stop-opacity:.2"/><stop offset="1" style="stop-color:var(--ks1);stop-opacity:0"/></radialGradient></svg><style id="kd-star-css">
+:root{--ks1:#FFE3A0;--ks2:#DDAE55;--ksc:#FFFDF4}
+html[data-theme=light]{--ks1:#C98A14;--ks2:#7E540A;--ksc:#FFF9E6}
+.kst{cursor:pointer;padding-block:7px;border-radius:6px}
+.kst:active{background:var(--kd-card2)}
+@media(hover:hover){.kst:hover{background:var(--kd-card2)}}
+.kst:focus-visible{outline:2px solid var(--kd-gold);outline-offset:3px}
+#cmt .kst,#cmt .kst span,#p-intro .kst,#p-intro .kst span{font-weight:inherit;opacity:1;color:inherit}
+.kst .nw{white-space:nowrap}
+.ksm{display:inline-block;flex:none;position:relative;width:1em;height:1em;vertical-align:.26em;margin-inline:0 1px}
+.kst .ksm::before{content:"";position:absolute;inset:-12px}
+.ksm svg{display:block;width:100%;height:100%;overflow:visible}
+.ksm .ry{fill:url(#ksgs);transform-origin:50% 50%}.ksm .co{fill:var(--ksc)}
+.ksm .ha{fill:url(#ksgh);opacity:.55;transform-origin:50% 50%}.ksm .mo{fill:var(--ks1);opacity:0}
+.kst.tw .ry,dialog.ksd .kh .ry{animation:kstw 2.6s ease-in-out .7s 2}
+.kst.tw .ha,dialog.ksd .kh .ha{animation:ksha 2.6s ease-in-out .7s 2}
+.kst.tw .mo,dialog.ksd .kh .mo{animation:ksmo 2.6s ease-out .7s 2}
+@keyframes kstw{0%,100%{transform:none}38%{transform:scale(1.22) rotate(9deg)}60%{transform:scale(.9) rotate(4deg)}}
+@keyframes ksha{0%,100%{opacity:.55}38%{opacity:1;transform:scale(1.25)}}
+@keyframes ksmo{0%,30%{opacity:0}48%{opacity:.9}100%{opacity:0;transform:translateY(-9px)}}
+.kst.sn .ry{opacity:.62}.kst.sn .ha{opacity:0;animation:none}
+.ksh{font:400 1rem/1.5 var(--f-display);color:var(--kd-mut);text-align:center;margin:.2em 0 .9em}
+dialog.ksd{border:0;padding:0;background:var(--kd-card);color:var(--kd-ink);font:400 18px/1.6 'Frank Ruhl Libre',serif;font-variant-numeric:lining-nums;width:min(470px,100%);max-width:none;height:100dvh;max-height:none;margin:0;position:fixed;inset-block:0;inset-inline:auto 0;overflow:auto;overscroll-behavior:contain;border-inline-start:1px solid var(--kd-line);text-align:start}
+dialog.ksd::backdrop{background:rgba(3,7,14,.58)}
+dialog.ksd[open]{animation:ksin .26s ease-out}@keyframes ksin{from{opacity:0;transform:translateY(16px)}}
+dialog.ksd *{box-sizing:border-box;min-width:0}
+dialog.ksd :is(p,h2,h3,ol){margin:0;padding:0}
+dialog.ksd .ksb{padding:22px 24px 26px;display:grid;gap:17px}
+dialog.ksd .kh{display:flex;gap:13px;align-items:center}dialog.ksd .kh .g{flex:1}
+dialog.ksd h2{font:700 30px/1.2 'Frank Ruhl Libre',serif;color:var(--kd-ink);text-wrap:balance;text-align:start}
+dialog.ksd h2::after,dialog.ksd h2::before,dialog.ksd h3::after,dialog.ksd h3::before{content:none}
+dialog.ksd .kh p{font-size:20px;line-height:1.35;color:var(--kd-goldt)}
+dialog.ksd .kh .ksm{width:58px;height:58px;margin:0;align-self:flex-start}
+dialog.ksd .kx{width:46px;height:46px;min-height:0;padding:0;border:1px solid var(--kd-line);border-radius:9px;background:none;color:var(--kd-ink);font:400 24px/1 'Frank Ruhl Libre',serif;align-self:flex-start;flex:none;cursor:pointer}
+dialog.ksd .one{font-size:21px;line-height:1.5}
+dialog.ksd .ksf{display:grid;grid-template-columns:1fr 1fr;background:var(--kd-card2);border-radius:9px;padding:14px;gap:8px 12px;text-align:center}
+dialog.ksd .ksf div{display:grid;gap:3px;align-content:start;font-size:16.5px;line-height:1.35}
+dialog.ksd .ksf svg{width:26px;height:44px;margin:auto;fill:none;stroke:var(--kd-gold);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+dialog.ksd .ksf strong{color:var(--kd-goldt)}
+dialog.ksd .tb{display:grid;border:1px solid var(--kd-line);border-radius:10px;overflow:hidden;text-align:center}
+dialog.ksd .tb>*{padding:10px 8px;font-size:16.5px;line-height:1.32}
+dialog.ksd .tb .th{font-weight:700;font-size:19px;padding-block:12px 8px;display:grid;align-content:center}
+dialog.ksd .tb.n3 .th{font-size:17px}
+dialog.ksd .tb .rw{grid-column:1/-1;background:var(--kd-card2);font-size:15.5px;color:var(--kd-mut);padding-block:6px}
+dialog.ksd .tb .kgd{color:var(--kd-goldt);font-weight:600}dialog.ksd .tb .ln{border-inline-start:1px solid var(--kd-line)}
+dialog.ksd .tb .kmt{color:var(--kd-mut)}
+dialog.ksd .st{list-style:none;background:var(--kd-card2);border-radius:9px;padding:14px 16px;display:grid;gap:14px}
+dialog.ksd .st li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;font-size:17px;line-height:1.35;margin:0;padding:0}
+dialog.ksd .st li>i{display:grid;place-items:center;font-style:normal}dialog.ksd .st .ksm{margin:0;vertical-align:0}
+dialog.ksd .st strong{display:block;color:var(--kd-goldt);font-size:18px}
+dialog.ksd .ls{display:grid;gap:11px}dialog.ksd .ls b{color:var(--kd-goldt)}
+dialog.ksd .tk{border-block:1px solid var(--kd-gold);padding-block:14px}
+dialog.ksd h3{font:700 18px/1.3 'Frank Ruhl Libre',serif;color:var(--kd-goldt);margin-bottom:3px}
+dialog.ksd .sr .q{font:400 21px/1.6 'Noto Serif Hebrew','Frank Ruhl Libre',serif;text-align:start}
+dialog.ksd small{font-size:15.5px;color:var(--kd-mut);display:block}
+dialog.ksd .kb{width:100%;min-height:50px;border-radius:9px;padding:8px 14px;border:1px solid var(--kd-gold);background:var(--kd-gold);color:#1C1405;font:600 18px/1.3 'Frank Ruhl Libre',serif;cursor:pointer}
+html[data-theme=light] dialog.ksd .kb{background:#16264E;border-color:#16264E;color:#F7E7C0}
+@media(max-width:760px){dialog.ksd{inset:auto 0 0;width:100%;height:auto;max-height:86dvh;border:0;border-top:1px solid var(--kd-gold);border-radius:14px 14px 0 0}dialog.ksd .ksb{padding:18px 18px 22px}}
+@media(prefers-reduced-motion:reduce){.kst *,dialog.ksd,dialog.ksd *{animation:none!important}}
+</style><script id="kd-star">/* the star beside a central idea of the parasha: opens a card that teaches it. Same star and card as in the Tanya. Data: st.json {c:{he,en,es},v:{parasha:{verse:[idea,he,en,es]}},i:{parasha:[[part,idea,he,en,es]]}} */
+(function(){
+var SVG='<span class="ksm" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="ha" cx="50" cy="50" r="46"/><path class="ry" d="M50.0 0.0Q51.1 42.6 53.3 43.2Q55.1 44.5 82.1 24.4Q56.5 46.3 57.3 48.3Q57.5 50.5 77.3 56.2Q57.0 52.8 55.9 54.7Q54.2 56.2 66.1 83.3Q52.2 57.2 50.0 57.5Q47.8 57.2 33.9 83.3Q45.8 56.2 44.1 54.7Q43.0 52.8 22.7 56.2Q42.5 50.5 42.7 48.3Q43.5 46.3 17.9 24.4Q44.9 44.5 46.7 43.2Q48.9 42.6 50.0 0.0Z"/><circle class="co" cx="50" cy="50" r="5"/><circle class="mo" cx="84" cy="20" r="4.5"/></svg></span>';
+var D=null,DP=null,DG=null,SEEN={};try{SEEN=JSON.parse(localStorage.getItem('ks-seen')||'{}')}catch(e){}
+function load(){return DP||(DP=fetch('st.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){return D=d}).catch(function(){DP=null;return null}))}
+var lang=LGN,SK=/[\s\u0591-\u05c7\u034f]/;
+/* find the words (vowels and cantillation are skipped), wrap their last unbroken piece; bold = look only in the words of the Torah */
+function mark(box,words,idea,name,bold){
+ var ns=[],s='',m=[],t=document.createTreeWalker(box,4),n;
+ while(n=t.nextNode()){if(bold&&!n.parentNode.closest('b'))continue;ns.push(n);for(var i=0;i<n.data.length;i++)if(!SK.test(n.data[i])){s+=n.data[i];m.push([n,i])}}
+ var q=words.replace(/\s+/g,''),a=s.indexOf(q);if(a<0||!q)return;
+ var e=m[a+q.length-1],nd=e[0],to=e[1]+1,fr=0;
+ for(var k=a;k<a+q.length;k++)if(m[k][0]===nd){fr=m[k][1];break}
+ while(to<nd.data.length&&/[\u0591-\u05bd\u05bf-\u05c7\u034f.,:;!?…״”"’»)\]]/.test(nd.data[to]))to++;
+ var x=nd.splitText(fr);x.splitText(to-fr);
+ var tx=x.data,c=tx.lastIndexOf(' '),sp=document.createElement('span');sp.className='kst'+(SEEN[idea]?' sn':'');sp.dataset.i=idea;
+ sp.setAttribute('role','button');sp.tabIndex=0;sp.setAttribute('aria-haspopup','dialog');sp.title=name;
+ if(c>=0)sp.append(tx.slice(0,c+1));var nw=document.createElement('span');nw.className='nw';nw.textContent=tx.slice(c+1);nw.insertAdjacentHTML('beforeend',SVG);sp.append(nw);x.replaceWith(sp);
+ var af=sp.nextSibling||(sp.parentNode.nodeName==='B'?sp.parentNode.nextSibling:null),pu=af&&af.nodeType===3&&/^[.,:;!?]+/.exec(af.data);if(af&&af.nodeType===3&&!af.data){af=af.nextSibling||(sp.parentNode.nodeName==='B'?sp.parentNode.nextSibling:null);pu=af&&af.nodeType===3&&/^[.,:;!?]+/.exec(af.data)}
+ if(pu){af.data=af.data.slice(pu[0].length);nw.insertBefore(document.createTextNode(pu[0]),nw.lastChild)}IO&&IO.observe(sp);return sp}
+var IO=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('tw');IO.unobserve(e.target)}})},{threshold:1}):null;
+function hint(p,L){if(p&&!Object.keys(SEEN).length&&!p.parentNode.querySelector('.ksh'))p.insertAdjacentHTML('afterend','<p class="ksh">'+D.c[L].hi+'</p>')}
+/* the verses beside the commentators, and the opening page of the parasha; runs again whenever they are drawn */
+function run(){load().then(function(d){if(!d)return;var L=lang(),j=L==='he'?1:L==='en'?2:3,V=d.v[PI],X=d.i[PI];
+  if(V&&K&&K===kc[PI])K.al[AI].forEach(function(v,vi){var r=V[v[0]+':'+v[1]];if(!r)return;var b=document.querySelector('#cmt .v.daf[data-vi="'+vi+'"] .dc '+(L==='he'?'.he':'.en'));if(!b||b.querySelector('.kst'))return;
+   if(mark(b,r[j],r[0],d.c[L][r[0]].t))hint(b,L)});
+  var k=document.querySelector('#p-intro .kinx');if(X&&k&&k.lang===L&&document.querySelector('#p-intro').dataset.k===PI+L){var o=k.querySelector('.kin-o'),se=[].filter.call(k.children,function(e){return e.nodeName==='SECTION'&&e!==o});
+   X.forEach(function(r){var b=se[0];if(!b||b.querySelector('.kst[data-i="'+r[1]+'"]'))return;var x=mark(b,r[j+1],r[1],d.c[L][r[1]].t,1);if(x)hint(b.querySelector('.ksh')?null:x.closest('p'),L)})}})}
+var q=0;function soon(){if(q)return;q=1;setTimeout(function(){q=0;run()},30)}
+['#cmt','#p-intro'].forEach(function(x){var e=document.querySelector(x);if(e)new MutationObserver(soon).observe(e,{childList:true,subtree:true})});soon();
+function draw(k){var L=lang(),T=D.c[L],c=T[k],h='';
+ if(c.b){var n=c.b.h.length;h='<div class="tb n'+n+'" style="grid-template-columns:repeat('+n+',1fr)">'+c.b.h.map(function(x,i){return '<div class="th'+(i?' ln':'')+'">'+x+'</div>'}).join('')+c.b.r.map(function(r){return '<div class="rw">'+r[0]+'</div>'+r.slice(1).map(function(x,i){var g=x[0]==='+'?'kgd':x[0]==='-'?'kmt':'';return '<div class="'+g+(i?' ln':'')+'">'+(g?x.slice(1):x)+'</div>'}).join('')}).join('')+'</div>'}
+ else if(c.p)h='<ol class="st">'+c.p.map(function(x,i){var N=c.p.length,z=c.u?(i===N-1?44:20):N===4?[18,26,34,44][i]:[20,31,44][i];return '<li><i>'+SVG.replace('class="ksm"','class="ksm" style="width:'+z+'px;height:'+z+'px"')+'</i><span><strong>'+x[0]+'</strong>'+x[1]+'</span></li>'}).join('')+'</ol>';
+ else h='<div class="ksf">'+c.f.map(function(x,i){return '<div><strong>'+x[0]+'</strong><svg viewBox="0 0 26 44" aria-hidden="true"><path d="'+(i?'M13 3V40M4 30 13 40 22 30':'M13 41V4M4 14 13 4 22 14')+'"/></svg><span>'+x[1]+'</span></div>'}).join('')+'</div>';
+ DG.lang=L;DG.dir=L==='he'?'rtl':'ltr';
+ DG.innerHTML='<div class="ksb"><div class="kh">'+SVG+'<div class="g"><h2 id="kst-t">'+c.t+'</h2><p>'+c.m+'</p></div><button type="button" class="kx" aria-label="'+T.close+'">×</button></div><p class="one">'+c.o+'</p>'+h+'<p>'+c.n+'</p><div class="ls">'+c.l.map(function(x){return '<p><b>'+x[0]+'</b> '+x[1]+'</p>'}).join('')+'</div><div class="tk"><h3>'+T.tk+'</h3><p>'+c.k+'</p></div><div class="sr">'+(c.z?'<p class="q" lang="arc" dir="rtl">'+c.z[0]+'</p><p>'+c.z[1]+'</p>':'')+'<small>'+c.s+'</small></div><button type="button" class="kb">'+T.ok+'</button></div>'}
+var FROM=null;
+function open(sp){if(!D)return;if(!DG){DG=document.createElement('dialog');DG.className='ksd';DG.setAttribute('aria-labelledby','kst-t');document.body.append(DG);
+  DG.addEventListener('click',function(e){if(e.target===DG||e.target.closest('.kx,.kb'))DG.close()});
+  DG.addEventListener('close',function(){if(FROM)FROM.focus({preventScroll:true})})}
+ var k=sp.dataset.i;FROM=sp;draw(k);SEEN[k]=1;try{localStorage.setItem('ks-seen',JSON.stringify(SEEN))}catch(e){}
+ document.querySelectorAll('.kst').forEach(function(x){if(x.dataset.i===k)x.classList.add('sn')});document.querySelectorAll('.ksh').forEach(function(x){x.remove()});
+ DG.showModal();DG.scrollTop=0}
+document.addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('.kst');if(s){e.preventDefault();open(s)}});
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('kst')){e.preventDefault();open(e.target)}});
+})();
+</script>
 </body></html>
