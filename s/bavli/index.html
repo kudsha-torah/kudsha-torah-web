@@ -289,8 +289,11 @@ function home(){
 /* woven tractates kept outside s/bavli: lib.json maps "tractate-chunk" to an uploaded asset id (in the app) and to lib/bavli/<key>.bin (gzip, on kudshatorah.com) */
 var LIB={},WVE={},LIBP=fetch('lib.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(x){LIB=x});
 var INAPP=/(^|\.)claudeusercontent\.com$/.test(location.hostname);
+/* an asset is plain JSON, or {"z": base64 of the same JSON in gzip} */
+function b64(s){var d=atob(s),n=d.length,u=new Uint8Array(n);while(n--)u[n]=d.charCodeAt(n);return u.buffer}
+function ungz(ab){var z=window.__kdgz;return(window.DecompressionStream?z.native(ab).catch(function(){return z.js(ab)}):z.js(ab)).then(JSON.parse)}
 function getW(f){if(!LIB[f])return fetch('w/'+f+'.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null});
- return fetch(INAPP?'/_blob/'+LIB[f]:'../../lib/bavli/'+f+'.bin').then(function(r){if(!r.ok)throw new Error('lib '+r.status);return INAPP?r.json():r.arrayBuffer().then(function(ab){var z=window.__kdgz;return window.DecompressionStream?z.native(ab).catch(function(){return z.js(ab)}):z.js(ab)}).then(JSON.parse)}).then(function(x){delete WVE[f];return x}).catch(function(){WVE[f]=1;return null})}
+ return fetch(INAPP?'/_blob/'+LIB[f]:'../../lib/bavli/'+f+'.bin').then(function(r){if(!r.ok)throw new Error('lib '+r.status);return INAPP?r.json().then(function(j){return j.z?ungz(b64(j.z)):j}):r.arrayBuffer().then(ungz)}).then(function(x){delete WVE[f];return x}).catch(function(){WVE[f]=1;return null})}
 function woven(i){return i===0||!!LIB[i+'-0']}
 /* Bava Batra: Rashi through segment 2 of 29a (amud 56), Rashbam from there on */
 function comm(i,k,g,s){if(i===21&&k===56&&s<3)return comm(i,2,g);if(i===21&&k>=56){var b=k===56&&s===undefined;return g==='he'?(b?'רש״י ורשב״ם':'רשב״ם'):b?(g==='es'?'Rashi y Rashbam':'Rashi and Rashbam'):'Rashbam'}if(i===35)return g==='he'?'המפרש':g==='es'?'El Mefaresh':'The Mefaresh';return g==='he'?'רש״י':'Rashi'}

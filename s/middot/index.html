@@ -204,7 +204,7 @@ body{background:var(--bg) var(--tex);min-height:100vh}
 .hero{height:210px}.hero h1{font-size:clamp(2rem,8vw,2.7rem)}
 #tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 #tabs button{padding:0 4px;min-width:0;white-space:normal;line-height:1.15;font-size:1rem}
-@media(max-width:420px){#tabs button{font-size:.9rem;padding:0 2px}}
+@media(max-width:480px){#tabs{gap:5px}#tabs button{font-size:.78rem!important;padding:0 3px!important;white-space:normal!important;line-height:1.1!important;min-height:48px;overflow-wrap:normal}}
 .sgm{display:flex;gap:4px;margin:16px auto 0;padding:4px;max-width:460px;border:1px solid var(--edge);border-radius:14px;background:var(--b2)}
 .sgm button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;color:var(--ink);font:700 1rem Heebo,sans-serif;cursor:pointer}
 .sgm button[aria-pressed=true]{background:linear-gradient(var(--p1),var(--p2));color:#FFF8E7}
@@ -611,7 +611,7 @@ function vChap(){
 var LIB=null,LIBY={},FC={};
 var BXB=['my','ot','td','sht','shp','chn','shk','deot','dh','chl','sc','sm','ky','shm','py','rc','by','chc'],BX={};
 /* English translations (en/<id>.json, aligned paragraph by paragraph) and English simple explanations (bxe/<id>.json) */
-var ENB={chin:['Sefer HaChinukh, trans. Rabbi Francis Nataf (Sefaria 2018)','CC0'],my:['Path of the Just, trans. Rabbi Yosef Sebag','CC-BY'],ot:['Orchot Tzaddikim, trans. Seymour J. Cohen, with Sefaria community corrections','CC-BY'],td:['Sefaria Community Translation','CC0'],dh:['Derekh Hashem, trans. Rabbi Francis Nataf (Sefaria Edition 2019)','CC-BY'],chl:['Duties of the Heart, trans. Rabbi Yosef Sebag; gaps from Rabbi Moses Hyamson (1925)','CC-BY / Public Domain'],py:['Sefaria Community Translation (CC0); the other entries translated for Kudsha with AI assistance','CC0 / Kudsha'],chc:['Chofetz Chaim, trans. Rabbi Shraga Silverstein','CC-BY']},EN={},BXE={},BXEB=['my','deot','shp','ot','dh','td','shk','sht','chn','chc','chl','sc','sm','ky','rc','by','shm','py'];
+var ENB={chin:['Sefer HaChinukh, trans. Rabbi Francis Nataf (Sefaria 2018)','CC0'],my:['Path of the Just, trans. Rabbi Yosef Sebag','CC-BY'],ot:['Orchot Tzaddikim, trans. Seymour J. Cohen, with Sefaria community corrections','CC-BY'],td:['Sefaria Community Translation','CC0'],dh:['Derekh Hashem, trans. Rabbi Francis Nataf (Sefaria Edition 2019)','CC-BY'],chl:['Duties of the Heart, trans. Rabbi Yosef Sebag; gaps from Rabbi Moses Hyamson (1925)','CC-BY / Public Domain'],py:['Sefaria Community Translation (CC0); the other entries translated for Kudsha','CC0 / Kudsha'],chc:['Chofetz Chaim, trans. Rabbi Shraga Silverstein','CC-BY']},EN={},BXE={},BXEB=['my','deot','shp','ot','dh','td','shk','sht','chn','chc','chl','sc','sm','ky','rc','by','shm','py'];
 var HEB={cht:'נוסח: ספריא, על פי ויקיטקסט, דפוס ורשה תרצ״ב (נחלת הכלל)',tzd:'נוסח: ספריא, דפוס לובלין תרע״ג (נחלת הכלל)',tzr:'נוסח: ספריא, דפוס ורשה תרע״ג (נחלת הכלל), בתיקון טעויות דפוס',chc:'נוסח: ויקיטקסט (CC-BY-SA), בתיקון טעויות דפוס',shm:'נוסח: ספריא (נחלת הכלל)',ec:'נוסח: ויקיטקסט (CC-BY-SA)',ik:'נוסח: ויקיטקסט (CC-BY-SA), בתיקון טעויות דפוס',td:'הניקוד: קודשא',deot:'נוסח: ויקיטקסט (CC-BY-SA), הניקוד: קודשא',dtv:'נוסח: ויקיטקסט (CC-BY-SA), בהשוואה לנוסח נוסף ובתיקון טעויות דפוס'};
 var RM='he';try{RM=localStorage.getItem('kd_rmode')||(L==='he'?'he':'both')}catch(e){RM=L==='he'?'he':'both'}
 function loadEn(id){if(!ENB[id]||EN[id]!==undefined)return;EN[id]=0;fetch('en/'+id+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){EN[id]=d;if(view.id===id&&view.n==='chap')render()}).catch(function(){EN[id]='err';if(view.id===id&&view.n==='chap')render()})}
@@ -649,13 +649,23 @@ ESD['Teachings of the Baal Shem Tov, collected by his disciples: joy, cleaving t
 ESD['Rabbi Tzadok HaKohen of Lublin: short, deep thoughts on repentance, longing, the powers of the soul and the root of each Jew. With woven explanation.']='Rabí Tzadok HaKohen de Lublin: pensamientos breves y profundos sobre el arrepentimiento, el anhelo, las fuerzas del alma y la raíz de cada judío. Con explicación entrelazada.';
 ESD['The Piaseczno Rebbe speaks to the heart of each boy and girl: joy, diligence, confidence, humility and how to be your own educator. With woven explanation for the whole book.']='El Rebe de Piaseczno habla al corazón de cada niño y niña: alegría, diligencia, confianza, humildad y cómo ser tu propio educador. Con explicación entrelazada para todo el libro.';
 ESD['Rabbenu Bachya ibn Paquda. Ten gates to the inner life: trust, humility, teshuvah, taking stock of the soul and love of Hashem. With woven explanation for the whole book.']='Rabenu Bajia ibn Pakuda. Diez puertas a la vida interior: confianza, humildad, teshuvá, balance del alma y amor al Eterno. Con explicación entrelazada para todo el libro.';
-/*woven biur*/var WB=['chl','cht','tzd','tzr','chc','shm','ec','ik','my','dh','td','shp','deot','sht','ot','shk','chin','dtv'],W={},WM='w';try{WM=localStorage.getItem('kd_wmode')||'w'}catch(e){}
+/*woven biur*/var WB=['by','chl','cht','tzd','tzr','chc','shm','ec','ik','my','dh','td','shp','deot','sht','ot','shk','chin','dtv'],W={},WM='w';try{WM=localStorage.getItem('kd_wmode')||'w'}catch(e){}
 function T3(he,en,es){return L==='es'?es:L==='en'?en:he}
 function loadW(id){if(WB.indexOf(id)<0||W[id]!==undefined)return;W[id]=0;fetch('w/'+id+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){W[id]=d;if(view.id===id&&(view.n==='chap'||view.n==='book'&&!view.q))render()}).catch(function(){W[id]='err'})}
 function wHas(id,i){var d=W[id];return !!(d&&d!=='err'&&d[i])}
 function wBar(id,i){if(!wHas(id,i))return '';var o=[['w',T3('ביאור משולב','Woven explanation','Explicación entrelazada')],['src',T3('מקור','Source','Fuente')]];
   return '<div class="rmb" role="group" aria-label="'+T3('אופן הקריאה','Reading mode','Modo de lectura')+'">'+o.map(function(x){return '<button type="button" class="chip" data-act="wmode" data-m="'+x[0]+'" aria-pressed="'+(WM===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'}
-function wHtml(id,i){var c=W[id][i],l=L==='en'?'en':L==='es'?'es':'he',ps=c[l]||c.he;if(!c[l])l='he';var h='<div class="read card wv" dir="'+(l==='he'?'rtl':'ltr')+'" lang="'+l+'">';
+/*big books: w/<id>.json is a small map {chapter:{p:part}, parts:[{he:[name,asset],en:..,es:..}]}; each part is an app asset, and lib/s/middot/w/<name>.bin on the web site*/
+var WPI=/(^|\.)claudeusercontent\.com$/.test(location.hostname),WPL={};
+/*asset = {"z":"<base64 of the gzip of the JSON>"}; plain JSON also opens*/
+function wGun(ab){var z=window.__kdgz;return (window.DecompressionStream?z.native(ab).catch(function(){return z.js(ab)}):z.js(ab)).then(JSON.parse)}
+function wUnz(d){if(typeof d.z!=='string')return d;var b=atob(d.z),n=b.length,u=new Uint8Array(n);while(n--)u[n]=b.charCodeAt(n);return wGun(u.buffer)}
+function wPart(id,p,l){var k=id+p+l;if(WPL[k])return;WPL[k]=1;var a=W[id].parts[p][l];
+ fetch(WPI?'/_blob/'+a[1]:'../../lib/s/middot/w/'+a[0]+'.bin').then(function(r){if(!r.ok)throw 0;return WPI?r.json().then(wUnz):r.arrayBuffer().then(wGun)})
+ .then(function(d){Object.keys(d).forEach(function(i){W[id][i][l]=d[i]})}).catch(function(){WPL[k]=2}).then(function(){if(view.id===id&&view.n==='chap')render();if(WPL[k]===2)WPL[k]=0})}
+function wHtml(id,i){var c=W[id][i],l=L==='en'?'en':L==='es'?'es':'he';
+  if(c.p!==undefined&&!c[l]){var f=WPL[id+c.p+l]===2;if(!f)wPart(id,c.p,l);return '<div class="read card wv"><p class="lead" role="status">'+(f?T3('הביאור לא נטען. אפשר לבחור ״מקור״, או לפתוח שוב כשיש חיבור.','The explanation did not load. Choose "Source", or open again when you are online.','La explicación no se cargó. Elige «Fuente» o vuelve a abrir cuando haya conexión.'):T3('הביאור נפתח...','Opening the explanation...','Abriendo la explicación...'))+'</p></div>'}
+  var ps=c[l]||c.he;if(!c[l])l='he';var h='<div class="read card wv" dir="'+(l==='he'?'rtl':'ltr')+'" lang="'+l+'">';
   ps.forEach(function(p){h+='<p>'+p.map(function(s){return s[0]==='s'?'<b>'+esc(s[1])+'</b>':esc(s[1])}).join(' ')+'</p>'});
   h+='<p class="bxn">'+T3('ביאור פשוט לפי דברי המפרשים. דברי הספר באותיות מודגשות.','Simple explanation according to the commentators. The words of the book are in bold.','Explicación sencilla según los comentaristas. Las palabras del libro están en negrita.')+'</p>';
   if(l==='en'&&ENB[id]&&id!=='chl'&&id!=='chc')h+='<p class="note">English: '+esc(ENB[id][0])+' ('+esc(ENB[id][1])+'), via Sefaria</p>';return h+'</div>'}
