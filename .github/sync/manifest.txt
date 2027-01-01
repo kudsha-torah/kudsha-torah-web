@@ -274,6 +274,7 @@ s/halacha/b/16.wasm
 s/halacha/b/17.wasm
 s/halacha/b/18.wasm
 s/halacha/b/2.wasm
+s/halacha/b/20.wasm
 s/halacha/b/3.wasm
 s/halacha/b/4.wasm
 s/halacha/b/5.wasm
