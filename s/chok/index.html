@@ -221,7 +221,8 @@ else if(c<240)s+=String.fromCharCode((c&15)<<12|(b[i++]&63)<<6|b[i++]&63);
 else{c=((c&7)<<18|(b[i++]&63)<<12|(b[i++]&63)<<6|b[i++]&63)-65536;s+=String.fromCharCode(55296+(c>>10),56320+(c&1023))}}return s}
 function gjs(ab){return new Promise(function(ok){ok(utf8(inflate(new Uint8Array(ab))))})}
 function gnat(ab){return new Response(new Blob([ab]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
-function gunz(ab){if(window.DecompressionStream&&window.Blob&&window.Response){try{return gnat(ab).catch(function(){return gjs(ab)})}catch(e){}}return gjs(ab)}
+function zst(ab){return (window.__zl||(window.__zl=new Promise(function(ok,no){var s=document.createElement('script');s.src='../../z.js';s.onload=ok;s.onerror=function(){window.__zl=null;no(new Error('z'))};document.head.appendChild(s)}))).then(function(){return new TextDecoder().decode(fzstd.decompress(new Uint8Array(ab)))})}
+function gunz(ab){var q=new Uint8Array(ab,0,2);if(q[0]===40&&q[1]===181)return zst(ab);if(window.DecompressionStream&&window.Blob&&window.Response){try{return gnat(ab).catch(function(){return gjs(ab)})}catch(e){}}return gjs(ab)}
 window.__kdgz={native:gnat,js:gjs};
 function rel(u){try{var x=new URL(u,document.baseURI);if(x.origin!==base.origin||x.pathname.indexOf(root)!==0)return null;
 return decodeURIComponent(x.pathname.slice(root.length))}catch(e){return null}}
@@ -283,6 +284,7 @@ let BIUR=false;try{BIUR=localStorage.getItem('chok-biur')==='1'}catch(e){}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const T=(h,e)=>LANG==='he'?h:e;
+const KDV=v=>{const es=ESL();return String(v).replace('ניקוד: קודשא',es?'vocalización: Kudsha':'vocalization: Kudsha').replace('דפוס וילנא תרע״ג',es?'edición de Vilna, 1913':'Vilna edition, 1913').replace('דפוס לבוב (נחלת הכלל)',es?'edición de Lemberg (dominio público)':'Lemberg edition (public domain)').replace('ויקיטקסט (CC BY-SA)',es?'Wikisource en hebreo (CC BY-SA)':'Hebrew Wikisource (CC BY-SA)')};
 document.body.classList.add('nosample');
 (async()=>{try{SAMPLE=await __xp(null)}catch(e){SAMPLE=null}document.body.classList.toggle('nosample',!SAMPLE)})();
 
@@ -343,7 +345,7 @@ function partHTML(c,p,ci,pi){
   if(p.missing)return `<div class="part"><div class="meta"><span class="ref"${LANG==='he'?' style="direction:rtl"':''}>${esc(LANG==='he'?heRef(p.ref):p.ref)}</span><a href="https://www.sefaria.org/${encodeURIComponent(p.ref.replace(/ /g,'_'))}" target="_blank" rel="noopener">${T('לקריאה בספריא','Read on Sefaria')}</a></div></div>`;
   const wvh=wvHTML(p,ci,pi);const src=wvh||p.segs.map((s,i)=>`<p>${s[0]?`<span class="n">${esc(s[0])}</span>`:''}${esc(s[1])}</p>${LANG!=='he'&&SRCEN[P]&&SRCEN[P].t[D+':'+ci+':'+pi]&&SRCEN[P].t[D+':'+ci+':'+pi][i]?`<p class="en" lang="en" dir="ltr" style="direction:ltr;text-align:left;margin:.2em 0 .9em;opacity:.9">${esc(SRCEN[P].t[D+':'+ci+':'+pi][i])}</p>`:''}${p.tr&&p.tr[i]?`<div class="tr" data-l="${T('תרגום עברי','Hebrew translation')}">${esc(p.tr[i])}</div>`:''}`).join('');
   return `<div class="part">${p.sub?`<div class="sub">${esc(p.sub)}</div>`:''}<div class="src">${src}</div>
-  <div class="meta"><span class="ref"${LANG==='he'?' style="direction:rtl"':''}>${esc(LANG==='he'?heRef(p.ref):p.ref)}</span><span>${T('נוסח','Edition')}: ${esc(p.v)}${p.tv?' · '+esc(p.tv):''}</span>${LANG!=='he'&&SRCEN[P]&&SRCEN[P].m[c.k]&&SRCEN[P].t[D+':'+ci+':'+pi]&&!(SRCEN[P].own||{})[D+':'+ci+':'+pi]?`<span>English: ${esc(SRCEN[P].m[c.k][0])} (${esc(SRCEN[P].m[c.k][1])})</span>`:''}${LANG!=='he'&&SRCEN[P]&&SRCEN[P].c&&SRCEN[P].c[D+':'+ci+':'+pi]?`<span>English: AI translation, pending rabbinic review</span>`:''}<a href="https://www.sefaria.org/${encodeURIComponent(p.ref.replace(/ /g,'_'))}" target="_blank" rel="noopener">${T('בספריא','On Sefaria')}</a></div>
+  <div class="meta"><span class="ref"${LANG==='he'?' style="direction:rtl"':''}>${esc(LANG==='he'?heRef(p.ref):p.ref)}</span><span>${T('נוסח','Edition')}: ${esc(LANG==='he'?p.v:KDV(p.v))}${p.tv?' · '+esc(p.tv):''}</span>${LANG!=='he'&&SRCEN[P]&&SRCEN[P].m[c.k]&&SRCEN[P].t[D+':'+ci+':'+pi]&&!(SRCEN[P].own||{})[D+':'+ci+':'+pi]?`<span>English: ${esc(SRCEN[P].m[c.k][0])} (${esc(SRCEN[P].m[c.k][1])})</span>`:''}${LANG!=='he'&&SRCEN[P]&&SRCEN[P].c&&SRCEN[P].c[D+':'+ci+':'+pi]?`<span>English: AI translation, pending rabbinic review</span>`:''}<a href="https://www.sefaria.org/${encodeURIComponent(p.ref.replace(/ /g,'_'))}" target="_blank" rel="noopener">${T('בספריא','On Sefaria')}</a></div>
   <div class="row"><button class="xbtn${XC.includes(P)&&c.k!=='מוסר'?' pre':''}" type="button" data-c="${ci}" data-p="${pi}">${T('ביאור פשוט','Plain explanation')}</button></div><div class="exp" dir="${L?'rtl':'ltr'}"></div></div>`;
 }
 let RENDER=0;
