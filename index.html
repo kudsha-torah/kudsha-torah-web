@@ -1,5 +1,5 @@
 <!doctype html><html lang="he"><head><meta charset=utf8>
-<title>קודשא · Kudsha Torah</title>
+<title>קודשא · Kudsha: סידור, פרשה, גמרא והלכה בביאור פשוט</title>
 <meta name="description" content="קודשא: לימוד תורה בעברית, אנגלית וספרדית. סידור, פרשת השבוע, חוק לישראל, הלכה, משנה וגמרא בביאור משולב, חסידות, מוסר וסיפורי צדיקים. Kudsha: Torah learning in Hebrew, English and Spanish.">
 <meta name="theme-color" content="#0C1626">
 <link rel="icon" type="image/png" href="brand/icon.png">
@@ -9,12 +9,15 @@
 <link rel="canonical" href="https://kudshatorah.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kudsha · קודשא">
-<meta property="og:title" content="קודשא · Kudsha Torah">
-<meta property="og:description" content="לימוד תורה מלכותי בעברית, אנגלית וספרדית · Torah learning in Hebrew, English and Spanish">
-<meta property="og:image" content="https://kudshatorah.com/brand/icon.png">
+<meta property="og:title" content="קודשא · Kudsha">
+<meta property="og:description" content="סידור, פרשה, גמרא והלכה, והביאור הפשוט שזור בתוך הדברים · Siddur, parasha, Gemara and halacha, with a plain explanation woven in">
+<meta property="og:image" content="https://kudshatorah.com/pwa/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kudsha · קודשא">
 <meta property="og:url" content="https://kudshatorah.com/">
-<meta name="twitter:card" content="summary">
-<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="twitter:card" content="summary_large_image">
+<script>try{if(self===top&&/[?&]a=/.test(location.search)&&!localStorage.getItem('lang')){var l=(navigator.language||'').slice(0,2);l=l==='es'?'es':l==='he'||l==='iw'?'he':'en';['lang','m39-lang','kash-lang','dh-lang'].forEach(function(k){localStorage.setItem(k,l)})}}catch(e){}</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta name="claude:search" content="Kudsha, a Torah learning app in Hebrew, English and Spanish: a home hall with daily learning, prayer, halacha, Gemara, Chassidut, mussar, stories and tools, opening each section inside the app. Royal navy, gold and cream design with ornamented buttons.">
 <style>
 .gear{display:inline-flex;align-items:center;justify-content:center;width:38px;padding:0}
@@ -6172,7 +6175,10 @@ new MutationObserver(function(){var f=D.getElementById('shell-f');if(f&&!f.__kxl
 })();</script>
 <script id="kd-web">/* kd-web: web-site layer (deep links + shareable section URLs). Added by the site build, not part of the app. */
 (function(){
- if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+ if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});
+  /* reading without a connection: keep what was opened; for a returning or installed user also the siddur, bentching and Tehillim */
+  setTimeout(function(){navigator.serviceWorker.ready.then(function(r){var d=0,n=navigator.connection||{};try{d=(JSON.parse(localStorage.getItem('home:p')||'{}').days||[]).length}catch(e){}
+   r.active.postMessage({kd:'keep',urls:performance.getEntriesByType('resource').map(function(x){return x.name}),core:!n.saveData&&(d>1||matchMedia('(display-mode:standalone)').matches)})})},9000)});
  var H=history,ps=H.pushState.bind(H),rs=H.replaceState.bind(H),base=location.pathname;
  function M(){return window.kdShell&&kdShell.map}
  function keyFor(src){var m=M(),k;if(!m||!src)return null;src=src.split('#')[0].replace(/^.*?\/(s\/)/,'$1');
