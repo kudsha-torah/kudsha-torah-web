@@ -1059,6 +1059,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 .kl .ptr{margin:2px 0 10px;text-align:left;direction:ltr;font-family:var(--f-ui);font-size:calc(var(--prayer-size) * .6);line-height:1.6;color:var(--muted);border-inline-start:0;padding:0}
 .kl .ptr small{font-size:.85em;font-style:italic}
 .kx-b{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin-top:6px;padding:0 14px;border:1px solid var(--gold);border-radius:18px;background:transparent;color:var(--accent);font:700 .85rem var(--f-ui);cursor:pointer}
+.kx-r{display:flex;flex-wrap:wrap;gap:0 8px}
 .kx-b[aria-expanded="true"]{background:var(--wash)}
 .kx{margin-top:8px;padding:10px 14px;background:var(--wash);border-inline-start:3px solid var(--gold);border-radius:6px;font-size:.95rem;line-height:1.65}
 .kx h3{font-family:var(--f-display);font-size:1.05rem;margin:10px 0 4px}
@@ -1151,17 +1152,22 @@ function pair(h,t){
   return out;
 }
 /* explanations for the other rites */
-const BX={},bxp={};
-function bxFor(k){if(BX[k])return BX[k];if(!bxp[k])bxp[k]=(bxp._||(bxp._=getJSON("bx/all.json").catch(e=>{delete bxp._;throw e}))).then(x=>{BX[k]=x[k]||{};redraw()},()=>{setTimeout(()=>{delete bxp[k]},5000)});return null}
+const BX={},bxp={};let HL=null;
+function bxFor(k){if(BX[k])return BX[k];if(!bxp[k])bxp[k]=(bxp._||(bxp._=getJSON("bx/all.json").catch(e=>{delete bxp._;throw e}))).then(x=>{BX[k]=x[k]||{};HL=x._hl||{e:[],m:{}};redraw()},()=>{setTimeout(()=>{delete bxp[k]},5000)});return null}
 prayHTML=function(id,text,pi){
   const a=(trFor(pi)||{})[id],rite=typeof pi==="string"&&/^(ash|sf|chabad)-/.test(pi),bx=rite?bxFor(pi):null;
   return `<div class="ptx">`+text.split(/<br\s*\/?>/).map((s,i)=>{
     if(!s.trim())return "";
     const t=a&&a[i],wb=wbOn()&&(IL?wbLine(s):(ilGet(),null));
     const body=wb?`<div class="prayer kwl" lang="he">${wb}</div>`:t?pair(s,t).map(([h,e])=>`<div class="prayer" lang="he"><span class="tr-h">${h}</span></div><p class="ptr" lang="${tl()}" dir="ltr">${e}</p>`).join(""):`<div class="prayer" lang="he">${s}</div>`;
-    const key=id+"-"+i,x=bx&&bx[key]?`<button type="button" class="kx-b" data-kx="${pi}|${key}" aria-expanded="false">${L3("ביאור","Explanation","Explicación")} ▾</button>`:"";
+    const key=id+"-"+i,kb=(a,t)=>`<button type="button" class="kx-b" ${a}="${pi}|${key}" aria-expanded="false">${t} ▾</button>`;
+    let x=(bx&&bx[key]?kb("data-kx",L3("ביאור","Explanation","Explicación")):"")+(bx&&hlOf(pi,key).length?kb("data-kh",hlName(hlOf(pi,key))):"");if(x)x=`<div class="kx-r">${x}</div>`;
     return `<div class="kl">${body}${x}</div>`}).join("")+`</div>`;
 };
+/* laws and customs of the other rites: bx/all.json, key _hl */
+function hlOf(pi,key){return HL&&HL.m[pi]&&HL.m[pi][key]||[]}
+function hlName(a){const h=a.some(i=>HL.e[i].t==="h"),m=a.some(i=>HL.e[i].t==="m");return h&&m?L3("הלכות ומנהגים","Laws and customs","Leyes y costumbres"):h?L3("הלכה","Halacha","Halajá"):L3("מנהגים","Customs","Costumbres")}
+function hlHTML(a){const sec=(k,n)=>{const l=a.map(i=>HL.e[i]).filter(x=>x.t===k);return l.length?`<h3>${n}</h3>${items(l)}`:""};return sec("h",L3("הלכה","Halacha","Halajá"))+sec("m",L3("מנהגים","Customs","Costumbres"))}
 const MINE=/עדות המזרח|ספרדים|הספרדי|למנהגנו|אצלנו|נוסחנו|בנוסח שלנו/;
 function explain(p,rite){
   const u=UI[lang],Ly=p.layers||{},P=Ly.pardes||{},ok=a=>(a||[]).filter(x=>!MINE.test(x.he||""));
@@ -1179,14 +1185,17 @@ document.addEventListener("click",e=>{
     else if(k==="mode")kdSetMode(v);
     else if(k==="nus"){const n=$("nusach");n.value=v;n.dispatchEvent(new Event("change",{bubbles:true}))}
     return}
-  const b=e.target.closest("[data-kx]");if(!b)return;
-  const open=b.getAttribute("aria-expanded")==="true";
-  if(open){b.setAttribute("aria-expanded","false");const n=b.nextElementSibling;if(n&&n.classList.contains("kx"))n.remove();return}
+  const b=e.target.closest("[data-kx],[data-kh]");if(!b)return;
+  const open=b.getAttribute("aria-expanded")==="true",rw=b.parentNode,old=rw.nextElementSibling;
+  if(old&&old.classList.contains("kx"))old.remove();
+  rw.querySelectorAll(".kx-b").forEach(x=>x.setAttribute("aria-expanded","false"));
+  if(open)return;
+  if(b.dataset.kh){const[pk,ky]=b.dataset.kh.split("|"),bx2=document.createElement("div");b.setAttribute("aria-expanded","true");bx2.className="kx";bx2.innerHTML=hlHTML(hlOf(pk,ky));rw.after(bx2);return}
   const[tk,key]=b.dataset.kx.split("|"),rite=tk.split("-")[0],list=(BX[tk]||{})[key]||[];
   b.setAttribute("aria-expanded","true");
-  const box=document.createElement("div");box.className="kx";box.textContent=L3("טוען…","Loading…","Cargando…");b.after(box);
+  const box=document.createElement("div");box.className="kx";box.textContent=L3("טוען…","Loading…","Cargando…");rw.after(box);
   Promise.all(list.map(([pi,si,id])=>getSec(pi,si).then(()=>DATA.prayers[pi].sections[si].passages.find(p=>p.id===id)))).then(ps=>{
-    box.innerHTML=ps.filter(Boolean).map(p=>explain(p,rite)).join("")+`<p class="knote">${L3("ביאור המילים והכוונה. ההלכות והמנהגים של נוסח זה עדיין לא נוספו כאן.","Meaning and intention. The laws and customs of this rite are not here yet.","Significado e intención. Las leyes y costumbres de este rito aún no están aquí.")}</p>`;
+    box.innerHTML=ps.filter(Boolean).map(p=>explain(p,rite)).join("");
     if(lang==="es")esDom(box)},()=>{box.textContent=L3("הטעינה נכשלה. נסו שוב.","Loading failed. Try again.","No se pudo cargar. Inténtelo de nuevo.");});
 });
 /* three ways to use the siddur: pray, word by word, learn */
