@@ -337,7 +337,7 @@ window.ESB={};const ESN={'בראשית':1,'שמות':2,'ויקרא':3,'במדב�
 function esT(bk,c,v){const n=ESN[bk];if(!n||!ESL())return null;const d=ESB[n];if(d&&d!==1)return (d[c]&&d[c][v-1])||null;
  if(!d){ESB[n]=1;fetch(`../kria/es/${n}.wasm`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>__kdgz.native(a).catch(()=>__kdgz.js(a))).then(t=>{const j=JSON.parse(t);ESB[n]=j;document.querySelectorAll('[data-esv]').forEach(e=>{const k=e.dataset.esv.split(':'),t=+k[0]===n&&j[k[1]]&&j[k[1]][k[2]-1];if(t&&ESL()){e.textContent=t;e.lang='es'}})}).catch(()=>{ESB[n]=0})}return null}
 const enV=v=>{const k=v[0]+':'+v[1],t=esT(K.book,v[0],v[1]),e=C.en[k];return t||e?`<div class="en" lang="${t?'es':'en'}" data-esv="${ESN[K.book]}:${k}">${t?esc(t):sb(e)}</div>`:''};
-const mxc={},bxc={},rbc={},BXH=[0,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30];
+const mxc={},bxc={},rbc={},BXH=[0,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34];
 function bxHtml(){const b=bxc[PI]&&bxc[PI].aliyot&&bxc[PI].aliyot[AI];if(!b)return'';const lg=ESL()?'es':(L==='en'?'en':'he');
  const T={he:['ביאור פשוט למפרשי העלייה','ביאור פשוט לפי דברי המפרשים'],en:['Simple explanation of the commentators on this aliyah','Simple explanation based on the commentators’ words'],es:['Explicación sencilla de los comentaristas de esta aliyá','Explicación sencilla según las palabras de los comentaristas']}[lg];
  const N=[['ramban','רמב״ן','Ramban','Ramban'],['orhachaim','אור החיים','Or HaChaim','Or HaJaím'],['kliyakar','כלי יקר','Kli Yakar','Kli Yakar']];
